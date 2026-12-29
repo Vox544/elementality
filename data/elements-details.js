@@ -1,120 +1,946 @@
 window.ELEMENTS_RICH_DETAILS = {
-  1: { melt:'-259,16 °C', boil:'-252,87 °C', disc:'1766', origin:'Du grec « hydôr » (eau) et « gennân » (engendrer).', desc:'Un proton, un électron : l’atome le plus simple et le plus abondant de l’Univers.', use:'Ammoniac, engrais, raffinage, piles à combustible, fusées.', fact:'Le Soleil en fusionne environ 600 millions de tonnes par seconde.', more:'Isotopes notables : deutérium et tritium.' },
-  2: { melt:'-272,2 °C', boil:'-268,93 °C', disc:'1868', origin:'Du grec « hêlios », le Soleil.', desc:'Gaz noble ultra-léger qui reste liquide jusqu’au zéro absolu à pression normale.', use:'IRM, ballons, plongée, soudage.', fact:'Détecté dans le spectre solaire avant d’être isolé sur Terre.', more:'Sous 2,17 K, l’hélium 4 devient superfluide.' },
-  3: { melt:'180,5 °C', boil:'1342 °C', disc:'1817', origin:'Du grec « lithos », pierre.', desc:'Métal alcalin très léger et réactif, champion du stockage électrochimique.', use:'Batteries, verres, graisses, pharmacie.', fact:'Il flotte sur l’huile et se garde sous paraffine.', more:'Triangle du lithium : Chili, Argentine, Bolivie.' },
-  4: { melt:'1287 °C', boil:'2469 °C', disc:'1798', origin:'Du béryl.', desc:'Métal léger et rigide, transparent aux rayons X, poussière toxique.', use:'Fenêtres X, aérospatiale, alliages Cu-Be.', fact:'Miroirs du télescope James Webb.', more:'Émeraude et aigue-marine sont des béryls.' },
-  5: { melt:'2076 °C', boil:'3927 °C', disc:'1808', origin:'De « borax ».', desc:'Métalloïde à structures dures et forte capture neutronique.', use:'Verre borosilicate, fibres, détergents, nucléaire.', fact:'Essentiel aux parois cellulaires des plantes.', more:'La Turquie domine les réserves de borates.' },
-  6: { melt:'3550 °C', boil:'4827 °C', disc:'Antiquité', origin:'Du latin « carbo », charbon.', desc:'Tétravalent, ossature du vivant, du graphite au diamant et graphène.', use:'Acier, combustibles, plastiques, composites.', fact:'Diamant et graphite partagent les mêmes atomes.', more:'Le carbone 14 date jusqu’à ~50 000 ans.' },
-  7: { melt:'-210,0 °C', boil:'-195,79 °C', disc:'1772', origin:'Du grec « a-zôê » (sans vie) ; symbole de « nitrogène ».', desc:'Triple liaison N≡N très stable ; clé des protéines et de l’ADN.', use:'Engrais, cryogénie, inertage, explosifs.', fact:'Légumineuses et bactéries fixent N₂.', more:'Teintes bleues/violettes des aurores polaires.' },
-  8: { melt:'-218,79 °C', boil:'-182,96 °C', disc:'1774', origin:'Du grec « oxys » (acide) et « gennân ».', desc:'Oxydant majeur produit par la photosynthèse ; l’ozone filtre les UV.', use:'Hôpitaux, sidérurgie, soudage, propulsion.', fact:'O₂ liquide est bleu pâle.', more:'Teintes vertes/rouges des aurores.' },
-  9: { melt:'-219,67 °C', boil:'-188,11 °C', disc:'1886', origin:'Du latin « fluere », couler.', desc:'Électronégativité maximale ; liaisons C–F extrêmement stables.', use:'Dentifrices, PTFE, réfrigérants, UF₆.', fact:'Isolement périlleux réussi par Moissan.', more:'La fluorine a donné « fluorescence ».' },
-  10: { melt:'-248,59 °C', boil:'-246,05 °C', disc:'1898', origin:'Du grec « neos », nouveau.', desc:'Gaz noble inerte à lueur rouge-orangée sous décharge.', use:'Enseignes, lasers, cryogénie.', fact:'La plupart des « néons » colorés utilisent d’autres gaz.', more:'Isolé par Ramsay et Travers en 1898.' },
-  11: { melt:'97,79 °C', boil:'883 °C', disc:'1807', origin:'De « soude » ; symbole Na du latin « natrium ».', desc:'Métal alcalin mou ; l’ion Na⁺ règle l’influx nerveux.', use:'Sel, soude, verre, lampes, caloporteur.', fact:'Se coupe au couteau comme du beurre froid.', more:'Doublet jaune caractéristique en flamme.' },
-  12: { melt:'650 °C', boil:'1091 °C', disc:'1808', origin:'De Magnésie (Grèce).', desc:'Métal léger à flamme blanche intense ; cœur de la chlorophylle.', use:'Alliages légers, pyrotechnie, compléments.', fact:'Eau de mer : ~1,3 g/L de magnésium.', more:'Cofacteur de centaines d’enzymes.' },
-  13: { melt:'660,32 °C', boil:'2519 °C', disc:'1825', origin:'Du latin « alumen », l’alun.', desc:'Métal abondant passivé par son oxyde, recyclable à faible coût.', use:'Canettes, aviation, câbles, menuiserie.', fact:'Couverts de prestige sous Napoléon III.', more:'Saphir et rubis sont des corindons (Al₂O₃).' },
-  14: { melt:'1414 °C', boil:'3265 °C', disc:'1824', origin:'Du latin « silex ».', desc:'Semi-conducteur de base de l’électronique et du photovoltaïque.', use:'Puces, panneaux solaires, verre, silicones.', fact:'Le sable est surtout de la silice.', more:'Base de la Silicon Valley.' },
-  15: { melt:'44,15 °C', boil:'280,5 °C', disc:'1669', origin:'Du grec « phôsphoros ».', desc:'Pilier de l’ADN et de l’ATP ; allotropes blanc, rouge et noir.', use:'Engrais NPK, allumettes, acier.', fact:'Découvert en distillant de l’urine.', more:'Phosphore blanc luminescent à l’air.' },
-  16: { melt:'115,21 °C', boil:'444,6 °C', disc:'Antiquité', origin:'Du latin « sulfur ».', desc:'Jaune volcanique à flamme bleue ; présent dans la kératine.', use:'Acide sulfurique, vulcanisation, vigne.', fact:'L’odeur d’œuf pourri vient de H₂S.', more:'Colore en partie la lune Io.' },
-  17: { melt:'-101,5 °C', boil:'-34,04 °C', disc:'1774', origin:'Du grec « chlôros », vert pâle.', desc:'Désinfectant puissant ; l’ion Cl⁻ est vital pour l’organisme.', use:'Eau potable, Javel, PVC, sel.', fact:'Arme chimique en 1914–1918.', more:'Piscines au sel : chlore par électrolyse.' },
-  18: { melt:'-189,34 °C', boil:'-185,85 °C', disc:'1894', origin:'Du grec « argos », inactif.', desc:'Gaz noble le plus abondant de l’air ; bouclier anti-oxydation.', use:'Soudage, double vitrage, conservation.', fact:'3e gaz de l’air sec.', more:'Datation potassium-argon.' },
-  19: { melt:'63,5 °C', boil:'759 °C', disc:'1807', origin:'De « potasse » ; K du latin « kalium ».', desc:'Alcalin très réactif ; cation intracellulaire clé.', use:'Engrais NPK, savons, nutrition.', fact:'Bananes légèrement radioactives (⁴⁰K).', more:'Régule l’eau chez les végétaux.' },
-  20: { melt:'842 °C', boil:'1484 °C', disc:'1808', origin:'Du latin « calx », chaux.', desc:'Base des squelettes, coquilles et calcaires ; contraction musculaire.', use:'Ciment, chaux, sidérurgie, sols.', fact:'Craie, marbre et coquilles = CaCO₃.', more:'Chaux utilisée depuis des millénaires.' },
-  21: { melt:'1541 °C', boil:'2836 °C', disc:'1879', origin:'De la Scandinavie.', desc:'Renforce l’aluminium ; prédit par Mendeleïev.', use:'Alliages Al-Sc, lampes haute intensité.', fact:'Éka-bore validé expérimentalement.', more:'Présent dans la thortvéitite.' },
-  22: { melt:'1668 °C', boil:'3287 °C', disc:'1791', origin:'Des Titans.', desc:'Léger, très résistant à la corrosion et biocompatible.', use:'Implants, aviation, pigment TiO₂.', fact:'Ostéointégration remarquable.', more:'Pigment blanc à fort indice.' },
-  23: { melt:'1910 °C', boil:'3407 °C', disc:'1801', origin:'De Vanadís (Freyja).', desc:'Durcit l’acier ; chimie aux couleurs variées.', use:'Aciers outils, batteries flux, catalyse.', fact:'Accumulé par certaines ascidies.', more:'Utilisé sur la Ford T.' },
-  24: { melt:'1907 °C', boil:'2671 °C', disc:'1797', origin:'Du grec « chrôma ».', desc:'Passivation de l’inox ; sels très colorés.', use:'Inox, chromage, pigments, tannerie.', fact:'Donne le rouge au rubis.', more:'Aussi lié au vert de l’émeraude.' },
-  25: { melt:'1246 °C', boil:'2061 °C', disc:'1774', origin:'De Magnésie.', desc:'Indispensable à la sidérurgie et au photosystème II.', use:'Aciers, piles alcalines, engrais.', fact:'Nodules polymétalliques océaniques.', more:'Pigments noirs préhistoriques (Lascaux).' },
-  26: { melt:'1538 °C', boil:'2862 °C', disc:'Antiquité', origin:'Du latin « ferrum ».', desc:'Noyau très stable ; cœur terrestre et hémoglobine.', use:'Acier, construction, transport, sang.', fact:'Génère le champ magnétique terrestre.', more:'Limite de fusion exothermique stellaire.' },
-  27: { melt:'1495 °C', boil:'2927 °C', disc:'1735', origin:'De l’allemand « Kobold ».', desc:'Superalliages thermiques, bleu profond et vitamine B₁₂.', use:'Batteries, turbines, pigments, ⁶⁰Co.', fact:'Nom lié aux lutins des mines.', more:'⁶⁰Co en radiothérapie et stérilisation.' },
-  28: { melt:'1455 °C', boil:'2913 °C', disc:'1751', origin:'De « Kupfernickel ».', desc:'Ductile et résistant ; clé des inox austénitiques.', use:'Inox, monnaies, batteries, placage.', fact:'Allergie de contact fréquente.', more:'Allié au fer dans les météorites.' },
-  29: { melt:'1084,62 °C', boil:'2562 °C', disc:'Antiquité', origin:'Du latin « cuprum » (Chypre).', desc:'Conducteur majeur, recyclable sans perte de qualité.', use:'Câbles, plomberie, bronze, laiton.', fact:'Patine verte de la statue de la Liberté.', more:'Hémocyanine bleue des pieuvres.' },
-  30: { melt:'419,53 °C', boil:'907 °C', disc:'1746', origin:'De l’allemand « Zink ».', desc:'Anode sacrificielle contre la rouille ; enzyme clé.', use:'Galvanisation, toitures, laiton, piles.', fact:'Toits de Paris en zinc.', more:'Cuivre + zinc = laiton.' },
-  31: { melt:'29,76 °C', boil:'2204 °C', disc:'1875', origin:'De « Gallia ».', desc:'Fond dans la main, se dilate en gelant ; LED bleues.', use:'LED, électronique HF, thermomètres.', fact:'Fond dans une tasse de thé chaud.', more:'Découvert par Lecoq de Boisbaudran.' },
-  32: { melt:'938,25 °C', boil:'2833 °C', disc:'1886', origin:'De « Germania ».', desc:'Semi-conducteur transparent aux IR ; pionnier des transistors.', use:'Fibres optiques, optiques IR, labo.', fact:'Premier transistor (1947).', more:'Éka-silicium prédit par Mendeleïev.' },
-  33: { melt:'817 °C', boil:'614 °C', disc:'1250', origin:'Du grec « arsenikon ».', desc:'Métalloïde toxique ; GaAs rapide en optoélectronique.', use:'Semi-conducteurs, alliages spéciaux.', fact:'« Poudre de succession » historique.', more:'Métabolismes bactériens spécialisés.' },
-  34: { melt:'221 °C', boil:'685 °C', disc:'1817', origin:'Du grec « Sélênê ».', desc:'Photoconducteur ; antioxydant à marge étroite.', use:'Verre, photocopieurs, compléments.', fact:'Noix du Brésil très riches.', more:'Découvert par Berzelius et Gahn.' },
-  35: { melt:'-7,2 °C', boil:'58,8 °C', disc:'1826', origin:'Du grec « brômos ».', desc:'Halogène liquide dense à vapeurs rousses.', use:'Ignifugeants, traitement eau, synthèse.', fact:'Liquide à 20 °C avec le mercure.', more:'Pourpre antique des murex.' },
-  36: { melt:'-157,36 °C', boil:'-153,41 °C', disc:'1898', origin:'Du grec « kryptos ».', desc:'Gaz noble lourd à lumière vive et fine.', use:'Flashs, vitrages, lasers, métrologie.', fact:'Définition historique du mètre (1960–1983).', more:'Forme KrF₂ en laboratoire.' },
-  37: { melt:'39,31 °C', boil:'688 °C', disc:'1861', origin:'Du latin « rubidus ».', desc:'Alcalin fusible ; favori de la physique quantique.', use:'Horloges, atomes froids.', fact:'Premier condensat de Bose-Einstein.', more:'Spectroscopie de flamme (Bunsen).' },
-  38: { melt:'777 °C', boil:'1382 °C', disc:'1790', origin:'De Strontian (Écosse).', desc:'Voisin du calcium ; flamme rouge vif.', use:'Feux d’artifice, ferrites, horloges.', fact:'⁹⁰Sr surveillé en radioprotection.', more:'Titanate de strontium historique.' },
-  39: { melt:'1526 °C', boil:'3336 °C', disc:'1794', origin:'D’Ytterby (Suède).', desc:'Terre rare des lasers YAG et céramiques.', use:'LED, lasers, céramiques, supraconducteurs.', fact:'Quatre éléments liés à Ytterby.', more:'Cuprates supraconducteurs à haute Tc.' },
-  40: { melt:'1855 °C', boil:'4409 °C', disc:'1789', origin:'Du zircon.', desc:'Faible capture neutronique ; zircons très anciens.', use:'Gaines nucléaires, céramiques, sondes.', fact:'Zircons datés à ~4,4 Ga.', more:'Zircone stabilisée en capteurs.' },
-  41: { melt:'2477 °C', boil:'4744 °C', disc:'1801', origin:'De Niobé.', desc:'Renforce les aciers ; aimants supraconducteurs.', use:'Pipelines, IRM, accélérateurs.', fact:'Brésil premier producteur.', more:'Anciennement columbium aux USA.' },
-  42: { melt:'2623 °C', boil:'4639 °C', disc:'1781', origin:'Du grec « molybdos ».', desc:'Réfractaire ; cofacteur enzymatique.', use:'Aciers spéciaux, MoS₂, catalyse.', fact:'Fixation biologique de l’azote.', more:'Longtemps confondu avec le plomb.' },
-  43: { melt:'2157 °C', boil:'4265 °C', disc:'1937', origin:'Du grec « technêtos ».', desc:'Premier élément artificiel sans isotope stable.', use:'Médecine nucléaire (⁹⁹ᵐTc).', fact:'Millions d’examens par an.', more:'Identifié sur molybdène irradié.' },
-  44: { melt:'2334 °C', boil:'4150 °C', disc:'1844', origin:'De « Ruthenia ».', desc:'Durcit platine et palladium ; catalyse fine.', use:'Contacts, disques durs, catalyse.', fact:'Isolé par Karl Ernst Claus.', more:'Anodes dimensionnellement stables.' },
-  45: { melt:'1964 °C', boil:'3695 °C', disc:'1803', origin:'Du grec « rhodon ».', desc:'Réflectance élevée ; réduit les NOₓ.', use:'Catalyseurs auto, placage.', fact:'Parmi les métaux les plus chers.', more:'Sels roses caractéristiques.' },
-  46: { melt:'1555 °C', boil:'2963 °C', disc:'1803', origin:'De Pallas.', desc:'Catalyseur de couplage ; absorbe l’hydrogène.', use:'Catalyseurs, MLCC, purification H₂.', fact:'Annonce anonyme de Wollaston.', more:'Membranes à hydrogène.' },
-  47: { melt:'961,78 °C', boil:'2162 °C', disc:'Antiquité', origin:'Du latin « argentum ».', desc:'Meilleure conductivité ; sensible au soufre.', use:'Bijoux, photovoltaïque, miroirs.', fact:'Argent sterling = 92,5 % Ag.', more:'Base de l’argentique historique.' },
-  48: { melt:'321,07 °C', boil:'767 °C', disc:'1817', origin:'Du latin « cadmia ».', desc:'Toxique cumulatif ; usages strictement encadrés.', use:'Ni-Cd (legacy), pigments, CdTe.', fact:'Jaune de cadmium en peinture.', more:'Repéré par Stromeyer.' },
-  49: { melt:'156,60 °C', boil:'2072 °C', disc:'1863', origin:'De la raie indigo.', desc:'ITO transparent et conducteur pour écrans.', use:'Écrans tactiles, soudures, CIGS.', fact:'« Cri » à la flexion.', more:'Découvert par Reich et Richter.' },
-  50: { melt:'231,93 °C', boil:'2602 °C', disc:'Antiquité', origin:'Du latin « stannum ».', desc:'Clé du bronze et des brasures ; 10 isotopes stables.', use:'Soudures, bronze, fer-blanc.', fact:'« Peste de l’étain » à grand froid.', more:'Bain de float glass.' },
-  51: { melt:'630,63 °C', boil:'1587 °C', disc:'Antiquité', origin:'Latin « stibium ».', desc:'Se dilate en solidifiant ; durcit le plomb.', use:'Ignifugeants, batteries, InSb.', fact:'Khôl antique.', more:'Stibine en aiguilles.' },
-  52: { melt:'449,51 °C', boil:'988 °C', disc:'1782', origin:'Du latin « tellus ».', desc:'Rare ; couches minces CdTe et thermoélectricité.', use:'Panneaux CdTe, modules Peltier.', fact:'Haleine d’ail en cas d’excès.', more:'Découvert en Transylvanie.' },
-  53: { melt:'113,7 °C', boil:'184,3 °C', disc:'1811', origin:'Du grec « iôdês ».', desc:'Sublime en violet ; indispensable à la thyroïde.', use:'Antiseptiques, sel iodé, contraste.', fact:'Isolé des cendres de varech.', more:'Prévention des troubles thyroïdiens.' },
-  54: { melt:'-111,75 °C', boil:'-108,1 °C', disc:'1898', origin:'Du grec « xenos ».', desc:'Gaz noble dense ; propulsion ionique.', use:'Phares, flashs, moteurs ioniques.', fact:'Composé XePtF₆ en 1962.', more:'Voix très grave à l’inhalation.' },
-  55: { melt:'28,44 °C', boil:'671 °C', disc:'1860', origin:'Du latin « caesius ».', desc:'Alcalin très réactif ; étalon de la seconde.', use:'Horloges atomiques, fluides forage.', fact:'Seconde SI via ¹³³Cs (1967).', more:'¹³⁷Cs traceur nucléaire.' },
-  56: { melt:'727 °C', boil:'1897 °C', disc:'1808', origin:'Du grec « barys ».', desc:'Dense ; BaSO₄ opaque aux rayons X.', use:'Radiologie, boues de forage, vert.', fact:'« Repas baryté ».', more:'Phosphore de Bologne historique.' },
-  57: { melt:'920 °C', boil:'3464 °C', disc:'1839', origin:'Du grec « lanthanein ».', desc:'Ouvre les lanthanides ; optiques et NiMH.', use:'Optique, batteries NiMH, craquage.', fact:'« Pierre à briquet » (alliage).', more:'Contraction lanthanidique.' },
-  58: { melt:'798 °C', boil:'3443 °C', disc:'1803', origin:'De Cérès.', desc:'Couple Ce³⁺/Ce⁴⁺ pour catalyse et polissage.', use:'Catalyseurs, polissage, alliages.', fact:'Abondance proche du cuivre.', more:'Copeaux pyrophoriques.' },
-  59: { melt:'930,8 °C', boil:'3520 °C', disc:'1885', origin:'« Jumeau vert ».', desc:'Filtres optiques et aimants spéciaux.', use:'Lunettes soudeur, aimants.', fact:'Séparé du didyme en 1885.', more:'Sels vert pâle.' },
-  60: { melt:'1021 °C', boil:'3074 °C', disc:'1885', origin:'« Nouveau jumeau ».', desc:'Aimants NdFeB à très forte densité d’énergie.', use:'Moteurs EV, éoliennes, audio, lasers.', fact:'Claquement violent entre aimants.', more:'Verres dichroïques.' },
-  61: { melt:'1042 °C', boil:'3000 °C', disc:'1945', origin:'De Prométhée.', desc:'Lanthanide radioactif sans isotope stable.', use:'Piles miniatures, jauges, labo.', fact:'Dernier lanthanide identifié.', more:'¹⁴⁷Pm émetteur bêta pur.' },
-  62: { melt:'1072 °C', boil:'1794 °C', disc:'1879', origin:'De la samarskite.', desc:'Aimants SmCo résistants aux hautes températures.', use:'Aimants chauds, thérapie ¹⁵³Sm.', fact:'Tenue thermique supérieure.', more:'¹⁴⁹Sm fort capteur de neutrons.' },
-  63: { melt:'822 °C', boil:'1529 °C', disc:'1901', origin:'D’Europe.', desc:'Luminescence rouge/bleue vive sous UV.', use:'Luminophores, sécurité fiduciaire.', fact:'Billets en euros sous UV.', more:'État +II facilement stabilisé.' },
-  64: { melt:'1313 °C', boil:'3273 °C', disc:'1880', origin:'De Johan Gadolin.', desc:'Fort paramagnétisme ; contraste IRM.', use:'IRM, capture neutronique, froid.', fact:'Curie proche de 20 °C.', more:'Effet magnétocalorique.' },
-  65: { melt:'1356 °C', boil:'3230 °C', disc:'1843', origin:'D’Ytterby.', desc:'Émission verte et magnétostriction.', use:'Aimants, luminophores, sonars.', fact:'Terfenol-D déformable.', more:'Isolé par Mosander.' },
-  66: { melt:'1412 °C', boil:'2567 °C', disc:'1886', origin:'Du grec « dysprositos ».', desc:'Stabilise les aimants NdFeB à chaud.', use:'Moteurs EV, éoliennes, dosimétrie.', fact:'Séparation laborieuse.', more:'Forte absorption neutronique.' },
-  67: { melt:'1474 °C', boil:'2700 °C', disc:'1878', origin:'De Stockholm (Holmia).', desc:'Moment magnétique élevé ; lasers chirurgicaux.', use:'Lithotripsie, pièces magnétiques.', fact:'Absorption forte par l’eau.', more:'Identifié par Cleve et Suisses.' },
-  68: { melt:'1529 °C', boil:'2868 °C', disc:'1843', origin:'D’Ytterby.', desc:'Amplification optique directe à 1 550 nm.', use:'Fibres optiques (EDFA), lasers.', fact:'Cœur d’Internet longue distance.', more:'Sels roses.' },
-  69: { melt:'1545 °C', boil:'1950 °C', disc:'1879', origin:'De Thulé.', desc:'Rare ; source X portative après irradiation.', use:'Radiographie mobile, lasers.', fact:'Dernier lanthanide stable connu.', more:'Découvert par Cleve.' },
-  70: { melt:'824 °C', boil:'1196 °C', disc:'1878', origin:'D’Ytterby.', desc:'Horloges optiques d’extrême précision.', use:'Horloges optiques, lasers.', fact:'Dérive infime sur l’âge de l’Univers.', more:'Isolé à Genève.' },
-  71: { melt:'1663 °C', boil:'3402 °C', disc:'1907', origin:'De Lutèce (Paris).', desc:'Lanthanide le plus dense ; scintillateurs TEP.', use:'Scanners TEP, datation Lu-Hf.', fact:'Disputé avec cassiopeium.', more:'Travaux de Georges Urbain.' },
-  72: { melt:'2233 °C', boil:'4603 °C', disc:'1923', origin:'De Copenhague (Hafnia).', desc:'Isolants high-k et contrôle nucléaire.', use:'Transistors, barres de contrôle.', fact:'Spectroscopie X à Copenhague.', more:'Jumeau du zirconium.' },
-  73: { melt:'3017 °C', boil:'5458 °C', disc:'1802', origin:'De Tantale.', desc:'Résistance acide et condensateurs compacts.', use:'Condensateurs, implants, chimie.', fact:'Enjeux autour du coltan.', more:'Découvert par Ekeberg.' },
-  74: { melt:'3422 °C', boil:'5555 °C', disc:'1783', origin:'« Pierre lourde » ; W = wolfram.', desc:'Point de fusion record ; carbure ultra-dur.', use:'Outils WC, TIG, filaments.', fact:'Symbole W de wolfram.', more:'Wolframite et scheelite.' },
-  75: { melt:'3186 °C', boil:'5596 °C', disc:'1925', origin:'Du Rhin.', desc:'Superalliages monocristallins de turbines.', use:'Aubes turbines, reformage.', fact:'Dernier élément stable découvert.', more:'Équipe d’Ida Noddack.' },
-  76: { melt:'3033 °C', boil:'5012 °C', disc:'1803', origin:'Du grec « osmê ».', desc:'Densité record (~22,6 kg/L) ; OsO₄ toxique.', use:'Pivots, alliages, microscopie.', fact:'Odeur âcre du tétroxyde.', more:'Découvert par Tennant.' },
-  77: { melt:'2446 °C', boil:'4428 °C', disc:'1803', origin:'D’Iris.', desc:'Inertie extrême ; creusets et métrologie.', use:'Creusets, bougies, ¹⁹²Ir.', fact:'Marqueur d’impact à −66 Ma.', more:'Allié au platine pour l’ancien mètre.' },
-  78: { melt:'1768,3 °C', boil:'3825 °C', disc:'1748', origin:'Espagnol « platina ».', desc:'Catalyse noble ; cisplatine en oncologie.', use:'Catalyseurs, piles PEM, bijoux.', fact:'Afrique du Sud 1er producteur.', more:'Ancien prototype du kilogramme.' },
-  79: { melt:'1064,18 °C', boil:'2856 °C', disc:'Antiquité', origin:'Du latin « aurum ».', desc:'Inaltérable ; couleur liée aux effets relativistes.', use:'Électronique, bijoux, réserves.', fact:'1 g étiré sur > 2 km.', more:'Fusions d’étoiles à neutrons.' },
-  80: { melt:'-38,83 °C', boil:'356,73 °C', disc:'Antiquité', origin:'Mercure / « hydrargyrum ».', desc:'Liquide ambiant neurotoxique ; en retrait.', use:'Usages encadrés, labo.', fact:'Convention de Minamata.', more:'Amalgame avec l’or.' },
-  81: { melt:'304 °C', boil:'1473 °C', disc:'1861', origin:'Du grec « thallos ».', desc:'Très toxique ; imite le potassium.', use:'Optique IR, imagerie (encadré).', fact:'Raie verte spectroscopique.', more:'Découvert par Crookes.' },
-  82: { melt:'327,46 °C', boil:'1749 °C', disc:'Antiquité', origin:'Du latin « plumbum ».', desc:'Dense, malléable, toxique ; fin de chaînes radioactives.', use:'Batteries, radioprotection, lests.', fact:'Origine du mot « plomberie ».', more:'Aucune dose sans risque.' },
-  83: { melt:'271,4 °C', boil:'1564 °C', disc:'1753', origin:'De « Wismut ».', desc:'Diamagnétique ; demi-vie gigantesque (~10¹⁹ ans).', use:'Alliages fusibles, cosmétiques.', fact:'Cristaux irisés.', more:'Faible toxicité relative.' },
-  84: { melt:'254 °C', boil:'962 °C', disc:'1898', origin:'De la Pologne.', desc:'Émetteur alpha intense isolé par les Curie.', use:'Antistatique, sources spatiales.', fact:'Premier élément des Curie.', more:'Chaleur propre notable.' },
-  85: { melt:'302 °C', boil:'337 °C', disc:'1940', origin:'Du grec « astatos ».', desc:'Halogène radioactif fugace.', use:'Recherche thérapie alpha.', fact:'Jamais en masse visible.', more:'²¹¹At étudié en nucléaire.' },
-  86: { melt:'-71 °C', boil:'-61,7 °C', disc:'1900', origin:'Du radium.', desc:'Gaz noble radioactif pouvant s’accumuler en cave.', use:'Géophysique, métrologie.', fact:'Aération essentielle en zone granitique.', more:'2e cause de cancer du poumon.' },
-  87: { melt:'27 °C', boil:'677 °C', disc:'1939', origin:'De la France.', desc:'Dernier élément naturel découvert (Marguerite Perey).', use:'Recherche fondamentale.', fact:'Demi-vie max ~22 min.', more:'Traces infimes dans la croûte.' },
-  88: { melt:'700 °C', boil:'1737 °C', disc:'1898', origin:'Du latin « radius ».', desc:'Alcalino-terreux radioactif ; histoire de la radioprotection.', use:'Recherche, ²²³Ra ciblé.', fact:'Lueur bleutée historique.', more:'Radium Girls.' },
-  89: { melt:'1050 °C', boil:'3198 °C', disc:'1899', origin:'Du grec « aktis ».', desc:'Ouvre les actinides ; précurseur de ²²⁵Ac.', use:'Thérapies ciblées, neutrons.', fact:'Ionise l’air ambiant.', more:'Découvert par Debierne.' },
-  90: { melt:'1750 °C', boil:'4788 °C', disc:'1829', origin:'De Thor.', desc:'Actinide fertile plus abondant que l’uranium.', use:'Cycles nucléaires, électrodes.', fact:'Thorine réfractaire.', more:'Identifié par Berzelius.' },
-  91: { melt:'1568 °C', boil:'4027 °C', disc:'1913', origin:'« Avant l’actinium ».', desc:'Maillon rare de la chaîne de l’uranium-235.', use:'Radiochimie, sédiments.', fact:'Traces difficiles à isoler.', more:'Fajans et Göhring (1913).' },
-  92: { melt:'1135 °C', boil:'4131 °C', disc:'1789', origin:'D’Uranus.', desc:'²³⁵U fissile, ²³⁸U fertile ; géochronologie.', use:'Combustible nucléaire, datation.', fact:'Découverte de la radioactivité.', more:'Plus courant que l’argent.' },
-  93: { melt:'644 °C', boil:'3902 °C', disc:'1940', origin:'De Neptune.', desc:'Premier transuranien synthétisé.', use:'Recherche, production ²³⁸Pu.', fact:'McMillan et Abelson.', more:'Traces naturelles.' },
-  94: { melt:'640 °C', boil:'3228 °C', disc:'1940', origin:'De Pluton.', desc:'²³⁹Pu fissile ; ²³⁸Pu pour générateurs spatiaux.', use:'RTG spatiaux, réacteurs.', fact:'Alimente Curiosity.', more:'Six phases allotropiques.' },
-  95: { melt:'1176 °C', boil:'2011 °C', disc:'1944', origin:'Des Amériques.', desc:'Actinide synthétique ; ²⁴¹Am en détection.', use:'Détecteurs ioniques (selon normes).', fact:'Demi-vie ~432 ans.', more:'Projet Manhattan.' },
-  96: { melt:'1340 °C', boil:'3110 °C', disc:'1944', origin:'Pierre & Marie Curie.', desc:'Forte chaleur alpha ; spectromètres spatiaux.', use:'Analyse martienne, recherche.', fact:'Rougeoie dans l’obscurité.', more:'Équipe de Seaborg.' },
-  97: { melt:'986 °C', boil:'Non mesuré', disc:'1949', origin:'De Berkeley.', desc:'Cible pour la synthèse de superlourds.', use:'Recherche nucléaire.', fact:'Cible pour l’élément 117.', more:'Quantités infimes.' },
-  98: { melt:'900 °C', boil:'Non mesuré', disc:'1950', origin:'De Californie.', desc:'²⁵²Cf émetteur spontané de neutrons.', use:'Démarrage réacteurs, jauges.', fact:'Millions de neutrons/s par µg.', more:'Blindages lourds requis.' },
-  99: { melt:'860 °C', boil:'Non mesuré', disc:'1952', origin:'D’Einstein.', desc:'Identifié dans les retombées d’Ivy Mike.', use:'Recherche.', fact:'Initialement secret.', more:'Auto-irradiation rapide.' },
-  100: { melt:'1527 °C', boil:'Non mesuré', disc:'1952', origin:'D’Enrico Fermi.', desc:'Limite pratique de capture neutronique.', use:'Recherche.', fact:'Au-delà : accélérateurs.', more:'Mêmes débris qu’Es.' },
-  101: { melt:'827 °C', boil:'Non mesuré', disc:'1955', origin:'De Mendeleïev.', desc:'Synthétisé atome par atome à Berkeley.', use:'Recherche.', fact:'Hommage à Mendeleïev.', more:'États +II et +III.' },
-  102: { melt:'827 °C', boil:'Non mesuré', disc:'1966', origin:'D’Alfred Nobel.', desc:'État +II marqué en solution.', use:'Recherche.', fact:'Controverses de paternité.', more:'Vies brèves.' },
-  103: { melt:'1627 °C', boil:'Non mesuré', disc:'1961', origin:'D’Ernest Lawrence.', desc:'Clôt les actinides ; effets relativistes.', use:'Recherche.', fact:'Débat 7p / 6d.', more:'Cyclotron.' },
-  104: { melt:'Non mesuré', boil:'Non mesuré', disc:'1964', origin:'De Rutherford.', desc:'Premier transactinide, voisin du hafnium.', use:'Recherche.', fact:'Chimie en phase gazeuse.', more:'Doubna / Berkeley.' },
-  105: { melt:'Non mesuré', boil:'Non mesuré', disc:'1968', origin:'De Doubna.', desc:'Groupe 5 ; études atome par atome.', use:'Recherche.', fact:'Isotopes jusqu’à ~1 jour.', more:'JINR.' },
-  106: { melt:'Non mesuré', boil:'Non mesuré', disc:'1974', origin:'De Glenn Seaborg.', desc:'Groupe 6 ; analogues des carbonyles.', use:'Recherche.', fact:'Nommé de son vivant.', more:'Doubna / Berkeley.' },
-  107: { melt:'Non mesuré', boil:'Non mesuré', disc:'1981', origin:'De Niels Bohr.', desc:'Groupe 7 ; fusion à froid au GSI.', use:'Recherche.', fact:'Darmstadt.', more:'Proche du rhénium.' },
-  108: { melt:'Non mesuré', boil:'Non mesuré', disc:'1984', origin:'De la Hesse.', desc:'Tétroxyde volatil confirmant le groupe 8.', use:'Recherche.', fact:'Chimie superlourde précise.', more:'GSI Darmstadt.' },
-  109: { melt:'Non mesuré', boil:'Non mesuré', disc:'1982', origin:'De Lise Meitner.', desc:'Groupe 9 ; fusion Bi + Fe.', use:'Recherche.', fact:'Hommage à Meitner.', more:'GSI Darmstadt.' },
-  110: { melt:'Non mesuré', boil:'Non mesuré', disc:'1994', origin:'De Darmstadt.', desc:'Groupe 10 ; couplages spin-orbite forts.', use:'Recherche.', fact:'Siège du GSI.', more:'Vie très courte.' },
-  111: { melt:'Non mesuré', boil:'Non mesuré', disc:'1994', origin:'De Röntgen.', desc:'Groupe 11 ; affinité électronique prédite.', use:'Recherche.', fact:'Découvreur des rayons X.', more:'GSI Darmstadt.' },
-  112: { melt:'Non mesuré', boil:'Non mesuré', disc:'1996', origin:'De Copernic.', desc:'Groupe 12 ; volatilité relativiste.', use:'Recherche.', fact:'Nom officialisé en 2010.', more:'GSI Darmstadt.' },
-  113: { melt:'Non mesuré', boil:'Non mesuré', disc:'2004', origin:'De Nihon (Japon).', desc:'Premier élément nommé par une équipe asiatique.', use:'Recherche.', fact:'RIKEN.', more:'Nom officialisé en 2016.' },
-  114: { melt:'Non mesuré', boil:'Non mesuré', disc:'1999', origin:'Du laboratoire Flerov.', desc:'Sondage de l’îlot de stabilité.', use:'Recherche.', fact:'Doubna / LLNL.', more:'Gueorgui Fliorov.' },
-  115: { melt:'Non mesuré', boil:'Non mesuré', disc:'2003', origin:'De Moscou.', desc:'Groupe 15 ; filiations alpha.', use:'Recherche.', fact:'Nom officialisé en 2016.', more:'Doubna / LLNL.' },
-  116: { melt:'Non mesuré', boil:'Non mesuré', disc:'2000', origin:'De Livermore.', desc:'Groupe 16 ; cible de curium-248.', use:'Recherche.', fact:'LLNL / Doubna.', more:'Fusion avec ⁴⁸Ca.' },
-  117: { melt:'Non mesuré', boil:'Non mesuré', disc:'2010', origin:'Du Tennessee.', desc:'Groupe 17 ; cible rare de berkélium-249.', use:'Recherche.', fact:'Oak Ridge / LLNL / Doubna.', more:'Chaînes alpha.' },
-  118: { melt:'Non mesuré', boil:'Non mesuré', disc:'2002', origin:'De Iouri Oganessian.', desc:'Plus lourd confirmé ; effets relativistes marqués.', use:'Recherche.', fact:'Nommé de son vivant.', more:'Doubna / LLNL.' }
+  1: {
+    disc: '1766',
+    origin: "Du grec « hydôr » (eau) et « gennân » (engendrer) : qui produit de l'eau.",
+    desc: "Un proton, un électron : l'atome le plus simple qui soit. Né dans les premières minutes de l'Univers, il représente environ les trois quarts de sa matière ordinaire. Sur Terre, on le trouve surtout lié à l'oxygène dans l'eau, ou au carbone dans la matière vivante.",
+    use: "Fabrication de l'ammoniac et des engrais, raffinage, piles à combustible, carburant de fusées.",
+    fact: "Le Soleil en fusionne environ 600 millions de tonnes chaque seconde.",
+    more: "Ses isotopes ont des noms à part : le deutérium et le tritium."
+  },
+  2: {
+    disc: '1868',
+    origin: "Du grec « hêlios », le Soleil, où il fut d'abord détecté.",
+    desc: "Deuxième élément le plus abondant de l'Univers, l'hélium est pourtant rare sur Terre : si léger qu'il s'échappe vers l'espace. Celui que l'on extrait provient de la désintégration radioactive des roches, accumulée dans des gisements de gaz. Il reste liquide jusqu'au zéro absolu à pression ordinaire.",
+    use: "Refroidissement des aimants d'IRM, ballons, mélanges de plongée, soudage.",
+    fact: "Détecté dans le spectre du Soleil avant d'être isolé sur Terre, d'où son nom (helios).",
+    more: "Refroidi sous 2,17 K, l'hélium 4 devient superfluide et peut s'écouler sans aucun frottement."
+  },
+  3: {
+    disc: '1817',
+    origin: "Du grec « lithos », pierre, car il fut trouvé dans un minéral.",
+    desc: "Premier métal du tableau, le lithium est si peu dense qu'il flotte sur l'eau tout en réagissant avec elle. Son petit atome cède facilement un électron, ce qui en fait un champion du stockage d'énergie. On l'extrait de saumures de déserts d'altitude et de roches comme le spodumène.",
+    use: "Batteries de téléphones et de voitures électriques, verres, graisses, certains médicaments.",
+    fact: "Il flotte sur l'huile et se conserve souvent enrobé de paraffine.",
+    more: "Une grande partie des réserves connues se trouve dans le « triangle du lithium » : Chili, Argentine et Bolivie."
+  },
+  4: {
+    disc: '1798',
+    origin: "Du béryl, le minéral qui le contient.",
+    desc: "Gris acier, plus léger que l'aluminium et remarquablement rigide, le béryllium conjugue des qualités rares. Il laisse passer les rayons X presque sans les absorber. Sa poussière provoque en revanche une grave maladie pulmonaire, d'où des précautions strictes.",
+    use: "Fenêtres de tubes à rayons X, aérospatiale, ressorts en alliage cuivre-béryllium.",
+    fact: "Les miroirs du télescope James Webb sont en béryllium recouvert d'or.",
+    more: "L'émeraude et l'aigue-marine sont des minéraux de béryllium (le béryl)."
+  },
+  5: {
+    disc: '1808',
+    origin: "De « borax », mot venu de l'arabe et du persan désignant l'un de ses composés.",
+    desc: "Ni tout à fait métal, ni tout à fait non-métal, le bore forme des structures complexes et très dures. Son carbure compte parmi les matériaux les plus durs connus. Une partie de ses noyaux capture très bien les neutrons, propriété précieuse dans le nucléaire.",
+    use: "Verre borosilicate (Pyrex), fibres, détergents, barres de contrôle nucléaires, aimants.",
+    fact: "Les plantes en ont besoin pour construire les parois de leurs cellules.",
+    more: "La Turquie détient la plus grande part des réserves mondiales de borates."
+  },
+  6: {
+    disc: 'Antiquité',
+    origin: "Du latin « carbo », charbon.",
+    desc: "Avec quatre liaisons disponibles, le carbone construit des chaînes, des anneaux et des réseaux presque à l'infini. Cette souplesse en fait l'ossature de toutes les molécules du vivant. Pur, il prend des visages opposés : diamant transparent, graphite noir, graphène épais d'un seul atome.",
+    use: "Acier, combustibles, plastiques, filtres à charbon actif, fibres de carbone, diamant.",
+    fact: "Le diamant et le graphite d'un crayon sont faits des mêmes atomes, arrangés autrement.",
+    more: "Son isotope 14, radioactif, permet de dater des restes organiques jusqu'à environ 50 000 ans."
+  },
+  7: {
+    disc: '1772',
+    origin: "Du grec « a » (sans) et « zôê » (vie) : un gaz qui ne permet pas de respirer. Son symbole N vient de « nitrogène », qui engendre le nitre.",
+    desc: "Deux atomes d'azote sont soudés par une triple liaison parmi les plus solides de la chimie : le gaz de l'air est donc très peu réactif. Une fois cette liaison brisée, l'azote devient essentiel aux protéines et à l'ADN. Liquide, il bout à environ −196 °C.",
+    use: "Engrais, conservation des aliments, cryogénie, explosifs.",
+    fact: "Les bactéries des racines de légumineuses savent capter l'azote de l'air pour nourrir la plante.",
+    more: "Les aurores polaires doivent une partie de leurs teintes bleues et violettes à l'azote."
+  },
+  8: {
+    disc: '1774',
+    origin: "Du grec « oxys » (acide) et « gennân » : on croyait qu'il formait tous les acides.",
+    desc: "L'oxygène de l'air est presque entièrement un produit de la photosynthèse, accumulé sur des centaines de millions d'années. Très avide d'électrons, il entretient la respiration, la combustion et la rouille. Sous forme d'ozone, en altitude, il filtre une grande partie des ultraviolets.",
+    use: "Hôpitaux, sidérurgie, soudage, traitement de l'eau, propulsion spatiale.",
+    fact: "C'est l'élément le plus abondant de la croûte terrestre, et il rend l'oxygène liquide bleu pâle.",
+    more: "Les teintes vertes et rouges des aurores polaires viennent de l'oxygène."
+  },
+  9: {
+    disc: '1886',
+    origin: "Du latin « fluere », couler, d'après la fluorine utilisée comme fondant.",
+    desc: "Aucun élément n'attire les électrons aussi fortement que le fluor. Ce gaz attaque presque tout, jusqu'au verre en présence d'humidité. Une fois lié au carbone, il forme au contraire des composés d'une stabilité exceptionnelle.",
+    use: "Dentifrices (fluorures), Téflon, réfrigérants, enrichissement de l'uranium.",
+    fact: "Son isolement a blessé ou tué plusieurs chimistes avant la réussite d'Henri Moissan.",
+    more: "La fluorine, son principal minerai, a donné son nom au phénomène de fluorescence."
+  },
+  10: {
+    disc: '1898',
+    origin: "Du grec « neos », nouveau.",
+    desc: "Couche électronique externe complète, donc aucune envie de réagir : le néon est l'un des éléments les plus inertes. Abondant dans l'Univers mais rare dans notre air, on l'obtient en distillant l'air liquéfié. Excité par une décharge, il émet sa célèbre lueur rouge orangé.",
+    use: "Enseignes lumineuses, lasers, cryogénie.",
+    fact: "La plupart des « néons » d'autres couleurs contiennent en réalité d'autres gaz ou des poudres.",
+    more: "Il a été découvert par Ramsay et Travers quelques semaines après le krypton."
+  },
+  11: {
+    disc: '1807',
+    origin: "De « soude » ; le symbole Na vient du latin « natrium », lié au natron.",
+    desc: "Le sodium ne possède qu'un électron sur sa dernière couche et s'en débarrasse avec empressement. Le métal pur doit être conservé à l'abri de l'air et de l'eau. Sous forme d'ion, il règle avec le potassium les signaux électriques de nos nerfs.",
+    use: "Sel de cuisine, soude, verre, lampes jaunes, refroidissement de réacteurs.",
+    fact: "Il se coupe au couteau comme du beurre froid.",
+    more: "La flamme d'un sel de sodium est d'un jaune intense, caractéristique."
+  },
+  12: {
+    disc: '1808',
+    origin: "De Magnésie, région de Grèce.",
+    desc: "Le magnésium brûle avec une flamme blanche éblouissante, qu'on peut à peine regarder. Plus de quatre fois moins dense que l'acier, il allège les pièces mécaniques. Des centaines d'enzymes de notre corps dépendent de lui.",
+    use: "Alliages légers, fusées éclairantes, compléments alimentaires, engrais.",
+    fact: "Il est au cœur de la molécule de chlorophylle qui rend les feuilles vertes.",
+    more: "L'eau de mer en contient environ 1,3 gramme par litre."
+  },
+  13: {
+    disc: '1825',
+    origin: "Du latin « alumen », l'alun.",
+    desc: "Métal le plus abondant de la croûte terrestre, l'aluminium n'y existe jamais pur. Il a fallu l'électrolyse, mise au point en 1886, pour le produire à bas prix. Une fine pellicule d'oxyde le protège spontanément de la corrosion, et il se recycle avec très peu d'énergie.",
+    use: "Canettes, avions, câbles électriques, emballages, fenêtres.",
+    fact: "Au XIXe siècle il était si rare que Napoléon III en faisait des couverts de prestige.",
+    more: "Le saphir et le rubis sont pourtant faits d'oxyde d'aluminium, sans rien de métallique en apparence."
+  },
+  14: {
+    disc: '1824',
+    origin: "Du latin « silex », le caillou.",
+    desc: "Deuxième élément de la croûte terrestre après l'oxygène, le silicium compose l'essentiel des roches. En semi-conducteur ultrapur, dopé avec quelques atomes étrangers, il devient le support de toute l'électronique moderne. Les diatomées s'en fabriquent de délicates carapaces de verre.",
+    use: "Puces électroniques, panneaux solaires, verre, béton, silicones.",
+    fact: "Le sable est en grande partie de la silice : du silicium lié à l'oxygène.",
+    more: "La « Silicon Valley » lui doit son nom."
+  },
+  15: {
+    disc: '1669',
+    origin: "Du grec « phôsphoros », porteur de lumière.",
+    desc: "Le phosphore forme la charpente de l'ADN et la monnaie énergétique des cellules, l'ATP. Il existe sous plusieurs formes : le blanc, toxique, s'enflamme à l'air ; le rouge est bien plus stable. Ses gisements, limités, sont stratégiques pour l'agriculture mondiale.",
+    use: "Engrais (le P de N-P-K), allumettes, détergents, acier.",
+    fact: "Hennig Brand l'a découvert en faisant bouillir de l'urine pour chercher de l'or.",
+    more: "Le mot vient du grec « porteur de lumière » : le phosphore blanc luit dans l'obscurité à l'air."
+  },
+  16: {
+    disc: 'Antiquité',
+    origin: "Du latin « sulfur », nom antique du soufre.",
+    desc: "Connu depuis la plus haute Antiquité, le soufre se dépose en cristaux jaunes autour des fumerolles volcaniques. Il brûle avec une flamme bleue. Présent dans certains acides aminés, il maintient notamment la forme de la kératine des cheveux.",
+    use: "Acide sulfurique, engrais, vulcanisation du caoutchouc, traitement de la vigne.",
+    fact: "Le soufre pur ne sent presque rien ; l'odeur d'œuf pourri vient du sulfure d'hydrogène.",
+    more: "La lune Io de Jupiter est colorée en partie par le soufre de ses volcans."
+  },
+  17: {
+    disc: '1774',
+    origin: "Du grec « chlôros », vert pâle, couleur du gaz.",
+    desc: "Gaz dense et suffocant, le chlore cherche à capter un électron pour compléter sa couche. Devenu ion chlorure, il est au contraire paisible et indispensable à l'organisme. La chloration de l'eau a fait reculer le choléra et la typhoïde.",
+    use: "Désinfection de l'eau, eau de Javel, PVC, sel.",
+    fact: "Il a été utilisé comme arme pendant la Première Guerre mondiale.",
+    more: "Une piscine « au sel » produit en réalité son propre chlore par électrolyse."
+  },
+  18: {
+    disc: '1894',
+    origin: "Du grec « argos », inactif ou paresseux.",
+    desc: "L'argon est le gaz noble le plus répandu autour de nous, issu en majorité de la désintégration du potassium des roches. Bon marché et inerte, il sert de bouclier contre l'oxygène. La datation potassium-argon permet d'estimer l'âge de très anciennes roches.",
+    use: "Soudage, ampoules, double vitrage, protection des documents anciens.",
+    fact: "Son nom vient du grec signifiant « paresseux ».",
+    more: "C'est le troisième gaz le plus abondant de l'air sec, loin devant le dioxyde de carbone."
+  },
+  19: {
+    disc: '1807',
+    origin: "De « potasse » (cendres de pot) ; K vient du latin « kalium ».",
+    desc: "Plus réactif encore que le sodium, le potassium s'enflamme au contact de l'eau avec une couleur lilas. Dans nos cellules, il est l'ion positif le plus abondant. Les plantes le puisent dans le sol pour réguler leur eau.",
+    use: "Engrais (le K de N-P-K), savons, sel de régime.",
+    fact: "Les bananes sont légèrement radioactives à cause du potassium 40.",
+    more: "Son symbole K vient du latin kalium."
+  },
+  20: {
+    disc: '1808',
+    origin: "Du latin « calx », la chaux.",
+    desc: "Cinquième élément de la croûte terrestre, le calcium bâtit coquilles, coraux et squelettes. Au fil des temps géologiques, ces restes sont devenus des montagnes de calcaire. Il déclenche aussi la contraction de chacun de nos muscles.",
+    use: "Ciment, chaux, amendement des sols, métallurgie.",
+    fact: "La craie, le marbre et les coquilles d'œuf sont surtout du carbonate de calcium.",
+    more: "La chaux, obtenue en cuisant du calcaire, est utilisée depuis des millénaires."
+  },
+  21: {
+    disc: '1879',
+    origin: "De la Scandinavie (« Scandia » en latin).",
+    desc: "Métal discret et dispersé, le scandium se concentre rarement en gisements exploitables. Ajouté en petite quantité à l'aluminium, il le renforce nettement. Sa découverte fut une confirmation éclatante de la classification de Mendeleïev.",
+    use: "Alliages d'aluminium pour l'aéronautique et les vélos, lampes puissantes.",
+    fact: "Mendeleïev avait prédit son existence une dizaine d'années avant sa découverte.",
+    more: "On le trouve dans la thortvéitite, un minéral rare découvert en Norvège."
+  },
+  22: {
+    disc: '1791',
+    origin: "Des Titans de la mythologie grecque.",
+    desc: "Solide, léger et presque insensible à la corrosion, le titane est un métal d'ingénieur. Il est courant dans les roches mais difficile et coûteux à extraire. Son oxyde, d'un blanc éclatant, colore peintures et matériaux.",
+    use: "Prothèses, implants dentaires, aviation, pigment blanc (dioxyde de titane).",
+    fact: "Le corps humain le tolère si bien que l'os peut s'y souder.",
+    more: "Il porte le nom des Titans de la mythologie grecque."
+  },
+  23: {
+    disc: '1801',
+    origin: "De Vanadís, nom de la déesse scandinave Freyja.",
+    desc: "Le vanadium passe par plusieurs états d'oxydation, chacun avec sa couleur : violet, vert, bleu, jaune. Une infime dose durcit considérablement l'acier. Il porte le nom d'une déesse scandinave de la beauté, Vanadís.",
+    use: "Aciers à outils, batteries à flux, catalyseur de l'acide sulfurique.",
+    fact: "Certains animaux marins, les ascidies, l'accumulent dans leur sang.",
+    more: "L'acier au vanadium a été employé sur la Ford T pour alléger les pièces."
+  },
+  24: {
+    disc: '1797',
+    origin: "Du grec « chrôma », couleur.",
+    desc: "Le chrome tire son nom du grec pour « couleur », tant ses composés sont vifs. Une couche d'oxyde invisible protège l'acier inoxydable qui en contient. Certaines de ses formes chimiques sont très toxiques, d'autres inoffensives.",
+    use: "Acier inoxydable, chromage, pigments, tannage du cuir.",
+    fact: "C'est lui qui donne le rouge au rubis.",
+    more: "Le vert de l'émeraude vient souvent de traces de chrome."
+  },
+  25: {
+    disc: '1774',
+    origin: "De « magnes » : le même mot latin lié à la Magnésie, qui désignait des minerais noirs.",
+    desc: "Utilisé depuis la préhistoire comme pigment noir, le manganèse est devenu l'auxiliaire indispensable de la sidérurgie. Il participe, au cœur des plantes, à la réaction qui libère l'oxygène de l'eau. Peu d'éléments jouent un rôle aussi discret et aussi vital.",
+    use: "Aciers résistants, piles alcalines, engrais.",
+    fact: "Le fond des océans est parsemé de nodules riches en manganèse.",
+    more: "Les peintures de la grotte de Lascaux utilisent des oxydes de manganèse."
+  },
+  26: {
+    disc: 'Antiquité',
+    origin: "Du latin « ferrum », d'où le symbole Fe.",
+    desc: "Le noyau du fer est parmi les plus stables : les étoiles massives ne tirent plus d'énergie de la fusion au-delà. Il a donné son nom à un âge de l'humanité et forme l'essentiel du cœur de notre planète. Dans le sang, il transporte l'oxygène.",
+    use: "Acier, construction, véhicules, outils, hémoglobine du sang.",
+    fact: "Il forme l'essentiel du noyau terrestre.",
+    more: "L'hémoglobine doit sa capacité à fixer l'oxygène à un atome de fer au centre de l'hème."
+  },
+  27: {
+    disc: '1735',
+    origin: "De l'allemand « Kobold », un lutin malfaisant des mines.",
+    desc: "Magnétique jusqu'à très haute température, le cobalt entre dans des alliages qui résistent à la fournaise des turbines. Ses sels colorent le verre d'un bleu profond depuis des siècles. Il occupe le centre de la vitamine B12.",
+    use: "Batteries, superalliages de turbines, pigment bleu, vitamine B12.",
+    fact: "Son nom vient des kobolds, lutins accusés de gâter le minerai des mineurs.",
+    more: "Le cobalt 60, radioactif, sert en radiothérapie et à stériliser du matériel."
+  },
+  28: {
+    disc: '1751',
+    origin: "De l'allemand « Kupfernickel », le « cuivre du diable », un minerai trompeur.",
+    desc: "Ductile, magnétique et résistant, le nickel est abondant dans le noyau terrestre et dans certaines météorites. Il rend l'acier inoxydable plus souple à travailler. La Nouvelle-Calédonie en détient d'importantes réserves.",
+    use: "Acier inoxydable, pièces de monnaie, batteries, nickelage.",
+    fact: "C'est une cause fréquente d'allergie de contact.",
+    more: "De nombreuses météorites métalliques sont des alliages de fer et de nickel."
+  },
+  29: {
+    disc: 'Antiquité',
+    origin: "Du latin « cuprum », issu du nom de l'île de Chypre.",
+    desc: "Premier métal travaillé à grande échelle, le cuivre a ouvert l'âge des métaux. Seul l'argent le surpasse comme conducteur. Il se recycle indéfiniment sans perdre ses qualités.",
+    use: "Câbles, plomberie, bronze, laiton, bouillie bordelaise.",
+    fact: "La statue de la Liberté est verte parce que son cuivre s'est patiné.",
+    more: "Le sang des pieuvres est bleu parce qu'il transporte l'oxygène grâce au cuivre."
+  },
+  30: {
+    disc: '1746',
+    origin: "De l'allemand « Zink », peut-être d'après la forme en pointes de ses cristaux.",
+    desc: "Indispensable à des centaines d'enzymes, le zinc intervient dans la cicatrisation et le goût. Sacrifié à la place du fer, il protège l'acier galvanisé de la rouille. Il fut identifié tardivement en Europe, bien après son usage en Inde.",
+    use: "Galvanisation, toitures, laiton, piles, crèmes solaires.",
+    fact: "Les toits gris de Paris sont en grande partie en zinc.",
+    more: "Le laiton des instruments de musique est un alliage de cuivre et de zinc."
+  },
+  31: {
+    disc: '1875',
+    origin: "De « Gallia », la France en latin.",
+    desc: "Solide dans la pièce, liquide dans la main : le gallium fond à 29,8 °C mais ne bout qu'au-delà de 2 000 °C. Comme l'eau, il se dilate en se solidifiant. Ses composés produisent la lumière bleue des LED modernes.",
+    use: "LED, électronique rapide, panneaux solaires, thermomètres.",
+    fact: "Une cuillère en gallium fond dans une tasse de thé.",
+    more: "Son nom vient de Gallia, la France, choisi par son découvreur Lecoq de Boisbaudran."
+  },
+  32: {
+    disc: '1886',
+    origin: "De « Germania », l'Allemagne en latin.",
+    desc: "Prévu par Mendeleïev sous le nom d'éka-silicium, le germanium a confirmé la puissance de son tableau. Transparent aux infrarouges, il sert d'optique aux caméras thermiques. Il a ouvert la voie à l'électronique à semi-conducteurs.",
+    use: "Fibres optiques, caméras infrarouges, électronique.",
+    fact: "Le premier transistor, en 1947, était au germanium.",
+    more: "Son nom célèbre l'Allemagne (Germania), pays de son découvreur Clemens Winkler."
+  },
+  33: {
+    disc: '1250',
+    origin: "Du grec « arsenikon », nom de l'orpiment, un minéral jaune.",
+    desc: "Présent naturellement dans de nombreuses roches, l'arsenic peut contaminer les eaux souterraines, un problème sanitaire majeur en Asie du Sud. Chauffé, il passe directement de solide à gaz. Allié au gallium, il devient un semi-conducteur très rapide.",
+    use: "Semi-conducteurs (arséniure de gallium), alliages.",
+    fact: "Surnommé « poudre de succession » à l'époque des empoisonnements.",
+    more: "Certaines bactéries peuvent utiliser des composés d'arsenic pour produire leur énergie."
+  },
+  34: {
+    disc: '1817',
+    origin: "Du grec « Sélênê », la Lune.",
+    desc: "La marge entre carence et excès de sélénium est étroite. Nos cellules l'intègrent à des enzymes qui les protègent de l'oxydation. Sa conductivité augmente à la lumière, propriété exploitée par les premières photocopieuses.",
+    use: "Verrerie, photocopieurs anciens, compléments, shampoings antipelliculaires.",
+    fact: "Son nom vient de Séléné, la Lune.",
+    more: "Les noix du Brésil en sont exceptionnellement riches."
+  },
+  35: {
+    disc: '1826',
+    origin: "Du grec « brômos », puanteur.",
+    desc: "Liquide lourd aux vapeurs rousses et irritantes, le brome tire son nom du grec pour « puanteur ». On l'extrait de l'eau de mer et de saumures. Un mollusque, le murex, l'incorporait à la pourpre antique.",
+    use: "Retardateurs de flamme, traitement de l'eau, chimie pharmaceutique.",
+    fact: "Avec le mercure, c'est le seul élément liquide à 20 °C sous pression normale.",
+    more: "Antoine-Jérôme Balard l'a découvert en 1826 dans les marais salants de Montpellier."
+  },
+  36: {
+    disc: '1898',
+    origin: "Du grec « kryptos », caché.",
+    desc: "Découvert en distillant l'air liquide, le krypton porte le nom grec de « caché ». Il peut malgré son statut de gaz noble former un composé avec le fluor. Sa lumière blanche et vive convient aux éclairs brefs.",
+    use: "Lampes, flashs, isolation de vitrages, lasers.",
+    fact: "De 1960 à 1983, le mètre était défini par une lumière émise par le krypton.",
+    more: "Il a été isolé par Ramsay et Travers en 1898."
+  },
+  37: {
+    disc: '1861',
+    origin: "Du latin « rubidus », rouge foncé, couleur de ses raies.",
+    desc: "Le rubidium fond à peine au-dessus de 39 °C et réagit violemment avec l'eau. Ses deux raies rouges dans le spectre lui ont donné son nom. Ses atomes, faciles à refroidir par laser, sont les favoris des physiciens quantiques.",
+    use: "Horloges atomiques, recherche sur les atomes froids.",
+    fact: "Le premier condensat de Bose-Einstein a été obtenu avec du rubidium.",
+    more: "Il a été découvert par Bunsen et Kirchhoff grâce à la spectroscopie, tout juste inventée."
+  },
+  38: {
+    disc: '1790',
+    origin: "Du village de Strontian, en Écosse.",
+    desc: "Chimiquement voisin du calcium, le strontium peut prendre sa place dans les os. Son isotope 90, produit par la fission, est pour cette raison redouté. Les rapports entre ses isotopes naturels aident à retracer les voyages des populations anciennes.",
+    use: "Feux d'artifice rouges, aimants en ferrite, horloges optiques.",
+    fact: "Il est nommé d'après le village écossais de Strontian.",
+    more: "Le titanate de strontium a servi d'imitation du diamant."
+  },
+  39: {
+    disc: '1794',
+    origin: "Du village d'Ytterby, en Suède.",
+    desc: "Isolé à partir d'un minerai suédois, l'yttrium accompagne presque toujours les lanthanides dans la nature. Il entre dans des cristaux de laser très répandus. Un de ses oxydes mixtes devient supraconducteur au-dessus de la température de l'azote liquide.",
+    use: "LED blanches, lasers, céramiques, supraconducteurs.",
+    fact: "Quatre éléments tirent leur nom du village suédois d'Ytterby.",
+    more: "Le minéral qui l'a révélé a été trouvé près de Stockholm."
+  },
+  40: {
+    disc: '1789',
+    origin: "Du zircon, minéral dont le nom viendrait du persan « zargun », couleur d'or.",
+    desc: "Le zirconium absorbe très peu les neutrons, une qualité idéale au cœur des réacteurs. Ses cristaux naturels, les zircons, sont les plus anciens témoins connus de la croûte terrestre, âgés d'environ 4,4 milliards d'années.",
+    use: "Gaines du combustible nucléaire, céramiques, implants dentaires.",
+    fact: "La zircone sert d'imitation du diamant.",
+    more: "La zircone stabilisée sert aux sondes d'oxygène des pots d'échappement."
+  },
+  41: {
+    disc: '1801',
+    origin: "De Niobé, fille de Tantale dans la mythologie grecque.",
+    desc: "Longtemps confondu avec le tantale, le niobium renforce les aciers à très faible dose. Refroidi près de 9 kelvins, il conduit l'électricité sans résistance. Le Brésil en fournit la grande majorité.",
+    use: "Aciers de pipelines, aimants d'IRM et d'accélérateurs, bijoux colorés.",
+    fact: "Son nom vient de Niobé, fille de Tantale.",
+    more: "Il a longtemps été appelé columbium aux États-Unis."
+  },
+  42: {
+    disc: '1781',
+    origin: "Du grec « molybdos », plomb, car son minerai était confondu avec des minerais de plomb.",
+    desc: "Son point de fusion dépasse 2 600 °C et il se déforme peu à chaud. Son minerai ressemble au graphite, ce qui a longtemps trompé les chimistes. Des enzymes essentielles de notre corps en contiennent.",
+    use: "Aciers spéciaux, lubrifiants, catalyseurs.",
+    fact: "Indispensable aux bactéries qui fixent l'azote.",
+    more: "La Chine, le Chili et les États-Unis en sont de grands producteurs."
+  },
+  43: {
+    disc: '1937',
+    origin: "Du grec « technêtos », artificiel.",
+    desc: "Premier vide du tableau comblé artificiellement, le technétium n'a aucun isotope stable. La nature n'en garde que des traces. Son isotope 99m, à la vie brève, permet chaque année des millions d'examens médicaux.",
+    use: "Imagerie médicale (technétium 99m).",
+    fact: "Son nom signifie « artificiel » en grec.",
+    more: "Segrè et Perrier l'ont identifié dans une plaque de molybdène venue d'un cyclotron."
+  },
+  44: {
+    disc: '1844',
+    origin: "De « Ruthenia », nom latin désignant la Russie.",
+    desc: "Dur et peu altérable, le ruthénium durcit le platine et le palladium. Ses complexes sont des catalyseurs remarquables, récompensés par des prix Nobel de chimie. On le tire comme sous-produit des mines de platine.",
+    use: "Contacts électriques, disques durs, catalyseurs.",
+    fact: "Nommé d'après la Ruthénie, nom latin désignant la Russie.",
+    more: "C'est le chimiste Karl Ernst Claus, à Kazan, qui l'a identifié."
+  },
+  45: {
+    disc: '1803',
+    origin: "Du grec « rhodon », la rose, couleur de ses sels.",
+    desc: "Inaltérable et très réfléchissant, le rhodium doit son nom à la couleur rose de ses sels. Il transforme les oxydes d'azote des gaz d'échappement en azote inoffensif. Sa production annuelle mondiale se compte en dizaines de tonnes.",
+    use: "Pots catalytiques, placage de bijoux.",
+    fact: "C'est l'un des métaux les plus chers du monde.",
+    more: "William Wollaston l'a découvert peu après le palladium."
+  },
+  46: {
+    disc: '1803',
+    origin: "De l'astéroïde Pallas, découvert peu auparavant.",
+    desc: "Nommé d'après l'astéroïde Pallas, le palladium est le moins dense des métaux du groupe du platine. Son talent de catalyseur sert à assembler des molécules complexes, dont des médicaments. L'hydrogène traverse ses feuilles, qui le purifient.",
+    use: "Pots catalytiques, électronique, chimie organique.",
+    fact: "Il peut absorber plusieurs centaines de fois son volume d'hydrogène.",
+    more: "Wollaston l'annonça d'abord anonymement, en le mettant en vente."
+  },
+  47: {
+    disc: 'Antiquité',
+    origin: "Du latin « argentum », lié à l'idée de blanc brillant.",
+    desc: "L'argent réfléchit la lumière mieux que tout autre métal dans le visible. Son noircissement vient du soufre de l'air. Sensibles à la lumière, ses sels ont rendu possible la photographie.",
+    use: "Bijoux, électronique, panneaux solaires, miroirs, antibactérien.",
+    fact: "Le nom de l'Argentine vient du latin argentum.",
+    more: "Le métal « argent sterling » contient 92,5 % d'argent."
+  },
+  48: {
+    disc: '1817',
+    origin: "Du latin « cadmia », un minerai de zinc.",
+    desc: "Voisin du zinc, le cadmium l'accompagne dans ses minerais et peut le remplacer dans le corps, à nos dépens. Il s'accumule dans les reins. Ses usages sont désormais strictement encadrés.",
+    use: "Anciennes batteries Ni-Cd, pigments jaunes, panneaux solaires.",
+    fact: "Des peintres impressionnistes utilisaient le jaune de cadmium.",
+    more: "Friedrich Stromeyer l'a repéré dans du carbonate de zinc."
+  },
+  49: {
+    disc: '1863',
+    origin: "De la couleur indigo de ses raies spectrales.",
+    desc: "Identifié grâce à une raie indigo dans son spectre, l'indium est rare et dispersé. Son oxyde allié à l'étain est à la fois transparent et conducteur. Chaque écran tactile en dépend.",
+    use: "Écrans tactiles (oxyde d'indium-étain), soudures.",
+    fact: "Quand on le plie, il émet un petit « cri ».",
+    more: "Son nom vient de la couleur indigo de ses raies spectrales."
+  },
+  50: {
+    disc: 'Antiquité',
+    origin: "Du latin « stannum », d'où le symbole Sn.",
+    desc: "Allié au cuivre, l'étain a donné le bronze et changé le cours de la Préhistoire. Il possède plus d'isotopes stables que tout autre élément : dix. Il fond à 232 °C, ce qui facilite la soudure.",
+    use: "Soudures, bronze, boîtes de conserve (fer-blanc).",
+    fact: "À grand froid il peut tomber en poussière grise : la « peste de l'étain ».",
+    more: "Le « fer-blanc » est en réalité de l'acier recouvert d'étain."
+  },
+  51: {
+    disc: 'Antiquité',
+    origin: "Origine incertaine ; le symbole Sb vient du latin « stibium ».",
+    desc: "L'antimoine est connu depuis des millénaires et a fasciné les alchimistes. Comme l'eau, il se dilate légèrement en se solidifiant, ce qui servait à mouler des caractères d'imprimerie nets. Il durcit le plomb.",
+    use: "Retardateurs de flamme, batteries au plomb, semi-conducteurs.",
+    fact: "Le khôl antique a parfois contenu des composés d'antimoine.",
+    more: "La stibine, son principal minerai, forme de longues aiguilles métalliques."
+  },
+  52: {
+    disc: '1782',
+    origin: "Du latin « tellus », la Terre.",
+    desc: "Nommé d'après la Terre, le tellure est pourtant l'un des éléments stables les plus rares de la croûte. Il est l'un des rares à s'unir naturellement à l'or. Il intéresse fortement le photovoltaïque.",
+    use: "Panneaux solaires CdTe, modules thermoélectriques, aciers.",
+    fact: "En avoir absorbé donne une haleine d'ail tenace.",
+    more: "Franz-Joseph Müller von Reichenstein l'a découvert en Transylvanie."
+  },
+  53: {
+    disc: '1811',
+    origin: "Du grec « iôdês », violet.",
+    desc: "Cristaux sombres aux reflets métalliques, l'iode passe aisément en vapeur violette. La thyroïde le concentre pour fabriquer ses hormones. Le manque d'iode reste une cause évitable de retard du développement.",
+    use: "Antiseptique, sel iodé, imagerie médicale.",
+    fact: "La thyroïde en a besoin ; on l'a découvert dans les algues.",
+    more: "Bernard Courtois l'a découvert en 1811 en traitant des cendres de varech."
+  },
+  54: {
+    disc: '1898',
+    origin: "Du grec « xenos », étranger.",
+    desc: "Le xénon est le plus lourd des gaz nobles stables. Environ quatre fois et demie plus dense que l'air, il rend la voix très grave. Ionisé et accéléré, il propulse des sondes spatiales avec une grande économie.",
+    use: "Phares, flashs, anesthésie, moteurs ioniques de satellites.",
+    fact: "En 1962, il a prouvé qu'un gaz « noble » pouvait former des composés.",
+    more: "Son nom signifie « étranger » en grec."
+  },
+  55: {
+    disc: '1860',
+    origin: "Du latin « caesius », bleu ciel.",
+    desc: "Le césium fond vers 28 °C et explose presque au contact de l'eau. La vibration précise de son atome sert d'étalon à la seconde depuis 1967. Son isotope 137 est un marqueur des accidents nucléaires.",
+    use: "Horloges atomiques, fluides de forage.",
+    fact: "La seconde est officiellement définie grâce au césium 133.",
+    more: "Son nom vient du latin caesius, « bleu ciel », couleur de ses raies."
+  },
+  56: {
+    disc: '1808',
+    origin: "Du grec « barys », lourd.",
+    desc: "Son nom vient du grec « lourd », d'après la densité de son minerai, la barytine. Ses sels solubles sont toxiques, mais le sulfate, insoluble, s'avale sans danger en radiologie. Il donne aux feux d'artifice leur vert.",
+    use: "Produit de contraste en radiologie, fluides de forage, feux d'artifice verts.",
+    fact: "Le « repas baryté » permet de voir le tube digestif aux rayons X.",
+    more: "Le sulfate de baryum sert aussi à alourdir les boues de forage."
+  },
+  57: {
+    disc: '1839',
+    origin: "Du grec « lanthanein », être caché.",
+    desc: "Il ouvre la série des lanthanides, des métaux aux propriétés très voisines et difficiles à séparer. Assez mou pour être coupé au couteau, il ternit rapidement. Ses oxydes améliorent la qualité des verres optiques.",
+    use: "Lentilles d'appareils photo, batteries NiMH, raffinage.",
+    fact: "Son nom signifie « être caché ».",
+    more: "La « pierre à briquet » est un alliage riche en cérium et en lanthane."
+  },
+  58: {
+    disc: '1803',
+    origin: "De la planète naine Cérès.",
+    desc: "Le plus répandu des lanthanides alterne facilement entre deux états d'oxydation. Cette capacité à stocker puis céder de l'oxygène sert à dépolluer les gaz d'échappement. Ses copeaux s'enflamment par simple frottement.",
+    use: "Pierres à briquet, polissage du verre, pots catalytiques.",
+    fact: "Dans la croûte terrestre, il est à peu près aussi abondant que le cuivre.",
+    more: "Il doit son nom à la planète naine Cérès, découverte peu avant."
+  },
+  59: {
+    disc: '1885',
+    origin: "Du grec « prasios » (vert) et « didymos » (jumeau).",
+    desc: "On a longtemps cru qu'il formait avec le néodyme un seul élément, le didyme. Allié à d'autres métaux, il renforce aimants et pièces de moteurs d'avion. Son oxyde colore verres et céramiques en jaune vif.",
+    use: "Aimants puissants, verres de protection des souffleurs de verre.",
+    fact: "Son nom veut dire « jumeau vert ».",
+    more: "Carl Auer von Welsbach a séparé praséodyme et néodyme en 1885."
+  },
+  60: {
+    disc: '1885',
+    origin: "Du grec « neos » (nouveau) et « didymos » (jumeau).",
+    desc: "Ses électrons non appariés font du néodyme le cœur d'aimants d'une puissance étonnante. Une petite pièce peut soulever plusieurs centaines de fois son propre poids. Il est devenu stratégique pour l'électrification.",
+    use: "Moteurs électriques, éoliennes, écouteurs, disques durs.",
+    fact: "Deux petits aimants au néodyme peuvent se claquer assez fort pour se briser.",
+    more: "Son nom signifie « nouveau jumeau »."
+  },
+  61: {
+    disc: '1945',
+    origin: "De Prométhée, qui vola le feu aux dieux.",
+    desc: "Tous les isotopes du prométhium sont radioactifs, avec des vies courtes à l'échelle géologique. Il ne s'en forme que des quantités infimes dans les minerais d'uranium. Il fut identifié dans des produits de fission.",
+    use: "Piles nucléaires miniatures, peintures lumineuses anciennes.",
+    fact: "Nommé d'après Prométhée, qui vola le feu aux dieux.",
+    more: "Il comble une case longtemps vide entre le néodyme et le samarium."
+  },
+  62: {
+    disc: '1879',
+    origin: "De la samarskite, minéral nommé d'après l'ingénieur russe Samarsky.",
+    desc: "Associé au cobalt, le samarium produit des aimants qui gardent leur force à haute température. Un de ses isotopes capture très efficacement les neutrons. Il fut l'un des premiers éléments à honorer indirectement une personne.",
+    use: "Aimants résistant à la chaleur, traitement de certaines douleurs osseuses.",
+    fact: "Nommé via un minéral honorant l'ingénieur russe Samarsky.",
+    more: "La samarskite, minéral d'origine russe, est à l'origine de son nom."
+  },
+  63: {
+    disc: '1901',
+    origin: "Du continent européen.",
+    desc: "L'europium est le plus réactif des lanthanides. Ses ions émettent un rouge ou un bleu très purs sous excitation. Cette lumière signature a permis la couleur des anciens téléviseurs.",
+    use: "Phosphores rouges des écrans, encres de sécurité.",
+    fact: "Les billets en euros brillent sous UV en partie grâce à l'europium.",
+    more: "Comme l'américium, placé juste en dessous de lui, il porte le nom d'un continent."
+  },
+  64: {
+    disc: '1880',
+    origin: "Du chimiste finlandais Johan Gadolin.",
+    desc: "Sept électrons non appariés donnent au gadolinium un magnétisme remarquable. Enfermé dans une molécule protectrice, il renforce le contraste des images médicales. Certains de ses isotopes sont des pièges à neutrons exceptionnels.",
+    use: "Produit de contraste en IRM, absorption de neutrons.",
+    fact: "Il devient ferromagnétique en dessous d'environ 20 °C.",
+    more: "Son nom honore Johan Gadolin, pionnier de l'étude des terres rares."
+  },
+  65: {
+    disc: '1843',
+    origin: "Du village d'Ytterby, en Suède.",
+    desc: "Argenté et malléable, le terbium brille en vert sous les ultraviolets. Un de ses alliages change de longueur dans un champ magnétique. Ce phénomène transforme l'électricité en vibrations sonores puissantes.",
+    use: "Écrans, lampes fluocompactes, sonars.",
+    fact: "Encore un élément baptisé d'après Ytterby.",
+    more: "Carl Gustaf Mosander l'a identifié en 1843."
+  },
+  66: {
+    disc: '1886',
+    origin: "Du grec « dysprositos », difficile à atteindre.",
+    desc: "Le dysprosium aide les aimants à conserver leur magnétisme lorsqu'ils chauffent. Il est peu abondant dans les gisements exploités. Sa demande accompagne celle des moteurs électriques.",
+    use: "Aimants de voitures électriques et d'éoliennes.",
+    fact: "Son nom signifie « difficile à obtenir ».",
+    more: "Lecoq de Boisbaudran l'a isolé après de très nombreuses précipitations."
+  },
+  67: {
+    disc: '1878',
+    origin: "De « Holmia », nom latin de Stockholm.",
+    desc: "L'holmium concentre les lignes d'un champ magnétique mieux que presque tout autre élément. Ses lasers agissent avec précision sur les tissus riches en eau. On les utilise pour fragmenter des calculs rénaux.",
+    use: "Lasers chirurgicaux, aimants de recherche.",
+    fact: "Nommé d'après Stockholm (Holmia en latin).",
+    more: "Il a été identifié à la fois par des chimistes suisses et par le Suédois Per Teodor Cleve."
+  },
+  68: {
+    disc: '1843',
+    origin: "Du village d'Ytterby, en Suède.",
+    desc: "L'erbium amplifie directement la lumière dans une fibre de verre, sans la reconvertir en électricité. Sa longueur d'onde tombe là où la silice absorbe le moins. Une coïncidence précieuse pour les télécommunications.",
+    use: "Amplificateurs de fibres optiques, lasers dentaires, verres roses.",
+    fact: "Internet à longue distance repose en partie sur lui.",
+    more: "Son oxyde rose colore des verres et des cristaux."
+  },
+  69: {
+    disc: '1879',
+    origin: "De Thulé, contrée légendaire du Grand Nord.",
+    desc: "Gris argenté et tendre, le thulium est parmi les plus rares de sa série. Irradié, l'un de ses isotopes devient une petite source de rayons X. Cela permet des appareils sans alimentation électrique pour le rayonnement.",
+    use: "Appareils à rayons X portables, lasers.",
+    fact: "Son nom vient de Thulé, terre mythique du grand Nord.",
+    more: "Per Teodor Cleve l'a découvert en 1879, en même temps que l'holmium était étudié."
+  },
+  70: {
+    disc: '1878',
+    origin: "Du village d'Ytterby, en Suède.",
+    desc: "L'ytterbium possède des niveaux d'énergie très simples, parfaits pour des lasers efficaces. Refroidis et piégés par la lumière, ses atomes servent d'étalons de temps. Leur dérive serait inférieure à une seconde sur l'âge de l'Univers.",
+    use: "Lasers industriels, horloges optiques ultra précises.",
+    fact: "Quatrième élément nommé d'après Ytterby.",
+    more: "Jean Charles Galissard de Marignac l'a découvert à Genève."
+  },
+  71: {
+    disc: '1907',
+    origin: "De Lutèce, l'ancien nom de Paris.",
+    desc: "Le lutécium est le plus dense et le plus dur des lanthanides. Il fut découvert en 1907, notamment par le Français Georges Urbain. La désintégration d'un isotope naturel sert à dater météorites et roches.",
+    use: "Détecteurs des scanners TEP, traitement de certains cancers.",
+    fact: "Nommé d'après Lutèce, l'ancien Paris.",
+    more: "Son nom a aussi été disputé avec « cassiopeium », utilisé un temps en Allemagne."
+  },
+  72: {
+    disc: '1923',
+    origin: "De « Hafnia », nom latin de Copenhague.",
+    desc: "Caché dans les minerais de zirconium, le hafnium est resté inaperçu jusqu'en 1923. Il absorbe fortement les neutrons, à l'inverse de son jumeau. Son oxyde isole les transistors les plus fins.",
+    use: "Barres de contrôle, puces électroniques, buses de découpe plasma.",
+    fact: "Nommé d'après Hafnia, Copenhague.",
+    more: "Coster et de Hevesy l'ont découvert à Copenhague grâce aux rayons X."
+  },
+  73: {
+    disc: '1802',
+    origin: "De Tantale, condamné à un supplice éternel : son oxyde ne « boit » pas les acides.",
+    desc: "Le tantale résiste à presque tous les acides à froid. Son oxyde permet de loger beaucoup de charge dans un minuscule condensateur. Son minerai, le coltan, soulève de graves enjeux en Afrique centrale.",
+    use: "Condensateurs des téléphones, implants chirurgicaux.",
+    fact: "Nommé d'après Tantale, condamné à ne jamais pouvoir boire.",
+    more: "Anders Gustaf Ekeberg l'a découvert en Suède."
+  },
+  74: {
+    disc: '1783',
+    origin: "Du suédois « tung sten », pierre lourde ; W vient de « wolfram ».",
+    desc: "Aucun métal ne fond plus haut que le tungstène. Aussi dense que l'or, il est très dur sous forme de carbure. Il a éclairé le XXe siècle en filaments d'ampoules.",
+    use: "Filaments, outils de coupe, électrodes de soudage.",
+    fact: "Son symbole W vient de son autre nom, wolfram.",
+    more: "La wolframite et la scheelite sont ses principaux minerais."
+  },
+  75: {
+    disc: '1925',
+    origin: "Du Rhin (« Rhenus » en latin).",
+    desc: "Découvert en Allemagne en 1925, le rhénium porte le nom du Rhin. Très dispersé, il est surtout récupéré du traitement des minerais de molybdène. Il aide les alliages à résister à la chaleur extrême.",
+    use: "Aubes de réacteurs d'avion, catalyseurs.",
+    fact: "C'est l'un des derniers éléments stables découverts.",
+    more: "Ida Noddack fit partie de l'équipe qui l'a découvert."
+  },
+  76: {
+    disc: '1803',
+    origin: "Du grec « osmê », odeur.",
+    desc: "L'osmium dispute à l'iridium le record de densité. Son tétroxyde volatil et toxique a une odeur forte, d'où son nom. Très dur, il équipait des pointes de phonographes.",
+    use: "Pointes de stylos, alliages durs, microscopie.",
+    fact: "Un litre d'osmium pèse environ 22,6 kg.",
+    more: "Smithson Tennant l'a découvert avec l'iridium dans des résidus de platine."
+  },
+  77: {
+    disc: '1803',
+    origin: "D'Iris, l'arc-en-ciel, pour les couleurs de ses sels.",
+    desc: "Rare à la surface, l'iridium est plus abondant dans les météorites. La fine couche enrichie datant de 66 millions d'années a appuyé l'hypothèse d'un impact géant. Ses sels prennent les couleurs de l'arc-en-ciel.",
+    use: "Bougies d'allumage, creusets, électrolyse.",
+    fact: "Une couche riche en iridium témoigne de l'astéroïde de l'époque des dinosaures.",
+    more: "L'ancien étalon du mètre était en alliage de platine et d'iridium."
+  },
+  78: {
+    disc: '1748',
+    origin: "De l'espagnol « platina », petit argent.",
+    desc: "Lourd, inaltérable et excellent catalyseur, le platine est plus rare que l'or. Un de ses composés, le cisplatine, a transformé le traitement de plusieurs cancers. L'Afrique du Sud en est le premier producteur.",
+    use: "Pots catalytiques, bijoux, médicaments anticancéreux, piles à combustible.",
+    fact: "Les Espagnols l'appelaient « petit argent » et le jugeaient gênant.",
+    more: "L'ancien prototype du kilogramme était lui aussi en platine iridié."
+  },
+  79: {
+    disc: 'Antiquité',
+    origin: "Du latin « aurum », lié à l'éclat de l'aurore, d'où le symbole Au.",
+    desc: "L'or ne s'oxyde pas : les bijoux antiques nous parviennent intacts. Sa couleur s'explique par des effets relativistes sur ses électrons. Il est né dans des cataclysmes cosmiques, comme les fusions d'étoiles à neutrons.",
+    use: "Bijoux, réserves monétaires, électronique, couverture de satellites.",
+    fact: "Un gramme d'or peut être étiré en plus de 2 km de fil.",
+    more: "L'essentiel de l'or de la Terre primitive aurait plongé dans le noyau."
+  },
+  80: {
+    disc: 'Antiquité',
+    origin: "Du dieu et de la planète Mercure ; Hg vient d'« hydrargyrum », argent liquide.",
+    desc: "Seul métal liquide à température ambiante courante, le mercure dissout l'or et l'argent. Ses vapeurs et composés attaquent le système nerveux. La convention de Minamata organise son abandon progressif.",
+    use: "Anciens thermomètres, lampes fluorescentes, chimie industrielle.",
+    fact: "L'expression « fou comme un chapelier » vient de son usage dans le feutre.",
+    more: "Son symbole Hg vient du grec hydrargyros, « argent liquide »."
+  },
+  81: {
+    disc: '1861',
+    origin: "Du grec « thallos », jeune rameau vert.",
+    desc: "Découvert par sa raie verte, le thallium est un poison discret, car il imite le potassium dans l'organisme. Son métal frais est brillant puis grisonne vite. Ses usages restent très contrôlés.",
+    use: "Optique infrarouge, imagerie cardiaque.",
+    fact: "Son nom vient du grec pour « rameau vert ».",
+    more: "William Crookes l'a découvert par spectroscopie."
+  },
+  82: {
+    disc: 'Antiquité',
+    origin: "Du latin « plumbum », d'où le symbole Pb.",
+    desc: "Dense, facile à fondre et à façonner, le plomb a servi depuis l'Antiquité. Aucune dose n'est considérée sans risque, surtout pour les enfants. Il est le point d'arrivée stable de plusieurs chaînes radioactives.",
+    use: "Batteries de voiture, protection contre les rayons X, lests.",
+    fact: "Le mot plomberie vient des tuyaux en plomb des Romains.",
+    more: "Son symbole Pb vient du latin plumbum."
+  },
+  83: {
+    disc: '1753',
+    origin: "De l'allemand « Wismut », d'origine incertaine.",
+    desc: "Longtemps tenu pour le dernier élément stable, le bismuth se désintègre en réalité avec une lenteur inouïe. Il repousse les champs magnétiques plus que la plupart des métaux. Sa toxicité est étonnamment faible pour un métal lourd.",
+    use: "Médicaments digestifs, cosmétiques nacrés, alliages à bas point de fusion.",
+    fact: "Sa radioactivité est si faible que sa demi-vie dépasse l'âge de l'Univers.",
+    more: "Ses cristaux irisés doivent leurs couleurs à une fine couche d'oxyde."
+  },
+  84: {
+    disc: '1898',
+    origin: "De la Pologne, pays natal de Marie Curie.",
+    desc: "Isolé des minerais d'uranium par Pierre et Marie Curie, le polonium émet un rayonnement alpha intense. Une masse minuscule s'échauffe d'elle-même. Ingéré, il est redoutablement dangereux.",
+    use: "Éliminateurs d'électricité statique, sources de chaleur spatiales.",
+    fact: "Marie Curie l'a nommé en hommage à la Pologne.",
+    more: "C'est le premier élément découvert par Pierre et Marie Curie, en 1898."
+  },
+  85: {
+    disc: '1940',
+    origin: "Du grec « astatos », instable.",
+    desc: "L'astate n'a jamais été observé en quantité visible : sa propre radioactivité le détruirait. Son isotope le plus durable vit quelques heures. Ses propriétés se devinent à partir de traces.",
+    use: "Recherche contre le cancer.",
+    fact: "La croûte terrestre n'en contient qu'une quantité infime à un instant donné.",
+    more: "Son nom vient du grec astatos, « instable »."
+  },
+  86: {
+    disc: '1900',
+    origin: "Du radium, dont il est issu par désintégration.",
+    desc: "Le radon naît de la désintégration du radium présent dans le sol. Incolore et inodore, il peut s'accumuler dans les caves. Il est une cause importante de cancer du poumon après le tabac.",
+    use: "Étude des séismes et des sols.",
+    fact: "Il peut s'accumuler dans les maisons en zone granitique : il faut aérer.",
+    more: "On le mesure chez soi avec des détecteurs simples à poser quelques semaines."
+  },
+  87: {
+    disc: '1939',
+    origin: "De la France.",
+    desc: "Dernier élément découvert dans la nature, en 1939, à l'Institut du radium. Son isotope le plus durable vit environ vingt-deux minutes. On estime qu'il en existe moins de quelques dizaines de grammes dans la croûte.",
+    use: "Recherche fondamentale uniquement.",
+    fact: "Découvert par la Française Marguerite Perey.",
+    more: "Marguerite Perey fut la première femme élue correspondante de l'Académie des sciences."
+  },
+  88: {
+    disc: '1898',
+    origin: "Du latin « radius », rayon.",
+    desc: "Isolé par les Curie à partir de tonnes de minerai, le radium brille d'une lueur bleutée. Son succès commercial précéda la prise de conscience de ses dangers. Il a profondément marqué la naissance de la radioprotection.",
+    use: "Anciennes radiothérapies ; certains traitements actuels.",
+    fact: "Les ouvrières peignant des cadrans lumineux au radium ont été gravement irradiées.",
+    more: "Marie Curie a isolé le radium métallique en 1910 avec André Debierne."
+  },
+  89: {
+    disc: '1899',
+    origin: "Du grec « aktis », rayon.",
+    desc: "Intensément radioactif, l'actinium ionise l'air qui l'entoure et le fait luire. Il est rare dans la nature. La médecine s'intéresse à son isotope 225 pour viser des tumeurs.",
+    use: "Sources de neutrons, thérapies ciblées contre le cancer.",
+    fact: "Il a donné son nom à toute la série des actinides.",
+    more: "André Debierne l'a découvert en 1899 dans la pechblende."
+  },
+  90: {
+    disc: '1829',
+    origin: "De Thor, dieu scandinave du tonnerre.",
+    desc: "Trois à quatre fois plus abondant que l'uranium, le thorium pourrait alimenter un cycle nucléaire différent. Sa radioactivité contribue à la chaleur interne de la Terre. Son oxyde fond à une température exceptionnelle.",
+    use: "Électrodes, anciens manchons de lampes à gaz, recherche nucléaire.",
+    fact: "Nommé d'après Thor, le dieu du tonnerre.",
+    more: "Berzelius l'a identifié en 1829."
+  },
+  91: {
+    disc: '1913',
+    origin: "« Avant l'actinium » : il se désintègre en actinium.",
+    desc: "Très rare et difficile à manipuler, le protactinium apparaît dans la désintégration de l'uranium. Les océanographes mesurent ses traces pour reconstituer d'anciens courants.",
+    use: "Recherche et datation de sédiments marins.",
+    fact: "Son nom signifie « avant l'actinium », en lequel il se transforme.",
+    more: "Fajans et Göhring ont observé l'un de ses isotopes en 1913."
+  },
+  92: {
+    disc: '1789',
+    origin: "De la planète Uranus.",
+    desc: "Élément naturel le plus lourd présent en quantité, l'uranium est plus courant que l'argent. Son isotope 235, moins d'un pour cent du total, entretient la fission en chaîne. Sa désintégration lente permet de dater la Terre.",
+    use: "Combustible des centrales nucléaires, armes, datation des roches.",
+    fact: "Becquerel a découvert la radioactivité grâce à des sels d'uranium.",
+    more: "Klaproth l'a nommé d'après la planète Uranus, découverte quelques années plus tôt."
+  },
+  93: {
+    disc: '1940',
+    origin: "De la planète Neptune.",
+    desc: "Premier transuranien, obtenu en 1940 en bombardant de l'uranium. Il se forme dans les réacteurs et compte parmi les déchets à très longue vie. Il n'existe qu'en traces dans la nature.",
+    use: "Production du plutonium 238, détecteurs.",
+    fact: "Nommé d'après Neptune, la planète suivant Uranus.",
+    more: "McMillan et Abelson l'ont découvert à Berkeley."
+  },
+  94: {
+    disc: '1940',
+    origin: "De Pluton, alors considérée comme une planète.",
+    desc: "Le plutonium présente six formes cristallines, ce qui le rend très délicat à usiner. Son isotope 239 est fissile. Son isotope 238 fournit une chaleur régulière pendant des décennies.",
+    use: "Combustible, armes, générateurs des sondes spatiales.",
+    fact: "Le rover Curiosity est alimenté par la chaleur du plutonium 238.",
+    more: "Son nom suit la série planétaire : Uranus, Neptune, Pluton."
+  },
+  95: {
+    disc: '1944',
+    origin: "Des Amériques, par analogie avec l'europium.",
+    desc: "Créé pendant le projet Manhattan, l'américium est nommé d'après les Amériques. Une infime source ionise l'air d'une chambre de détection. La fumée perturbe ce courant et déclenche l'alarme.",
+    use: "Certains détecteurs de fumée ioniques.",
+    fact: "Son existence a été révélée dans une émission de radio pour enfants.",
+    more: "L'américium 241 a une demi-vie d'environ 432 ans."
+  },
+  96: {
+    disc: '1944',
+    origin: "De Pierre et Marie Curie.",
+    desc: "Si radioactif qu'il rougeoie dans l'obscurité, le curium dégage une forte chaleur. Sa découverte suivit la logique des actinides proposée par Seaborg. Ses particules alpha servent à analyser les sols.",
+    use: "Analyse des roches martiennes (spectromètres).",
+    fact: "Il honore Marie et Pierre Curie.",
+    more: "Glenn Seaborg et son équipe l'ont produit en 1944."
+  },
+  97: {
+    disc: '1949',
+    origin: "De la ville de Berkeley, en Californie.",
+    desc: "Le berkélium s'obtient par irradiation prolongée dans des réacteurs spéciaux. Il n'en a été produit qu'environ un gramme en tout. Il a servi de cible pour créer l'élément 117.",
+    use: "Fabrication d'éléments plus lourds.",
+    fact: "Nommé d'après la ville de Berkeley.",
+    more: "Il complète un trio de noms liés à Berkeley, avec le californium et l'américium."
+  },
+  98: {
+    disc: '1950',
+    origin: "De la Californie et de son université.",
+    desc: "Certains noyaux de californium se brisent spontanément en libérant des neutrons. Cette source compacte est précieuse et extrêmement coûteuse. Sa manipulation exige d'épais blindages.",
+    use: "Démarrage de réacteurs, analyse de matériaux, forage.",
+    fact: "Un microgramme émet des millions de neutrons par seconde.",
+    more: "Son nom honore l'État et l'université de Californie."
+  },
+  99: {
+    disc: '1952',
+    origin: "D'Albert Einstein.",
+    desc: "L'einsteinium fut identifié en 1952 dans des poussières d'essai thermonucléaire, information d'abord tenue secrète. C'est l'un des derniers éléments qu'on puisse étudier en quantité pondérable.",
+    use: "Recherche.",
+    fact: "Découvert dans les débris de la première bombe à hydrogène.",
+    more: "Son nom honore Albert Einstein."
+  },
+  100: {
+    disc: '1952',
+    origin: "D'Enrico Fermi.",
+    desc: "Découvert dans les mêmes débris que l'einsteinium, le fermium marque une limite. Au-delà, l'irradiation en réacteur ne suffit plus. Il faut alors des accélérateurs de particules.",
+    use: "Recherche.",
+    fact: "Nommé d'après le physicien Enrico Fermi.",
+    more: "Fermi a construit en 1942 la première pile atomique."
+  },
+  101: {
+    disc: '1955',
+    origin: "De Dmitri Mendeleïev.",
+    desc: "Les premiers atomes de mendélévium furent identifiés pratiquement un par un. Ils ont été produits en bombardant de l'einsteinium avec de l'hélium. Une prouesse expérimentale pour l'époque.",
+    use: "Recherche.",
+    fact: "Il rend hommage à Mendeleïev, père du tableau périodique.",
+    more: "Sa synthèse, en 1955, a été réalisée à Berkeley."
+  },
+  102: {
+    disc: '1966',
+    origin: "D'Alfred Nobel.",
+    desc: "Sa découverte a été revendiquée par plusieurs équipes, avec des résultats contestés. Sa chimie montre une préférence inhabituelle pour deux charges positives. Ses isotopes vivent au plus environ une heure.",
+    use: "Recherche.",
+    fact: "Nommé d'après Alfred Nobel, inventeur de la dynamite.",
+    more: "Des équipes de Doubna et de Berkeley ont participé à sa découverte."
+  },
+  103: {
+    disc: '1961',
+    origin: "D'Ernest Lawrence, inventeur du cyclotron.",
+    desc: "Le lawrencium clôt la série des actinides. Ses électrons externes, déformés par des effets relativistes, intriguent les théoriciens. Sa place exacte dans le tableau fait encore débat.",
+    use: "Recherche.",
+    fact: "Nommé d'après Ernest Lawrence, inventeur du cyclotron.",
+    more: "Lawrence a reçu le prix Nobel de physique en 1939."
+  },
+  104: {
+    disc: '1964',
+    origin: "D'Ernest Rutherford.",
+    desc: "Premier des éléments dits superlourds, il se range sous le hafnium. Des expériences sur quelques atomes à la fois ont confirmé cette parenté chimique. Son nom a fait l'objet d'une longue controverse.",
+    use: "Recherche.",
+    fact: "Nommé d'après Rutherford, qui a révélé le noyau atomique.",
+    more: "Il a été proposé à la fois par Doubna et par Berkeley."
+  },
+  105: {
+    disc: '1968',
+    origin: "De la ville de Doubna, en Russie.",
+    desc: "Placé sous le tantale, le dubnium a été revendiqué par des équipes russe et américaine. Ses isotopes les plus durables vivent environ une journée. Sa chimie s'étudie atome par atome.",
+    use: "Recherche.",
+    fact: "Nommé d'après Doubna, ville scientifique russe.",
+    more: "Son nom honore le centre de recherche nucléaire de Doubna."
+  },
+  106: {
+    disc: '1974',
+    origin: "Du chimiste américain Glenn Seaborg.",
+    desc: "Sous le tungstène, le seaborgium forme des composés comparables aux siens. Il ne se produit que quelques atomes à la fois. Leur vie se compte en secondes ou minutes.",
+    use: "Recherche.",
+    fact: "Glenn Seaborg a vu cet élément porter son nom de son vivant.",
+    more: "Glenn Seaborg a participé à la découverte d'une dizaine d'éléments."
+  },
+  107: {
+    disc: '1981',
+    origin: "Du physicien danois Niels Bohr.",
+    desc: "Synthétisé à Darmstadt en 1981, le bohrium prolonge la colonne du rhénium. Des mesures sur une poignée d'atomes ont vérifié cette ressemblance.",
+    use: "Recherche.",
+    fact: "Nommé d'après le physicien Niels Bohr.",
+    more: "Il est produit au centre GSI, en Allemagne."
+  },
+  108: {
+    disc: '1984',
+    origin: "De la Hesse (« Hassia » en latin), en Allemagne.",
+    desc: "Le hassium se range sous l'osmium et forme comme lui un tétroxyde volatil. Cette vérification repose sur quelques atomes seulement : un tour de force.",
+    use: "Recherche.",
+    fact: "Nommé d'après la Hesse, région allemande.",
+    more: "La Hesse est la région qui abrite le laboratoire GSI."
+  },
+  109: {
+    disc: '1982',
+    origin: "De la physicienne Lise Meitner.",
+    desc: "Créé en 1982 par fusion de noyaux de bismuth et de fer, à partir d'un unique atome détecté. Sa chimie reste inexplorée.",
+    use: "Recherche.",
+    fact: "Il honore Lise Meitner, pionnière de la fission nucléaire.",
+    more: "C'est l'un des rares éléments nommés d'après une femme seule."
+  },
+  110: {
+    disc: '1994',
+    origin: "De la ville de Darmstadt, en Allemagne.",
+    desc: "Obtenu en 1994 en projetant du nickel sur du plomb. Il disparaît en quelques secondes au mieux. On le suppose proche du platine.",
+    use: "Recherche.",
+    fact: "Nommé d'après la ville de Darmstadt.",
+    more: "Le GSI, où il est né, se trouve à Darmstadt."
+  },
+  111: {
+    disc: '1994',
+    origin: "Du physicien Wilhelm Röntgen.",
+    desc: "Situé sous l'or, le roentgenium n'a été produit qu'en très petit nombre. Les calculs prédisent un métal dense, jamais observé.",
+    use: "Recherche.",
+    fact: "Nommé d'après Röntgen, découvreur des rayons X.",
+    more: "Sa découverte date de 1994, près d'un siècle après les rayons X."
+  },
+  112: {
+    disc: '1996',
+    origin: "De l'astronome Nicolas Copernic.",
+    desc: "Placé sous le mercure, le copernicium pourrait être extrêmement volatil. Les effets relativistes resserrent ses électrons et brouillent les analogies.",
+    use: "Recherche.",
+    fact: "Nommé d'après Copernic.",
+    more: "Son nom a été officialisé le jour anniversaire de Copernic, en 2010."
+  },
+  113: {
+    disc: '2004',
+    origin: "De « Nihon », le Japon en japonais.",
+    desc: "Obtenu au Japon après des années de tirs de zinc sur du bismuth. Seuls quelques atomes ont été observés par l'équipe de découverte.",
+    use: "Recherche.",
+    fact: "Premier élément nommé par une équipe japonaise (Nihon = Japon).",
+    more: "Le nom a été officialisé en 2016."
+  },
+  114: {
+    disc: '1999',
+    origin: "Du laboratoire Flerov, qui honore le physicien Gueorgui Fliorov.",
+    desc: "Les physiciens le situent près d'un hypothétique « îlot de stabilité ». Certains de ses isotopes vivent plus longtemps qu'on ne l'attendrait pour une telle masse.",
+    use: "Recherche.",
+    fact: "Nommé d'après le laboratoire Flerov de Doubna.",
+    more: "Gueorgui Fliorov était un pionnier de la physique nucléaire soviétique."
+  },
+  115: {
+    disc: '2003',
+    origin: "De la région de Moscou.",
+    desc: "Produit en Russie avec des collaborateurs américains, il se désintègre en moins d'une seconde pour la plupart de ses isotopes connus.",
+    use: "Recherche.",
+    fact: "Nommé d'après la région de Moscou.",
+    more: "Son nom a été officialisé en 2016, comme ceux du nihonium et du tennesse."
+  },
+  116: {
+    disc: '2000',
+    origin: "Du laboratoire de Livermore, en Californie.",
+    desc: "Obtenu en bombardant du curium avec du calcium 48, un projectile précieux pour les superlourds. Il n'existe qu'un instant.",
+    use: "Recherche.",
+    fact: "Nommé d'après le laboratoire de Livermore, en Californie.",
+    more: "Le laboratoire de Livermore a collaboré avec Doubna pour le produire."
+  },
+  117: {
+    disc: '2010',
+    origin: "De l'État du Tennessee.",
+    desc: "Situé dans la colonne des halogènes, il pourrait se comporter très différemment d'eux. Sa synthèse a nécessité une cible rare de berkélium.",
+    use: "Recherche.",
+    fact: "Nommé d'après l'État du Tennessee.",
+    more: "Le Tennessee abrite le laboratoire d'Oak Ridge, fournisseur du berkélium."
+  },
+  118: {
+    disc: '2002',
+    origin: "Du physicien Iouri Oganessian.",
+    desc: "Dernière case de la septième période. Bien que rangé parmi les gaz nobles, les calculs suggèrent qu'il serait solide et plus réactif qu'eux.",
+    use: "Recherche.",
+    fact: "Il honore Iouri Oganessian, encore vivant lorsqu'il fut nommé.",
+    more: "Iouri Oganessian a dirigé les travaux sur les éléments superlourds à Doubna."
+  }
 };
