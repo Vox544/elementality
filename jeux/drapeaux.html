@@ -29,6 +29,16 @@
 
     .wrap { max-width: 1080px; width: 100%; margin: 0 auto; padding: 16px 14px 32px; display: flex; flex-direction: column; gap: 14px; }
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+
+    .mastery-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .mastery-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .86rem; }
+    .mastery-top strong { color: var(--accent); }
+    .progress-track { width: 100%; height: 10px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--good)); transition: width .25s ease; }
+
     .stats {
       display: flex; gap: 14px; flex-wrap: wrap; background: var(--panel);
       border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; font-size: .86rem;
@@ -63,8 +73,12 @@
     .atlas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; }
     .atlas-card { background: var(--panel); border: 1px solid var(--border); border-radius: 13px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
     .atlas-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); }
+    .atlas-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .atlas-name { font-weight: 800; font-size: .94rem; }
     .atlas-meta { color: var(--muted); font-size: .78rem; }
+    .tag { font-size: .7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel-2); }
+    .tag.ok { border-color: var(--good); color: var(--good); }
+    .tag.err { border-color: var(--bad); color: var(--bad); }
   </style>
 </head>
 <body>
@@ -76,11 +90,22 @@
     <div class="group" id="mode-pills">
       <button class="btn active" data-mode="mcq">Quiz (4 choix)</button>
       <button class="btn" data-mode="type">Saisie</button>
+      <button class="btn" data-mode="weak">Révision (<span id="weak-count">0</span>)</button>
       <button class="btn" data-mode="atlas">Atlas</button>
     </div>
   </header>
 
   <main class="wrap">
+    <section class="mastery-card" aria-label="Maîtrise des drapeaux">
+      <div class="mastery-top">
+        <span>Maîtrise : <strong id="mastery-label">0 / 195 (0%)</strong></span>
+        <span class="atlas-meta" id="pool-count">195 pays</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="mastery-fill"></div>
+      </div>
+    </section>
+
     <div class="toolbar">
       <div class="group" id="cont-pills">
         <button class="btn active" data-cont="all">Monde</button>
@@ -90,7 +115,7 @@
         <button class="btn" data-cont="Amériques">Amériques</button>
         <button class="btn" data-cont="Océanie">Océanie</button>
       </div>
-      <span class="atlas-meta" id="pool-count"></span>
+      <button class="btn" id="btn-clear-weak" type="button">Effacer les erreurs</button>
     </div>
 
     <div class="stats">
@@ -110,8 +135,8 @@
         <button class="btn btn-primary" type="submit">Valider</button>
       </form>
       <div class="group">
-        <button class="btn" id="btn-hint">Indice</button>
-        <button class="btn" id="btn-skip">Passer</button>
+        <button class="btn" id="btn-hint" type="button">Indice</button>
+        <button class="btn" id="btn-skip" type="button">Passer</button>
       </div>
     </section>
 
@@ -123,44 +148,16 @@
     </section>
   </main>
 
+  <script src="../data/countries-195.js"></script>
   <script>
-    const STORAGE_KEY = 'hub_flags_v2';
+    const STORAGE_KEY = 'hub_flags_v3';
     const DEFAULT_COUNTRIES = [
-      { code: 'fr', name: 'France', continent: 'Europe', capital: 'Paris', aliases: ['republique francaise'] },
+      { code: 'fr', name: 'France', continent: 'Europe', capital: 'Paris' },
       { code: 'de', name: 'Allemagne', continent: 'Europe', capital: 'Berlin' },
-      { code: 'it', name: 'Italie', continent: 'Europe', capital: 'Rome' },
-      { code: 'es', name: 'Espagne', continent: 'Europe', capital: 'Madrid' },
-      { code: 'pt', name: 'Portugal', continent: 'Europe', capital: 'Lisbonne' },
-      { code: 'gb', name: 'Royaume-Uni', continent: 'Europe', capital: 'Londres', aliases: ['angleterre', 'uk', 'royaume uni'] },
-      { code: 'se', name: 'Suède', continent: 'Europe', capital: 'Stockholm' },
-      { code: 'no', name: 'Norvège', continent: 'Europe', capital: 'Oslo' },
-      { code: 'ch', name: 'Suisse', continent: 'Europe', capital: 'Berne' },
-      { code: 'pl', name: 'Pologne', continent: 'Europe', capital: 'Varsovie' },
-      { code: 'gr', name: 'Grèce', continent: 'Europe', capital: 'Athènes' },
-      { code: 'ua', name: 'Ukraine', continent: 'Europe', capital: 'Kiev', aliases: ['kyiv'] },
       { code: 'jp', name: 'Japon', continent: 'Asie', capital: 'Tokyo' },
-      { code: 'kr', name: 'Corée du Sud', continent: 'Asie', capital: 'Séoul', aliases: ['coree'] },
-      { code: 'cn', name: 'Chine', continent: 'Asie', capital: 'Pékin' },
-      { code: 'in', name: 'Inde', continent: 'Asie', capital: 'New Delhi' },
-      { code: 'th', name: 'Thaïlande', continent: 'Asie', capital: 'Bangkok' },
-      { code: 'vn', name: 'Viêt Nam', continent: 'Asie', capital: 'Hanoï', aliases: ['vietnam'] },
-      { code: 'tr', name: 'Turquie', continent: 'Asie', capital: 'Ankara' },
-      { code: 'ma', name: 'Maroc', continent: 'Afrique', capital: 'Rabat' },
-      { code: 'dz', name: 'Algérie', continent: 'Afrique', capital: 'Alger' },
-      { code: 'tn', name: 'Tunisie', continent: 'Afrique', capital: 'Tunis' },
-      { code: 'eg', name: 'Égypte', continent: 'Afrique', capital: 'Le Caire' },
-      { code: 'ng', name: 'Nigéria', continent: 'Afrique', capital: 'Abuja' },
-      { code: 'ke', name: 'Kenya', continent: 'Afrique', capital: 'Nairobi' },
-      { code: 'za', name: 'Afrique du Sud', continent: 'Afrique', capital: 'Pretoria' },
-      { code: 'ca', name: 'Canada', continent: 'Amériques', capital: 'Ottawa' },
-      { code: 'us', name: 'États-Unis', continent: 'Amériques', capital: 'Washington', aliases: ['usa', 'etats unis'] },
-      { code: 'mx', name: 'Mexique', continent: 'Amériques', capital: 'Mexico' },
       { code: 'br', name: 'Brésil', continent: 'Amériques', capital: 'Brasilia' },
-      { code: 'ar', name: 'Argentine', continent: 'Amériques', capital: 'Buenos Aires' },
-      { code: 'cl', name: 'Chili', continent: 'Amériques', capital: 'Santiago' },
-      { code: 'co', name: 'Colombie', continent: 'Amériques', capital: 'Bogota' },
-      { code: 'au', name: 'Australie', continent: 'Océanie', capital: 'Canberra' },
-      { code: 'nz', name: 'Nouvelle-Zélande', continent: 'Océanie', capital: 'Wellington', aliases: ['nouvelle zelande'] }
+      { code: 'ma', name: 'Maroc', continent: 'Afrique', capital: 'Rabat' },
+      { code: 'au', name: 'Australie', continent: 'Océanie', capital: 'Canberra' }
     ];
 
     const COUNTRIES = Array.isArray(window.COUNTRIES_DATA) && window.COUNTRIES_DATA.length
@@ -170,11 +167,71 @@
     const flagUrl = code => `https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/${code.toLowerCase()}.svg`;
     const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').trim();
 
-    let state = { mode: 'mcq', continent: 'all', score: 0, streak: 0, best: 0, errors: 0, tries: 3, current: null, locked: false, hintStep: 0 };
-    try { const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); if (raw) state = { ...state, ...raw, current: null, locked: false, hintStep: 0 }; } catch (_) {}
+    let state = {
+      mode: 'mcq', continent: 'all', score: 0, streak: 0, best: 0, errors: 0,
+      tries: 3, current: null, locked: false, hadMistake: false, hintStep: 0,
+      mastered: [], missed: {}
+    };
 
-    const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ mode: state.mode, continent: state.continent, score: state.score, streak: state.streak, best: state.best, errors: state.errors })); } catch (_) {} };
-    const pool = () => state.continent === 'all' ? COUNTRIES : COUNTRIES.filter(c => c.continent === state.continent);
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('hub_flags_v2') || 'null');
+      if (raw) {
+        state = {
+          ...state,
+          ...raw,
+          mastered: Array.isArray(raw.mastered) ? raw.mastered : [],
+          missed: raw.missed && typeof raw.missed === 'object' ? raw.missed : {},
+          current: null, locked: false, hadMistake: false, hintStep: 0
+        };
+      }
+    } catch (_) {}
+
+    const masteredSet = () => new Set(state.mastered);
+    const weakCodes = () => Object.entries(state.missed).filter(([, n]) => n > 0).map(([code]) => code);
+
+    function save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mode: state.mode, continent: state.continent, score: state.score,
+          streak: state.streak, best: state.best, errors: state.errors,
+          mastered: state.mastered, missed: state.missed
+        }));
+      } catch (_) {}
+    }
+
+    function continentPool() {
+      return state.continent === 'all' ? COUNTRIES : COUNTRIES.filter(c => c.continent === state.continent);
+    }
+
+    function gamePool() {
+      const base = continentPool();
+      if (state.mode !== 'weak') return base;
+      const weak = new Set(weakCodes());
+      return base.filter(c => weak.has(c.code));
+    }
+
+    function renderMastery() {
+      const totalAll = COUNTRIES.length;
+      const mSet = masteredSet();
+      const pool = continentPool();
+      const poolMastered = pool.filter(c => mSet.has(c.code)).length;
+      const allMastered = COUNTRIES.filter(c => mSet.has(c.code)).length;
+
+      const label = state.continent === 'all'
+        ? `${allMastered} / ${totalAll} (${Math.round((allMastered / Math.max(1, totalAll)) * 100)}%)`
+        : `${poolMastered} / ${pool.length} sur ${state.continent} · Total ${allMastered}/${totalAll}`;
+
+      const pct = state.continent === 'all'
+        ? (allMastered / Math.max(1, totalAll)) * 100
+        : (poolMastered / Math.max(1, pool.length)) * 100;
+
+      document.getElementById('mastery-label').textContent = label;
+      document.getElementById('mastery-fill').style.width = `${Math.min(100, Math.round(pct))}%`;
+      document.getElementById('weak-count').textContent = weakCodes().length;
+      document.getElementById('pool-count').textContent = state.mode === 'weak'
+        ? `${gamePool().length} à réviser`
+        : `${pool.length} pays`;
+    }
 
     function syncUi() {
       const isAtlas = state.mode === 'atlas';
@@ -184,7 +241,7 @@
       document.getElementById('type-form').style.display = state.mode === 'type' ? 'flex' : 'none';
       document.querySelectorAll('#mode-pills .btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
       document.querySelectorAll('#cont-pills .btn').forEach(b => b.classList.toggle('active', b.dataset.cont === state.continent));
-      document.getElementById('pool-count').textContent = `${pool().length} pays`;
+      renderMastery();
     }
 
     function updateStats() {
@@ -202,18 +259,29 @@
     }
 
     function nextRound() {
-      const list = pool();
-      const target = list[Math.floor(Math.random() * list.length)];
-      state.current = target; state.tries = 3; state.locked = false; state.hintStep = 0;
+      const list = gamePool();
+      if (!list.length) {
+        state.current = null;
+        document.getElementById('flag-img').removeAttribute('src');
+        document.getElementById('flag-choices').innerHTML = '';
+        setFb(state.mode === 'weak' ? 'Aucune erreur à réviser sur ce périmètre.' : 'Aucun pays disponible.', 'good');
+        renderMastery();
+        return;
+      }
+
+      const candidates = list.length > 1 && state.current ? list.filter(c => c.code !== state.current.code) : list;
+      const target = candidates[Math.floor(Math.random() * candidates.length)];
+      state.current = target; state.tries = 3; state.locked = false; state.hadMistake = false; state.hintStep = 0;
 
       const img = document.getElementById('flag-img');
       img.src = flagUrl(target.code);
       img.alt = `Drapeau mystère (${target.continent})`;
-      img.onerror = () => { setFb('Drapeau indisponible hors ligne — vérifie ta connexion.', 'warn'); };
+      img.onerror = () => setFb('Drapeau indisponible hors ligne — vérifie ta connexion.', 'warn');
 
       document.getElementById('type-input').value = '';
-      setFb('Identifie ce drapeau.');
+      setFb(state.mode === 'weak' ? 'Révision : identifie ce drapeau.' : 'Identifie ce drapeau.');
       updateStats();
+      renderMastery();
 
       if (state.mode === 'mcq') {
         const distractors = COUNTRIES.filter(c => c.code !== target.code).sort(() => Math.random() - 0.5).slice(0, 3);
@@ -227,8 +295,7 @@
     function isMatch(input, target) {
       const n = norm(input);
       if (!n) return false;
-      const accepted = [target.name, ...(target.aliases || [])].map(norm);
-      return accepted.includes(n);
+      return [target.name, ...(target.aliases || [])].map(norm).includes(n);
     }
 
     function guess(val, btn = null) {
@@ -238,40 +305,69 @@
 
       if (ok) {
         state.locked = true; state.score += 10; state.streak++; state.best = Math.max(state.best, state.streak);
+        const mSet = masteredSet();
+        mSet.add(t.code);
+        state.mastered = [...mSet];
+        if (!state.hadMistake && state.missed[t.code]) delete state.missed[t.code];
+
         if (btn) btn.classList.add('good');
         setFb(`Exact : ${t.name} (capitale : ${t.capital})`, 'good');
-        updateStats(); save();
+        updateStats(); renderMastery(); save();
         setTimeout(nextRound, 900);
       } else {
-        state.tries--; state.errors++; state.streak = 0;
+        state.tries--; state.errors++; state.streak = 0; state.hadMistake = true;
+        state.missed[t.code] = (state.missed[t.code] || 0) + 1;
         if (btn) { btn.classList.add('bad'); btn.disabled = true; }
+
         if (state.tries <= 0) {
           state.locked = true;
           document.querySelectorAll('.choice').forEach(b => { if (b.dataset.code === t.code) b.classList.add('good'); });
-          setFb(`C’était ${t.name} (${t.continent}, ${t.capital}).`, 'bad');
-          updateStats(); save();
+          setFb(`C’était ${t.name} (${t.continent}, ${t.capital}) — ajouté en révision.`, 'bad');
+          updateStats(); renderMastery(); save();
           setTimeout(nextRound, 1300);
         } else {
           setFb(`Raté — ${state.tries} essai(s) restant(s).`, 'warn');
-          updateStats();
+          updateStats(); renderMastery(); save();
         }
       }
     }
 
     function renderAtlas() {
       const q = norm(document.getElementById('atlas-search').value);
-      const list = pool().filter(c => !q || norm(c.name).includes(q) || norm(c.capital).includes(q));
-      document.getElementById('atlas-grid').innerHTML = list.map(c => `
-        <article class="atlas-card">
-          <img src="${flagUrl(c.code)}" alt="Drapeau de ${c.name}" loading="lazy" />
-          <div class="atlas-name">${c.name}</div>
-          <div class="atlas-meta">${c.continent} · ${c.capital}</div>
-        </article>
-      `).join('');
+      const mSet = masteredSet();
+      const list = continentPool().filter(c => !q || norm(c.name).includes(q) || norm(c.capital).includes(q));
+      document.getElementById('atlas-grid').innerHTML = list.map(c => {
+        const miss = state.missed[c.code] || 0;
+        const ok = mSet.has(c.code);
+        const badge = miss > 0
+          ? `<span class="tag err">${miss}✕</span>`
+          : ok ? `<span class="tag ok">✓</span>` : '';
+        return `
+          <article class="atlas-card">
+            <img src="${flagUrl(c.code)}" alt="Drapeau de ${c.name}" loading="lazy" />
+            <div class="atlas-top">
+              <span class="atlas-name">${c.name}</span>
+              ${badge}
+            </div>
+            <div class="atlas-meta">${c.continent} · ${c.capital}</div>
+          </article>
+        `;
+      }).join('');
     }
 
-    document.querySelectorAll('#mode-pills .btn').forEach(b => b.addEventListener('click', () => { state.mode = b.dataset.mode; save(); syncUi(); if (state.mode === 'atlas') renderAtlas(); else nextRound(); }));
-    document.querySelectorAll('#cont-pills .btn').forEach(b => b.addEventListener('click', () => { state.continent = b.dataset.cont; save(); syncUi(); if (state.mode === 'atlas') renderAtlas(); else nextRound(); }));
+    document.querySelectorAll('#mode-pills .btn').forEach(b => b.addEventListener('click', () => {
+      state.mode = b.dataset.mode; save(); syncUi();
+      if (state.mode === 'atlas') renderAtlas(); else nextRound();
+    }));
+    document.querySelectorAll('#cont-pills .btn').forEach(b => b.addEventListener('click', () => {
+      state.continent = b.dataset.cont; save(); syncUi();
+      if (state.mode === 'atlas') renderAtlas(); else nextRound();
+    }));
+    document.getElementById('btn-clear-weak').addEventListener('click', () => {
+      state.missed = {}; save(); renderMastery();
+      if (state.mode === 'weak') nextRound();
+      else if (state.mode === 'atlas') renderAtlas();
+    });
     document.getElementById('type-form').addEventListener('submit', e => { e.preventDefault(); guess(document.getElementById('type-input').value); });
     document.getElementById('btn-hint').addEventListener('click', () => {
       const t = state.current; if (!t) return;
@@ -282,8 +378,8 @@
     document.getElementById('atlas-search').addEventListener('input', renderAtlas);
 
     syncUi();
+    updateStats();
     if (state.mode === 'atlas') renderAtlas(); else nextRound();
   </script>
 </body>
 </html>
-
