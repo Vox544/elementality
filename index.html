@@ -6,37 +6,123 @@
   <title>Elementality — Mobile</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-border: #334155;
+      --bg: #0b1120;
+      --panel: #131c31;
+      --panel-2: #0f172a;
+      --panel-border: #273654;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
       --good: #22c55e;
       --bad: #ef4444;
       --warn: #f59e0b;
+      --tile-border: rgba(255, 255, 255, 0.22);
+      --glow: rgba(56, 189, 248, 0.24);
       --cell-size: 46px;
       --cell-h: 56px;
+    }
+
+    [data-theme="neon"] {
+      --bg: #070612;
+      --panel: #120f26;
+      --panel-2: #0c091a;
+      --panel-border: #38286b;
+      --text: #f5f3ff;
+      --muted: #a79fd1;
+      --accent: #22d3ee;
+      --accent-soft: rgba(232, 121, 249, 0.18);
+      --good: #4ade80;
+      --bad: #fb7185;
+      --warn: #facc15;
+      --tile-border: rgba(34, 211, 238, 0.35);
+      --glow: rgba(232, 121, 249, 0.32);
+    }
+
+    [data-theme="parchment"] {
+      --bg: #efe9dc;
+      --panel: #fbf7ef;
+      --panel-2: #f3ede0;
+      --panel-border: #d4c7b0;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.12);
+      --good: #15803d;
+      --bad: #b91c1c;
+      --warn: #b45309;
+      --tile-border: rgba(31, 41, 55, 0.22);
+      --glow: rgba(15, 118, 110, 0.2);
+    }
+
+    [data-theme="contrast"] {
+      --bg: #000000;
+      --panel: #0d0d0d;
+      --panel-2: #171717;
+      --panel-border: #ffffff;
+      --text: #ffffff;
+      --muted: #d4d4d8;
+      --accent: #fde047;
+      --accent-soft: rgba(253, 224, 71, 0.2);
+      --good: #4ade80;
+      --bad: #f87171;
+      --warn: #fb923c;
+      --tile-border: #ffffff;
+      --glow: rgba(253, 224, 71, 0.35);
+    }
+
+    [data-theme="glass"] {
+      --bg: #0c1324;
+      --panel: rgba(23, 35, 61, 0.72);
+      --panel-2: rgba(15, 23, 42, 0.65);
+      --panel-border: rgba(186, 230, 253, 0.28);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #7dd3fc;
+      --accent-soft: rgba(167, 139, 250, 0.22);
+      --good: #34d399;
+      --bad: #f87171;
+      --warn: #fbbf24;
+      --tile-border: rgba(226, 232, 240, 0.34);
+      --glow: rgba(129, 140, 248, 0.34);
+    }
+
+    [data-theme="vintage"] {
+      --bg: #e7dcc4;
+      --panel: #f7f0df;
+      --panel-2: #ede2c9;
+      --panel-border: #b5945b;
+      --text: #2c2116;
+      --muted: #6e5a42;
+      --accent: #a16207;
+      --accent-soft: rgba(161, 98, 7, 0.14);
+      --good: #166534;
+      --bad: #991b1b;
+      --warn: #b45309;
+      --tile-border: rgba(161, 98, 7, 0.45);
+      --glow: rgba(202, 138, 4, 0.22);
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 15% -10%, var(--glow), transparent 42%),
+        var(--bg);
       color: var(--text);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
     }
 
-    button, select {
+    button, select, textarea {
       font-family: inherit;
       color: inherit;
       cursor: pointer;
     }
+    textarea { cursor: text; }
 
-    /* En-tête + cible ultra-compacte */
     .top-bar {
       position: sticky;
       top: 0;
@@ -47,6 +133,8 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     .top-row {
@@ -58,9 +146,9 @@
     }
 
     .brand {
-      font-weight: 800;
+      font-weight: 900;
       font-size: 1rem;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       color: var(--accent);
     }
 
@@ -72,32 +160,32 @@
     }
     .stats-mini strong { color: var(--text); }
 
-    .actions {
-      display: flex;
-      gap: 6px;
-    }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .btn {
-      background: #334155;
-      border: 1px solid #475569;
-      border-radius: 7px;
+      background: var(--panel-2);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
       padding: 5px 9px;
       font-size: 0.78rem;
       font-weight: 600;
       touch-action: manipulation;
     }
-    .btn.active { background: #0369a1; border-color: var(--accent); }
-    .btn-primary { background: #0284c7; border-color: var(--accent); }
+    .btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #061018; }
+    [data-theme="parchment"] .btn-primary,
+    [data-theme="vintage"] .btn-primary { color: #ffffff; }
 
     .target-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: #0f172a;
+      background: var(--panel-2);
       border: 1.5px solid var(--accent);
-      border-radius: 10px;
-      padding: 6px 10px;
+      border-radius: 12px;
+      padding: 7px 10px;
+      box-shadow: 0 4px 16px -8px var(--glow);
     }
     .target-strip.shake { animation: shake 0.32s ease; border-color: var(--bad); }
     .target-strip.pop { animation: pop 0.24s ease; border-color: var(--good); }
@@ -109,21 +197,16 @@
     }
     @keyframes pop {
       0% { transform: scale(1); }
-      50% { transform: scale(1.03); }
+      50% { transform: scale(1.025); }
       100% { transform: scale(1); }
     }
 
-    .target-main {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .target-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .target-badge {
-      background: #1e293b;
-      border: 1px solid #475569;
-      border-radius: 8px;
-      padding: 4px 8px;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 9px;
+      padding: 4px 9px;
       text-align: center;
       line-height: 1.05;
       flex-shrink: 0;
@@ -132,40 +215,40 @@
     .target-badge .ts { font-size: 1.25rem; font-weight: 800; }
 
     .target-text { min-width: 0; }
-    .target-name {
-      font-size: 0.95rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .target-fb {
-      font-size: 0.74rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .target-name { font-size: 0.96rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .target-fb { font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .fb-good { color: var(--good); }
     .fb-bad { color: var(--bad); }
     .fb-warn { color: var(--warn); }
 
-    .tries-wrap {
-      display: flex;
+    .target-hint {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      margin-top: 3px;
+      font-size: 0.7rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .target-hint.visible { display: flex; }
+    .hint-chip {
+      display: inline-flex;
+      align-items: center;
       gap: 4px;
-      flex-shrink: 0;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-weight: 600;
     }
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-    .dot.used { background: #334155; }
 
-    /* Barre de zoom + légende */
+    .tries-wrap { display: flex; gap: 4px; flex-shrink: 0; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    .dot.used { background: var(--panel-border); }
+
     .zoom-bar {
-      background: #162033;
+      background: var(--panel-2);
       border-bottom: 1px solid var(--panel-border);
       padding: 6px 10px;
       display: flex;
@@ -173,16 +256,11 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
-    .zoom-group {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
+    .zoom-group { display: flex; align-items: center; gap: 5px; font-size: 0.76rem; color: var(--muted); flex-wrap: wrap; }
 
-    /* Grille tactile */
     .board-wrapper {
       flex: 1;
       overflow: auto;
@@ -202,9 +280,9 @@
       position: relative;
       width: var(--cell-size);
       height: var(--cell-h);
-      border-radius: 6px;
-      border: 1.5px solid rgba(255, 255, 255, 0.2);
-      background: #1e293b;
+      border-radius: 7px;
+      border: 1.5px solid var(--tile-border);
+      background: var(--panel);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -212,50 +290,29 @@
       padding: 2px;
       user-select: none;
       touch-action: manipulation;
+      transition: transform 0.08s ease;
     }
+    [data-theme="glass"] .el-tile {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    [data-theme="vintage"] .el-tile {
+      border-radius: 4px;
+      box-shadow: inset 0 0 0 1px rgba(181, 148, 91, 0.25);
+    }
+    .el-tile:active { transform: scale(0.95); }
 
     .el-tile.locked { opacity: 0.16; filter: grayscale(1); }
     .el-tile.dimmed { opacity: 0.24; filter: saturate(0.2); }
-    .el-tile.solved { border-width: 2px; box-shadow: 0 0 8px rgba(255, 255, 255, 0.18); }
+    .el-tile.solved { border-width: 2px; box-shadow: 0 0 10px rgba(255, 255, 255, 0.14); }
     .el-tile.flash-wrong { background: rgba(239, 68, 68, 0.6) !important; border-color: var(--bad) !important; }
 
-    .el-tile .z-num {
-      position: absolute;
-      top: 2px;
-      left: 3px;
-      font-size: 0.62rem;
-      font-weight: 700;
-      line-height: 1;
-    }
-    .el-tile .rad-icon {
-      position: absolute;
-      top: 2px;
-      right: 2px;
-      font-size: 0.62rem;
-      line-height: 1;
-      color: #fde047;
-    }
-    .el-tile .state-icon {
-      position: absolute;
-      bottom: 2px;
-      left: 3px;
-      font-size: 0.58rem;
-      line-height: 1;
-    }
-    .el-tile .sym {
-      font-size: 0.92rem;
-      font-weight: 800;
-      line-height: 1.05;
-    }
-    .el-tile .ename {
-      font-size: 0.48rem;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+    .el-tile .z-num { position: absolute; top: 2px; left: 3px; font-size: 0.62rem; font-weight: 700; line-height: 1; }
+    .el-tile .rad-icon { position: absolute; top: 2px; right: 2px; font-size: 0.62rem; line-height: 1; color: var(--warn); }
+    .el-tile .state-icon { position: absolute; bottom: 2px; left: 3px; font-size: 0.58rem; line-height: 1; }
+    .el-tile .sym { font-size: 0.92rem; font-weight: 800; line-height: 1.05; }
+    .el-tile .ename { font-size: 0.48rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* Légende repliable */
     .legend {
       display: none;
       background: var(--panel);
@@ -271,16 +328,15 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      background: #0f172a;
-      border: 1px solid #334155;
+      background: var(--panel-2);
+      border: 1px solid var(--panel-border);
       border-radius: 999px;
       padding: 3px 8px;
       touch-action: manipulation;
     }
-    .legend-item.active { border-color: var(--accent); background: #1e3a5f; }
-    .swatch { width: 9px; height: 9px; border-radius: 3px; }
+    .legend-item.active { border-color: var(--accent); background: var(--accent-soft); }
+    .swatch { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
 
-    /* Modales */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -296,53 +352,32 @@
       background: var(--panel);
       border: 1px solid var(--panel-border);
       border-radius: 14px;
-      max-width: 440px;
+      max-width: 480px;
       width: 100%;
       padding: 16px;
       max-height: 88dvh;
       overflow-y: auto;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
     .modal h2 { margin: 0 0 10px; font-size: 1.1rem; color: var(--accent); }
-    .form-row {
-      margin-bottom: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.86rem;
-    }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .form-row { margin-bottom: 10px; display: flex; flex-direction: column; gap: 4px; font-size: 0.86rem; }
     .form-row label { color: var(--muted); font-weight: 600; }
-    .form-row select {
-      background: #0f172a;
-      border: 1px solid #475569;
+    .form-row select, textarea {
+      background: var(--panel-2);
+      border: 1px solid var(--panel-border);
       border-radius: 8px;
       padding: 8px;
+      font-size: 0.82rem;
     }
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      font-size: 0.86rem;
-    }
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      font-size: 0.86rem;
-    }
-    .info-box {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 8px;
-    }
+    .check-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.86rem; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.86rem; }
+    .info-box { background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 8px; padding: 8px; }
     .info-box small { display: block; color: var(--muted); font-size: 0.7rem; }
+    .weak-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .weak-chip { background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 999px; padding: 3px 9px; font-size: 0.76rem; }
 
     @media (min-width: 900px) {
       .legend { display: flex; }
@@ -350,7 +385,7 @@
     }
   </style>
 </head>
-<body>
+<body data-theme="lab">
 
   <div class="top-bar">
     <div class="top-row">
@@ -362,7 +397,7 @@
         <span>File:<strong id="stat-queue">0</strong></span>
       </div>
       <div class="actions">
-        <button class="btn" id="btn-rules">Modes</button>
+        <button class="btn" id="btn-rules">Modes &amp; Stats</button>
         <button class="btn btn-primary" id="btn-restart">Reset</button>
       </div>
     </div>
@@ -376,6 +411,7 @@
         <div class="target-text">
           <div class="target-name" id="target-name">Chargement...</div>
           <div class="target-fb" id="target-fb">Touche la case correspondante.</div>
+          <div class="target-hint" id="target-hint"></div>
         </div>
       </div>
       <div class="tries-wrap" id="tries-wrap"></div>
@@ -388,6 +424,13 @@
       <button class="btn active" data-zoom="fit">Ajuster</button>
       <button class="btn" data-zoom="100">100%</button>
       <button class="btn" data-zoom="130">130%</button>
+      <span style="margin-left:4px;">Thème :</span>
+      <button class="btn" data-theme-btn="lab">Labo</button>
+      <button class="btn" data-theme-btn="neon">Néon</button>
+      <button class="btn" data-theme-btn="parchment">Parchemin</button>
+      <button class="btn" data-theme-btn="contrast">Contraste</button>
+      <button class="btn" data-theme-btn="glass">Verre</button>
+      <button class="btn" data-theme-btn="vintage">Vintage</button>
     </div>
     <button class="btn" id="btn-legend">Légende</button>
   </div>
@@ -398,51 +441,78 @@
 
   <div class="legend" id="legend"></div>
 
-  <!-- Modale Modes / Règles -->
+  <!-- Modale Modes / Stats / Sauvegarde -->
   <div class="modal-backdrop" id="modal-rules">
     <div class="modal">
-      <h2>Modes &amp; Règles</h2>
-      <div class="form-row">
-        <label for="opt-mode">Mode de jeu</label>
-        <select id="opt-mode">
-          <option value="all">Tableau complet (118 éléments)</option>
-          <option value="family">Découverte par famille chimique</option>
-          <option value="group">Groupes intéressants</option>
-        </select>
+      <h2 id="modal-title">Modes &amp; Règles</h2>
+      <div class="tabs">
+        <button class="btn active" data-tab="modes">Modes</button>
+        <button class="btn" data-tab="stats">Stats &amp; Historique</button>
+        <button class="btn" data-tab="backup">Export / Import</button>
       </div>
-      <div class="form-row" id="row-family" style="display:none;">
-        <label for="opt-family">Famille</label>
-        <select id="opt-family"></select>
+
+      <div id="tab-modes">
+        <div class="form-row">
+          <label for="opt-mode">Mode de jeu</label>
+          <select id="opt-mode">
+            <option value="all">Tableau complet (118 éléments)</option>
+            <option value="family">Découverte par famille chimique</option>
+            <option value="group">Groupes intéressants</option>
+            <option value="weak">Mes points faibles</option>
+          </select>
+        </div>
+        <div class="form-row" id="row-family" style="display:none;">
+          <label for="opt-family">Famille</label>
+          <select id="opt-family"></select>
+        </div>
+        <div class="form-row" id="row-group" style="display:none;">
+          <label for="opt-group">Groupe thématique</label>
+          <select id="opt-group">
+            <option value="life">Essentiels de la vie</option>
+            <option value="precious">Métaux précieux &amp; monétaires</option>
+            <option value="tech">Quotidien &amp; technologie</option>
+            <option value="radio">Radioactifs célèbres</option>
+            <option value="first20">Les 20 premiers éléments</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="opt-diff">Difficulté</label>
+          <select id="opt-diff">
+            <option value="easy">Facile (Symbole + Nom + Famille)</option>
+            <option value="medium">Moyen (Symbole + Nom)</option>
+            <option value="hard">Difficile (Nom uniquement)</option>
+          </select>
+        </div>
+        <div class="check-row"><input type="checkbox" id="opt-icons" checked /><label for="opt-icons">Pictogrammes état physique &amp; radioactivité</label></div>
+        <div class="check-row"><input type="checkbox" id="opt-show-z" checked /><label for="opt-show-z">Numéros atomiques sur le tableau</label></div>
+        <div class="check-row"><input type="checkbox" id="opt-haptics" checked /><label for="opt-haptics">Vibration légère sur erreur / validation</label></div>
+        <div class="modal-footer">
+          <button class="btn" id="btn-rules-cancel">Fermer</button>
+          <button class="btn btn-primary" id="btn-rules-apply">Lancer ce mode</button>
+        </div>
       </div>
-      <div class="form-row" id="row-group" style="display:none;">
-        <label for="opt-group">Groupe thématique</label>
-        <select id="opt-group">
-          <option value="life">Essentiels de la vie</option>
-          <option value="precious">Métaux précieux &amp; monétaires</option>
-          <option value="tech">Quotidien &amp; technologie</option>
-          <option value="radio">Radioactifs célèbres</option>
-          <option value="first20">Les 20 premiers éléments</option>
-        </select>
+
+      <div id="tab-stats" style="display:none;">
+        <div class="info-grid" id="stats-grid"></div>
+        <div class="form-row" style="margin-top:12px;">
+          <label>Éléments les plus ratés</label>
+          <div class="weak-list" id="weak-list"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" id="btn-clear-history">Effacer l'historique</button>
+          <button class="btn btn-primary" id="btn-stats-close">Fermer</button>
+        </div>
       </div>
-      <div class="form-row">
-        <label for="opt-diff">Difficulté</label>
-        <select id="opt-diff">
-          <option value="easy">Facile (Symbole + Nom + Famille)</option>
-          <option value="medium">Moyen (Symbole + Nom)</option>
-          <option value="hard">Difficile (Nom uniquement)</option>
-        </select>
-      </div>
-      <div class="check-row">
-        <input type="checkbox" id="opt-icons" checked />
-        <label for="opt-icons">Pictogrammes état physique &amp; radioactivité</label>
-      </div>
-      <div class="check-row">
-        <input type="checkbox" id="opt-show-z" checked />
-        <label for="opt-show-z">Numéros atomiques sur le tableau</label>
-      </div>
-      <div class="modal-footer">
-        <button class="btn" id="btn-rules-cancel">Annuler</button>
-        <button class="btn btn-primary" id="btn-rules-apply">Appliquer</button>
+
+      <div id="tab-backup" style="display:none;">
+        <div class="form-row">
+          <label for="backup-json">Sauvegarde JSON (copier pour garder, coller pour restaurer)</label>
+          <textarea id="backup-json" rows="7"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" id="btn-copy-json">Copier</button>
+          <button class="btn btn-primary" id="btn-import-json">Importer</button>
+        </div>
       </div>
     </div>
   </div>
@@ -452,14 +522,13 @@
     <div class="modal">
       <h2 id="info-title">Élément</h2>
       <div class="info-grid" id="info-grid"></div>
-      <div class="modal-footer">
-        <button class="btn btn-primary" id="btn-info-close">Fermer</button>
-      </div>
+      <div class="modal-footer"><button class="btn btn-primary" id="btn-info-close">Fermer</button></div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'elementality_save_v1';
+    const STORAGE_KEY = 'elementality_save_v2';
+    const THEMES = ['lab', 'neon', 'parchment', 'contrast', 'glass', 'vintage'];
 
     const FAMILIES = {
       alkali:       { label: 'Alcalins', color: '#ef4444' },
@@ -549,25 +618,32 @@
       row: e[4], col: e[5], state: e[6], rad: !!e[7], mass: e[8]
     }));
     const BY_Z = new Map(ELEMENTS.map(e => [e.z, e]));
-
-    const STATE_META = {
-      s: { icon: '▪', label: 'Solide' },
-      l: { icon: '💧', label: 'Liquide' },
-      g: { icon: '☁', label: 'Gaz' }
-    };
+    const STATE_META = { s: { icon: '▪', label: 'Solide' }, l: { icon: '💧', label: 'Liquide' }, g: { icon: '☁', label: 'Gaz' } };
 
     const MAX_TRIES = 3;
-    let settings = { mode: 'all', family: 'alkali', group: 'life', diff: 'medium', showIcons: true, showZ: true };
+    let settings = { mode: 'all', family: 'alkali', group: 'life', diff: 'medium', showIcons: true, showZ: true, haptics: true };
+    let theme = 'lab';
     let zoomMode = 'fit';
     let activeSet = new Set();
     let solvedSet = new Set();
     let queue = [];
     let currentTarget = null;
+    let targetHadMistake = false;
     let triesLeft = MAX_TRIES;
+    let hintLevel = 0;
     let streak = 0;
     let errors = 0;
     let activeFilter = null;
     let lastFeedback = { msg: 'Touche la case correspondante.', kind: '' };
+
+    let historyData = {
+      bestStreak: 0,
+      completedGames: 0,
+      firstTryWins: 0,
+      totalSolved: 0,
+      missByZ: {},
+      byMode: {}
+    };
 
     const gridEl = document.getElementById('grid');
     const legendEl = document.getElementById('legend');
@@ -583,73 +659,96 @@
       }
       return a;
     }
-
-    function saveProgress() {
-      try {
-        const payload = {
-          settings,
-          zoomMode,
-          solved: [...solvedSet],
-          queue: queue.map(e => e.z),
-          currentTargetZ: currentTarget ? currentTarget.z : null,
-          triesLeft,
-          streak,
-          errors,
-          lastFeedback
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      } catch (_) {}
+    function periodLabel(el) {
+      if (el.fam === 'lanthanide') return 'Lanthanides (P6)';
+      if (el.fam === 'actinide') return 'Actinides (P7)';
+      return `Période ${el.row}`;
+    }
+    function modeKey() {
+      if (settings.mode === 'family') return `family:${settings.family}`;
+      if (settings.mode === 'group') return `group:${settings.group}`;
+      return settings.mode;
+    }
+    function vibrate(pattern) {
+      if (settings.haptics && navigator.vibrate) {
+        try { navigator.vibrate(pattern); } catch (_) {}
+      }
+    }
+    function applyTheme() {
+      document.body.dataset.theme = theme;
+      document.querySelectorAll('[data-theme-btn]').forEach(b => b.classList.toggle('active', b.dataset.themeBtn === theme));
     }
 
-    function clearSave() {
-      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+    function buildPayload() {
+      return {
+        version: 2,
+        theme,
+        zoomMode,
+        settings,
+        solved: [...solvedSet],
+        queue: queue.map(e => e.z),
+        currentTargetZ: currentTarget ? currentTarget.z : null,
+        targetHadMistake,
+        triesLeft,
+        hintLevel,
+        streak,
+        errors,
+        lastFeedback,
+        historyData
+      };
+    }
+
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(buildPayload())); } catch (_) {}
+    }
+
+    function applyPayload(data) {
+      if (!data || !data.settings) return false;
+      settings = { ...settings, ...data.settings };
+      theme = THEMES.includes(data.theme) ? data.theme : 'lab';
+      zoomMode = ['fit', '100', '130'].includes(data.zoomMode) ? data.zoomMode : 'fit';
+      historyData = {
+        bestStreak: 0, completedGames: 0, firstTryWins: 0, totalSolved: 0, missByZ: {}, byMode: {},
+        ...(data.historyData || {})
+      };
+      applyTheme();
+
+      const activeList = getActiveElements();
+      activeSet = new Set(activeList.map(e => e.z));
+      solvedSet = new Set((data.solved || []).filter(z => activeSet.has(z)));
+      queue = (data.queue || []).filter(z => activeSet.has(z) && !solvedSet.has(z)).map(z => BY_Z.get(z)).filter(Boolean);
+
+      if (data.currentTargetZ && activeSet.has(data.currentTargetZ) && !solvedSet.has(data.currentTargetZ)) {
+        currentTarget = BY_Z.get(data.currentTargetZ);
+        targetHadMistake = !!data.targetHadMistake;
+        triesLeft = Math.min(MAX_TRIES, Math.max(1, Number(data.triesLeft) || MAX_TRIES));
+        hintLevel = Math.min(2, Math.max(0, Number(data.hintLevel) || 0));
+      } else {
+        currentTarget = null;
+        targetHadMistake = false;
+        hintLevel = 0;
+      }
+
+      streak = Number(data.streak) || 0;
+      errors = Number(data.errors) || 0;
+      activeFilter = null;
+      lastFeedback = data.lastFeedback || { msg: 'Partie reprise.', kind: '' };
+
+      if (!currentTarget && queue.length) nextTarget(false);
+      else if (!currentTarget && !queue.length) renderFinished();
+      else {
+        renderTarget();
+        setFeedback(lastFeedback.msg, lastFeedback.kind, false);
+      }
+      renderBoard(); renderLegend(); updateStats(); applyZoom();
+      return true;
     }
 
     function loadProgress() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return false;
-        const data = JSON.parse(raw);
-        if (!data || !data.settings) return false;
-
-        settings = { ...settings, ...data.settings };
-        zoomMode = ['fit', '100', '130'].includes(data.zoomMode) ? data.zoomMode : 'fit';
-
-        const activeList = getActiveElements();
-        activeSet = new Set(activeList.map(e => e.z));
-        solvedSet = new Set((data.solved || []).filter(z => activeSet.has(z)));
-
-        const qZs = (data.queue || []).filter(z => activeSet.has(z) && !solvedSet.has(z));
-        queue = qZs.map(z => BY_Z.get(z)).filter(Boolean);
-
-        if (data.currentTargetZ && activeSet.has(data.currentTargetZ) && !solvedSet.has(data.currentTargetZ)) {
-          currentTarget = BY_Z.get(data.currentTargetZ);
-          triesLeft = Math.min(MAX_TRIES, Math.max(1, Number(data.triesLeft) || MAX_TRIES));
-        } else {
-          currentTarget = null;
-        }
-
-        streak = Number(data.streak) || 0;
-        errors = Number(data.errors) || 0;
-        activeFilter = null;
-        lastFeedback = data.lastFeedback || { msg: 'Partie reprise.', kind: '' };
-
-        if (!currentTarget && queue.length) {
-          nextTarget(false);
-        } else if (!currentTarget && !queue.length) {
-          renderFinished();
-        } else {
-          renderTarget();
-          setFeedback(lastFeedback.msg, lastFeedback.kind, false);
-        }
-        renderBoard();
-        renderLegend();
-        updateStats();
-        applyZoom();
-        return true;
-      } catch (_) {
-        return false;
-      }
+        return raw ? applyPayload(JSON.parse(raw)) : false;
+      } catch (_) { return false; }
     }
 
     function applyZoom() {
@@ -660,61 +759,90 @@
       if (zoomMode === '130') cell = 68;
       document.documentElement.style.setProperty('--cell-size', `${cell}px`);
       document.documentElement.style.setProperty('--cell-h', `${Math.round(cell * 1.18)}px`);
-      document.querySelectorAll('.zoom-group .btn').forEach(b => b.classList.toggle('active', b.dataset.zoom === zoomMode));
+      document.querySelectorAll('.zoom-group .btn[data-zoom]').forEach(b => b.classList.toggle('active', b.dataset.zoom === zoomMode));
     }
 
     function getActiveElements() {
       if (settings.mode === 'family') return ELEMENTS.filter(e => e.fam === settings.family);
       if (settings.mode === 'group') return ELEMENTS.filter(e => (GROUPS[settings.group] || []).includes(e.z));
+      if (settings.mode === 'weak') {
+        const weakZs = Object.entries(historyData.missByZ || {})
+          .filter(([, count]) => count > 0)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 25)
+          .map(([z]) => Number(z));
+        const list = weakZs.map(z => BY_Z.get(z)).filter(Boolean);
+        return list.length ? list : GROUPS.first20.map(z => BY_Z.get(z));
+      }
       return ELEMENTS;
     }
 
     function renderFinished() {
       currentTarget = null;
+      hintLevel = 0;
       document.getElementById('target-symbol').textContent = '🎉';
       document.getElementById('target-name').textContent = 'Terminé !';
+      document.getElementById('target-hint').className = 'target-hint';
+      document.getElementById('target-hint').innerHTML = '';
       setFeedback(`Erreurs : ${errors}`, 'good', false);
       document.getElementById('tries-wrap').innerHTML = '';
     }
 
     function startGame() {
-      clearSave();
       const list = getActiveElements();
       activeSet = new Set(list.map(e => e.z));
       solvedSet = new Set();
       queue = shuffle(list);
-      streak = 0; errors = 0; activeFilter = null;
+      streak = 0; errors = 0; activeFilter = null; targetHadMistake = false;
       nextTarget(false);
-      renderBoard();
-      renderLegend();
-      updateStats();
-      applyZoom();
+      renderBoard(); renderLegend(); updateStats(); applyZoom();
       saveProgress();
     }
 
     function nextTarget(shouldSave = true) {
       if (!queue.length) {
+        historyData.completedGames++;
+        const mk = modeKey();
+        historyData.byMode[mk] = (historyData.byMode[mk] || 0) + 1;
         renderFinished();
         if (shouldSave) saveProgress();
         return;
       }
       currentTarget = queue.shift();
+      targetHadMistake = false;
       triesLeft = MAX_TRIES;
+      hintLevel = 0;
       renderTarget();
       if (shouldSave) saveProgress();
     }
 
+    function renderHint() {
+      const hintEl = document.getElementById('target-hint');
+      if (!currentTarget || hintLevel <= 0) {
+        hintEl.className = 'target-hint';
+        hintEl.innerHTML = '';
+        return;
+      }
+      const fam = FAMILIES[currentTarget.fam];
+      const parts = [`<span class="hint-chip"><span class="swatch" style="background:${fam.color}"></span>${fam.label}</span>`];
+      if (hintLevel >= 2) {
+        parts.push(`<span class="hint-chip">${periodLabel(currentTarget)}</span>`);
+        parts.push(`<span class="hint-chip">${STATE_META[currentTarget.state].icon} ${STATE_META[currentTarget.state].label}</span>`);
+      }
+      hintEl.innerHTML = parts.join('');
+      hintEl.className = 'target-hint visible';
+    }
+
     function renderTarget() {
       if (!currentTarget) return;
-      const sym = document.getElementById('target-symbol');
-      const name = document.getElementById('target-name');
-      sym.textContent = settings.diff === 'hard' ? '??' : currentTarget.sym;
-      name.textContent = settings.diff === 'easy'
+      document.getElementById('target-symbol').textContent = settings.diff === 'hard' ? '??' : currentTarget.sym;
+      document.getElementById('target-name').textContent = settings.diff === 'easy'
         ? `${currentTarget.name} · ${FAMILIES[currentTarget.fam].label}`
         : currentTarget.name;
       document.getElementById('tries-wrap').innerHTML = Array.from({ length: MAX_TRIES }, (_, i) =>
         `<span class="dot${i >= triesLeft ? ' used' : ''}"></span>`
       ).join('');
+      renderHint();
     }
 
     function setFeedback(msg, kind = '', shouldSave = true) {
@@ -776,11 +904,18 @@
       if (el.z === currentTarget.z) {
         solvedSet.add(el.z);
         streak++;
+        historyData.bestStreak = Math.max(historyData.bestStreak, streak);
+        historyData.totalSolved++;
+        if (!targetHadMistake) historyData.firstTryWins++;
+        vibrate(25);
         setFeedback(`Bravo : ${el.name} (Z=${el.z})`, 'good', false);
         strip.classList.remove('pop'); void strip.offsetWidth; strip.classList.add('pop');
         nextTarget(false); renderBoard(); updateStats(); saveProgress();
       } else {
-        errors++; streak = 0; triesLeft--;
+        errors++; streak = 0; triesLeft--; targetHadMistake = true;
+        hintLevel = Math.min(2, hintLevel + 1);
+        historyData.missByZ[currentTarget.z] = (historyData.missByZ[currentTarget.z] || 0) + 1;
+        vibrate([40, 30, 40]);
         tile.classList.add('flash-wrong');
         setTimeout(() => tile.classList.remove('flash-wrong'), 380);
         strip.classList.remove('shake'); void strip.offsetWidth; strip.classList.add('shake');
@@ -798,8 +933,7 @@
           setFeedback(`Raté (${el.z}) — ${el.z < currentTarget.z ? 'plus grand' : 'plus petit'}.`, 'warn', false);
           renderTarget();
         }
-        updateStats();
-        saveProgress();
+        updateStats(); saveProgress();
       }
     }
 
@@ -835,15 +969,43 @@
       legendEl.appendChild(rad);
     }
 
+    function renderStatsTab() {
+      const rate = historyData.totalSolved ? Math.round((historyData.firstTryWins / historyData.totalSolved) * 100) : 0;
+      document.getElementById('stats-grid').innerHTML = `
+        <div class="info-box"><small>Meilleure série</small><strong>🔥 ${historyData.bestStreak}</strong></div>
+        <div class="info-box"><small>1er coup</small><strong>${rate}%</strong></div>
+        <div class="info-box"><small>Éléments validés</small><strong>${historyData.totalSolved}</strong></div>
+        <div class="info-box"><small>Modes finis</small><strong>${historyData.completedGames}</strong></div>
+      `;
+      const topMiss = Object.entries(historyData.missByZ || {})
+        .filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      document.getElementById('weak-list').innerHTML = topMiss.length
+        ? topMiss.map(([z, c]) => {
+            const el = BY_Z.get(Number(z));
+            return el ? `<span class="weak-chip">${el.sym} · ${el.name} (${c}✕)</span>` : '';
+          }).join('')
+        : '<span style="color:var(--muted);font-size:0.82rem;">Aucune erreur enregistrée.</span>';
+    }
+
     function openInfoModal(el) {
+      const miss = historyData.missByZ[el.z] || 0;
       document.getElementById('info-title').textContent = `${el.name} (${el.sym})`;
       document.getElementById('info-grid').innerHTML = `
         <div class="info-box"><small>Z</small><strong>${el.z}</strong></div>
         <div class="info-box"><small>Masse</small><strong>${el.mass} u</strong></div>
         <div class="info-box"><small>Famille</small><strong>${FAMILIES[el.fam].label}</strong></div>
-        <div class="info-box"><small>État</small><strong>${STATE_META[el.state].icon} ${STATE_META[el.state].label}${el.rad ? ' · ☢' : ''}</strong></div>
+        <div class="info-box"><small>État / Erreurs</small><strong>${STATE_META[el.state].icon} ${STATE_META[el.state].label} · ${miss}✕</strong></div>
       `;
       document.getElementById('modal-info').classList.add('open');
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tabs .btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('tab-modes').style.display = tab === 'modes' ? 'block' : 'none';
+      document.getElementById('tab-stats').style.display = tab === 'stats' ? 'block' : 'none';
+      document.getElementById('tab-backup').style.display = tab === 'backup' ? 'block' : 'none';
+      if (tab === 'stats') renderStatsTab();
+      if (tab === 'backup') document.getElementById('backup-json').value = JSON.stringify(buildPayload(), null, 2);
     }
 
     const famSelect = document.getElementById('opt-family');
@@ -856,9 +1018,14 @@
       document.getElementById('row-group').style.display = optMode.value === 'group' ? 'flex' : 'none';
     });
 
-    document.querySelectorAll('.zoom-group .btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.zoom-group .btn[data-zoom]').forEach(b => b.addEventListener('click', () => {
       zoomMode = b.dataset.zoom; applyZoom(); saveProgress();
     }));
+    document.querySelectorAll('[data-theme-btn]').forEach(b => b.addEventListener('click', () => {
+      theme = b.dataset.themeBtn; applyTheme(); saveProgress();
+    }));
+    document.querySelectorAll('.tabs .btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
     document.getElementById('btn-legend').addEventListener('click', () => legendEl.classList.toggle('open'));
     document.getElementById('btn-rules').addEventListener('click', () => {
       optMode.value = settings.mode; famSelect.value = settings.family;
@@ -866,26 +1033,47 @@
       document.getElementById('opt-diff').value = settings.diff;
       document.getElementById('opt-icons').checked = settings.showIcons;
       document.getElementById('opt-show-z').checked = settings.showZ;
+      document.getElementById('opt-haptics').checked = settings.haptics;
       optMode.dispatchEvent(new Event('change'));
+      switchTab('modes');
       document.getElementById('modal-rules').classList.add('open');
     });
     document.getElementById('btn-rules-cancel').addEventListener('click', () => document.getElementById('modal-rules').classList.remove('open'));
+    document.getElementById('btn-stats-close').addEventListener('click', () => document.getElementById('modal-rules').classList.remove('open'));
     document.getElementById('btn-rules-apply').addEventListener('click', () => {
       settings.mode = optMode.value; settings.family = famSelect.value;
       settings.group = document.getElementById('opt-group').value;
       settings.diff = document.getElementById('opt-diff').value;
       settings.showIcons = document.getElementById('opt-icons').checked;
       settings.showZ = document.getElementById('opt-show-z').checked;
+      settings.haptics = document.getElementById('opt-haptics').checked;
       document.getElementById('modal-rules').classList.remove('open');
       startGame();
+    });
+    document.getElementById('btn-clear-history').addEventListener('click', () => {
+      historyData = { bestStreak: 0, completedGames: 0, firstTryWins: 0, totalSolved: 0, missByZ: {}, byMode: {} };
+      saveProgress(); renderStatsTab();
+    });
+    document.getElementById('btn-copy-json').addEventListener('click', async () => {
+      const ta = document.getElementById('backup-json');
+      try { await navigator.clipboard.writeText(ta.value); setFeedback('Sauvegarde JSON copiée.', 'good'); }
+      catch (_) { ta.select(); document.execCommand('copy'); }
+    });
+    document.getElementById('btn-import-json').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(document.getElementById('backup-json').value);
+        if (applyPayload(parsed)) {
+          saveProgress();
+          document.getElementById('modal-rules').classList.remove('open');
+          setFeedback('Sauvegarde restaurée.', 'good');
+        }
+      } catch (_) { setFeedback('JSON invalide.', 'bad'); }
     });
     document.getElementById('btn-info-close').addEventListener('click', () => document.getElementById('modal-info').classList.remove('open'));
     document.getElementById('btn-restart').addEventListener('click', startGame);
     window.addEventListener('resize', applyZoom);
 
-    if (!loadProgress()) {
-      startGame();
-    }
+    if (!loadProgress()) startGame();
   </script>
 </body>
 </html>
