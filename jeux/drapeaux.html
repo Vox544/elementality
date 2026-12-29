@@ -151,6 +151,8 @@
     .modal-head h2 { margin: 0; font-size: 1.2rem; color: var(--accent); }
     .modal-flag { width: min(260px, 100%); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; border: 1.5px solid var(--border); align-self: center; background: var(--panel-2); }
     .modal-meta { color: var(--muted); font-size: .88rem; }
+    .modal-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-size: .78rem; padding: 4px 9px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--border); color: var(--text); }
     .modal-section { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; display: flex; flex-direction: column; gap: 4px; }
     .modal-label { font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
     .modal-body { margin: 0; line-height: 1.55; font-size: .94rem; }
@@ -245,7 +247,7 @@
 
     <section id="atlas-stage" style="display:none;flex-direction:column;gap:12px;">
       <div class="atlas-bar">
-        <input id="atlas-search" type="search" placeholder="Rechercher un pays, une capitale ou une signification..." />
+        <input id="atlas-search" type="search" placeholder="Rechercher un pays, une capitale, un indicatif (+33) ou une signification..." />
         <span class="atlas-meta" id="atlas-count"></span>
       </div>
       <div class="atlas-grid" id="atlas-grid"></div>
@@ -260,6 +262,7 @@
       </div>
       <img class="modal-flag" id="modal-flag" alt="Drapeau officiel" />
       <div class="modal-meta" id="modal-meta"></div>
+      <div class="modal-chips" id="modal-chips"></div>
       <div class="modal-section">
         <span class="modal-label">Le pays</span>
         <p class="modal-body" id="modal-country"></p>
@@ -276,6 +279,7 @@
 
   <script src="../data/countries-195.js"></script>
   <script src="../data/flag-meanings.js"></script>
+  <script src="../data/country-meta.js"></script>
   <script>
     const STORAGE_KEY = 'hub_flags_v4';
     const DEFAULT_COUNTRIES = [
@@ -295,8 +299,12 @@
       ? window.FLAG_MEANINGS
       : {};
 
+    const META = (window.COUNTRY_META && typeof window.COUNTRY_META === 'object')
+      ? window.COUNTRY_META
+      : {};
+
     const flagUrl = code => `https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/${code.toLowerCase()}.svg`;
-    const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').trim();
+    const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9+ ]+/g, ' ').trim();
     const shuffle = arr => arr.slice().sort(() => Math.random() - 0.5);
 
     let state = {
@@ -401,9 +409,15 @@
       };
     }
 
+    function getMeta(country) {
+      const m = META[country.code];
+      return m && typeof m === 'object' ? m : {};
+    }
+
     function openCountryModal(country) {
       if (!country) return;
       const entry = getEntry(country);
+      const meta = getMeta(country);
       const mSet = masteredSet();
       const miss = state.missed[country.code] || 0;
       const status = miss > 0 ? `À réviser (${miss} erreur(s))` : mSet.has(country.code) ? 'Maîtrisé' : 'Non testé';
@@ -414,14 +428,28 @@
       img.alt = `Drapeau officiel de ${country.name}`;
       document.getElementById('modal-meta').textContent =
         `${country.continent} · Capitale : ${entry.capitalNote} · ${country.code.toUpperCase()} · ${status}`;
-      document.getElementById('modal-country').textContent = entry.country || 'Notice pays à compléter.';
+
+      const chips = [
+        `Tél. : ${meta.phone || '—'}`,
+        `Monnaie : ${meta.currency || '—'}`,
+        `Format : ${meta.shape || '—'}`,
+        meta.population != null ? `Pop. : ${meta.population}` : null,
+        meta.areaKm2 != null ? `Sup. : ${meta.areaKm2} km²` : null,
+        meta.note || null
+      ].filter(Boolean);
+
+      document.getElementById('modal-chips').innerHTML =
+        chips.map(txt => `<span class="chip">${txt}</span>`).join('');
+
+      document.getElementById('modal-country').textContent = entry.country || 'Notice pays non renseignée.';
       document.getElementById('modal-body').textContent = entry.meaning;
 
       const copyBtn = document.getElementById('btn-copy-fiche');
       copyBtn.textContent = 'Copier la fiche';
       copyBtn.dataset.fiche = [
-        country.name,
-        `Capitale : ${entry.capitalNote}`,
+        `${country.name} (${country.code.toUpperCase()})`,
+        `Continent : ${country.continent} · Capitale : ${entry.capitalNote}`,
+        chips.join(' · '),
         entry.country ? `Le pays : ${entry.country}` : '',
         `Le drapeau : ${entry.meaning}`
       ].filter(Boolean).join('\n');
@@ -640,7 +668,8 @@
       const list = continentPool().filter(c => {
         if (!q) return true;
         const entry = getEntry(c);
-        return norm(`${c.name} ${c.capital} ${c.continent} ${entry.capitalNote} ${entry.country} ${entry.meaning}`).includes(q);
+        const meta = getMeta(c);
+        return norm(`${c.name} ${c.capital} ${c.continent} ${c.code} ${entry.capitalNote} ${entry.country} ${entry.meaning} ${meta.phone || ''} ${meta.currency || ''}`).includes(q);
       });
 
       document.getElementById('atlas-count').textContent = `${list.length} fiche(s)`;
@@ -649,9 +678,11 @@
         const miss = state.missed[c.code] || 0;
         const ok = mSet.has(c.code);
         const entry = getEntry(c);
+        const meta = getMeta(c);
         const badge = miss > 0
           ? `<span class="tag err">${miss}✕</span>`
           : ok ? `<span class="tag ok">✓</span>` : '';
+        const phonePart = meta.phone ? ` · ${meta.phone}` : '';
         return `
           <button class="atlas-card" type="button" data-code="${c.code}">
             <img src="${flagUrl(c.code)}" alt="Drapeau officiel de ${c.name}" loading="lazy" />
@@ -659,7 +690,7 @@
               <span class="atlas-name">${c.name}</span>
               ${badge}
             </div>
-            <div class="atlas-meta">${c.continent} · ${entry.capitalNote}</div>
+            <div class="atlas-meta">${c.continent} · ${entry.capitalNote}${phonePart}</div>
             <div class="atlas-excerpt">${entry.meaning}</div>
           </button>
         `;
