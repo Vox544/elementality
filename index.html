@@ -3,360 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hub Ludique — Elementality &amp; Drapeaux</title>
+  <title>Hub — Elementality &amp; Drapeaux</title>
   <style>
-    :root {
-      --bg: #0b1120; --panel: #131c31; --panel-2: #0f172a; --panel-border: #273654;
-      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --accent-soft: rgba(56,189,248,0.16);
-      --good: #22c55e; --bad: #ef4444; --warn: #f59e0b; --glow: rgba(56,189,248,0.24);
-    }
-    [data-theme="parchment"] {
-      --bg: #efe9dc; --panel: #fbf7ef; --panel-2: #f3ede0; --panel-border: #d4c7b0;
-      --text: #1f2937; --muted: #6b7280; --accent: #0f766e; --accent-soft: rgba(15,118,110,0.12);
-      --good: #15803d; --bad: #b91c1c; --warn: #b45309; --glow: rgba(15,118,110,0.2);
-    }
-    [data-theme="neon"] {
-      --bg: #070612; --panel: #120f26; --panel-2: #0c091a; --panel-border: #38286b;
-      --text: #f5f3ff; --muted: #a79fd1; --accent: #22d3ee; --accent-soft: rgba(232,121,249,0.18);
-      --good: #4ade80; --bad: #fb7185; --warn: #facc15; --glow: rgba(232,121,249,0.32);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at 15% -10%, var(--glow), transparent 42%), var(--bg);
-      color: var(--text); min-height: 100dvh; display: flex; flex-direction: column;
-    }
-    button, input, select { font-family: inherit; color: inherit; }
-    button { cursor: pointer; }
-
-    .topbar {
-      position: sticky; top: 0; z-index: 20; background: var(--panel);
-      border-bottom: 1px solid var(--panel-border); padding: 10px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    }
-    .brand-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .brand { font-weight: 900; letter-spacing: 0.06em; color: var(--accent); font-size: 1rem; }
-    .btn {
-      background: var(--panel-2); border: 1px solid var(--panel-border);
-      border-radius: 9px; padding: 6px 11px; font-size: 0.8rem; font-weight: 700;
-    }
-    .btn.active, .btn-primary { background: var(--accent); border-color: var(--accent); color: #061018; }
-    [data-theme="parchment"] .btn.active, [data-theme="parchment"] .btn-primary { color: #fff; }
-    .btn.ghost-active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-
-    .container { max-width: 1060px; width: 100%; margin: 0 auto; padding: 18px 14px 32px; flex: 1; display: flex; flex-direction: column; gap: 16px; }
-    .view { display: none; flex-direction: column; gap: 16px; }
-    .view.open { display: flex; }
-
-    .hero {
-      background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px;
-      padding: 20px; display: flex; flex-direction: column; gap: 6px;
-    }
-    .hero h1 { margin: 0; font-size: 1.45rem; }
-    .hero p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
-
-    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
-    .game-card {
-      background: var(--panel); border: 1.5px solid var(--panel-border); border-radius: 16px;
-      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-    .game-card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .game-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .badge { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
-    .game-card h2 { margin: 6px 0 4px; font-size: 1.18rem; }
-    .game-card p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
-
-    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
-    .stats-bar {
-      display: flex; gap: 14px; flex-wrap: wrap; background: var(--panel);
-      border: 1px solid var(--panel-border); border-radius: 12px; padding: 10px 14px; font-size: 0.84rem;
-    }
-    .stats-bar strong { color: var(--accent); }
-
-    .flag-stage {
-      background: var(--panel); border: 1.5px solid var(--panel-border); border-radius: 18px;
-      padding: 22px 16px; display: flex; flex-direction: column; align-items: center; gap: 14px;
-    }
-    .flag-frame {
-      width: min(320px, 100%); aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden;
-      border: 2px solid var(--panel-border); box-shadow: 0 14px 32px -18px rgba(0,0,0,0.65);
-      background: var(--panel-2); display: flex; align-items: center; justify-content: center;
-    }
-    .flag-frame svg { width: 100%; height: 100%; display: block; }
-    .feedback { font-size: 0.9rem; font-weight: 700; min-height: 1.3em; text-align: center; color: var(--muted); }
-    .feedback.good { color: var(--good); }
-    .feedback.bad { color: var(--bad); }
-    .feedback.warn { color: var(--warn); }
-
-    .choices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; width: 100%; max-width: 680px; }
-    .choice-btn {
-      background: var(--panel-2); border: 1.5px solid var(--panel-border); border-radius: 12px;
-      padding: 13px 14px; font-size: 0.95rem; font-weight: 700; text-align: center;
-    }
-    .choice-btn:hover:not(:disabled) { border-color: var(--accent); }
-    .choice-btn.good { border-color: var(--good); background: rgba(34,197,94,0.2); }
-    .choice-btn.bad { border-color: var(--bad); background: rgba(239,68,68,0.2); }
-
-    .input-row { display: flex; gap: 8px; width: 100%; max-width: 460px; }
-    .input-row input {
-      flex: 1; background: var(--panel-2); border: 1.5px solid var(--panel-border);
-      border-radius: 11px; padding: 11px 13px; font-size: 0.95rem;
-    }
-
-    .atlas-controls { display: flex; gap: 8px; flex-wrap: wrap; }
-    .atlas-controls input { flex: 1; min-width: 210px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 10px; padding: 9px 12px; }
-    .atlas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; }
-    .atlas-card {
-      background: var(--panel); border: 1px solid var(--panel-border); border-radius: 13px;
-      padding: 10px; display: flex; flex-direction: column; gap: 7px;
-    }
-    .atlas-flag { width: 100%; aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; border: 1px solid var(--panel-border); }
-    .atlas-flag svg { width: 100%; height: 100%; display: block; }
-    .atlas-name { font-weight: 800; font-size: 0.92rem; }
-    .atlas-meta { font-size: 0.76rem; color: var(--muted); }
-
-    .mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
-    .elem-chip { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 11px; padding: 10px; }
-    .elem-chip strong { font-size: 1.15rem; color: var(--accent); display: block; }
+    :root { --bg:#0b1120; --panel:#131c31; --border:#273654; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); min-height:100dvh; padding:20px; }
+    .wrap { max-width:860px; margin:0 auto; display:grid; gap:16px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .brand { font-weight:900; color:var(--accent); letter-spacing:.06em; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:10px; }
+    .card h2 { margin:0; font-size:1.15rem; }
+    .card p { margin:0; color:var(--muted); font-size:.9rem; line-height:1.45; }
+    a.btn { margin-top:auto; text-align:center; text-decoration:none; background:var(--accent); color:#061018; font-weight:800; padding:10px 14px; border-radius:10px; }
   </style>
 </head>
-<body data-theme="lab">
-  <header class="topbar">
-    <div class="brand-group">
+<body>
+  <div class="wrap">
+    <div class="top">
       <span class="brand">HUB LUDIQUE</span>
-      <button class="btn ghost-active" data-nav="hub">Hub</button>
-      <button class="btn" data-nav="flags">Drapeaux</button>
-      <button class="btn" data-nav="elements">Elementality</button>
+      <span style="color:var(--muted);font-size:.85rem;">GitHub Pages</span>
     </div>
-    <div class="brand-group">
-      <button class="btn" data-theme="lab">Labo</button>
-      <button class="btn" data-theme="parchment">Parchemin</button>
-      <button class="btn" data-theme="neon">Néon</button>
+    <div class="grid">
+      <article class="card">
+        <h2>Elementality</h2>
+        <p>Tableau périodique (118 éléments), mode Cartes Famille, encyclopédie et guide des familles.</p>
+        <a class="btn" href="jeux/elementality.html">Jouer à Elementality</a>
+      </article>
+      <article class="card">
+        <h2>Drapeaux du monde</h2>
+        <p>Quiz, saisie du pays et atlas par continent.</p>
+        <a class="btn" href="jeux/drapeaux.html">Jouer aux Drapeaux</a>
+      </article>
     </div>
-  </header>
-
-  <main class="container">
-    <!-- VUE HUB -->
-    <section class="view open" id="view-hub">
-      <div class="hero">
-        <h1>Choisis ton terrain d’apprentissage</h1>
-        <p>Un point d’entrée unique pour lancer tes mini-jeux éducatifs. Les drapeaux sont prêts à jouer ; Elementality reste accessible en un clic pour réviser les familles et les éléments.</p>
-      </div>
-      <div class="hub-grid">
-        <article class="game-card">
-          <div>
-            <div class="game-card-top"><span class="badge">Nouveau</span><span class="atlas-meta">Quiz · Saisie · Atlas</span></div>
-            <h2>Drapeaux du monde</h2>
-            <p>Reconnais les drapeaux par continent, teste la saisie exacte du pays ou parcours l’atlas pour mémoriser les couleurs et proportions.</p>
-          </div>
-          <button class="btn btn-primary" data-nav="flags">Lancer Drapeaux</button>
-        </article>
-        <article class="game-card">
-          <div>
-            <div class="game-card-top"><span class="badge">Chimie</span><span class="atlas-meta">118 éléments · 10 familles</span></div>
-            <h2>Elementality</h2>
-            <p>Grille interactive du tableau périodique, mode Cartes Famille et encyclopédie des familles avec repères historiques.</p>
-          </div>
-          <button class="btn" data-nav="elements">Ouvrir Elementality</button>
-        </article>
-      </div>
-    </section>
-
-    <!-- VUE DRAPEAUX -->
-    <section class="view" id="view-flags">
-      <div class="toolbar">
-        <div class="pill-row" id="flag-modes">
-          <button class="btn active" data-fmode="mcq">Quiz (4 choix)</button>
-          <button class="btn" data-fmode="type">Saisie du pays</button>
-          <button class="btn" data-fmode="atlas">Atlas</button>
-        </div>
-        <div class="pill-row" id="flag-continents">
-          <button class="btn active" data-cont="all">Monde</button>
-          <button class="btn" data-cont="Europe">Europe</button>
-          <button class="btn" data-cont="Asie">Asie</button>
-          <button class="btn" data-cont="Afrique">Afrique</button>
-          <button class="btn" data-cont="Amériques">Amériques</button>
-          <button class="btn" data-cont="Océanie">Océanie</button>
-        </div>
-      </div>
-
-      <div class="stats-bar">
-        <span>Score : <strong id="f-score">0</strong></span>
-        <span>Série : <strong id="f-streak">0</strong></span>
-        <span>Record : <strong id="f-best">0</strong></span>
-        <span>Essais : <strong id="f-tries">3</strong></span>
-      </div>
-
-      <div class="flag-stage" id="flag-game-stage">
-        <div class="flag-frame" id="flag-frame"></div>
-        <div class="feedback" id="flag-feedback">Identifie ce drapeau.</div>
-
-        <div class="choices-grid" id="flag-choices"></div>
-
-        <form class="input-row" id="flag-type-form" style="display:none;">
-          <input id="flag-input" type="text" placeholder="Nom du pays (ex. Japon, Brésil...)" autocomplete="off" />
-          <button class="btn btn-primary" type="submit">Valider</button>
-        </form>
-
-        <div class="pill-row">
-          <button class="btn" id="flag-hint-btn">Indice (continent / capitale)</button>
-          <button class="btn" id="flag-skip-btn">Passer</button>
-        </div>
-      </div>
-
-      <div id="flag-atlas-stage" style="display:none;flex-direction:column;gap:12px;">
-        <div class="atlas-controls">
-          <input id="flag-search" type="search" placeholder="Filtrer par pays ou capitale..." />
-        </div>
-        <div class="atlas-grid" id="flag-atlas-grid"></div>
-      </div>
-    </section>
-
-    <!-- VUE ELEMENTALITY (APERÇU RAPIDE INTÉGRÉ) -->
-    <section class="view" id="view-elements">
-      <div class="hero">
-        <h1>Elementality — Aperçu rapide</h1>
-        <p>Tu peux conserver ici ton code complet d’Elementality (avec l’onglet <strong>Familles</strong> et le mode <strong>Cartes Famille</strong>). Voici un rappel des familles actives du hub.</p>
-      </div>
-      <div class="mini-grid" id="elements-preview"></div>
-    </section>
-  </main>
-
-  <script>
-    const FLAG_STORAGE = 'hub_flags_v1';
-    const COUNTRIES = [
-      { code: 'fr', name: 'France', continent: 'Europe', capital: 'Paris', svg: '<rect width="90" height="60" fill="#0055A4"/><rect x="30" width="30" height="60" fill="#FFFFFF"/><rect x="60" width="30" height="60" fill="#EF4135"/>' },
-      { code: 'de', name: 'Allemagne', continent: 'Europe', capital: 'Berlin', svg: '<rect width="90" height="20" fill="#111827"/><rect y="20" width="90" height="20" fill="#DD0000"/><rect y="40" width="90" height="20" fill="#FFCE00"/>' },
-      { code: 'it', name: 'Italie', continent: 'Europe', capital: 'Rome', svg: '<rect width="30" height="60" fill="#009246"/><rect x="30" width="30" height="60" fill="#FFFFFF"/><rect x="60" width="30" height="60" fill="#CE2B37"/>' },
-      { code: 'es', name: 'Espagne', continent: 'Europe', capital: 'Madrid', svg: '<rect width="90" height="60" fill="#AA151B"/><rect y="15" width="90" height="30" fill="#F1BF00"/><circle cx="28" cy="30" r="7" fill="#AA151B"/>' },
-      { code: 'se', name: 'Suède', continent: 'Europe', capital: 'Stockholm', svg: '<rect width="90" height="60" fill="#006AA7"/><rect x="25" width="12" height="60" fill="#FECC00"/><rect y="24" width="90" height="12" fill="#FECC00"/>' },
-      { code: 'ch', name: 'Suisse', continent: 'Europe', capital: 'Berne', svg: '<rect width="90" height="60" fill="#D52B1E"/><rect x="39" y="14" width="12" height="32" fill="#FFFFFF"/><rect x="29" y="24" width="32" height="12" fill="#FFFFFF"/>' },
-      { code: 'jp', name: 'Japon', continent: 'Asie', capital: 'Tokyo', svg: '<rect width="90" height="60" fill="#FFFFFF"/><circle cx="45" cy="30" r="17" fill="#BC002D"/>' },
-      { code: 'kr', name: 'Corée du Sud', continent: 'Asie', capital: 'Séoul', svg: '<rect width="90" height="60" fill="#FFFFFF"/><circle cx="45" cy="30" r="14" fill="#CD2E3A"/><path d="M31 30 A14 14 0 0 0 59 30 A7 7 0 0 1 45 30 A7 7 0 0 0 31 30" fill="#0047A0"/>' },
-      { code: 'in', name: 'Inde', continent: 'Asie', capital: 'New Delhi', svg: '<rect width="90" height="20" fill="#FF9933"/><rect y="20" width="90" height="20" fill="#FFFFFF"/><rect y="40" width="90" height="20" fill="#138808"/><circle cx="45" cy="30" r="7" fill="none" stroke="#000080" stroke-width="2"/>' },
-      { code: 'ma', name: 'Maroc', continent: 'Afrique', capital: 'Rabat', svg: '<rect width="90" height="60" fill="#C1272D"/><polygon points="45,16 53,42 31,26 59,26 37,42" fill="none" stroke="#006233" stroke-width="3"/>' },
-      { code: 'ng', name: 'Nigéria', continent: 'Afrique', capital: 'Abuja', svg: '<rect width="30" height="60" fill="#008751"/><rect x="30" width="30" height="60" fill="#FFFFFF"/><rect x="60" width="30" height="60" fill="#008751"/>' },
-      { code: 'ke', name: 'Kenya', continent: 'Afrique', capital: 'Nairobi', svg: '<rect width="90" height="18" fill="#111827"/><rect y="18" width="90" height="4" fill="#FFFFFF"/><rect y="22" width="90" height="16" fill="#BB0000"/><rect y="38" width="90" height="4" fill="#FFFFFF"/><rect y="42" width="90" height="18" fill="#006600"/><ellipse cx="45" cy="30" rx="8" ry="16" fill="#111827" stroke="#FFFFFF" stroke-width="2"/>' },
-      { code: 'br', name: 'Brésil', continent: 'Amériques', capital: 'Brasilia', svg: '<rect width="90" height="60" fill="#009B3A"/><polygon points="45,8 82,30 45,52 8,30" fill="#FFDF00"/><circle cx="45" cy="30" r="11" fill="#002776"/>' },
-      { code: 'ca', name: 'Canada', continent: 'Amériques', capital: 'Ottawa', svg: '<rect width="22" height="60" fill="#D80621"/><rect x="22" width="46" height="60" fill="#FFFFFF"/><rect x="68" width="22" height="60" fill="#D80621"/><polygon points="45,16 51,29 58,26 54,36 45,42 36,36 32,26 39,29" fill="#D80621"/>' },
-      { code: 'ar', name: 'Argentine', continent: 'Amériques', capital: 'Buenos Aires', svg: '<rect width="90" height="20" fill="#74ACDF"/><rect y="20" width="90" height="20" fill="#FFFFFF"/><rect y="40" width="90" height="20" fill="#74ACDF"/><circle cx="45" cy="30" r="7" fill="#F6B40E"/>' },
-      { code: 'au', name: 'Australie', continent: 'Océanie', capital: 'Canberra', svg: '<rect width="90" height="60" fill="#00008B"/><rect width="42" height="28" fill="#00008B"/><path d="M0 0 L42 28 M42 0 L0 28" stroke="#FFFFFF" stroke-width="6"/><path d="M0 0 L42 28 M42 0 L0 28" stroke="#CF142B" stroke-width="2.5"/><rect x="17" width="8" height="28" fill="#FFFFFF"/><rect y="10" width="42" height="8" fill="#FFFFFF"/><rect x="18.5" width="5" height="28" fill="#CF142B"/><rect y="11.5" width="42" height="5" fill="#CF142B"/><circle cx="67" cy="18" r="3" fill="#FFFFFF"/><circle cx="67" cy="44" r="3" fill="#FFFFFF"/><circle cx="56" cy="31" r="2.5" fill="#FFFFFF"/><circle cx="78" cy="30" r="2.5" fill="#FFFFFF"/>' },
-      { code: 'nz', name: 'Nouvelle-Zélande', continent: 'Océanie', capital: 'Wellington', svg: '<rect width="90" height="60" fill="#00247D"/><rect width="42" height="28" fill="#00247D"/><path d="M0 0 L42 28 M42 0 L0 28" stroke="#FFFFFF" stroke-width="6"/><rect x="17" width="8" height="28" fill="#FFFFFF"/><rect y="10" width="42" height="8" fill="#FFFFFF"/><circle cx="68" cy="16" r="3.5" fill="#CC142B"/><circle cx="68" cy="45" r="3.5" fill="#CC142B"/><circle cx="56" cy="30" r="3" fill="#CC142B"/><circle cx="79" cy="28" r="3" fill="#CC142B"/>' }
-    ];
-
-    const FAM_PREVIEW = [
-      ['Alcalins', 'Li, Na, K...'], ['Alcalino-terreux', 'Mg, Ca, Sr...'],
-      ['Transition', 'Fe, Cu, Au...'], ['Métaux pauvres', 'Al, Ga, Pb...'],
-      ['Métalloïdes', 'B, Si, Ge...'], ['Non-métaux', 'H, C, N, O...'],
-      ['Halogènes', 'F, Cl, Br, I...'], ['Gaz nobles', 'He, Ne, Ar...'],
-      ['Lanthanides', 'La–Lu'], ['Actinides', 'Ac–Lr']
-    ];
-
-    let flagState = { mode: 'mcq', continent: 'all', score: 0, streak: 0, best: 0, tries: 3, current: null, locked: false };
-    try { const saved = JSON.parse(localStorage.getItem(FLAG_STORAGE) || 'null'); if (saved) flagState = { ...flagState, ...saved, current: null, locked: false }; } catch (_) {}
-
-    const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-    const renderFlagSvg = c => `<svg viewBox="0 0 90 60" role="img" aria-label="Drapeau de ${c.name}">${c.svg}</svg>`;
-    const saveFlags = () => { try { localStorage.setItem(FLAG_STORAGE, JSON.stringify({ mode: flagState.mode, continent: flagState.continent, score: flagState.score, streak: flagState.streak, best: flagState.best })); } catch (_) {} };
-
-    function setNav(view) {
-      document.querySelectorAll('.view').forEach(v => v.classList.toggle('open', v.id === `view-${view}`));
-      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('ghost-active', b.dataset.nav === view));
-      if (view === 'flags') { syncFlagUi(); if (!flagState.current) nextFlagRound(); renderAtlas(); }
-    }
-
-    function pool() {
-      const list = flagState.continent === 'all' ? COUNTRIES : COUNTRIES.filter(c => c.continent === flagState.continent);
-      return list.length ? list : COUNTRIES;
-    }
-
-    function updateFlagStats() {
-      document.getElementById('f-score').textContent = flagState.score;
-      document.getElementById('f-streak').textContent = flagState.streak;
-      document.getElementById('f-best').textContent = flagState.best;
-      document.getElementById('f-tries').textContent = flagState.tries;
-    }
-
-    function syncFlagUi() {
-      const isAtlas = flagState.mode === 'atlas';
-      document.getElementById('flag-game-stage').style.display = isAtlas ? 'none' : 'flex';
-      document.getElementById('flag-atlas-stage').style.display = isAtlas ? 'flex' : 'none';
-      document.getElementById('flag-choices').style.display = flagState.mode === 'mcq' ? 'grid' : 'none';
-      document.getElementById('flag-type-form').style.display = flagState.mode === 'type' ? 'flex' : 'none';
-      document.querySelectorAll('[data-fmode]').forEach(b => b.classList.toggle('active', b.dataset.fmode === flagState.mode));
-      document.querySelectorAll('[data-cont]').forEach(b => b.classList.toggle('active', b.dataset.cont === flagState.continent));
-    }
-
-    function nextFlagRound() {
-      const list = pool();
-      const target = list[Math.floor(Math.random() * list.length)];
-      flagState.current = target; flagState.tries = 3; flagState.locked = false;
-      document.getElementById('flag-frame').innerHTML = renderFlagSvg(target);
-      document.getElementById('flag-feedback').textContent = 'Identifie ce drapeau.';
-      document.getElementById('flag-feedback').className = 'feedback';
-      document.getElementById('flag-input').value = '';
-      updateFlagStats();
-
-      if (flagState.mode === 'mcq') {
-        const distractors = COUNTRIES.filter(c => c.code !== target.code).sort(() => Math.random() - 0.5).slice(0, 3);
-        const options = [target, ...distractors].sort(() => Math.random() - 0.5);
-        const wrap = document.getElementById('flag-choices');
-        wrap.innerHTML = options.map(o => `<button class="choice-btn" data-code="${o.code}">${o.name}</button>`).join('');
-        wrap.querySelectorAll('.choice-btn').forEach(btn => btn.addEventListener('click', () => checkFlagGuess(btn.dataset.code, btn)));
-      }
-    }
-
-    function checkFlagGuess(codeOrName, btnEl = null) {
-      if (flagState.locked || !flagState.current) return;
-      const target = flagState.current;
-      const ok = flagState.mode === 'mcq' ? codeOrName === target.code : norm(codeOrName) === norm(target.name);
-      const fb = document.getElementById('flag-feedback');
-
-      if (ok) {
-        flagState.locked = true; flagState.score += 10; flagState.streak++; flagState.best = Math.max(flagState.best, flagState.streak);
-        if (btnEl) btnEl.classList.add('good');
-        fb.textContent = `Bravo : ${target.name} (${target.capital})`; fb.className = 'feedback good';
-        updateFlagStats(); saveFlags();
-        setTimeout(nextFlagRound, 850);
-      } else {
-        flagState.tries--; flagState.streak = 0;
-        if (btnEl) { btnEl.classList.add('bad'); btnEl.disabled = true; }
-        if (flagState.tries <= 0) {
-          flagState.locked = true;
-          fb.textContent = `C’était ${target.name} (${target.continent}).`; fb.className = 'feedback bad';
-          updateFlagStats(); saveFlags();
-          setTimeout(nextFlagRound, 1100);
-        } else {
-          fb.textContent = `Raté — ${flagState.tries} essai(s) restant(s).`; fb.className = 'feedback warn';
-          updateFlagStats();
-        }
-      }
-    }
-
-    function renderAtlas() {
-      const q = norm(document.getElementById('flag-search').value || '');
-      const list = pool().filter(c => !q || norm(c.name).includes(q) || norm(c.capital).includes(q));
-      document.getElementById('flag-atlas-grid').innerHTML = list.map(c => `
-        <article class="atlas-card">
-          <div class="atlas-flag">${renderFlagSvg(c)}</div>
-          <div class="atlas-name">${c.name}</div>
-          <div class="atlas-meta">${c.continent} · ${c.capital}</div>
-        </article>
-      `).join('');
-    }
-
-    document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => setNav(b.dataset.nav)));
-    document.querySelectorAll('[data-theme]').forEach(b => b.addEventListener('click', () => { document.body.dataset.theme = b.dataset.theme; }));
-    document.querySelectorAll('[data-fmode]').forEach(b => b.addEventListener('click', () => { flagState.mode = b.dataset.fmode; flagState.current = null; saveFlags(); syncFlagUi(); if (flagState.mode !== 'atlas') nextFlagRound(); else renderAtlas(); }));
-    document.querySelectorAll('[data-cont]').forEach(b => b.addEventListener('click', () => { flagState.continent = b.dataset.cont; flagState.current = null; saveFlags(); syncFlagUi(); if (flagState.mode !== 'atlas') nextFlagRound(); else renderAtlas(); }));
-    document.getElementById('flag-type-form').addEventListener('submit', e => { e.preventDefault(); checkFlagGuess(document.getElementById('flag-input').value); });
-    document.getElementById('flag-hint-btn').addEventListener('click', () => { if (!flagState.current) return; const fb = document.getElementById('flag-feedback'); fb.textContent = `Indice : ${flagState.current.continent}, capitale ${flagState.current.capital[0]}...`; fb.className = 'feedback warn'; });
-    document.getElementById('flag-skip-btn').addEventListener('click', () => { flagState.streak = 0; updateFlagStats(); nextFlagRound(); });
-    document.getElementById('flag-search').addEventListener('input', renderAtlas);
-
-    document.getElementById('elements-preview').innerHTML = FAM_PREVIEW.map(([t, m]) => `<div class="elem-chip"><strong>${t}</strong><span class="atlas-meta">${m}</span></div>`).join('');
-  </script>
+  </div>
 </body>
 </html>
