@@ -343,16 +343,16 @@
 
       const img = document.getElementById('flag-img');
       img.src = flagUrl(target.code);
-      img.alt = `Drapeau mystère (${target.continent})`;
+      img.alt = 'Drapeau mystère';
       img.onerror = () => setFb('Drapeau indisponible hors ligne — vérifie ta connexion.', 'warn');
 
       const kicker = document.getElementById('prompt-kicker');
       const main = document.getElementById('prompt-main');
       if (state.mode === 'reverse') {
-        kicker.textContent = `Choisis le drapeau · ${target.continent}`;
+        kicker.textContent = 'Pays';
         main.textContent = target.name;
       } else if (state.mode === 'capital') {
-        kicker.textContent = `Capitale · ${target.continent}`;
+        kicker.textContent = 'Capitale';
         main.textContent = target.capital;
       }
 
@@ -398,7 +398,7 @@
         if (!state.hadMistake && state.missed[t.code]) delete state.missed[t.code];
 
         if (btn) btn.classList.add('good');
-        setFb(`Exact : ${t.name} (capitale : ${t.capital})`, 'good');
+        setFb(`Exact : ${t.name} (${t.continent} · capitale : ${t.capital})`, 'good');
         updateStats(); renderMastery(); save();
         setTimeout(nextRound, 900);
       } else {
