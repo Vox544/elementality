@@ -87,6 +87,13 @@
     .prompt-kicker { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 800; }
     .prompt-main { font-size: 1.45rem; font-weight: 900; color: var(--accent); }
 
+    .series-end {
+      width: 100%; max-width: 560px; background: var(--panel-2); border: 1.5px solid var(--accent);
+      border-radius: 16px; padding: 20px 18px; text-align: center; display: none; flex-direction: column; gap: 10px;
+    }
+    .series-end h2 { margin: 0; font-size: 1.25rem; color: var(--accent); }
+    .series-end p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+
     .fb { min-height: 1.3em; font-weight: 700; text-align: center; color: var(--muted); }
     .fb.good { color: var(--good); } .fb.bad { color: var(--bad); } .fb.warn { color: var(--warn); }
 
@@ -164,12 +171,16 @@
         <button class="btn" type="button" data-cont="Amériques">Amériques</button>
         <button class="btn" type="button" data-cont="Océanie">Océanie</button>
       </div>
-      <button class="btn" id="btn-clear-weak" type="button">Effacer les erreurs</button>
+      <div class="group">
+        <button class="btn" id="btn-reset-series" type="button">Réinitialiser la série</button>
+        <button class="btn" id="btn-clear-weak" type="button">Effacer les erreurs</button>
+      </div>
     </div>
 
     <div class="stats">
+      <span>Série : <strong id="st-series">0 / 0</strong></span>
       <span>Score : <strong id="st-score">0</strong></span>
-      <span>Série : <strong id="st-streak">0</strong></span>
+      <span>Combo : <strong id="st-streak">0</strong></span>
       <span>Record : <strong id="st-best">0</strong></span>
       <span>Erreurs : <strong id="st-errors">0</strong></span>
       <span>Essais : <strong id="st-tries">3</strong></span>
@@ -181,6 +192,13 @@
         <span class="prompt-kicker" id="prompt-kicker">Pays</span>
         <div class="prompt-main" id="prompt-main">—</div>
       </div>
+      <div class="series-end" id="series-end">
+        <h2>Série terminée</h2>
+        <p id="series-summary"></p>
+        <div class="group" style="justify-content:center;margin-top:4px;">
+          <button class="btn btn-primary" id="btn-new-series" type="button">Nouvelle série</button>
+        </div>
+      </div>
       <div class="fb" id="flag-fb">Identifie ce drapeau.</div>
       <div class="choices" id="flag-choices"></div>
       <div class="flag-choices" id="flag-grid-choices" style="display:none;"></div>
@@ -188,7 +206,7 @@
         <input id="type-input" type="text" placeholder="Nom du pays (ex. Brésil, Japon...)" autocomplete="off" />
         <button class="btn btn-primary" type="submit">Valider</button>
       </form>
-      <div class="group">
+      <div class="group" id="play-actions">
         <button class="btn" id="btn-hint" type="button">Indice</button>
         <button class="btn" id="btn-skip" type="button">Passer</button>
       </div>
@@ -204,7 +222,7 @@
 
   <script src="../data/countries-195.js"></script>
   <script>
-    const STORAGE_KEY = 'hub_flags_v3';
+    const STORAGE_KEY = 'hub_flags_v4';
     const DEFAULT_COUNTRIES = [
       { code: 'fr', name: 'France', continent: 'Europe', capital: 'Paris' },
       { code: 'de', name: 'Allemagne', continent: 'Europe', capital: 'Berlin' },
@@ -224,11 +242,12 @@
     let state = {
       theme: 'labo', mode: 'mcq', continent: 'all', score: 0, streak: 0, best: 0, errors: 0,
       tries: 3, current: null, locked: false, hadMistake: false, hintStep: 0,
-      mastered: [], missed: {}
+      mastered: [], missed: {},
+      seriesKey: '', seriesSeen: [], seriesCorrect: 0, seriesErrors: 0, seriesFinished: false
     };
 
     try {
-      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('hub_flags_v2') || 'null');
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('hub_flags_v3') || 'null');
       if (raw) {
         state = {
           ...state,
@@ -236,6 +255,7 @@
           theme: raw.theme || 'labo',
           mastered: Array.isArray(raw.mastered) ? raw.mastered : [],
           missed: raw.missed && typeof raw.missed === 'object' ? raw.missed : {},
+          seriesSeen: Array.isArray(raw.seriesSeen) ? raw.seriesSeen : [],
           current: null, locked: false, hadMistake: false, hintStep: 0
         };
       }
@@ -248,13 +268,17 @@
 
     const masteredSet = () => new Set(state.mastered);
     const weakCodes = () => Object.entries(state.missed).filter(([, n]) => n > 0).map(([code]) => code);
+    const currentSeriesKey = () => `${state.mode}__${state.continent}`;
 
     function save() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           theme: state.theme, mode: state.mode, continent: state.continent, score: state.score,
           streak: state.streak, best: state.best, errors: state.errors,
-          mastered: state.mastered, missed: state.missed
+          mastered: state.mastered, missed: state.missed,
+          seriesKey: state.seriesKey, seriesSeen: state.seriesSeen,
+          seriesCorrect: state.seriesCorrect, seriesErrors: state.seriesErrors,
+          seriesFinished: state.seriesFinished
         }));
       } catch (_) {}
     }
@@ -268,6 +292,35 @@
       if (state.mode !== 'weak') return base;
       const weak = new Set(weakCodes());
       return base.filter(c => weak.has(c.code));
+    }
+
+    function ensureSeriesScope() {
+      const key = currentSeriesKey();
+      if (state.seriesKey !== key) {
+        state.seriesKey = key;
+        state.seriesSeen = [];
+        state.seriesCorrect = 0;
+        state.seriesErrors = 0;
+        state.seriesFinished = false;
+        save();
+      }
+    }
+
+    function resetSeries(startImmediately = true) {
+      state.seriesKey = currentSeriesKey();
+      state.seriesSeen = [];
+      state.seriesCorrect = 0;
+      state.seriesErrors = 0;
+      state.seriesFinished = false;
+      state.streak = 0;
+      state.current = null;
+      state.locked = false;
+      save();
+      if (state.mode === 'atlas') {
+        renderAtlas();
+      } else if (startImmediately) {
+        nextRound();
+      }
     }
 
     function pickDistractors(target, count = 3) {
@@ -302,18 +355,23 @@
 
     function syncUi() {
       applyTheme();
+      ensureSeriesScope();
       const isAtlas = state.mode === 'atlas';
+      const isFinished = !isAtlas && state.seriesFinished;
       const isReverse = state.mode === 'reverse';
       const isCapital = state.mode === 'capital';
       const isTextMcq = state.mode === 'mcq' || state.mode === 'weak' || isCapital;
 
       document.getElementById('game-stage').style.display = isAtlas ? 'none' : 'flex';
       document.getElementById('atlas-stage').style.display = isAtlas ? 'flex' : 'none';
-      document.getElementById('flag-box').style.display = (isReverse || isCapital) ? 'none' : 'flex';
-      document.getElementById('prompt-card').style.display = (isReverse || isCapital) ? 'flex' : 'none';
-      document.getElementById('flag-choices').style.display = isTextMcq ? 'grid' : 'none';
-      document.getElementById('flag-grid-choices').style.display = isReverse ? 'grid' : 'none';
-      document.getElementById('type-form').style.display = state.mode === 'type' ? 'flex' : 'none';
+      document.getElementById('series-end').style.display = isFinished ? 'flex' : 'none';
+      document.getElementById('flag-box').style.display = (!isFinished && (isReverse || isCapital)) ? 'none' : (isFinished ? 'none' : 'flex');
+      document.getElementById('prompt-card').style.display = (!isFinished && (isReverse || isCapital)) ? 'flex' : 'none';
+      document.getElementById('flag-choices').style.display = (!isFinished && isTextMcq) ? 'grid' : 'none';
+      document.getElementById('flag-grid-choices').style.display = (!isFinished && isReverse) ? 'grid' : 'none';
+      document.getElementById('type-form').style.display = (!isFinished && state.mode === 'type') ? 'flex' : 'none';
+      document.getElementById('play-actions').style.display = isFinished ? 'none' : 'flex';
+      document.getElementById('flag-fb').style.display = isFinished ? 'none' : 'block';
 
       document.querySelectorAll('#mode-pills .btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
       document.querySelectorAll('#cont-pills .btn').forEach(b => b.classList.toggle('active', b.dataset.cont === state.continent));
@@ -321,6 +379,9 @@
     }
 
     function updateStats() {
+      const total = gamePool().length;
+      const seenCount = Math.min(state.seriesSeen.length, total);
+      document.getElementById('st-series').textContent = `${seenCount} / ${total}`;
       document.getElementById('st-score').textContent = state.score;
       document.getElementById('st-streak').textContent = state.streak;
       document.getElementById('st-best').textContent = state.best;
@@ -334,21 +395,51 @@
       el.className = 'fb' + (kind ? ` ${kind}` : '');
     }
 
+    function finishSeries(total) {
+      state.seriesFinished = true;
+      state.current = null;
+      state.locked = true;
+      save();
+      syncUi();
+      updateStats();
+      document.getElementById('series-summary').textContent =
+        `Tous les ${total} drapeaux de la série sont passés · ${state.seriesCorrect} réussis · ${state.seriesErrors} erreur(s).`;
+    }
+
     function nextRound() {
+      ensureSeriesScope();
       const list = gamePool();
       if (!list.length) {
         state.current = null;
-        document.getElementById('flag-img').removeAttribute('src');
-        document.getElementById('flag-choices').innerHTML = '';
-        document.getElementById('flag-grid-choices').innerHTML = '';
+        state.seriesFinished = false;
+        syncUi();
+        updateStats();
         setFb(state.mode === 'weak' ? 'Aucune erreur à réviser sur ce périmètre.' : 'Aucun pays disponible.', 'good');
-        renderMastery();
         return;
       }
 
-      const candidates = list.length > 1 && state.current ? list.filter(c => c.code !== state.current.code) : list;
-      const target = candidates[Math.floor(Math.random() * candidates.length)];
-      state.current = target; state.tries = 3; state.locked = false; state.hadMistake = false; state.hintStep = 0;
+      const validCodes = new Set(list.map(c => c.code));
+      state.seriesSeen = state.seriesSeen.filter(code => validCodes.has(code));
+      const seenSet = new Set(state.seriesSeen);
+      const remaining = list.filter(c => !seenSet.has(c.code));
+
+      if (!remaining.length) {
+        finishSeries(list.length);
+        return;
+      }
+
+      state.seriesFinished = false;
+      const target = remaining[Math.floor(Math.random() * remaining.length)];
+      state.seriesSeen.push(target.code);
+      save();
+
+      state.current = target;
+      state.tries = 3;
+      state.locked = false;
+      state.hadMistake = false;
+      state.hintStep = 0;
+
+      syncUi();
 
       const img = document.getElementById('flag-img');
       img.src = flagUrl(target.code);
@@ -400,7 +491,11 @@
       const ok = state.mode === 'type' ? isMatch(val, t) : val === t.code;
 
       if (ok) {
-        state.locked = true; state.score += 10; state.streak++; state.best = Math.max(state.best, state.streak);
+        state.locked = true;
+        state.score += 10;
+        state.streak++;
+        state.best = Math.max(state.best, state.streak);
+        state.seriesCorrect++;
         const mSet = masteredSet();
         mSet.add(t.code);
         state.mastered = [...mSet];
@@ -411,7 +506,11 @@
         updateStats(); renderMastery(); save();
         setTimeout(nextRound, 900);
       } else {
-        state.tries--; state.errors++; state.streak = 0; state.hadMistake = true;
+        state.tries--;
+        state.errors++;
+        state.seriesErrors++;
+        state.streak = 0;
+        state.hadMistake = true;
         state.missed[t.code] = (state.missed[t.code] || 0) + 1;
         if (btn) { btn.classList.add('bad'); btn.disabled = true; }
 
@@ -462,9 +561,11 @@
     document.querySelectorAll('#theme-pills .btn').forEach(b => b.addEventListener('click', () => {
       state.theme = b.dataset.theme; save(); applyTheme();
     }));
+    document.getElementById('btn-reset-series').addEventListener('click', () => resetSeries(true));
+    document.getElementById('btn-new-series').addEventListener('click', () => resetSeries(true));
     document.getElementById('btn-clear-weak').addEventListener('click', () => {
       state.missed = {}; save(); renderMastery();
-      if (state.mode === 'weak') nextRound();
+      if (state.mode === 'weak') resetSeries(true);
       else if (state.mode === 'atlas') renderAtlas();
     });
     document.getElementById('type-form').addEventListener('submit', e => { e.preventDefault(); guess(document.getElementById('type-input').value); });
@@ -477,7 +578,9 @@
         setFb(state.hintStep === 1 ? `Indice : ${t.continent}` : `Indice : ${t.continent} · capitale ${t.capital[0]}... (${t.capital.length} lettres)`, 'warn');
       }
     });
-    document.getElementById('btn-skip').addEventListener('click', () => { state.streak = 0; updateStats(); nextRound(); });
+    document.getElementById('btn-skip').addEventListener('click', () => {
+      state.streak = 0; state.seriesErrors++; updateStats(); save(); nextRound();
+    });
     document.getElementById('atlas-search').addEventListener('input', renderAtlas);
 
     syncUi();
