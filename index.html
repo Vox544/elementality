@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elementality — Mobile</title>
+  <title>Elementality — Encyclopédie &amp; Jeu</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -24,82 +24,38 @@
     }
 
     [data-theme="neon"] {
-      --bg: #070612;
-      --panel: #120f26;
-      --panel-2: #0c091a;
-      --panel-border: #38286b;
-      --text: #f5f3ff;
-      --muted: #a79fd1;
-      --accent: #22d3ee;
-      --accent-soft: rgba(232, 121, 249, 0.18);
-      --good: #4ade80;
-      --bad: #fb7185;
-      --warn: #facc15;
-      --tile-border: rgba(34, 211, 238, 0.35);
+      --bg: #070612; --panel: #120f26; --panel-2: #0c091a; --panel-border: #38286b;
+      --text: #f5f3ff; --muted: #a79fd1; --accent: #22d3ee; --accent-soft: rgba(232, 121, 249, 0.18);
+      --good: #4ade80; --bad: #fb7185; --warn: #facc15; --tile-border: rgba(34, 211, 238, 0.35);
       --glow: rgba(232, 121, 249, 0.32);
     }
 
     [data-theme="parchment"] {
-      --bg: #efe9dc;
-      --panel: #fbf7ef;
-      --panel-2: #f3ede0;
-      --panel-border: #d4c7b0;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --accent: #0f766e;
-      --accent-soft: rgba(15, 118, 110, 0.12);
-      --good: #15803d;
-      --bad: #b91c1c;
-      --warn: #b45309;
-      --tile-border: rgba(31, 41, 55, 0.22);
+      --bg: #efe9dc; --panel: #fbf7ef; --panel-2: #f3ede0; --panel-border: #d4c7b0;
+      --text: #1f2937; --muted: #6b7280; --accent: #0f766e; --accent-soft: rgba(15, 118, 110, 0.12);
+      --good: #15803d; --bad: #b91c1c; --warn: #b45309; --tile-border: rgba(31, 41, 55, 0.22);
       --glow: rgba(15, 118, 110, 0.2);
     }
 
     [data-theme="contrast"] {
-      --bg: #000000;
-      --panel: #0d0d0d;
-      --panel-2: #171717;
-      --panel-border: #ffffff;
-      --text: #ffffff;
-      --muted: #d4d4d8;
-      --accent: #fde047;
-      --accent-soft: rgba(253, 224, 71, 0.2);
-      --good: #4ade80;
-      --bad: #f87171;
-      --warn: #fb923c;
-      --tile-border: #ffffff;
+      --bg: #000000; --panel: #0d0d0d; --panel-2: #171717; --panel-border: #ffffff;
+      --text: #ffffff; --muted: #d4d4d8; --accent: #fde047; --accent-soft: rgba(253, 224, 71, 0.2);
+      --good: #4ade80; --bad: #f87171; --warn: #fb923c; --tile-border: #ffffff;
       --glow: rgba(253, 224, 71, 0.35);
     }
 
     [data-theme="glass"] {
-      --bg: #0c1324;
-      --panel: rgba(23, 35, 61, 0.72);
-      --panel-2: rgba(15, 23, 42, 0.65);
-      --panel-border: rgba(186, 230, 253, 0.28);
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #7dd3fc;
-      --accent-soft: rgba(167, 139, 250, 0.22);
-      --good: #34d399;
-      --bad: #f87171;
-      --warn: #fbbf24;
-      --tile-border: rgba(226, 232, 240, 0.34);
+      --bg: #0c1324; --panel: rgba(23, 35, 61, 0.74); --panel-2: rgba(15, 23, 42, 0.66);
+      --panel-border: rgba(186, 230, 253, 0.28); --text: #f8fafc; --muted: #cbd5e1;
+      --accent: #7dd3fc; --accent-soft: rgba(167, 139, 250, 0.22); --good: #34d399;
+      --bad: #f87171; --warn: #fbbf24; --tile-border: rgba(226, 232, 240, 0.34);
       --glow: rgba(129, 140, 248, 0.34);
     }
 
     [data-theme="vintage"] {
-      --bg: #e7dcc4;
-      --panel: #f7f0df;
-      --panel-2: #ede2c9;
-      --panel-border: #b5945b;
-      --text: #2c2116;
-      --muted: #6e5a42;
-      --accent: #a16207;
-      --accent-soft: rgba(161, 98, 7, 0.14);
-      --good: #166534;
-      --bad: #991b1b;
-      --warn: #b45309;
-      --tile-border: rgba(161, 98, 7, 0.45);
+      --bg: #e7dcc4; --panel: #f7f0df; --panel-2: #ede2c9; --panel-border: #b5945b;
+      --text: #2c2116; --muted: #6e5a42; --accent: #a16207; --accent-soft: rgba(161, 98, 7, 0.14);
+      --good: #166534; --bad: #991b1b; --warn: #b45309; --tile-border: rgba(161, 98, 7, 0.45);
       --glow: rgba(202, 138, 4, 0.22);
     }
 
@@ -107,140 +63,71 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 15% -10%, var(--glow), transparent 42%),
-        var(--bg);
+      background: radial-gradient(circle at 15% -10%, var(--glow), transparent 42%), var(--bg);
       color: var(--text);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
     }
 
-    button, select, textarea {
-      font-family: inherit;
-      color: inherit;
-      cursor: pointer;
-    }
-    textarea { cursor: text; }
+    button, select, input, textarea { font-family: inherit; color: inherit; cursor: pointer; }
+    input, textarea { cursor: text; }
 
     .top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--panel);
-      border-bottom: 1px solid var(--panel-border);
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 20;
+      background: var(--panel); border-bottom: 1px solid var(--panel-border);
+      padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .brand-wrap { display: flex; align-items: center; gap: 8px; }
+    .brand { font-weight: 900; font-size: 1rem; letter-spacing: 0.06em; color: var(--accent); }
+    .nav-pills { display: flex; gap: 4px; }
 
-    .top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-weight: 900;
-      font-size: 1rem;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-    }
-
-    .stats-mini {
-      display: flex;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    .stats-mini { display: flex; gap: 8px; font-size: 0.76rem; color: var(--muted); flex-wrap: wrap; }
     .stats-mini strong { color: var(--text); }
-
     .actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .btn {
-      background: var(--panel-2);
-      border: 1px solid var(--panel-border);
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      background: var(--panel-2); border: 1px solid var(--panel-border);
+      border-radius: 8px; padding: 5px 9px; font-size: 0.76rem; font-weight: 600;
       touch-action: manipulation;
     }
     .btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
     .btn-primary { background: var(--accent); border-color: var(--accent); color: #061018; }
-    [data-theme="parchment"] .btn-primary,
-    [data-theme="vintage"] .btn-primary { color: #ffffff; }
+    [data-theme="parchment"] .btn-primary, [data-theme="vintage"] .btn-primary { color: #ffffff; }
 
     .target-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--panel-2);
-      border: 1.5px solid var(--accent);
-      border-radius: 12px;
-      padding: 7px 10px;
-      box-shadow: 0 4px 16px -8px var(--glow);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--panel-2); border: 1.5px solid var(--accent); border-radius: 12px;
+      padding: 7px 10px; box-shadow: 0 4px 16px -8px var(--glow);
     }
     .target-strip.shake { animation: shake 0.32s ease; border-color: var(--bad); }
     .target-strip.pop { animation: pop 0.24s ease; border-color: var(--good); }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
-    }
-    @keyframes pop {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.025); }
-      100% { transform: scale(1); }
-    }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+    @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.025)} 100%{transform:scale(1)} }
 
     .target-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .target-badge {
-      background: var(--panel);
-      border: 1px solid var(--panel-border);
-      border-radius: 9px;
-      padding: 4px 9px;
-      text-align: center;
-      line-height: 1.05;
-      flex-shrink: 0;
+      background: var(--panel); border: 1px solid var(--panel-border);
+      border-radius: 9px; padding: 4px 9px; text-align: center; line-height: 1.05; flex-shrink: 0;
     }
     .target-badge .tz { font-size: 0.65rem; color: var(--warn); font-weight: 700; }
     .target-badge .ts { font-size: 1.25rem; font-weight: 800; }
-
     .target-text { min-width: 0; }
-    .target-name { font-size: 0.96rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .target-fb { font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .fb-good { color: var(--good); }
-    .fb-bad { color: var(--bad); }
-    .fb-warn { color: var(--warn); }
+    .target-name { font-size: 0.95rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .target-fb { font-size: 0.73rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fb-good { color: var(--good); } .fb-bad { color: var(--bad); } .fb-warn { color: var(--warn); }
 
     .target-hint {
-      display: none;
-      align-items: center;
-      gap: 5px;
-      margin-top: 3px;
-      font-size: 0.7rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      display: none; align-items: center; gap: 5px; margin-top: 3px; font-size: 0.7rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .target-hint.visible { display: flex; }
     .hint-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--panel);
-      border: 1px solid var(--panel-border);
-      border-radius: 999px;
-      padding: 1px 7px;
-      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--panel); border: 1px solid var(--panel-border);
+      border-radius: 999px; padding: 1px 7px; font-weight: 600;
     }
 
     .tries-wrap { display: flex; gap: 4px; flex-shrink: 0; }
@@ -248,152 +135,108 @@
     .dot.used { background: var(--panel-border); }
 
     .zoom-bar {
-      background: var(--panel-2);
-      border-bottom: 1px solid var(--panel-border);
-      padding: 6px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: var(--panel-2); border-bottom: 1px solid var(--panel-border);
+      padding: 6px 10px; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
     }
-    .zoom-group { display: flex; align-items: center; gap: 5px; font-size: 0.76rem; color: var(--muted); flex-wrap: wrap; }
+    .zoom-group { display: flex; align-items: center; gap: 5px; font-size: 0.74rem; color: var(--muted); flex-wrap: wrap; }
 
-    .board-wrapper {
-      flex: 1;
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 10px;
-    }
-
+    .board-wrapper { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 10px; }
     .periodic-grid {
-      display: grid;
-      grid-template-columns: repeat(18, var(--cell-size));
-      gap: 3px;
-      width: max-content;
-      margin: 0 auto;
+      display: grid; grid-template-columns: repeat(18, var(--cell-size));
+      gap: 3px; width: max-content; margin: 0 auto;
     }
 
     .el-tile {
-      position: relative;
-      width: var(--cell-size);
-      height: var(--cell-h);
-      border-radius: 7px;
-      border: 1.5px solid var(--tile-border);
-      background: var(--panel);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2px;
-      user-select: none;
-      touch-action: manipulation;
-      transition: transform 0.08s ease;
+      position: relative; width: var(--cell-size); height: var(--cell-h);
+      border-radius: 7px; border: 1.5px solid var(--tile-border); background: var(--panel);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 2px; user-select: none; touch-action: manipulation; transition: transform 0.08s ease;
     }
-    [data-theme="glass"] .el-tile {
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-    [data-theme="vintage"] .el-tile {
-      border-radius: 4px;
-      box-shadow: inset 0 0 0 1px rgba(181, 148, 91, 0.25);
-    }
+    [data-theme="glass"] .el-tile { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    [data-theme="vintage"] .el-tile { border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(181,148,91,0.25); }
     .el-tile:active { transform: scale(0.95); }
-
     .el-tile.locked { opacity: 0.16; filter: grayscale(1); }
     .el-tile.dimmed { opacity: 0.24; filter: saturate(0.2); }
-    .el-tile.solved { border-width: 2px; box-shadow: 0 0 10px rgba(255, 255, 255, 0.14); }
-    .el-tile.flash-wrong { background: rgba(239, 68, 68, 0.6) !important; border-color: var(--bad) !important; }
-
+    .el-tile.solved { border-width: 2px; box-shadow: 0 0 10px rgba(255,255,255,0.14); }
+    .el-tile.flash-wrong { background: rgba(239,68,68,0.6) !important; border-color: var(--bad) !important; }
     .el-tile .z-num { position: absolute; top: 2px; left: 3px; font-size: 0.62rem; font-weight: 700; line-height: 1; }
     .el-tile .rad-icon { position: absolute; top: 2px; right: 2px; font-size: 0.62rem; line-height: 1; color: var(--warn); }
     .el-tile .state-icon { position: absolute; bottom: 2px; left: 3px; font-size: 0.58rem; line-height: 1; }
     .el-tile .sym { font-size: 0.92rem; font-weight: 800; line-height: 1.05; }
     .el-tile .ename { font-size: 0.48rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+    /* Encyclopédie */
+    .ency-view { display: none; flex: 1; padding: 12px; gap: 12px; flex-direction: column; max-width: 1120px; width: 100%; margin: 0 auto; }
+    .ency-view.open { display: flex; }
+    .ency-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .ency-search, .ency-select {
+      background: var(--panel); border: 1px solid var(--panel-border);
+      border-radius: 9px; padding: 8px 10px; font-size: 0.85rem;
+    }
+    .ency-search { flex: 1; min-width: 190px; }
+    .ency-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .ency-card {
+      background: var(--panel); border: 1.5px solid var(--panel-border);
+      border-radius: 11px; padding: 10px; text-align: left; display: flex; flex-direction: column; gap: 4px;
+    }
+    .ency-card-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: var(--muted); }
+    .ency-sym { font-size: 1.35rem; font-weight: 900; line-height: 1.1; }
+    .ency-name { font-size: 0.88rem; font-weight: 700; }
+    .ency-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+    .ency-tag { font-size: 0.66rem; padding: 1px 6px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--panel-border); }
+
     .legend {
-      display: none;
-      background: var(--panel);
-      border-top: 1px solid var(--panel-border);
-      padding: 8px 10px;
-      flex-wrap: wrap;
-      gap: 5px;
-      justify-content: center;
-      font-size: 0.72rem;
+      display: none; background: var(--panel); border-top: 1px solid var(--panel-border);
+      padding: 8px 10px; flex-wrap: wrap; gap: 5px; justify-content: center; font-size: 0.72rem;
     }
     .legend.open { display: flex; }
     .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--panel-2);
-      border: 1px solid var(--panel-border);
-      border-radius: 999px;
-      padding: 3px 8px;
-      touch-action: manipulation;
+      display: flex; align-items: center; gap: 4px; background: var(--panel-2);
+      border: 1px solid var(--panel-border); border-radius: 999px; padding: 3px 8px; touch-action: manipulation;
     }
     .legend-item.active { border-color: var(--accent); background: var(--accent-soft); }
     .swatch { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
 
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 50;
+      position: fixed; inset: 0; background: rgba(2,6,23,0.78); display: none;
+      align-items: center; justify-content: center; padding: 14px; z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--panel);
-      border: 1px solid var(--panel-border);
-      border-radius: 14px;
-      max-width: 500px;
-      width: 100%;
-      padding: 16px;
-      max-height: 88dvh;
-      overflow-y: auto;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px;
+      max-width: 540px; width: 100%; padding: 16px; max-height: 90dvh; overflow-y: auto;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     }
-    .modal h2 { margin: 0 0 10px; font-size: 1.1rem; color: var(--accent); }
+    .modal h2 { margin: 0 0 10px; font-size: 1.12rem; color: var(--accent); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
     .form-row { margin-bottom: 10px; display: flex; flex-direction: column; gap: 4px; font-size: 0.86rem; }
     .form-row label { color: var(--muted); font-weight: 600; }
-    .form-row select, textarea {
-      background: var(--panel-2);
-      border: 1px solid var(--panel-border);
-      border-radius: 8px;
-      padding: 8px;
-      font-size: 0.82rem;
-    }
+    .form-row select, textarea { background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 8px; padding: 8px; font-size: 0.82rem; }
     .check-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.86rem; }
-    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.86rem; }
-    .info-box { background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 8px; padding: 8px; }
-    .info-box small { display: block; color: var(--muted); font-size: 0.7rem; }
+    .modal-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .modal-footer-right { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 0.84rem; }
+    .info-box { background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 9px; padding: 8px; }
+    .info-box small { display: block; color: var(--muted); font-size: 0.69rem; }
+    .info-section { background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 0.84rem; line-height: 1.45; }
+    .info-section strong { display: block; font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+    .atom-box {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 12px; padding: 10px; margin-bottom: 10px;
+    }
+    .shells-caption { font-size: 0.74rem; color: var(--muted); }
+
     .weak-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .weak-chip { background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 999px; padding: 3px 9px; font-size: 0.76rem; }
-    .runs-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; max-height: 240px; overflow-y: auto; }
-    .run-item {
-      background: var(--panel-2);
-      border: 1px solid var(--panel-border);
-      border-radius: 9px;
-      padding: 8px 10px;
-      font-size: 0.78rem;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
+    .runs-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; max-height: 230px; overflow-y: auto; }
+    .run-item { background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 9px; padding: 8px 10px; font-size: 0.78rem; display: flex; flex-direction: column; gap: 3px; }
     .run-top { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
     .run-meta { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 0.72rem; }
 
     @media (min-width: 900px) {
-      .legend { display: flex; }
+      .legend.desktop-visible { display: flex; }
       #btn-legend { display: none; }
     }
   </style>
@@ -402,7 +245,13 @@
 
   <div class="top-bar">
     <div class="top-row">
-      <span class="brand">ELEMENTALITY</span>
+      <div class="brand-wrap">
+        <span class="brand">ELEMENTALITY</span>
+        <div class="nav-pills">
+          <button class="btn active" id="nav-game">Jeu</button>
+          <button class="btn" id="nav-ency">Encyclopédie</button>
+        </div>
+      </div>
       <div class="stats-mini">
         <span><strong id="stat-found">0/118</strong></span>
         <span>⏱<strong id="stat-time">00:00</strong></span>
@@ -432,7 +281,7 @@
     </div>
   </div>
 
-  <div class="zoom-bar">
+  <div class="zoom-bar" id="zoom-bar">
     <div class="zoom-group">
       <span>Zoom :</span>
       <button class="btn active" data-zoom="fit">Ajuster</button>
@@ -453,12 +302,22 @@
     <div class="periodic-grid" id="grid"></div>
   </div>
 
-  <div class="legend" id="legend"></div>
+  <div class="ency-view" id="ency-view">
+    <div class="ency-toolbar">
+      <input class="ency-search" id="ency-search" type="search" placeholder="Rechercher (nom, symbole, Z...)" />
+      <select class="ency-select" id="ency-family">
+        <option value="all">Toutes familles</option>
+      </select>
+    </div>
+    <div class="ency-grid" id="ency-grid"></div>
+  </div>
+
+  <div class="legend desktop-visible" id="legend"></div>
 
   <!-- Modale Modes / Stats / Sauvegarde -->
   <div class="modal-backdrop" id="modal-rules">
     <div class="modal">
-      <h2 id="modal-title">Modes &amp; Règles</h2>
+      <h2>Modes, Stats &amp; Sauvegarde</h2>
       <div class="tabs">
         <button class="btn active" data-tab="modes">Modes</button>
         <button class="btn" data-tab="stats">Stats &amp; Historique</button>
@@ -501,8 +360,11 @@
         <div class="check-row"><input type="checkbox" id="opt-show-z" checked /><label for="opt-show-z">Numéros atomiques sur le tableau</label></div>
         <div class="check-row"><input type="checkbox" id="opt-haptics" checked /><label for="opt-haptics">Vibration légère sur erreur / validation</label></div>
         <div class="modal-footer">
-          <button class="btn" id="btn-rules-cancel">Fermer</button>
-          <button class="btn btn-primary" id="btn-rules-apply">Lancer ce mode</button>
+          <span></span>
+          <div class="modal-footer-right">
+            <button class="btn" id="btn-rules-cancel">Fermer</button>
+            <button class="btn btn-primary" id="btn-rules-apply">Lancer ce mode</button>
+          </div>
         </div>
       </div>
 
@@ -528,24 +390,40 @@
           <textarea id="backup-json" rows="7"></textarea>
         </div>
         <div class="modal-footer">
-          <button class="btn" id="btn-copy-json">Copier</button>
-          <button class="btn btn-primary" id="btn-import-json">Importer</button>
+          <span></span>
+          <div class="modal-footer-right">
+            <button class="btn" id="btn-copy-json">Copier</button>
+            <button class="btn btn-primary" id="btn-import-json">Importer</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modale Fiche -->
+  <!-- Modale Fiche & Atome -->
   <div class="modal-backdrop" id="modal-info">
     <div class="modal">
       <h2 id="info-title">Élément</h2>
+      <div class="atom-box">
+        <svg id="atom-svg" width="210" height="210" viewBox="-105 -105 210 210" aria-label="Modèle de l'atome"></svg>
+        <div class="shells-caption" id="atom-caption"></div>
+      </div>
       <div class="info-grid" id="info-grid"></div>
-      <div class="modal-footer"><button class="btn btn-primary" id="btn-info-close">Fermer</button></div>
+      <div class="info-section"><strong>Description &amp; changements d'état</strong><span id="info-desc"></span></div>
+      <div class="info-section"><strong>Utilité &amp; applications</strong><span id="info-use"></span></div>
+      <div class="info-section"><strong>Anecdote</strong><span id="info-fact"></span></div>
+      <div class="modal-footer">
+        <button class="btn" id="btn-info-prev">← Précédent</button>
+        <div class="modal-footer-right">
+          <button class="btn" id="btn-info-next">Suivant →</button>
+          <button class="btn btn-primary" id="btn-info-close">Fermer</button>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'elementality_save_v3';
+    const STORAGE_KEY = 'elementality_save_v4';
     const THEMES = ['lab', 'neon', 'parchment', 'contrast', 'glass', 'vintage'];
 
     const FAMILIES = {
@@ -570,11 +448,8 @@
     };
 
     const GROUP_LABELS = {
-      life: 'Essentiels de la vie',
-      precious: 'Métaux précieux',
-      tech: 'Quotidien & tech',
-      radio: 'Radioactifs',
-      first20: '20 premiers'
+      life: 'Essentiels de la vie', precious: 'Métaux précieux',
+      tech: 'Quotidien & tech', radio: 'Radioactifs', first20: '20 premiers'
     };
 
     const RAW_ELEMENTS = [
@@ -639,42 +514,63 @@
       [117,'Ts','Tennesse','halogen',7,17,'s',1,'(294)'],[118,'Og','Oganesson','noble',7,18,'g',1,'(294)']
     ];
 
-    const ELEMENTS = RAW_ELEMENTS.map(e => ({
-      z: e[0], sym: e[1], name: e[2], fam: e[3],
-      row: e[4], col: e[5], state: e[6], rad: !!e[7], mass: e[8]
-    }));
+    const DETAILS = {
+      1:  { melt: '-259 °C', boil: '-253 °C', desc: 'Élément le plus léger et abondant de l’univers. Se liquéfie à très basse température.', use: 'Synthèse d’ammoniac, raffinage, piles à combustible, propulsion spatiale.', fact: 'Sur Terre, il est surtout lié à l’oxygène dans l’eau.' },
+      2:  { melt: '-272 °C', boil: '-269 °C', desc: 'Gaz noble inerte qui reste liquide à pression ambiante uniquement près du zéro absolu.', use: 'Refroidissement d’aimants IRM/CERN, ballons, atmosphères contrôlées.', fact: 'Détecté dans le spectre du Soleil avant d’être isolé sur Terre.' },
+      6:  { melt: '3550 °C', boil: '4827 °C', desc: 'Base de la chimie organique ; sublime/fond à très haute température selon la pression.', use: 'Matériaux composites, graphite, acier, électronique (graphène).', fact: 'Diamant et graphite sont deux formes allotropiques du seul carbone.' },
+      7:  { melt: '-210 °C', boil: '-196 °C', desc: 'Constitue ~78 % de l’air ; très peu réactif sous forme N₂.', use: 'Engrais, cryogénie, inertage alimentaire et industriel.', fact: 'La triple liaison N≡N explique sa grande stabilité.' },
+      8:  { melt: '-219 °C', boil: '-183 °C', desc: 'Gaz très réactif indispensable à la respiration et aux combustions.', use: 'Médecine, sidérurgie, découpe, synthèse chimique.', fact: 'L’ozone (O₃) est sa forme triatomique en haute atmosphère.' },
+      11: { melt: '98 °C',   boil: '883 °C',   desc: 'Métal alcalin mou qui réagit violemment avec l’eau en libérant de l’hydrogène.', use: 'Lampes à vapeur, échanges thermiques, chimie fine.', fact: 'Sous forme ionique (Na⁺), il régule l’équilibre hydrique.' },
+      13: { melt: '660 °C',   boil: '2519 °C',  desc: 'Métal léger protégé naturellement par une fine couche d’alumine.', use: 'Transport, bâtiment, câbles électriques, emballages.', fact: 'Son recyclage économise environ 95 % de l’énergie d’extraction.' },
+      14: { melt: '1414 °C',  boil: '3265 °C',  desc: 'Métalloïde semi-conducteur au cœur de l’électronique moderne.', use: 'Puces, panneaux photovoltaïques, silicones, verres.', fact: 'Deuxième élément le plus abondant de la croûte continentale.' },
+      19: { melt: '63 °C',   boil: '759 °C',   desc: 'Alcalin très réactif ; son isotope ⁴⁰K est naturellement faiblement radioactif.', use: 'Engrais (potasse), nutrition végétale et nerveuse.', fact: 'La banane est un exemple classique de source naturelle de ⁴⁰K.' },
+      26: { melt: '1538 °C',  boil: '2862 °C',  desc: 'Métal ferromagnétique essentiel au noyau terrestre et à la métallurgie.', use: 'Aciers, infrastructures, transport d’oxygène (hémoglobine).', fact: 'La fusion du fer consomme de l’énergie au lieu d’en libérer dans les étoiles.' },
+      29: { melt: '1085 °C',  boil: '2562 °C',  desc: 'Excellent conducteur thermique et électrique, se patine en vert-de-gris.', use: 'Câblage, moteurs, plomberie, alliages (bronze, laiton).', fact: 'L’un des premiers métaux travaillés par l’humanité.' },
+      35: { melt: '-7 °C',    boil: '59 °C',    desc: 'Unique non-métal liquide dans les conditions ordinaires.', use: 'Ignifugeants, synthèse organique, photographie historique.', fact: 'Ses vapeurs sont corrosives et très odorantes.' },
+      79: { melt: '1064 °C',  boil: '2856 °C',  desc: 'Métal noble inoxydable, extrêmement malléable et ductile.', use: 'Électronique de précision, bijouterie, réserves monétaires.', fact: 'Un gramme d’or peut être étiré en un fil de plus de 3 km.' },
+      80: { melt: '-39 °C',   boil: '357 °C',   desc: 'Métal liquide à température ambiante à forte tension superficielle.', use: 'Instruments scientifiques spécifiques, amalgame historique.', fact: 'Sa conductivité électrique est modeste comparée au cuivre.' },
+      92: { melt: '1135 °C',  boil: '4131 °C',  desc: 'Actinide lourd radioactif dont l’isotope ²³⁵U est fissile.', use: 'Production d’énergie nucléaire, datation géologique.', fact: 'Découvert en 1789 par Martin Heinrich Klaproth.' }
+    };
+
+    const SHELL_CAPS = [2, 8, 18, 32, 32, 18, 8];
+    function electronShells(z) {
+      let rem = z;
+      const shells = [];
+      for (let i = 0; i < SHELL_CAPS.length && rem > 0; i++) {
+        const cap = SHELL_CAPS[i];
+        if (i === SHELL_CAPS.length - 1) { shells.push(rem); break; }
+        const put = Math.min(cap, rem);
+        shells.push(put);
+        rem -= put;
+      }
+      return shells;
+    }
+
+    const ELEMENTS = RAW_ELEMENTS.map(e => {
+      const z = e[0];
+      const d = DETAILS[z] || {};
+      return {
+        z, sym: e[1], name: e[2], fam: e[3], row: e[4], col: e[5], state: e[6], rad: !!e[7], mass: e[8],
+        melt: d.melt || 'Donnée variable',
+        boil: d.boil || 'Donnée variable',
+        desc: d.desc || `Élément chimique de numéro atomique ${z} (${FAMILIES[e[3]].label.toLowerCase()}).`,
+        use: d.use || 'Applications de laboratoire, alliages ou recherche selon les isotopes.',
+        fact: d.fact || (e[7] ? 'Élément radioactif sans isotope stable connu.' : 'Étudié dans le cadre de la classification périodique.')
+      };
+    });
     const BY_Z = new Map(ELEMENTS.map(e => [e.z, e]));
     const STATE_META = { s: { icon: '▪', label: 'Solide' }, l: { icon: '💧', label: 'Liquide' }, g: { icon: '☁', label: 'Gaz' } };
 
     const MAX_TRIES = 3;
     let settings = { mode: 'all', family: 'alkali', group: 'life', diff: 'medium', showIcons: true, showZ: true, haptics: true };
-    let theme = 'lab';
-    let zoomMode = 'fit';
-    let activeSet = new Set();
-    let solvedSet = new Set();
-    let queue = [];
-    let currentTarget = null;
-    let targetHadMistake = false;
-    let triesLeft = MAX_TRIES;
-    let hintLevel = 0;
-    let streak = 0;
-    let runBestStreak = 0;
-    let runFirstTryWins = 0;
-    let errors = 0;
-    let elapsedSec = 0;
-    let runCompleted = false;
-    let activeFilter = null;
+    let theme = 'lab', zoomMode = 'fit', activeView = 'game';
+    let activeSet = new Set(), solvedSet = new Set(), queue = [];
+    let currentTarget = null, targetHadMistake = false, triesLeft = MAX_TRIES, hintLevel = 0;
+    let streak = 0, runBestStreak = 0, runFirstTryWins = 0, errors = 0, elapsedSec = 0, runCompleted = false;
+    let activeFilter = null, modalElementZ = null;
     let lastFeedback = { msg: 'Touche la case correspondante.', kind: '' };
 
-    let historyData = {
-      bestStreak: 0,
-      completedGames: 0,
-      firstTryWins: 0,
-      totalSolved: 0,
-      missByZ: {},
-      byMode: {},
-      runs: []
-    };
+    let historyData = { bestStreak: 0, completedGames: 0, firstTryWins: 0, totalSolved: 0, missByZ: {}, byMode: {}, runs: [] };
 
     const gridEl = document.getElementById('grid');
     const legendEl = document.getElementById('legend');
@@ -692,9 +588,7 @@
     }
     function formatDuration(sec) {
       const s = Math.max(0, Math.floor(sec));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     }
     function periodLabel(el) {
       if (el.fam === 'lanthanide') return 'Lanthanides (P6)';
@@ -713,38 +607,36 @@
       return 'Complet (118)';
     }
     function vibrate(pattern) {
-      if (settings.haptics && navigator.vibrate) {
-        try { navigator.vibrate(pattern); } catch (_) {}
-      }
+      if (settings.haptics && navigator.vibrate) { try { navigator.vibrate(pattern); } catch (_) {} }
     }
     function applyTheme() {
       document.body.dataset.theme = theme;
       document.querySelectorAll('[data-theme-btn]').forEach(b => b.classList.toggle('active', b.dataset.themeBtn === theme));
     }
 
-    function buildPayload() {
-      return {
-        version: 3,
-        theme,
-        zoomMode,
-        settings,
-        solved: [...solvedSet],
-        queue: queue.map(e => e.z),
-        currentTargetZ: currentTarget ? currentTarget.z : null,
-        targetHadMistake,
-        triesLeft,
-        hintLevel,
-        streak,
-        runBestStreak,
-        runFirstTryWins,
-        errors,
-        elapsedSec,
-        runCompleted,
-        lastFeedback,
-        historyData
-      };
+    function setView(view) {
+      activeView = view;
+      const isEncy = view === 'ency';
+      document.getElementById('nav-game').classList.toggle('active', !isEncy);
+      document.getElementById('nav-ency').classList.toggle('active', isEncy);
+      document.getElementById('board-wrapper').style.display = isEncy ? 'none' : 'block';
+      document.getElementById('zoom-bar').style.display = isEncy ? 'none' : 'flex';
+      document.getElementById('ency-view').classList.toggle('open', isEncy);
+      legendEl.classList.toggle('desktop-visible', !isEncy);
+      if (!isEncy) legendEl.classList.remove('open');
+      if (isEncy) renderEncyclopedia();
+      else applyZoom();
     }
 
+    function buildPayload() {
+      return {
+        version: 4, theme, zoomMode, settings,
+        solved: [...solvedSet], queue: queue.map(e => e.z),
+        currentTargetZ: currentTarget ? currentTarget.z : null,
+        targetHadMistake, triesLeft, hintLevel, streak, runBestStreak, runFirstTryWins,
+        errors, elapsedSec, runCompleted, lastFeedback, historyData
+      };
+    }
     function saveProgress() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(buildPayload())); } catch (_) {}
     }
@@ -754,10 +646,7 @@
       settings = { ...settings, ...data.settings };
       theme = THEMES.includes(data.theme) ? data.theme : 'lab';
       zoomMode = ['fit', '100', '130'].includes(data.zoomMode) ? data.zoomMode : 'fit';
-      historyData = {
-        bestStreak: 0, completedGames: 0, firstTryWins: 0, totalSolved: 0, missByZ: {}, byMode: {}, runs: [],
-        ...(data.historyData || {})
-      };
+      historyData = { bestStreak: 0, completedGames: 0, firstTryWins: 0, totalSolved: 0, missByZ: {}, byMode: {}, runs: [], ...(data.historyData || {}) };
       if (!Array.isArray(historyData.runs)) historyData.runs = [];
       applyTheme();
 
@@ -771,11 +660,7 @@
         targetHadMistake = !!data.targetHadMistake;
         triesLeft = Math.min(MAX_TRIES, Math.max(1, Number(data.triesLeft) || MAX_TRIES));
         hintLevel = Math.min(2, Math.max(0, Number(data.hintLevel) || 0));
-      } else {
-        currentTarget = null;
-        targetHadMistake = false;
-        hintLevel = 0;
-      }
+      } else { currentTarget = null; targetHadMistake = false; hintLevel = 0; }
 
       streak = Number(data.streak) || 0;
       runBestStreak = Number(data.runBestStreak) || streak;
@@ -788,17 +673,14 @@
 
       if (!currentTarget && queue.length) nextTarget(false);
       else if (!currentTarget && !queue.length) renderFinished();
-      else {
-        renderTarget();
-        setFeedback(lastFeedback.msg, lastFeedback.kind, false);
-      }
+      else { renderTarget(); setFeedback(lastFeedback.msg, lastFeedback.kind, false); }
       renderBoard(); renderLegend(); updateStats(); applyZoom();
       return true;
     }
 
     function loadProgress() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('elementality_save_v2');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('elementality_save_v3') || localStorage.getItem('elementality_save_v2');
         return raw ? applyPayload(JSON.parse(raw)) : false;
       } catch (_) { return false; }
     }
@@ -818,11 +700,7 @@
       if (settings.mode === 'family') return ELEMENTS.filter(e => e.fam === settings.family);
       if (settings.mode === 'group') return ELEMENTS.filter(e => (GROUPS[settings.group] || []).includes(e.z));
       if (settings.mode === 'weak') {
-        const weakZs = Object.entries(historyData.missByZ || {})
-          .filter(([, count]) => count > 0)
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 25)
-          .map(([z]) => Number(z));
+        const weakZs = Object.entries(historyData.missByZ || {}).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([z]) => Number(z));
         const list = weakZs.map(z => BY_Z.get(z)).filter(Boolean);
         return list.length ? list : GROUPS.first20.map(z => BY_Z.get(z));
       }
@@ -835,34 +713,23 @@
       historyData.completedGames++;
       const mk = modeKey();
       historyData.byMode[mk] = (historyData.byMode[mk] || 0) + 1;
-
       const total = activeSet.size || solvedSet.size;
       const attempts = solvedSet.size + errors;
       const accuracy = attempts ? Math.round((solvedSet.size / attempts) * 100) : 100;
       const firstTryPct = solvedSet.size ? Math.round((runFirstTryWins / solvedSet.size) * 100) : 0;
       const now = new Date();
-
       historyData.runs.unshift({
         id: Date.now(),
         dateLabel: now.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' }),
         timeLabel: now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
-        mode: modeLabel(),
-        diff: settings.diff,
-        theme,
-        durationSec: elapsedSec,
-        solved: solvedSet.size,
-        total,
-        errors,
-        accuracy,
-        firstTryPct,
-        bestStreak: runBestStreak
+        mode: modeLabel(), diff: settings.diff, theme, durationSec: elapsedSec,
+        solved: solvedSet.size, total, errors, accuracy, firstTryPct, bestStreak: runBestStreak
       });
       if (historyData.runs.length > 50) historyData.runs.length = 50;
     }
 
     function renderFinished() {
-      currentTarget = null;
-      hintLevel = 0;
+      currentTarget = null; hintLevel = 0;
       document.getElementById('target-symbol').textContent = '🎉';
       document.getElementById('target-name').textContent = 'Terminé !';
       document.getElementById('target-hint').className = 'target-hint';
@@ -874,38 +741,24 @@
     function startGame() {
       const list = getActiveElements();
       activeSet = new Set(list.map(e => e.z));
-      solvedSet = new Set();
-      queue = shuffle(list);
-      streak = 0; runBestStreak = 0; runFirstTryWins = 0;
-      errors = 0; elapsedSec = 0; runCompleted = false;
+      solvedSet = new Set(); queue = shuffle(list);
+      streak = 0; runBestStreak = 0; runFirstTryWins = 0; errors = 0; elapsedSec = 0; runCompleted = false;
       activeFilter = null; targetHadMistake = false;
       nextTarget(false);
-      renderBoard(); renderLegend(); updateStats(); applyZoom();
-      saveProgress();
+      renderBoard(); renderLegend(); updateStats(); applyZoom(); saveProgress();
     }
 
     function nextTarget(shouldSave = true) {
-      if (!queue.length) {
-        recordCompletedRun();
-        renderFinished();
-        if (shouldSave) saveProgress();
-        return;
-      }
+      if (!queue.length) { recordCompletedRun(); renderFinished(); if (shouldSave) saveProgress(); return; }
       currentTarget = queue.shift();
-      targetHadMistake = false;
-      triesLeft = MAX_TRIES;
-      hintLevel = 0;
+      targetHadMistake = false; triesLeft = MAX_TRIES; hintLevel = 0;
       renderTarget();
       if (shouldSave) saveProgress();
     }
 
     function renderHint() {
       const hintEl = document.getElementById('target-hint');
-      if (!currentTarget || hintLevel <= 0) {
-        hintEl.className = 'target-hint';
-        hintEl.innerHTML = '';
-        return;
-      }
+      if (!currentTarget || hintLevel <= 0) { hintEl.className = 'target-hint'; hintEl.innerHTML = ''; return; }
       const fam = FAMILIES[currentTarget.fam];
       const parts = [`<span class="hint-chip"><span class="swatch" style="background:${fam.color}"></span>${fam.label}</span>`];
       if (hintLevel >= 2) {
@@ -920,8 +773,7 @@
       if (!currentTarget) return;
       document.getElementById('target-symbol').textContent = settings.diff === 'hard' ? '??' : currentTarget.sym;
       document.getElementById('target-name').textContent = settings.diff === 'easy'
-        ? `${currentTarget.name} · ${FAMILIES[currentTarget.fam].label}`
-        : currentTarget.name;
+        ? `${currentTarget.name} · ${FAMILIES[currentTarget.fam].label}` : currentTarget.name;
       document.getElementById('tries-wrap').innerHTML = Array.from({ length: MAX_TRIES }, (_, i) =>
         `<span class="dot${i >= triesLeft ? ' used' : ''}"></span>`
       ).join('');
@@ -931,8 +783,7 @@
     function setFeedback(msg, kind = '', shouldSave = true) {
       lastFeedback = { msg, kind };
       const el = document.getElementById('target-fb');
-      el.textContent = msg;
-      el.className = 'target-fb' + (kind ? ` fb-${kind}` : '');
+      el.textContent = msg; el.className = 'target-fb' + (kind ? ` fb-${kind}` : '');
       if (shouldSave) saveProgress();
     }
 
@@ -949,15 +800,10 @@
       ELEMENTS.forEach(el => {
         const tile = document.createElement('div');
         tile.className = 'el-tile';
-        tile.style.gridRow = el.row;
-        tile.style.gridColumn = el.col;
-        const isActive = activeSet.has(el.z);
-        const isSolved = solvedSet.has(el.z);
-        const famColor = FAMILIES[el.fam].color;
-
-        if (!isActive) {
-          tile.classList.add('locked');
-        } else {
+        tile.style.gridRow = el.row; tile.style.gridColumn = el.col;
+        const isActive = activeSet.has(el.z), isSolved = solvedSet.has(el.z), famColor = FAMILIES[el.fam].color;
+        if (!isActive) tile.classList.add('locked');
+        else {
           tile.style.background = hexToRgba(famColor, isSolved ? 0.58 : 0.24);
           tile.style.borderColor = hexToRgba(famColor, isSolved ? 0.95 : 0.62);
           if (isSolved) tile.classList.add('solved');
@@ -981,13 +827,12 @@
 
     function handleTileClick(el, tile) {
       if (!activeSet.has(el.z)) return;
-      if (solvedSet.has(el.z)) return openInfoModal(el);
+      if (solvedSet.has(el.z)) return openInfoModal(el.z);
       if (!currentTarget) return;
       const strip = document.getElementById('target-strip');
 
       if (el.z === currentTarget.z) {
-        solvedSet.add(el.z);
-        streak++;
+        solvedSet.add(el.z); streak++;
         runBestStreak = Math.max(runBestStreak, streak);
         if (!targetHadMistake) runFirstTryWins++;
         historyData.bestStreak = Math.max(historyData.bestStreak, streak);
@@ -1002,15 +847,12 @@
         hintLevel = Math.min(2, hintLevel + 1);
         historyData.missByZ[currentTarget.z] = (historyData.missByZ[currentTarget.z] || 0) + 1;
         vibrate([40, 30, 40]);
-        tile.classList.add('flash-wrong');
-        setTimeout(() => tile.classList.remove('flash-wrong'), 380);
+        tile.classList.add('flash-wrong'); setTimeout(() => tile.classList.remove('flash-wrong'), 380);
         strip.classList.remove('shake'); void strip.offsetWidth; strip.classList.add('shake');
-
         if (triesLeft <= 0) {
           const failed = currentTarget;
           if (queue.length) {
-            const minI = Math.floor(queue.length * 0.35);
-            const maxI = Math.ceil(queue.length * 0.65);
+            const minI = Math.floor(queue.length * 0.35), maxI = Math.ceil(queue.length * 0.65);
             queue.splice(minI + Math.floor(Math.random() * Math.max(1, maxI - minI + 1)), 0, failed);
           } else queue.push(failed);
           setFeedback(`${failed.name} reviendra plus tard.`, 'bad', false);
@@ -1029,30 +871,94 @@
         const item = document.createElement('div');
         item.className = 'legend-item' + (activeFilter?.type === 'fam' && activeFilter.value === key ? ' active' : '');
         item.innerHTML = `<span class="swatch" style="background:${fam.color}"></span><span>${fam.label}</span>`;
-        item.addEventListener('click', () => {
-          activeFilter = (activeFilter?.type === 'fam' && activeFilter.value === key) ? null : { type: 'fam', value: key };
-          renderBoard(); renderLegend();
-        });
+        item.addEventListener('click', () => { activeFilter = (activeFilter?.type === 'fam' && activeFilter.value === key) ? null : { type: 'fam', value: key }; renderBoard(); renderLegend(); });
         legendEl.appendChild(item);
       });
       [['g','☁ Gaz'],['l','💧 Liq.'],['s','▪ Sol.']].forEach(([st, lbl]) => {
         const item = document.createElement('div');
         item.className = 'legend-item' + (activeFilter?.type === 'state' && activeFilter.value === st ? ' active' : '');
         item.textContent = lbl;
-        item.addEventListener('click', () => {
-          activeFilter = (activeFilter?.type === 'state' && activeFilter.value === st) ? null : { type: 'state', value: st };
-          renderBoard(); renderLegend();
-        });
+        item.addEventListener('click', () => { activeFilter = (activeFilter?.type === 'state' && activeFilter.value === st) ? null : { type: 'state', value: st }; renderBoard(); renderLegend(); });
         legendEl.appendChild(item);
       });
       const rad = document.createElement('div');
       rad.className = 'legend-item' + (activeFilter?.type === 'rad' ? ' active' : '');
       rad.textContent = '☢ Radioactif';
-      rad.addEventListener('click', () => {
-        activeFilter = activeFilter?.type === 'rad' ? null : { type: 'rad', value: true };
-        renderBoard(); renderLegend();
-      });
+      rad.addEventListener('click', () => { activeFilter = activeFilter?.type === 'rad' ? null : { type: 'rad', value: true }; renderBoard(); renderLegend(); });
       legendEl.appendChild(rad);
+    }
+
+    function renderAtomSvg(el) {
+      const svg = document.getElementById('atom-svg');
+      const shells = electronShells(el.z);
+      const color = FAMILIES[el.fam].color;
+      const maxR = 92;
+      const step = shells.length ? Math.min(18, (maxR - 24) / shells.length) : 16;
+
+      let parts = [`<circle cx="0" cy="0" r="18" fill="${hexToRgba(color, 0.35)}" stroke="${color}" stroke-width="2" />`,
+        `<text x="0" y="-2" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">${el.sym}</text>`,
+        `<text x="0" y="10" text-anchor="middle" fill="currentColor" font-size="7" opacity="0.8">Z=${el.z}</text>`];
+
+      shells.forEach((count, sIdx) => {
+        const r = 24 + sIdx * step;
+        parts.push(`<circle cx="0" cy="0" r="${r.toFixed(1)}" fill="none" stroke="currentColor" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="3 2" />`);
+        const dots = Math.min(count, 24);
+        for (let i = 0; i < dots; i++) {
+          const angle = (i / dots) * Math.PI * 2 - Math.PI / 2;
+          const x = Math.cos(angle) * r, y = Math.sin(angle) * r;
+          parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.7" fill="${color}" />`);
+        }
+      });
+      svg.innerHTML = parts.join('');
+      document.getElementById('atom-caption').textContent = `Couches électroniques : [${shells.join(', ')}] · ${el.z} électrons`;
+    }
+
+    function openInfoModal(z) {
+      const el = BY_Z.get(z);
+      if (!el) return;
+      modalElementZ = z;
+      const miss = historyData.missByZ[el.z] || 0;
+      document.getElementById('info-title').innerHTML = `<span>${el.name} (${el.sym})</span><span style="font-size:0.8rem;color:var(--muted)">Z=${el.z}</span>`;
+      renderAtomSvg(el);
+      document.getElementById('info-grid').innerHTML = `
+        <div class="info-box"><small>Masse atomique</small><strong>${el.mass} u</strong></div>
+        <div class="info-box"><small>Famille</small><strong>${FAMILIES[el.fam].label}</strong></div>
+        <div class="info-box"><small>Fusion / Ébullition</small><strong>${el.melt} · ${el.boil}</strong></div>
+        <div class="info-box"><small>État / Erreurs</small><strong>${STATE_META[el.state].icon} ${STATE_META[el.state].label}${el.rad ? ' · ☢' : ''} · ${miss}✕</strong></div>
+      `;
+      document.getElementById('info-desc').textContent = el.desc;
+      document.getElementById('info-use').textContent = el.use;
+      document.getElementById('info-fact').textContent = el.fact;
+      document.getElementById('btn-info-prev').disabled = z <= 1;
+      document.getElementById('btn-info-next').disabled = z >= 118;
+      document.getElementById('modal-info').classList.add('open');
+    }
+
+    function renderEncyclopedia() {
+      const q = document.getElementById('ency-search').value.trim().toLowerCase();
+      const fam = document.getElementById('ency-family').value;
+      const list = ELEMENTS.filter(el => {
+        if (fam !== 'all' && el.fam !== fam) return false;
+        if (!q) return true;
+        return String(el.z) === q || el.sym.toLowerCase().includes(q) || el.name.toLowerCase().includes(q);
+      });
+      const grid = document.getElementById('ency-grid');
+      grid.innerHTML = list.map(el => {
+        const c = FAMILIES[el.fam].color;
+        const miss = historyData.missByZ[el.z] || 0;
+        const solved = solvedSet.has(el.z);
+        return `
+          <button class="ency-card" data-z="${el.z}" style="border-color:${hexToRgba(c, 0.7)};background:linear-gradient(180deg,${hexToRgba(c, 0.16)},var(--panel))">
+            <div class="ency-card-top"><span>Z=${el.z}</span><span>${solved ? '✓' : ''}${miss ? ` ${miss}✕` : ''}</span></div>
+            <div class="ency-sym" style="color:${c}">${el.sym}</div>
+            <div class="ency-name">${el.name}</div>
+            <div class="ency-tags">
+              <span class="ency-tag">${FAMILIES[el.fam].label}</span>
+              <span class="ency-tag">${STATE_META[el.state].icon} ${STATE_META[el.state].label}</span>
+            </div>
+          </button>`;
+      }).join('') || '<div style="color:var(--muted)">Aucun élément trouvé.</div>';
+      grid.querySelectorAll('.ency-card').forEach(card => card.addEventListener('click', () => openInfoModal(Number(card.dataset.z))));
     }
 
     function renderStatsTab() {
@@ -1063,47 +969,18 @@
         <div class="info-box"><small>Éléments validés</small><strong>${historyData.totalSolved}</strong></div>
         <div class="info-box"><small>Parties finies</small><strong>${historyData.runs.length || historyData.completedGames}</strong></div>
       `;
-
-      const runsEl = document.getElementById('runs-list');
-      runsEl.innerHTML = historyData.runs.length
+      document.getElementById('runs-list').innerHTML = historyData.runs.length
         ? historyData.runs.map(r => `
             <div class="run-item">
-              <div class="run-top">
-                <span>${r.mode}</span>
-                <span>⏱ ${formatDuration(r.durationSec || 0)} · ${r.errors} ✕</span>
-              </div>
-              <div class="run-meta">
-                <span>${r.dateLabel} ${r.timeLabel}</span>
-                <span>${r.solved}/${r.total}</span>
-                <span>Précision ${r.accuracy}%</span>
-                <span>1er coup ${r.firstTryPct ?? 0}%</span>
-                <span>🔥 ${r.bestStreak ?? 0}</span>
-                <span>${r.diff}</span>
-              </div>
-            </div>
-          `).join('')
+              <div class="run-top"><span>${r.mode}</span><span>⏱ ${formatDuration(r.durationSec || 0)} · ${r.errors} ✕</span></div>
+              <div class="run-meta"><span>${r.dateLabel} ${r.timeLabel}</span><span>${r.solved}/${r.total}</span><span>Précision ${r.accuracy}%</span><span>1er coup ${r.firstTryPct ?? 0}%</span><span>🔥 ${r.bestStreak ?? 0}</span><span>${r.diff}</span></div>
+            </div>`).join('')
         : '<span style="color:var(--muted);font-size:0.82rem;">Aucune partie terminée enregistrée.</span>';
 
-      const topMiss = Object.entries(historyData.missByZ || {})
-        .filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      const topMiss = Object.entries(historyData.missByZ || {}).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 10);
       document.getElementById('weak-list').innerHTML = topMiss.length
-        ? topMiss.map(([z, c]) => {
-            const el = BY_Z.get(Number(z));
-            return el ? `<span class="weak-chip">${el.sym} · ${el.name} (${c}✕)</span>` : '';
-          }).join('')
+        ? topMiss.map(([z, c]) => { const el = BY_Z.get(Number(z)); return el ? `<span class="weak-chip">${el.sym} · ${el.name} (${c}✕)</span>` : ''; }).join('')
         : '<span style="color:var(--muted);font-size:0.82rem;">Aucune erreur enregistrée.</span>';
-    }
-
-    function openInfoModal(el) {
-      const miss = historyData.missByZ[el.z] || 0;
-      document.getElementById('info-title').textContent = `${el.name} (${el.sym})`;
-      document.getElementById('info-grid').innerHTML = `
-        <div class="info-box"><small>Z</small><strong>${el.z}</strong></div>
-        <div class="info-box"><small>Masse</small><strong>${el.mass} u</strong></div>
-        <div class="info-box"><small>Famille</small><strong>${FAMILIES[el.fam].label}</strong></div>
-        <div class="info-box"><small>État / Erreurs</small><strong>${STATE_META[el.state].icon} ${STATE_META[el.state].label} · ${miss}✕</strong></div>
-      `;
-      document.getElementById('modal-info').classList.add('open');
     }
 
     function switchTab(tab) {
@@ -1116,8 +993,10 @@
     }
 
     const famSelect = document.getElementById('opt-family');
+    const encyFamSelect = document.getElementById('ency-family');
     Object.entries(FAMILIES).forEach(([k, v]) => {
-      const o = document.createElement('option'); o.value = k; o.textContent = v.label; famSelect.appendChild(o);
+      const o1 = document.createElement('option'); o1.value = k; o1.textContent = v.label; famSelect.appendChild(o1);
+      const o2 = document.createElement('option'); o2.value = k; o2.textContent = v.label; encyFamSelect.appendChild(o2);
     });
     const optMode = document.getElementById('opt-mode');
     optMode.addEventListener('change', () => {
@@ -1125,37 +1004,33 @@
       document.getElementById('row-group').style.display = optMode.value === 'group' ? 'flex' : 'none';
     });
 
-    document.querySelectorAll('.zoom-group .btn[data-zoom]').forEach(b => b.addEventListener('click', () => {
-      zoomMode = b.dataset.zoom; applyZoom(); saveProgress();
-    }));
-    document.querySelectorAll('[data-theme-btn]').forEach(b => b.addEventListener('click', () => {
-      theme = b.dataset.themeBtn; applyTheme(); saveProgress();
-    }));
+    document.getElementById('nav-game').addEventListener('click', () => setView('game'));
+    document.getElementById('nav-ency').addEventListener('click', () => setView('ency'));
+    document.getElementById('ency-search').addEventListener('input', renderEncyclopedia);
+    encyFamSelect.addEventListener('change', renderEncyclopedia);
+
+    document.querySelectorAll('.zoom-group .btn[data-zoom]').forEach(b => b.addEventListener('click', () => { zoomMode = b.dataset.zoom; applyZoom(); saveProgress(); }));
+    document.querySelectorAll('[data-theme-btn]').forEach(b => b.addEventListener('click', () => { theme = b.dataset.themeBtn; applyTheme(); saveProgress(); }));
     document.querySelectorAll('.tabs .btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
     document.getElementById('btn-legend').addEventListener('click', () => legendEl.classList.toggle('open'));
     document.getElementById('btn-rules').addEventListener('click', () => {
       optMode.value = settings.mode; famSelect.value = settings.family;
-      document.getElementById('opt-group').value = settings.group;
-      document.getElementById('opt-diff').value = settings.diff;
-      document.getElementById('opt-icons').checked = settings.showIcons;
-      document.getElementById('opt-show-z').checked = settings.showZ;
+      document.getElementById('opt-group').value = settings.group; document.getElementById('opt-diff').value = settings.diff;
+      document.getElementById('opt-icons').checked = settings.showIcons; document.getElementById('opt-show-z').checked = settings.showZ;
       document.getElementById('opt-haptics').checked = settings.haptics;
-      optMode.dispatchEvent(new Event('change'));
-      switchTab('modes');
+      optMode.dispatchEvent(new Event('change')); switchTab('modes');
       document.getElementById('modal-rules').classList.add('open');
     });
     document.getElementById('btn-rules-cancel').addEventListener('click', () => document.getElementById('modal-rules').classList.remove('open'));
     document.getElementById('btn-stats-close').addEventListener('click', () => document.getElementById('modal-rules').classList.remove('open'));
     document.getElementById('btn-rules-apply').addEventListener('click', () => {
       settings.mode = optMode.value; settings.family = famSelect.value;
-      settings.group = document.getElementById('opt-group').value;
-      settings.diff = document.getElementById('opt-diff').value;
-      settings.showIcons = document.getElementById('opt-icons').checked;
-      settings.showZ = document.getElementById('opt-show-z').checked;
+      settings.group = document.getElementById('opt-group').value; settings.diff = document.getElementById('opt-diff').value;
+      settings.showIcons = document.getElementById('opt-icons').checked; settings.showZ = document.getElementById('opt-show-z').checked;
       settings.haptics = document.getElementById('opt-haptics').checked;
       document.getElementById('modal-rules').classList.remove('open');
-      startGame();
+      setView('game'); startGame();
     });
     document.getElementById('btn-clear-history').addEventListener('click', () => {
       historyData = { bestStreak: 0, completedGames: 0, firstTryWins: 0, totalSolved: 0, missByZ: {}, byMode: {}, runs: [] };
@@ -1169,15 +1044,13 @@
     document.getElementById('btn-import-json').addEventListener('click', () => {
       try {
         const parsed = JSON.parse(document.getElementById('backup-json').value);
-        if (applyPayload(parsed)) {
-          saveProgress();
-          document.getElementById('modal-rules').classList.remove('open');
-          setFeedback('Sauvegarde restaurée.', 'good');
-        }
+        if (applyPayload(parsed)) { saveProgress(); document.getElementById('modal-rules').classList.remove('open'); setFeedback('Sauvegarde restaurée.', 'good'); }
       } catch (_) { setFeedback('JSON invalide.', 'bad'); }
     });
+    document.getElementById('btn-info-prev').addEventListener('click', () => { if (modalElementZ > 1) openInfoModal(modalElementZ - 1); });
+    document.getElementById('btn-info-next').addEventListener('click', () => { if (modalElementZ < 118) openInfoModal(modalElementZ + 1); });
     document.getElementById('btn-info-close').addEventListener('click', () => document.getElementById('modal-info').classList.remove('open'));
-    document.getElementById('btn-restart').addEventListener('click', startGame);
+    document.getElementById('btn-restart').addEventListener('click', () => { setView('game'); startGame(); });
     window.addEventListener('resize', applyZoom);
 
     setInterval(() => {
