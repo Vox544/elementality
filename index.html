@@ -82,7 +82,7 @@
     .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .brand { font-weight: 900; font-size: 1rem; letter-spacing: 0.06em; color: var(--accent); }
-    .nav-pills { display: flex; gap: 4px; }
+    .nav-pills { display: flex; gap: 4px; flex-wrap: wrap; }
 
     .stats-mini { display: flex; gap: 8px; font-size: 0.76rem; color: var(--muted); flex-wrap: wrap; }
     .stats-mini strong { color: var(--text); }
@@ -147,6 +147,36 @@
       gap: 3px; width: max-content; margin: 0 auto;
     }
 
+    .card-stage {
+      display: none; flex: 1; padding: 16px 12px 24px; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px; max-width: 780px; width: 100%; margin: 0 auto;
+    }
+    .card-stage.open { display: flex; }
+    .mystery-card {
+      width: 100%; max-width: 390px; background: var(--panel); border: 2px solid var(--accent);
+      border-radius: 18px; padding: 20px 18px; text-align: center; box-shadow: 0 14px 36px -16px var(--glow);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .mystery-card.shake { animation: shake 0.32s ease; border-color: var(--bad); }
+    .mystery-card.pop { animation: pop 0.24s ease; border-color: var(--good); }
+    .mystery-kicker { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+    .mystery-sym { font-size: 3.1rem; font-weight: 900; line-height: 1; color: var(--accent); }
+    .mystery-name { font-size: 1.35rem; font-weight: 800; }
+    .mystery-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 2px; }
+    .mystery-pill { font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--panel-border); color: var(--muted); }
+    .family-choices { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 640px) { .family-choices { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .fam-choice-btn {
+      background: var(--panel); border: 1.5px solid var(--panel-border); border-radius: 11px;
+      padding: 10px 9px; display: flex; flex-direction: column; align-items: center; gap: 5px;
+      text-align: center; font-size: 0.8rem; font-weight: 700;
+      transition: transform 0.1s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .fam-choice-btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--accent); }
+    .fam-choice-btn.wrong { border-color: var(--bad); background: rgba(239,68,68,0.22); }
+    .fam-choice-btn.reveal { border-color: var(--good); background: rgba(34,197,94,0.22); }
+    .fam-choice-swatch { width: 18px; height: 6px; border-radius: 999px; }
+
     .el-tile {
       position: relative; width: var(--cell-size); height: var(--cell-h);
       border-radius: 7px; border: 1.5px solid var(--tile-border); background: var(--panel);
@@ -174,6 +204,16 @@
       border-radius: 9px; padding: 8px 10px; font-size: 0.85rem;
     }
     .ency-search { flex: 1; min-width: 190px; }
+
+    .ency-fam-banner {
+      display: none; flex-direction: column; gap: 5px;
+      background: var(--panel); border: 1px solid var(--panel-border); border-left: 4px solid var(--accent);
+      border-radius: 11px; padding: 10px 12px;
+    }
+    .ency-fam-banner.open { display: flex; }
+    .ency-fam-banner-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ency-fam-banner p { margin: 0; font-size: 0.83rem; color: var(--muted); line-height: 1.45; }
+
     .ency-table-wrap { overflow: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
     .ency-table-grid {
       display: grid; grid-template-columns: repeat(18, var(--cell-size));
@@ -200,6 +240,32 @@
     .ency-name { font-size: 0.88rem; font-weight: 700; }
     .ency-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
     .ency-tag { font-size: 0.66rem; padding: 1px 6px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--panel-border); }
+
+    /* Guide des familles */
+    .families-guide { display: none; flex-direction: column; gap: 12px; }
+    .families-guide.open { display: flex; }
+    .history-card {
+      background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .history-card h3 { margin: 0; font-size: 0.98rem; color: var(--accent); }
+    .history-card p { margin: 0; font-size: 0.84rem; line-height: 1.5; color: var(--muted); }
+    .reading-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 2px; }
+    .reading-box { background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 10px; padding: 10px; font-size: 0.81rem; line-height: 1.42; }
+    .reading-box strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+    .families-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+    .fam-guide-card {
+      background: var(--panel); border: 1.5px solid var(--panel-border); border-radius: 14px;
+      padding: 13px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .fam-guide-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .fam-guide-title { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.95rem; }
+    .fam-guide-dot { width: 12px; height: 12px; border-radius: 4px; flex-shrink: 0; }
+    .fam-members { font-size: 0.77rem; color: var(--muted); background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 8px; padding: 6px 8px; }
+    .fam-point { font-size: 0.81rem; line-height: 1.42; }
+    .fam-point strong { color: var(--accent); }
+    .fam-note { font-size: 0.75rem; color: var(--warn); background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.28); border-radius: 8px; padding: 6px 8px; line-height: 1.38; }
 
     .legend {
       display: none; background: var(--panel); border-top: 1px solid var(--panel-border);
@@ -232,48 +298,26 @@
     .modal-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
     .modal-footer-right { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    /* Refonte sélection des modes */
-    .mode-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
     @media (max-width: 520px) { .mode-grid { grid-template-columns: 1fr; } }
     .mode-card {
-      background: var(--panel-2);
-      border: 1.5px solid var(--panel-border);
-      border-radius: 11px;
-      padding: 10px 12px;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+      background: var(--panel-2); border: 1.5px solid var(--panel-border); border-radius: 11px;
+      padding: 10px 12px; text-align: left; display: flex; flex-direction: column; gap: 3px;
       transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
     }
     .mode-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .mode-card.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 0 0 1px var(--accent);
-    }
+    .mode-card.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
     .mode-card-title { font-size: 0.88rem; font-weight: 800; color: var(--text); }
     .mode-card-desc { font-size: 0.74rem; color: var(--muted); line-height: 1.3; }
 
     .diff-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     @media (max-width: 520px) { .diff-pills { grid-template-columns: 1fr; } }
-    .diff-card {
-      background: var(--panel-2); border: 1.5px solid var(--panel-border);
-      border-radius: 9px; padding: 8px 10px; text-align: left;
-    }
+    .diff-card { background: var(--panel-2); border: 1.5px solid var(--panel-border); border-radius: 9px; padding: 8px 10px; text-align: left; }
     .diff-card.selected { border-color: var(--accent); background: var(--accent-soft); }
     .diff-card strong { display: block; font-size: 0.82rem; }
     .diff-card span { font-size: 0.7rem; color: var(--muted); }
 
-    .options-box {
-      background: var(--panel-2); border: 1px solid var(--panel-border);
-      border-radius: 10px; padding: 10px 12px; margin-top: 8px;
-    }
+    .options-box { background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
     .options-box .check-row:last-child { margin-bottom: 0; }
 
     .fam-banner {
@@ -300,9 +344,7 @@
     .orbit-shell { transform-box: fill-box; transform-origin: center; }
     @keyframes spin-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes spin-ccw { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-    @media (prefers-reduced-motion: reduce) {
-      .orbit-shell { animation: none !important; }
-    }
+    @media (prefers-reduced-motion: reduce) { .orbit-shell { animation: none !important; } }
 
     .weak-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .weak-chip { background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 999px; padding: 3px 9px; font-size: 0.76rem; }
@@ -345,7 +387,7 @@
     <div class="target-strip" id="target-strip">
       <div class="target-main">
         <div class="target-badge">
-          <div class="tz">Z = ?</div>
+          <div class="tz" id="target-z-label">Z = ?</div>
           <div class="ts" id="target-symbol">—</div>
         </div>
         <div class="target-text">
@@ -379,21 +421,64 @@
     <div class="periodic-grid" id="grid"></div>
   </div>
 
+  <div class="card-stage" id="card-stage">
+    <div class="mystery-card" id="mystery-card">
+      <div class="mystery-kicker">Quelle est sa famille chimique ?</div>
+      <div class="mystery-sym" id="card-sym">—</div>
+      <div class="mystery-name" id="card-name">Chargement...</div>
+      <div class="mystery-meta" id="card-meta"></div>
+    </div>
+    <div class="family-choices" id="family-choices"></div>
+  </div>
+
   <div class="ency-view" id="ency-view">
     <div class="ency-toolbar">
-      <input class="ency-search" id="ency-search" type="search" placeholder="Rechercher (nom, symbole, Z...)" />
-      <select class="ency-select" id="ency-family">
-        <option value="all">Toutes familles</option>
-      </select>
       <div class="nav-pills">
-        <button class="btn active" id="ency-view-table">Tableau</button>
-        <button class="btn" id="ency-view-cards">Cartes</button>
+        <button class="btn active" id="ency-tab-elements">Éléments</button>
+        <button class="btn" id="ency-tab-families">Familles</button>
+      </div>
+      <div id="ency-element-filters" style="display:flex;gap:8px;flex-wrap:wrap;flex:1;align-items:center;">
+        <input class="ency-search" id="ency-search" type="search" placeholder="Rechercher (nom, symbole, Z...)" />
+        <select class="ency-select" id="ency-family">
+          <option value="all">Toutes familles</option>
+        </select>
+        <div class="nav-pills">
+          <button class="btn active" id="ency-view-table">Tableau</button>
+          <button class="btn" id="ency-view-cards">Cartes</button>
+        </div>
       </div>
     </div>
-    <div class="ency-table-wrap" id="ency-table-wrap">
-      <div class="ency-table-grid" id="ency-table-grid"></div>
+
+    <div class="ency-fam-banner" id="ency-fam-banner">
+      <div class="ency-fam-banner-top">
+        <strong id="ency-fam-banner-title">Famille</strong>
+        <button class="btn" id="ency-fam-banner-clear">Tout afficher</button>
+      </div>
+      <p id="ency-fam-banner-desc"></p>
     </div>
-    <div class="ency-grid" id="ency-grid" style="display:none;"></div>
+
+    <div id="ency-elements-wrap">
+      <div class="ency-table-wrap" id="ency-table-wrap">
+        <div class="ency-table-grid" id="ency-table-grid"></div>
+      </div>
+      <div class="ency-grid" id="ency-grid" style="display:none;"></div>
+    </div>
+
+    <div class="families-guide" id="families-guide">
+      <div class="history-card">
+        <h3>Pourquoi cette classification ?</h3>
+        <p>
+          Au XIXe siècle, les chimistes cherchent comment ranger des éléments de plus en plus nombreux : <strong>triades</strong> de Döbereiner, hélice de Chancourtois, « octaves » de Newlands et périodicité de Lothar Meyer. En <strong>1869</strong>, Dmitri Mendeleïev publie son tableau par masse et propriétés, en laissant des cases vides pour le gallium (1875), le scandium (1879) et le germanium (1886). En <strong>1913</strong>, Henry Moseley établit le vrai critère : le <strong>numéro atomique</strong> (nombre de protons).
+        </p>
+        <div class="reading-grid">
+          <div class="reading-box"><strong>Ligne (période)</strong>Nombre de couches électroniques principales.</div>
+          <div class="reading-box"><strong>Colonne (groupe)</strong>Électrons externes proches → comportements voisins.</div>
+          <div class="reading-box"><strong>Blocs s, p, d, f</strong>Sous-couche en cours de remplissage.</div>
+          <div class="reading-box"><strong>Convention</strong>Les familles ne sont pas figées : certains éléments changent d’étiquette selon les sources.</div>
+        </div>
+      </div>
+      <div class="families-grid" id="families-grid"></div>
+    </div>
   </div>
 
   <div class="legend desktop-visible" id="legend"></div>
@@ -415,6 +500,10 @@
         <button type="button" class="mode-card" data-mode="family">
           <span class="mode-card-title">Famille chimique</span>
           <span class="mode-card-desc">Une famille à la fois sur la grille.</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="family_card">
+          <span class="mode-card-title">Cartes Famille</span>
+          <span class="mode-card-desc">Carte mystère : devine sa famille.</span>
         </button>
         <button type="button" class="mode-card" data-mode="weak">
           <span class="mode-card-title">Points faibles</span>
@@ -446,12 +535,23 @@
         <select id="opt-family"></select>
       </div>
 
+      <div class="form-row" id="row-card-scope" style="display:none;">
+        <label for="opt-card-scope">Périmètre des cartes Famille</label>
+        <select id="opt-card-scope">
+          <option value="all">Tous les éléments (118)</option>
+          <option value="first18">Palier 1 — 18 premiers</option>
+          <option value="first36">Palier 2 — 36 premiers</option>
+          <option value="first54">Palier 3 — 54 premiers</option>
+          <option value="natural86">Naturels (1–86)</option>
+        </select>
+      </div>
+
       <div class="form-row">
         <label>Difficulté</label>
         <div class="diff-pills" id="diff-cards">
-          <button type="button" class="diff-card" data-diff="easy"><strong>Facile</strong><span>Symbole + Nom + Famille</span></button>
+          <button type="button" class="diff-card" data-diff="easy"><strong>Facile</strong><span>Indices + repères</span></button>
           <button type="button" class="diff-card" data-diff="medium"><strong>Moyen</strong><span>Symbole + Nom</span></button>
-          <button type="button" class="diff-card" data-diff="hard"><strong>Difficile</strong><span>Nom uniquement</span></button>
+          <button type="button" class="diff-card" data-diff="hard"><strong>Difficile</strong><span>Sans nom / sans symbole</span></button>
         </div>
       </div>
 
@@ -561,14 +661,99 @@
       actinide:     { label: 'Actinides', color: '#f43f5e', summary: 'Éléments lourds de la période 7, tous radioactifs.' }
     };
 
+    const FAMILIES_GUIDE = [
+      {
+        key: 'alkali', color: FAMILIES.alkali.color, title: 'Métaux alcalins',
+        members: 'Li, Na, K, Rb, Cs, Fr (colonne 1, sans H)',
+        origin: 'De l’arabe « al-qali », cendres de plantes dont on tirait soude et potasse.',
+        why: '1 seul électron sur la couche externe, cédé très facilement.',
+        fact: 'Mous et légers (le sodium se coupe au couteau) ; réaction avec l’eau plus vive en descendant. Humphry Davy isole K puis Na par électrolyse en 1807.',
+        note: 'Le francium est extrêmement radioactif et n’existe qu’à l’état de traces.'
+      },
+      {
+        key: 'alkaline', color: FAMILIES.alkaline.color, title: 'Métaux alcalino-terreux',
+        members: 'Be, Mg, Ca, Sr, Ba, Ra (colonne 2)',
+        origin: 'Oxydes résistants au feu (« terres ») donnant des solutions alcalines.',
+        why: '2 électrons externes.',
+        fact: 'Réactifs mais moins que les alcalins ; Ca et Mg sont essentiels au vivant. Couleurs de flamme : strontium (rouge), baryum (vert).'
+      },
+      {
+        key: 'transition', color: FAMILIES.transition.color, title: 'Métaux de transition',
+        members: 'Sc–Zn, Y–Cd, Hf–Hg, Rf–Hs, Cn (colonnes 3–12)',
+        origin: 'Font la « transition » entre les deux côtés du tableau.',
+        why: 'Remplissage de la sous-couche d.',
+        fact: 'Souvent durs, bons conducteurs, catalyseurs et composés colorés. Fe, Cu, Ag et Au sont connus depuis l’Antiquité.',
+        note: 'Au sens strict de l’IUPAC, Zn, Cd et Hg (et Cn) forment parfois un cas à part.'
+      },
+      {
+        key: 'post-trans', color: FAMILIES['post-trans'].color, title: 'Métaux pauvres (post-transition)',
+        members: 'Al, Ga, In, Sn, Tl, Pb, Bi, Po',
+        origin: '« Pauvres » en caractère métallique (plus mous ou fusibles), sans lien avec leur valeur.',
+        why: 'Métaux du bloc p voisins des métalloïdes.',
+        fact: 'L’aluminium est le métal le plus abondant de la croûte terrestre ; le gallium fond dans la main.',
+        note: 'Le polonium (Po) est parfois classé parmi les métalloïdes.'
+      },
+      {
+        key: 'metalloid', color: FAMILIES.metalloid.color, title: 'Métalloïdes',
+        members: 'B, Si, Ge, As, Sb, Te',
+        origin: 'Du grec « eidos » (forme) : « qui ressemble à un métal ».',
+        why: 'Propriétés intermédiaires en escalier entre métaux et non-métaux.',
+        fact: 'Semi-conducteurs clés de l’électronique ; la Silicon Valley doit son nom au silicium.',
+        note: 'La liste exacte varie selon les auteurs (Po ou At y figurent parfois).'
+      },
+      {
+        key: 'nonmetal', color: FAMILIES.nonmetal.color, title: 'Non-métaux',
+        members: 'H, C, N, O, P, S, Se',
+        origin: 'Définis par l’absence des propriétés métalliques.',
+        why: 'Partagent volontiers des électrons ; mauvais conducteurs (sauf graphite).',
+        fact: 'C, H, O, N, P et S sont les grandes briques du vivant.',
+        note: 'L’hydrogène siège en colonne 1 mais n’est pas un métal alcalin.'
+      },
+      {
+        key: 'halogen', color: FAMILIES.halogen.color, title: 'Halogènes',
+        members: 'F, Cl, Br, I, At (colonne 17)',
+        origin: 'Du grec « hals » (sel) et « gennân » (engendrer).',
+        why: 'Il leur manque 1 électron pour compléter leur couche externe.',
+        fact: 'Très réactifs et formateurs de sels ; gaz (F, Cl), liquide (Br), solide (I) à 20 °C. Fluor isolé par Henri Moissan en 1886.',
+        note: 'L’astate est radioactif ; le tennesse (Z=117) est surtout étudié par prédiction.'
+      },
+      {
+        key: 'noble', color: FAMILIES.noble.color, title: 'Gaz nobles',
+        members: 'He, Ne, Ar, Kr, Xe, Rn (colonne 18)',
+        origin: '« Nobles » car peu enclins à se combiner.',
+        why: 'Couche externe saturée.',
+        fact: 'Absents du tableau initial de Mendeleïev ; surtout isolés dans les années 1890 (William Ramsay). Composés du xénon dès 1962 (Neil Bartlett).',
+        note: 'L’oganesson (Z=118) est théoriquement en colonne 18 avec incertitudes relativistes.'
+      },
+      {
+        key: 'lanthanide', color: FAMILIES.lanthanide.color, title: 'Lanthanides',
+        members: 'La à Lu (57 à 71)',
+        origin: '« Semblables au lanthane ».',
+        why: 'Remplissage interne de la sous-couche 4f.',
+        fact: 'Avec Sc et Y, ils forment les « terres rares » : pas toujours rares, mais difficiles à séparer. Placés sous le tableau pour garder une largeur lisible.'
+      },
+      {
+        key: 'actinide', color: FAMILIES.actinide.color, title: 'Actinides',
+        members: 'Ac à Lr (89 à 103)',
+        origin: '« Semblables à l’actinium ».',
+        why: 'Seconde rangée du bloc f (5f).',
+        fact: 'Tous radioactifs ; au-delà de l’uranium, surtout ou uniquement synthétiques. Séparation proposée par Glenn Seaborg dans les années 1940.'
+      },
+      {
+        key: 'unknown', color: '#64748b', title: 'Propriétés mal connues (repère)',
+        members: 'Mt, Ds, Rg, Nh, Fl, Mc, Lv, Ts, Og',
+        origin: 'Catégorie d’attente pédagogique, pas une famille chimique officielle.',
+        why: 'Synthétisés atome par atome avec des durées de vie très brèves.',
+        fact: 'Ligne 7 complétée officiellement avec les noms validés en 2016.',
+        note: 'Dans la grille du jeu, Rf–Hs et Cn sont rattachés aux métaux de transition.'
+      }
+    ];
+
     const rangeZs = (start, end) => Array.from({ length: end - start + 1 }, (_, i) => start + i);
 
     const GROUPS = {
-      first18: rangeZs(1, 18),
-      first20: rangeZs(1, 20),
-      first36: rangeZs(1, 36),
-      first54: rangeZs(1, 54),
-      natural86: rangeZs(1, 86),
+      first18: rangeZs(1, 18), first20: rangeZs(1, 20), first36: rangeZs(1, 36),
+      first54: rangeZs(1, 54), natural86: rangeZs(1, 86),
       life: [1, 6, 7, 8, 11, 12, 15, 16, 17, 19, 20, 26],
       precious: [29, 45, 46, 47, 76, 77, 78, 79],
       tech: [3, 13, 14, 22, 27, 28, 31, 32, 49, 60, 73, 74],
@@ -576,15 +761,9 @@
     };
 
     const GROUP_LABELS = {
-      first18: '18 premiers (P1–P3)',
-      first20: '20 premiers',
-      first36: '36 premiers (P1–P4)',
-      first54: '54 premiers (P1–P5)',
-      natural86: 'Naturels (1–86)',
-      life: 'Essentiels de la vie',
-      precious: 'Métaux précieux',
-      tech: 'Quotidien & tech',
-      radio: 'Radioactifs'
+      first18: '18 premiers (P1–P3)', first20: '20 premiers', first36: '36 premiers (P1–P4)',
+      first54: '54 premiers (P1–P5)', natural86: 'Naturels (1–86)', life: 'Essentiels de la vie',
+      precious: 'Métaux précieux', tech: 'Quotidien & tech', radio: 'Radioactifs'
     };
 
     const RAW_ELEMENTS = [
@@ -651,35 +830,24 @@
 
     const SHELL_CAPS = [2, 8, 18, 32, 32, 18, 8];
     function electronShells(z) {
-      let rem = z;
-      const shells = [];
+      let rem = z; const shells = [];
       for (let i = 0; i < SHELL_CAPS.length && rem > 0; i++) {
         const cap = SHELL_CAPS[i];
         if (i === SHELL_CAPS.length - 1) { shells.push(rem); break; }
-        const put = Math.min(cap, rem);
-        shells.push(put);
-        rem -= put;
+        const put = Math.min(cap, rem); shells.push(put); rem -= put;
       }
       return shells;
     }
-
     function subshellSummary(z) {
       const order = [
         ['1s',2],['2s',2],['2p',6],['3s',2],['3p',6],['4s',2],['3d',10],
         ['4p',6],['5s',2],['4d',10],['5p',6],['6s',2],['4f',14],['5d',10],
         ['6p',6],['7s',2],['5f',14],['6d',10],['7p',6]
       ];
-      let rem = z;
-      const out = [];
-      for (const [label, cap] of order) {
-        if (rem <= 0) break;
-        const n = Math.min(cap, rem);
-        out.push(`${label}${n}`);
-        rem -= n;
-      }
+      let rem = z; const out = [];
+      for (const [label, cap] of order) { if (rem <= 0) break; const n = Math.min(cap, rem); out.push(`${label}${n}`); rem -= n; }
       return out.slice(-4).join(' ');
     }
-
     function blockOf(el) {
       if (el.fam === 'lanthanide' || el.fam === 'actinide') return 'f';
       if (el.col <= 2 || el.z === 2) return 's';
@@ -688,20 +856,14 @@
     }
 
     const EXTERNAL_DETAILS = window.ELEMENTS_RICH_DETAILS || {};
-
     const ELEMENTS = RAW_ELEMENTS.map(e => {
-      const z = e[0];
-      const d = EXTERNAL_DETAILS[z] || {};
-      const fam = e[3];
+      const z = e[0]; const d = EXTERNAL_DETAILS[z] || {}; const fam = e[3];
       const period = fam === 'lanthanide' ? 6 : fam === 'actinide' ? 7 : e[4];
-      const shells = electronShells(z);
-      const valence = shells[shells.length - 1];
+      const shells = electronShells(z); const valence = shells[shells.length - 1];
       return {
         z, sym: e[1], name: e[2], fam, row: e[4], col: e[5], period,
-        block: blockOf({ fam, col: e[5], z }),
-        state: e[6], rad: !!e[7], mass: e[8],
-        melt: d.melt || 'Non mesuré',
-        boil: d.boil || 'Non mesuré',
+        block: blockOf({ fam, col: e[5], z }), state: e[6], rad: !!e[7], mass: e[8],
+        melt: d.melt || 'Non mesuré', boil: d.boil || 'Non mesuré',
         disc: d.disc || (e[7] ? 'Synthèse (XXe–XXIe s.)' : 'XIXe–XXe s.'),
         origin: d.origin || '',
         desc: d.desc || `${e[2]} (${e[1]}) est un élément de numéro atomique ${z} appartenant aux ${FAMILIES[fam].label.toLowerCase()} (bloc ${blockOf({ fam, col: e[5], z })}, période ${period}). Sa configuration électronique compte ${shells.join('-')} électrons, dont ${valence} sur la couche externe.`,
@@ -714,76 +876,65 @@
     const STATE_META = { s: { icon: '▪', label: 'Solide' }, l: { icon: '💧', label: 'Liquide' }, g: { icon: '☁', label: 'Gaz' } };
 
     const MAX_TRIES = 3;
-    let settings = { mode: 'all', family: 'alkali', group: 'first18', diff: 'medium', showIcons: true, showZ: true, haptics: true };
+    let settings = { mode: 'all', family: 'alkali', group: 'first18', familyCardScope: 'all', diff: 'medium', showIcons: true, showZ: true, haptics: true };
     let draftSettings = { ...settings };
-    let theme = 'lab', zoomMode = 'fit', activeView = 'game', encyMode = 'table';
+    let theme = 'lab', zoomMode = 'fit', activeView = 'game', encyMode = 'table', encyTab = 'elements';
     let activeSet = new Set(), solvedSet = new Set(), queue = [];
     let currentTarget = null, targetHadMistake = false, triesLeft = MAX_TRIES, hintLevel = 0;
     let streak = 0, runBestStreak = 0, runFirstTryWins = 0, errors = 0, elapsedSec = 0, runCompleted = false;
-    let activeFilter = null, modalElementZ = null;
+    let activeFilter = null, modalElementZ = null, roundLocked = false, wrongChoices = new Set();
     let lastFeedback = { msg: 'Touche la case correspondante.', kind: '' };
-
     let historyData = { bestStreak: 0, completedGames: 0, firstTryWins: 0, totalSolved: 0, missByZ: {}, byMode: {}, runs: [] };
 
     const gridEl = document.getElementById('grid');
+    const cardStageEl = document.getElementById('card-stage');
     const legendEl = document.getElementById('legend');
 
-    function hexToRgba(hex, a) {
-      return `rgba(${parseInt(hex.slice(1,3),16)},${parseInt(hex.slice(3,5),16)},${parseInt(hex.slice(5,7),16)},${a})`;
-    }
+    const isCardMode = () => settings.mode === 'family_card';
+    const hexToRgba = (hex, a) => `rgba(${parseInt(hex.slice(1,3),16)},${parseInt(hex.slice(3,5),16)},${parseInt(hex.slice(5,7),16)},${a})`;
     function shuffle(arr) {
       const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
       return a;
     }
     function formatDuration(sec) {
       const s = Math.max(0, Math.floor(sec));
       return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     }
-    function periodLabel(el) {
-      if (el.fam === 'lanthanide') return 'Lanthanides (P6)';
-      if (el.fam === 'actinide') return 'Actinides (P7)';
-      return `Période ${el.row}`;
-    }
-    function modeKey() {
-      if (settings.mode === 'family') return `family:${settings.family}`;
-      if (settings.mode === 'group') return `group:${settings.group}`;
-      return settings.mode;
-    }
-    function modeLabel() {
-      if (settings.mode === 'family') return `Famille : ${FAMILIES[settings.family]?.label || settings.family}`;
-      if (settings.mode === 'group') return `Groupe : ${GROUP_LABELS[settings.group] || settings.group}`;
-      if (settings.mode === 'weak') return 'Points faibles';
-      return 'Complet (118)';
-    }
-    function vibrate(pattern) {
-      if (settings.haptics && navigator.vibrate) { try { navigator.vibrate(pattern); } catch (_) {} }
-    }
-    function applyTheme() {
-      document.body.dataset.theme = theme;
-      document.querySelectorAll('[data-theme-btn]').forEach(b => b.classList.toggle('active', b.dataset.themeBtn === theme));
-    }
+    const periodLabel = el => el.fam === 'lanthanide' ? 'Lanthanides (P6)' : el.fam === 'actinide' ? 'Actinides (P7)' : `Période ${el.row}`;
+    const modeKey = () => settings.mode === 'family' ? `family:${settings.family}` : settings.mode === 'group' ? `group:${settings.group}` : settings.mode === 'family_card' ? `family_card:${settings.familyCardScope}` : settings.mode;
+    const modeLabel = () => settings.mode === 'family' ? `Famille : ${FAMILIES[settings.family]?.label || settings.family}` : settings.mode === 'group' ? `Groupe : ${GROUP_LABELS[settings.group] || settings.group}` : settings.mode === 'family_card' ? `Cartes Famille (${GROUP_LABELS[settings.familyCardScope] || '118'})` : settings.mode === 'weak' ? 'Points faibles' : 'Complet (118)';
+    function vibrate(pattern) { if (settings.haptics && navigator.vibrate) { try { navigator.vibrate(pattern); } catch (_) {} } }
+    function applyTheme() { document.body.dataset.theme = theme; document.querySelectorAll('[data-theme-btn]').forEach(b => b.classList.toggle('active', b.dataset.themeBtn === theme)); }
 
-    function setView(view) {
-      activeView = view;
-      const isEncy = view === 'ency';
-      document.getElementById('nav-game').classList.toggle('active', !isEncy);
-      document.getElementById('nav-ency').classList.toggle('active', isEncy);
-      document.getElementById('board-wrapper').style.display = isEncy ? 'none' : 'block';
-      document.getElementById('zoom-bar').style.display = isEncy ? 'none' : 'flex';
+    function syncGameStage() {
+      const isEncy = activeView === 'ency';
+      const showCards = !isEncy && isCardMode();
+      document.getElementById('board-wrapper').style.display = (!isEncy && !showCards) ? 'block' : 'none';
+      document.getElementById('zoom-bar').style.display = (!isEncy && !showCards) ? 'flex' : 'none';
+      cardStageEl.classList.toggle('open', showCards);
       document.getElementById('ency-view').classList.toggle('open', isEncy);
-      legendEl.classList.toggle('desktop-visible', !isEncy);
-      if (!isEncy) legendEl.classList.remove('open');
+      legendEl.classList.toggle('desktop-visible', !isEncy && !showCards);
+      if (isEncy || showCards) legendEl.classList.remove('open');
       if (isEncy) renderEncyclopedia();
+      else if (showCards) renderCardMode();
       else applyZoom();
     }
-
+    function setView(view) { activeView = view; const isEncy = view === 'ency'; document.getElementById('nav-game').classList.toggle('active', !isEncy); document.getElementById('nav-ency').classList.toggle('active', isEncy); syncGameStage(); }
+    function setEncyTab(tab) {
+      encyTab = tab;
+      const isFam = tab === 'families';
+      document.getElementById('ency-tab-elements').classList.toggle('active', !isFam);
+      document.getElementById('ency-tab-families').classList.toggle('active', isFam);
+      document.getElementById('ency-element-filters').style.display = isFam ? 'none' : 'flex';
+      document.getElementById('ency-elements-wrap').style.display = isFam ? 'none' : 'block';
+      document.getElementById('families-guide').classList.toggle('open', isFam);
+      syncEncyFamilyBanner();
+      if (isFam) renderFamiliesGuide();
+      else renderEncyclopedia();
+    }
     function setEncyMode(mode) {
-      encyMode = mode;
-      const isTable = mode === 'table';
+      encyMode = mode; const isTable = mode === 'table';
       document.getElementById('ency-view-table').classList.toggle('active', isTable);
       document.getElementById('ency-view-cards').classList.toggle('active', !isTable);
       document.getElementById('ency-table-wrap').style.display = isTable ? 'block' : 'none';
@@ -793,16 +944,12 @@
 
     function buildPayload() {
       return {
-        version: 5, theme, zoomMode, settings,
-        solved: [...solvedSet], queue: queue.map(e => e.z),
-        currentTargetZ: currentTarget ? currentTarget.z : null,
-        targetHadMistake, triesLeft, hintLevel, streak, runBestStreak, runFirstTryWins,
-        errors, elapsedSec, runCompleted, lastFeedback, historyData
+        version: 5, theme, zoomMode, settings, solved: [...solvedSet], queue: queue.map(e => e.z),
+        currentTargetZ: currentTarget ? currentTarget.z : null, targetHadMistake, triesLeft, hintLevel,
+        streak, runBestStreak, runFirstTryWins, errors, elapsedSec, runCompleted, lastFeedback, historyData
       };
     }
-    function saveProgress() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(buildPayload())); } catch (_) {}
-    }
+    function saveProgress() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(buildPayload())); } catch (_) {} }
 
     function applyPayload(data) {
       if (!data || !data.settings) return false;
@@ -817,27 +964,23 @@
       activeSet = new Set(activeList.map(e => e.z));
       solvedSet = new Set((data.solved || []).filter(z => activeSet.has(z)));
       queue = (data.queue || []).filter(z => activeSet.has(z) && !solvedSet.has(z)).map(z => BY_Z.get(z)).filter(Boolean);
+      wrongChoices = new Set(); roundLocked = false;
 
       if (data.currentTargetZ && activeSet.has(data.currentTargetZ) && !solvedSet.has(data.currentTargetZ)) {
-        currentTarget = BY_Z.get(data.currentTargetZ);
-        targetHadMistake = !!data.targetHadMistake;
+        currentTarget = BY_Z.get(data.currentTargetZ); targetHadMistake = !!data.targetHadMistake;
         triesLeft = Math.min(MAX_TRIES, Math.max(1, Number(data.triesLeft) || MAX_TRIES));
         hintLevel = Math.min(2, Math.max(0, Number(data.hintLevel) || 0));
       } else { currentTarget = null; targetHadMistake = false; hintLevel = 0; }
 
-      streak = Number(data.streak) || 0;
-      runBestStreak = Number(data.runBestStreak) || streak;
-      runFirstTryWins = Number(data.runFirstTryWins) || 0;
-      errors = Number(data.errors) || 0;
-      elapsedSec = Number(data.elapsedSec) || 0;
-      runCompleted = !!data.runCompleted;
-      activeFilter = null;
+      streak = Number(data.streak) || 0; runBestStreak = Number(data.runBestStreak) || streak;
+      runFirstTryWins = Number(data.runFirstTryWins) || 0; errors = Number(data.errors) || 0;
+      elapsedSec = Number(data.elapsedSec) || 0; runCompleted = !!data.runCompleted; activeFilter = null;
       lastFeedback = data.lastFeedback || { msg: 'Partie reprise.', kind: '' };
 
       if (!currentTarget && queue.length) nextTarget(false);
       else if (!currentTarget && !queue.length) renderFinished();
       else { renderTarget(); setFeedback(lastFeedback.msg, lastFeedback.kind, false); }
-      renderBoard(); renderLegend(); updateStats(); applyZoom();
+      renderBoard(); renderLegend(); updateStats(); syncGameStage();
       return true;
     }
 
@@ -862,6 +1005,7 @@
     function getActiveElements() {
       if (settings.mode === 'family') return ELEMENTS.filter(e => e.fam === settings.family);
       if (settings.mode === 'group') return ELEMENTS.filter(e => (GROUPS[settings.group] || []).includes(e.z));
+      if (settings.mode === 'family_card') return settings.familyCardScope === 'all' ? ELEMENTS : ELEMENTS.filter(e => (GROUPS[settings.familyCardScope] || []).includes(e.z));
       if (settings.mode === 'weak') {
         const weakZs = Object.entries(historyData.missByZ || {}).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([z]) => Number(z));
         const list = weakZs.map(z => BY_Z.get(z)).filter(Boolean);
@@ -872,51 +1016,45 @@
 
     function recordCompletedRun() {
       if (runCompleted) return;
-      runCompleted = true;
-      historyData.completedGames++;
-      const mk = modeKey();
-      historyData.byMode[mk] = (historyData.byMode[mk] || 0) + 1;
-      const total = activeSet.size || solvedSet.size;
-      const attempts = solvedSet.size + errors;
+      runCompleted = true; historyData.completedGames++;
+      const mk = modeKey(); historyData.byMode[mk] = (historyData.byMode[mk] || 0) + 1;
+      const total = activeSet.size || solvedSet.size, attempts = solvedSet.size + errors;
       const accuracy = attempts ? Math.round((solvedSet.size / attempts) * 100) : 100;
       const firstTryPct = solvedSet.size ? Math.round((runFirstTryWins / solvedSet.size) * 100) : 0;
       const now = new Date();
       historyData.runs.unshift({
-        id: Date.now(),
-        dateLabel: now.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' }),
-        timeLabel: now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
-        mode: modeLabel(), diff: settings.diff, theme, durationSec: elapsedSec,
-        solved: solvedSet.size, total, errors, accuracy, firstTryPct, bestStreak: runBestStreak
+        id: Date.now(), dateLabel: now.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' }),
+        timeLabel: now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }), mode: modeLabel(),
+        diff: settings.diff, theme, durationSec: elapsedSec, solved: solvedSet.size, total, errors, accuracy, firstTryPct, bestStreak: runBestStreak
       });
       if (historyData.runs.length > 50) historyData.runs.length = 50;
     }
 
     function renderFinished() {
       currentTarget = null; hintLevel = 0;
+      document.getElementById('target-z-label').textContent = 'OK';
       document.getElementById('target-symbol').textContent = '🎉';
       document.getElementById('target-name').textContent = 'Terminé !';
-      document.getElementById('target-hint').className = 'target-hint';
-      document.getElementById('target-hint').innerHTML = '';
+      document.getElementById('target-hint').className = 'target-hint'; document.getElementById('target-hint').innerHTML = '';
+      document.getElementById('card-sym').textContent = '🎉'; document.getElementById('card-name').textContent = 'Série terminée !';
+      document.getElementById('card-meta').innerHTML = `<span class="mystery-pill">Temps ${formatDuration(elapsedSec)}</span><span class="mystery-pill">${errors} erreur(s)</span>`;
+      document.getElementById('family-choices').innerHTML = '';
       setFeedback(`Temps ${formatDuration(elapsedSec)} · Erreurs : ${errors}`, 'good', false);
       document.getElementById('tries-wrap').innerHTML = '';
     }
 
     function startGame() {
-      const list = getActiveElements();
-      activeSet = new Set(list.map(e => e.z));
+      const list = getActiveElements(); activeSet = new Set(list.map(e => e.z));
       solvedSet = new Set(); queue = shuffle(list);
       streak = 0; runBestStreak = 0; runFirstTryWins = 0; errors = 0; elapsedSec = 0; runCompleted = false;
-      activeFilter = null; targetHadMistake = false;
-      nextTarget(false);
-      renderBoard(); renderLegend(); updateStats(); applyZoom(); saveProgress();
+      activeFilter = null; targetHadMistake = false; wrongChoices = new Set(); roundLocked = false;
+      nextTarget(false); renderBoard(); renderLegend(); updateStats(); syncGameStage(); saveProgress();
     }
 
     function nextTarget(shouldSave = true) {
       if (!queue.length) { recordCompletedRun(); renderFinished(); if (shouldSave) saveProgress(); return; }
-      currentTarget = queue.shift();
-      targetHadMistake = false; triesLeft = MAX_TRIES; hintLevel = 0;
-      renderTarget();
-      if (shouldSave) saveProgress();
+      currentTarget = queue.shift(); targetHadMistake = false; triesLeft = MAX_TRIES; hintLevel = 0; wrongChoices = new Set(); roundLocked = false;
+      renderTarget(); if (isCardMode()) renderCardMode(); if (shouldSave) saveProgress();
     }
 
     function renderHint() {
@@ -924,32 +1062,73 @@
       if (!currentTarget || hintLevel <= 0) { hintEl.className = 'target-hint'; hintEl.innerHTML = ''; return; }
       const fam = FAMILIES[currentTarget.fam];
       const parts = [`<span class="hint-chip"><span class="swatch" style="background:${fam.color}"></span>${fam.label}</span>`];
-      if (hintLevel >= 2) {
-        parts.push(`<span class="hint-chip">${periodLabel(currentTarget)}</span>`);
-        parts.push(`<span class="hint-chip">${STATE_META[currentTarget.state].icon} ${STATE_META[currentTarget.state].label}</span>`);
-      }
-      hintEl.innerHTML = parts.join('');
-      hintEl.className = 'target-hint visible';
+      if (hintLevel >= 2) { parts.push(`<span class="hint-chip">${periodLabel(currentTarget)}</span>`); parts.push(`<span class="hint-chip">${STATE_META[currentTarget.state].icon} ${STATE_META[currentTarget.state].label}</span>`); }
+      hintEl.innerHTML = parts.join(''); hintEl.className = 'target-hint visible';
     }
 
     function renderTarget() {
       if (!currentTarget) return;
-      document.getElementById('target-symbol').textContent = settings.diff === 'hard' ? '??' : currentTarget.sym;
-      document.getElementById('target-name').textContent = settings.diff === 'easy'
-        ? `${currentTarget.name} · ${FAMILIES[currentTarget.fam].label}` : currentTarget.name;
-      document.getElementById('tries-wrap').innerHTML = Array.from({ length: MAX_TRIES }, (_, i) =>
-        `<span class="dot${i >= triesLeft ? ' used' : ''}"></span>`
-      ).join('');
+      const cardMode = isCardMode();
+      document.getElementById('target-z-label').textContent = cardMode ? 'FAMILLE' : 'Z = ?';
+      document.getElementById('target-symbol').textContent = cardMode ? currentTarget.sym : (settings.diff === 'hard' ? '??' : currentTarget.sym);
+      document.getElementById('target-name').textContent = cardMode ? (settings.diff === 'hard' ? 'Élément mystère' : currentTarget.name) : (settings.diff === 'easy' ? `${currentTarget.name} · ${FAMILIES[currentTarget.fam].label}` : currentTarget.name);
+      document.getElementById('tries-wrap').innerHTML = Array.from({ length: MAX_TRIES }, (_, i) => `<span class="dot${i >= triesLeft ? ' used' : ''}"></span>`).join('');
       renderHint();
     }
 
-    function setFeedback(msg, kind = '', shouldSave = true) {
-      lastFeedback = { msg, kind };
-      const el = document.getElementById('target-fb');
-      el.textContent = msg; el.className = 'target-fb' + (kind ? ` fb-${kind}` : '');
-      if (shouldSave) saveProgress();
+    function renderCardMode() {
+      if (!currentTarget) return;
+      const el = currentTarget;
+      document.getElementById('card-sym').textContent = el.sym;
+      document.getElementById('card-name').textContent = settings.diff !== 'hard' ? el.name : 'Symbole seul';
+      const pills = [`<span class="mystery-pill">${STATE_META[el.state].icon} ${STATE_META[el.state].label}</span>`];
+      if (el.rad) pills.push('<span class="mystery-pill">☢ Radioactif</span>');
+      if (settings.diff === 'easy' || hintLevel >= 1) { pills.push(`<span class="mystery-pill">${periodLabel(el)}</span>`); pills.push(`<span class="mystery-pill">Bloc ${el.block}</span>`); }
+      if (hintLevel >= 2) pills.push(`<span class="mystery-pill">${el.mass} u</span>`);
+      document.getElementById('card-meta').innerHTML = pills.join('');
+      const choicesEl = document.getElementById('family-choices');
+      choicesEl.innerHTML = Object.entries(FAMILIES).map(([key, fam]) => {
+        const cls = ['fam-choice-btn'];
+        if (wrongChoices.has(key)) cls.push('wrong');
+        if (roundLocked && key === el.fam) cls.push('reveal');
+        return `<button type="button" class="${cls.join(' ')}" data-fam="${key}" ${roundLocked || wrongChoices.has(key) ? 'disabled' : ''}><span class="fam-choice-swatch" style="background:${fam.color}"></span><span>${fam.label}</span></button>`;
+      }).join('');
+      choicesEl.querySelectorAll('.fam-choice-btn').forEach(btn => btn.addEventListener('click', () => handleFamilyGuess(btn.dataset.fam)));
     }
 
+    function handleFamilyGuess(guessedFam) {
+      if (!currentTarget || roundLocked) return;
+      const el = currentTarget; const card = document.getElementById('mystery-card');
+      if (guessedFam === el.fam) {
+        roundLocked = true; solvedSet.add(el.z); streak++; runBestStreak = Math.max(runBestStreak, streak);
+        if (!targetHadMistake) runFirstTryWins++; historyData.bestStreak = Math.max(historyData.bestStreak, streak);
+        historyData.totalSolved++; if (!targetHadMistake) historyData.firstTryWins++; vibrate(25);
+        setFeedback(`Bravo : ${el.name} → ${FAMILIES[el.fam].label}`, 'good', false);
+        card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+        renderCardMode(); updateStats(); saveProgress();
+        setTimeout(() => { if (currentTarget?.z === el.z) nextTarget(true); }, 550);
+      } else {
+        errors++; streak = 0; triesLeft--; targetHadMistake = true; hintLevel = Math.min(2, hintLevel + 1);
+        wrongChoices.add(guessedFam); historyData.missByZ[el.z] = (historyData.missByZ[el.z] || 0) + 1; vibrate([40, 30, 40]);
+        card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+        if (triesLeft <= 0) {
+          roundLocked = true; const failed = el;
+          if (queue.length) { const minI = Math.floor(queue.length * 0.35), maxI = Math.ceil(queue.length * 0.65); queue.splice(minI + Math.floor(Math.random() * Math.max(1, maxI - minI + 1)), 0, failed); }
+          else queue.push(failed);
+          setFeedback(`${failed.name} est un(e) ${FAMILIES[failed.fam].label} — reviendra plus tard.`, 'bad', false);
+          renderCardMode(); updateStats(); saveProgress();
+          setTimeout(() => { if (currentTarget?.z === failed.z) nextTarget(true); }, 900);
+        } else {
+          setFeedback('Pas tout à fait — indice ajouté sur la carte.', 'warn', false);
+          renderTarget(); renderCardMode(); updateStats(); saveProgress();
+        }
+      }
+    }
+
+    function setFeedback(msg, kind = '', shouldSave = true) {
+      lastFeedback = { msg, kind }; const el = document.getElementById('target-fb');
+      el.textContent = msg; el.className = 'target-fb' + (kind ? ` fb-${kind}` : ''); if (shouldSave) saveProgress();
+    }
     function updateStats() {
       document.getElementById('stat-found').textContent = `${solvedSet.size}/${activeSet.size}`;
       document.getElementById('stat-time').textContent = formatDuration(elapsedSec);
@@ -961,8 +1140,7 @@
     function renderBoard() {
       gridEl.innerHTML = '';
       ELEMENTS.forEach(el => {
-        const tile = document.createElement('div');
-        tile.className = 'el-tile';
+        const tile = document.createElement('div'); tile.className = 'el-tile';
         tile.style.gridRow = el.row; tile.style.gridColumn = el.col;
         const isActive = activeSet.has(el.z), isSolved = solvedSet.has(el.z), famColor = FAMILIES[el.fam].color;
         if (!isActive) tile.classList.add('locked');
@@ -971,20 +1149,14 @@
           tile.style.borderColor = hexToRgba(famColor, isSolved ? 0.95 : 0.62);
           if (isSolved) tile.classList.add('solved');
           if (activeFilter) {
-            const ok = (activeFilter.type === 'fam' && el.fam === activeFilter.value)
-              || (activeFilter.type === 'state' && el.state === activeFilter.value)
-              || (activeFilter.type === 'rad' && el.rad);
+            const ok = (activeFilter.type === 'fam' && el.fam === activeFilter.value) || (activeFilter.type === 'state' && el.state === activeFilter.value) || (activeFilter.type === 'rad' && el.rad);
             if (!ok) tile.classList.add('dimmed');
           }
           if (settings.showZ) tile.innerHTML += `<span class="z-num">${el.z}</span>`;
-          if (settings.showIcons) {
-            tile.innerHTML += `<span class="state-icon">${STATE_META[el.state].icon}</span>`;
-            if (el.rad) tile.innerHTML += `<span class="rad-icon">☢</span>`;
-          }
+          if (settings.showIcons) { tile.innerHTML += `<span class="state-icon">${STATE_META[el.state].icon}</span>`; if (el.rad) tile.innerHTML += `<span class="rad-icon">☢</span>`; }
           if (isSolved) tile.innerHTML += `<span class="sym">${el.sym}</span><span class="ename">${el.name}</span>`;
         }
-        tile.addEventListener('click', () => handleTileClick(el, tile));
-        gridEl.appendChild(tile);
+        tile.addEventListener('click', () => handleTileClick(el, tile)); gridEl.appendChild(tile);
       });
     }
 
@@ -993,36 +1165,25 @@
       if (solvedSet.has(el.z)) return openInfoModal(el.z);
       if (!currentTarget) return;
       const strip = document.getElementById('target-strip');
-
       if (el.z === currentTarget.z) {
-        solvedSet.add(el.z); streak++;
-        runBestStreak = Math.max(runBestStreak, streak);
-        if (!targetHadMistake) runFirstTryWins++;
-        historyData.bestStreak = Math.max(historyData.bestStreak, streak);
-        historyData.totalSolved++;
-        if (!targetHadMistake) historyData.firstTryWins++;
-        vibrate(25);
+        solvedSet.add(el.z); streak++; runBestStreak = Math.max(runBestStreak, streak);
+        if (!targetHadMistake) runFirstTryWins++; historyData.bestStreak = Math.max(historyData.bestStreak, streak);
+        historyData.totalSolved++; if (!targetHadMistake) historyData.firstTryWins++; vibrate(25);
         setFeedback(`Bravo : ${el.name} (Z=${el.z})`, 'good', false);
         strip.classList.remove('pop'); void strip.offsetWidth; strip.classList.add('pop');
         nextTarget(false); renderBoard(); updateStats(); saveProgress();
       } else {
-        errors++; streak = 0; triesLeft--; targetHadMistake = true;
-        hintLevel = Math.min(2, hintLevel + 1);
-        historyData.missByZ[currentTarget.z] = (historyData.missByZ[currentTarget.z] || 0) + 1;
-        vibrate([40, 30, 40]);
+        errors++; streak = 0; triesLeft--; targetHadMistake = true; hintLevel = Math.min(2, hintLevel + 1);
+        historyData.missByZ[currentTarget.z] = (historyData.missByZ[currentTarget.z] || 0) + 1; vibrate([40, 30, 40]);
         tile.classList.add('flash-wrong'); setTimeout(() => tile.classList.remove('flash-wrong'), 380);
         strip.classList.remove('shake'); void strip.offsetWidth; strip.classList.add('shake');
         if (triesLeft <= 0) {
           const failed = currentTarget;
-          if (queue.length) {
-            const minI = Math.floor(queue.length * 0.35), maxI = Math.ceil(queue.length * 0.65);
-            queue.splice(minI + Math.floor(Math.random() * Math.max(1, maxI - minI + 1)), 0, failed);
-          } else queue.push(failed);
-          setFeedback(`${failed.name} reviendra plus tard.`, 'bad', false);
-          nextTarget(false);
+          if (queue.length) { const minI = Math.floor(queue.length * 0.35), maxI = Math.ceil(queue.length * 0.65); queue.splice(minI + Math.floor(Math.random() * Math.max(1, maxI - minI + 1)), 0, failed); }
+          else queue.push(failed);
+          setFeedback(`${failed.name} reviendra plus tard.`, 'bad', false); nextTarget(false);
         } else {
-          setFeedback(`Raté (${el.z}) — ${el.z < currentTarget.z ? 'plus grand' : 'plus petit'}.`, 'warn', false);
-          renderTarget();
+          setFeedback(`Raté (${el.z}) — ${el.z < currentTarget.z ? 'plus grand' : 'plus petit'}.`, 'warn', false); renderTarget();
         }
         updateStats(); saveProgress();
       }
@@ -1038,63 +1199,43 @@
         legendEl.appendChild(item);
       });
       [['g','☁ Gaz'],['l','💧 Liq.'],['s','▪ Sol.']].forEach(([st, lbl]) => {
-        const item = document.createElement('div');
-        item.className = 'legend-item' + (activeFilter?.type === 'state' && activeFilter.value === st ? ' active' : '');
-        item.textContent = lbl;
+        const item = document.createElement('div'); item.className = 'legend-item' + (activeFilter?.type === 'state' && activeFilter.value === st ? ' active' : ''); item.textContent = lbl;
         item.addEventListener('click', () => { activeFilter = (activeFilter?.type === 'state' && activeFilter.value === st) ? null : { type: 'state', value: st }; renderBoard(); renderLegend(); });
         legendEl.appendChild(item);
       });
-      const rad = document.createElement('div');
-      rad.className = 'legend-item' + (activeFilter?.type === 'rad' ? ' active' : '');
-      rad.textContent = '☢ Radioactif';
+      const rad = document.createElement('div'); rad.className = 'legend-item' + (activeFilter?.type === 'rad' ? ' active' : ''); rad.textContent = '☢ Radioactif';
       rad.addEventListener('click', () => { activeFilter = activeFilter?.type === 'rad' ? null : { type: 'rad', value: true }; renderBoard(); renderLegend(); });
       legendEl.appendChild(rad);
     }
 
     function renderAtomSvg(el) {
-      const svg = document.getElementById('atom-svg');
-      const shells = electronShells(el.z);
-      const color = FAMILIES[el.fam].color;
-      const maxR = 96;
-      const step = shells.length ? Math.min(18, (maxR - 25) / shells.length) : 16;
-
-      let parts = [
+      const svg = document.getElementById('atom-svg'); const shells = electronShells(el.z); const color = FAMILIES[el.fam].color;
+      const step = shells.length ? Math.min(18, (96 - 25) / shells.length) : 16;
+      const parts = [
         `<circle cx="0" cy="0" r="19" fill="${hexToRgba(color, 0.35)}" stroke="${color}" stroke-width="2" />`,
         `<text x="0" y="-2" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">${el.sym}</text>`,
         `<text x="0" y="10" text-anchor="middle" fill="currentColor" font-size="7.2" opacity="0.82">Z=${el.z}</text>`
       ];
-
       shells.forEach((count, sIdx) => {
-        const r = 25 + sIdx * step;
-        const dur = (7 + sIdx * 3.2).toFixed(1);
-        const dir = sIdx % 2 === 0 ? 'spin-cw' : 'spin-ccw';
+        const r = 25 + sIdx * step, dur = (7 + sIdx * 3.2).toFixed(1), dir = sIdx % 2 === 0 ? 'spin-cw' : 'spin-ccw';
         parts.push(`<circle cx="0" cy="0" r="${r.toFixed(1)}" fill="none" stroke="currentColor" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="3 2" />`);
-        const dots = Math.min(count, 24);
-        const electronDots = [];
+        const dots = Math.min(count, 24), electronDots = [];
         for (let i = 0; i < dots; i++) {
           const angle = (i / dots) * Math.PI * 2 - Math.PI / 2;
-          const x = Math.cos(angle) * r, y = Math.sin(angle) * r;
-          electronDots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="${color}" stroke="var(--panel-2)" stroke-width="0.8" />`);
+          electronDots.push(`<circle cx="${(Math.cos(angle) * r).toFixed(1)}" cy="${(Math.sin(angle) * r).toFixed(1)}" r="2.8" fill="${color}" stroke="var(--panel-2)" stroke-width="0.8" />`);
         }
         parts.push(`<g class="orbit-shell" style="animation:${dir} ${dur}s linear infinite;">${electronDots.join('')}</g>`);
       });
-
       svg.innerHTML = parts.join('');
       document.getElementById('atom-caption').textContent = `Couches : ${shells.join('-')} · Sous-couches : ${subshellSummary(el.z)}`;
     }
 
     function openInfoModal(z) {
-      const el = BY_Z.get(z);
-      if (!el) return;
-      modalElementZ = z;
-      const fam = FAMILIES[el.fam];
-      const miss = historyData.missByZ[el.z] || 0;
-      const banner = document.getElementById('info-fam-banner');
-      banner.style.borderLeftColor = fam.color;
-      document.getElementById('info-fam-label').textContent = fam.label;
-      document.getElementById('info-fam-label').style.color = fam.color;
+      const el = BY_Z.get(z); if (!el) return; modalElementZ = z;
+      const fam = FAMILIES[el.fam]; const miss = historyData.missByZ[el.z] || 0;
+      const banner = document.getElementById('info-fam-banner'); banner.style.borderLeftColor = fam.color;
+      document.getElementById('info-fam-label').textContent = fam.label; document.getElementById('info-fam-label').style.color = fam.color;
       document.getElementById('info-fam-summary').textContent = fam.summary;
-
       document.getElementById('info-title').innerHTML = `<span>${el.name} (${el.sym})</span><span style="font-size:0.8rem;color:var(--muted)">Z=${el.z}</span>`;
       renderAtomSvg(el);
       document.getElementById('info-grid').innerHTML = `
@@ -1105,65 +1246,73 @@
         <div class="info-box"><small>À 20 °C</small><strong>${STATE_META[el.state].icon} ${STATE_META[el.state].label}${el.rad ? ' · ☢' : ''}</strong></div>
         <div class="info-box"><small>Suivi perso</small><strong>${solvedSet.has(el.z) ? 'Validé' : 'Non validé'} · ${miss}✕</strong></div>
       `;
-      document.getElementById('info-origin').textContent = el.origin || '—';
-      document.getElementById('info-desc').textContent = el.desc;
-      document.getElementById('info-use').textContent = el.use;
-      document.getElementById('info-fact').textContent = el.fact;
+      document.getElementById('info-origin').textContent = el.origin || '—'; document.getElementById('info-desc').textContent = el.desc;
+      document.getElementById('info-use').textContent = el.use; document.getElementById('info-fact').textContent = el.fact;
       const moreBox = document.getElementById('info-more-box');
-      if (el.more) {
-        moreBox.style.display = 'block';
-        document.getElementById('info-more').textContent = el.more;
-      } else {
-        moreBox.style.display = 'none';
-      }
-      const slug = encodeURIComponent(el.name.replace(/\s+/g, '_'));
-      document.getElementById('info-wiki').href = `https://fr.wikipedia.org/wiki/${slug}`;
-      document.getElementById('btn-info-prev').disabled = z <= 1;
-      document.getElementById('btn-info-next').disabled = z >= 118;
+      if (el.more) { moreBox.style.display = 'block'; document.getElementById('info-more').textContent = el.more; } else moreBox.style.display = 'none';
+      document.getElementById('info-wiki').href = `https://fr.wikipedia.org/wiki/${encodeURIComponent(el.name.replace(/\s+/g, '_'))}`;
+      document.getElementById('btn-info-prev').disabled = z <= 1; document.getElementById('btn-info-next').disabled = z >= 118;
       document.getElementById('modal-info').classList.add('open');
     }
 
+    function syncEncyFamilyBanner() {
+      const famKey = document.getElementById('ency-family').value;
+      const banner = document.getElementById('ency-fam-banner');
+      if (encyTab !== 'elements' || famKey === 'all') { banner.classList.remove('open'); return; }
+      const guide = FAMILIES_GUIDE.find(g => g.key === famKey);
+      const count = ELEMENTS.filter(e => e.fam === famKey).length;
+      banner.style.borderLeftColor = guide?.color || FAMILIES[famKey]?.color || 'var(--accent)';
+      document.getElementById('ency-fam-banner-title').textContent = `${guide?.title || FAMILIES[famKey]?.label} (${count} éléments)`;
+      document.getElementById('ency-fam-banner-desc').textContent = guide ? `${guide.why} · ${guide.fact}${guide.note ? ` (${guide.note})` : ''}` : (FAMILIES[famKey]?.summary || '');
+      banner.classList.add('open');
+    }
+
+    function renderFamiliesGuide() {
+      const grid = document.getElementById('families-grid');
+      grid.innerHTML = FAMILIES_GUIDE.map(g => {
+        const count = ELEMENTS.filter(e => e.fam === g.key).length;
+        const actionBtn = g.key !== 'unknown'
+          ? `<button type="button" class="btn" data-filter-fam="${g.key}">Voir (${count})</button>`
+          : `<span class="ency-tag">Repère</span>`;
+        return `
+          <article class="fam-guide-card" style="border-color:${hexToRgba(g.color, 0.55)}">
+            <div class="fam-guide-head">
+              <div class="fam-guide-title"><span class="fam-guide-dot" style="background:${g.color}"></span><span>${g.title}</span></div>
+              ${actionBtn}
+            </div>
+            <div class="fam-members">${g.members}</div>
+            <div class="fam-point"><strong>Origine :</strong> ${g.origin}</div>
+            <div class="fam-point"><strong>Pourquoi ensemble :</strong> ${g.why}</div>
+            <div class="fam-point"><strong>À savoir :</strong> ${g.fact}</div>
+            ${g.note ? `<div class="fam-note">${g.note}</div>` : ''}
+          </article>`;
+      }).join('');
+      grid.querySelectorAll('[data-filter-fam]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('ency-family').value = btn.dataset.filterFam;
+          setEncyTab('elements');
+        });
+      });
+    }
+
     function renderEncyclopedia() {
+      syncEncyFamilyBanner();
       const q = document.getElementById('ency-search').value.trim().toLowerCase();
       const fam = document.getElementById('ency-family').value;
-      const matches = el => {
-        if (fam !== 'all' && el.fam !== fam) return false;
-        if (!q) return true;
-        return String(el.z) === q || el.sym.toLowerCase().includes(q) || el.name.toLowerCase().includes(q);
-      };
-
+      const matches = el => (fam === 'all' || el.fam === fam) && (!q || String(el.z) === q || el.sym.toLowerCase().includes(q) || el.name.toLowerCase().includes(q));
       if (encyMode === 'table') {
         const tableGrid = document.getElementById('ency-table-grid');
         tableGrid.innerHTML = ELEMENTS.map(el => {
           const c = FAMILIES[el.fam].color;
-          const ok = matches(el);
-          return `
-            <button class="ency-tile${ok ? '' : ' dimmed'}" data-z="${el.z}" style="grid-row:${el.row};grid-column:${el.col};background:${hexToRgba(c, 0.28)};border-color:${hexToRgba(c, 0.85)}">
-              <span class="z-num">${el.z}</span>
-              <span class="sym">${el.sym}</span>
-              <span class="ename">${el.name}</span>
-            </button>`;
+          return `<button class="ency-tile${matches(el) ? '' : ' dimmed'}" data-z="${el.z}" style="grid-row:${el.row};grid-column:${el.col};background:${hexToRgba(c, 0.28)};border-color:${hexToRgba(c, 0.85)}"><span class="z-num">${el.z}</span><span class="sym">${el.sym}</span><span class="ename">${el.name}</span></button>`;
         }).join('');
         tableGrid.querySelectorAll('.ency-tile').forEach(t => t.addEventListener('click', () => openInfoModal(Number(t.dataset.z))));
         return;
       }
-
-      const list = ELEMENTS.filter(matches);
-      const grid = document.getElementById('ency-grid');
+      const list = ELEMENTS.filter(matches); const grid = document.getElementById('ency-grid');
       grid.innerHTML = list.map(el => {
-        const c = FAMILIES[el.fam].color;
-        const miss = historyData.missByZ[el.z] || 0;
-        const solved = solvedSet.has(el.z);
-        return `
-          <button class="ency-card" data-z="${el.z}" style="border-color:${hexToRgba(c, 0.7)};background:linear-gradient(180deg,${hexToRgba(c, 0.16)},var(--panel))">
-            <div class="ency-card-top"><span>Z=${el.z}</span><span>${solved ? '✓' : ''}${miss ? ` ${miss}✕` : ''}</span></div>
-            <div class="ency-sym" style="color:${c}">${el.sym}</div>
-            <div class="ency-name">${el.name}</div>
-            <div class="ency-tags">
-              <span class="ency-tag">${FAMILIES[el.fam].label}</span>
-              <span class="ency-tag">${STATE_META[el.state].icon} ${STATE_META[el.state].label}</span>
-            </div>
-          </button>`;
+        const c = FAMILIES[el.fam].color; const miss = historyData.missByZ[el.z] || 0; const solved = solvedSet.has(el.z);
+        return `<button class="ency-card" data-z="${el.z}" style="border-color:${hexToRgba(c, 0.7)};background:linear-gradient(180deg,${hexToRgba(c, 0.16)},var(--panel))"><div class="ency-card-top"><span>Z=${el.z}</span><span>${solved ? '✓' : ''}${miss ? ` ${miss}✕` : ''}</span></div><div class="ency-sym" style="color:${c}">${el.sym}</div><div class="ency-name">${el.name}</div><div class="ency-tags"><span class="ency-tag">${FAMILIES[el.fam].label}</span><span class="ency-tag">${STATE_META[el.state].icon} ${STATE_META[el.state].label}</span></div></button>`;
       }).join('') || '<div style="color:var(--muted)">Aucun élément trouvé.</div>';
       grid.querySelectorAll('.ency-card').forEach(card => card.addEventListener('click', () => openInfoModal(Number(card.dataset.z))));
     }
@@ -1177,13 +1326,8 @@
         <div class="info-box"><small>Parties finies</small><strong>${historyData.runs.length || historyData.completedGames}</strong></div>
       `;
       document.getElementById('runs-list').innerHTML = historyData.runs.length
-        ? historyData.runs.map(r => `
-            <div class="run-item">
-              <div class="run-top"><span>${r.mode}</span><span>⏱ ${formatDuration(r.durationSec || 0)} · ${r.errors} ✕</span></div>
-              <div class="run-meta"><span>${r.dateLabel} ${r.timeLabel}</span><span>${r.solved}/${r.total}</span><span>Précision ${r.accuracy}%</span><span>1er coup ${r.firstTryPct ?? 0}%</span><span>🔥 ${r.bestStreak ?? 0}</span><span>${r.diff}</span></div>
-            </div>`).join('')
+        ? historyData.runs.map(r => `<div class="run-item"><div class="run-top"><span>${r.mode}</span><span>⏱ ${formatDuration(r.durationSec || 0)} · ${r.errors} ✕</span></div><div class="run-meta"><span>${r.dateLabel} ${r.timeLabel}</span><span>${r.solved}/${r.total}</span><span>Précision ${r.accuracy}%</span><span>1er coup ${r.firstTryPct ?? 0}%</span><span>🔥 ${r.bestStreak ?? 0}</span><span>${r.diff}</span></div></div>`).join('')
         : '<span style="color:var(--muted);font-size:0.82rem;">Aucune partie terminée enregistrée.</span>';
-
       const topMiss = Object.entries(historyData.missByZ || {}).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 10);
       document.getElementById('weak-list').innerHTML = topMiss.length
         ? topMiss.map(([z, c]) => { const el = BY_Z.get(Number(z)); return el ? `<span class="weak-chip">${el.sym} · ${el.name} (${c}✕)</span>` : ''; }).join('')
@@ -1203,24 +1347,23 @@
       document.querySelectorAll('#diff-cards .diff-card').forEach(c => c.classList.toggle('selected', c.dataset.diff === draftSettings.diff));
       document.getElementById('row-family').style.display = draftSettings.mode === 'family' ? 'flex' : 'none';
       document.getElementById('row-group').style.display = draftSettings.mode === 'group' ? 'flex' : 'none';
+      document.getElementById('row-card-scope').style.display = draftSettings.mode === 'family_card' ? 'flex' : 'none';
     }
 
-    const famSelect = document.getElementById('opt-family');
-    const encyFamSelect = document.getElementById('ency-family');
+    const famSelect = document.getElementById('opt-family'); const encyFamSelect = document.getElementById('ency-family');
     Object.entries(FAMILIES).forEach(([k, v]) => {
       const o1 = document.createElement('option'); o1.value = k; o1.textContent = v.label; famSelect.appendChild(o1);
       const o2 = document.createElement('option'); o2.value = k; o2.textContent = v.label; encyFamSelect.appendChild(o2);
     });
 
-    document.querySelectorAll('#mode-cards .mode-card').forEach(card => {
-      card.addEventListener('click', () => { draftSettings.mode = card.dataset.mode; syncModesModalUi(); });
-    });
-    document.querySelectorAll('#diff-cards .diff-card').forEach(card => {
-      card.addEventListener('click', () => { draftSettings.diff = card.dataset.diff; syncModesModalUi(); });
-    });
+    document.querySelectorAll('#mode-cards .mode-card').forEach(card => card.addEventListener('click', () => { draftSettings.mode = card.dataset.mode; syncModesModalUi(); }));
+    document.querySelectorAll('#diff-cards .diff-card').forEach(card => card.addEventListener('click', () => { draftSettings.diff = card.dataset.diff; syncModesModalUi(); }));
 
     document.getElementById('nav-game').addEventListener('click', () => setView('game'));
     document.getElementById('nav-ency').addEventListener('click', () => setView('ency'));
+    document.getElementById('ency-tab-elements').addEventListener('click', () => setEncyTab('elements'));
+    document.getElementById('ency-tab-families').addEventListener('click', () => setEncyTab('families'));
+    document.getElementById('ency-fam-banner-clear').addEventListener('click', () => { encyFamSelect.value = 'all'; renderEncyclopedia(); });
     document.getElementById('ency-view-table').addEventListener('click', () => setEncyMode('table'));
     document.getElementById('ency-view-cards').addEventListener('click', () => setEncyMode('cards'));
     document.getElementById('ency-search').addEventListener('input', renderEncyclopedia);
@@ -1233,55 +1376,25 @@
     document.getElementById('btn-legend').addEventListener('click', () => legendEl.classList.toggle('open'));
 
     document.getElementById('btn-modes').addEventListener('click', () => {
-      draftSettings = { ...settings };
-      famSelect.value = draftSettings.family;
-      document.getElementById('opt-group').value = draftSettings.group;
-      document.getElementById('opt-icons').checked = draftSettings.showIcons;
-      document.getElementById('opt-show-z').checked = draftSettings.showZ;
-      document.getElementById('opt-haptics').checked = draftSettings.haptics;
-      syncModesModalUi();
-      document.getElementById('modal-modes').classList.add('open');
+      draftSettings = { ...settings }; famSelect.value = draftSettings.family;
+      document.getElementById('opt-group').value = draftSettings.group; document.getElementById('opt-card-scope').value = draftSettings.familyCardScope;
+      document.getElementById('opt-icons').checked = draftSettings.showIcons; document.getElementById('opt-show-z').checked = draftSettings.showZ; document.getElementById('opt-haptics').checked = draftSettings.haptics;
+      syncModesModalUi(); document.getElementById('modal-modes').classList.add('open');
     });
     const closeModesModal = () => document.getElementById('modal-modes').classList.remove('open');
-    document.getElementById('btn-modes-close').addEventListener('click', closeModesModal);
-    document.getElementById('btn-modes-cancel').addEventListener('click', closeModesModal);
+    document.getElementById('btn-modes-close').addEventListener('click', closeModesModal); document.getElementById('btn-modes-cancel').addEventListener('click', closeModesModal);
     document.getElementById('btn-modes-apply').addEventListener('click', () => {
-      settings = {
-        ...draftSettings,
-        family: famSelect.value,
-        group: document.getElementById('opt-group').value,
-        showIcons: document.getElementById('opt-icons').checked,
-        showZ: document.getElementById('opt-show-z').checked,
-        haptics: document.getElementById('opt-haptics').checked
-      };
-      closeModesModal();
-      setView('game');
-      startGame();
+      settings = { ...draftSettings, family: famSelect.value, group: document.getElementById('opt-group').value, familyCardScope: document.getElementById('opt-card-scope').value, showIcons: document.getElementById('opt-icons').checked, showZ: document.getElementById('opt-show-z').checked, haptics: document.getElementById('opt-haptics').checked };
+      closeModesModal(); setView('game'); startGame();
     });
 
-    document.getElementById('btn-stats').addEventListener('click', () => {
-      switchStatsTab('stats');
-      document.getElementById('modal-stats').classList.add('open');
-    });
+    document.getElementById('btn-stats').addEventListener('click', () => { switchStatsTab('stats'); document.getElementById('modal-stats').classList.add('open'); });
     const closeStatsModal = () => document.getElementById('modal-stats').classList.remove('open');
-    document.getElementById('btn-stats-x').addEventListener('click', closeStatsModal);
-    document.getElementById('btn-stats-close').addEventListener('click', closeStatsModal);
+    document.getElementById('btn-stats-x').addEventListener('click', closeStatsModal); document.getElementById('btn-stats-close').addEventListener('click', closeStatsModal);
 
-    document.getElementById('btn-clear-history').addEventListener('click', () => {
-      historyData = { bestStreak: 0, completedGames: 0, firstTryWins: 0, totalSolved: 0, missByZ: {}, byMode: {}, runs: [] };
-      saveProgress(); renderStatsTab();
-    });
-    document.getElementById('btn-copy-json').addEventListener('click', async () => {
-      const ta = document.getElementById('backup-json');
-      try { await navigator.clipboard.writeText(ta.value); setFeedback('Sauvegarde JSON copiée.', 'good'); }
-      catch (_) { ta.select(); document.execCommand('copy'); }
-    });
-    document.getElementById('btn-import-json').addEventListener('click', () => {
-      try {
-        const parsed = JSON.parse(document.getElementById('backup-json').value);
-        if (applyPayload(parsed)) { saveProgress(); closeStatsModal(); setFeedback('Sauvegarde restaurée.', 'good'); }
-      } catch (_) { setFeedback('JSON invalide.', 'bad'); }
-    });
+    document.getElementById('btn-clear-history').addEventListener('click', () => { historyData = { bestStreak: 0, completedGames: 0, firstTryWins: 0, totalSolved: 0, missByZ: {}, byMode: {}, runs: [] }; saveProgress(); renderStatsTab(); });
+    document.getElementById('btn-copy-json').addEventListener('click', async () => { const ta = document.getElementById('backup-json'); try { await navigator.clipboard.writeText(ta.value); setFeedback('Sauvegarde JSON copiée.', 'good'); } catch (_) { ta.select(); document.execCommand('copy'); } });
+    document.getElementById('btn-import-json').addEventListener('click', () => { try { const parsed = JSON.parse(document.getElementById('backup-json').value); if (applyPayload(parsed)) { saveProgress(); closeStatsModal(); setFeedback('Sauvegarde restaurée.', 'good'); } } catch (_) { setFeedback('JSON invalide.', 'bad'); } });
     document.getElementById('btn-info-prev').addEventListener('click', () => { if (modalElementZ > 1) openInfoModal(modalElementZ - 1); });
     document.getElementById('btn-info-next').addEventListener('click', () => { if (modalElementZ < 118) openInfoModal(modalElementZ + 1); });
     document.getElementById('btn-info-close').addEventListener('click', () => document.getElementById('modal-info').classList.remove('open'));
@@ -1290,8 +1403,7 @@
 
     setInterval(() => {
       if (document.hidden || !currentTarget || runCompleted) return;
-      elapsedSec++;
-      document.getElementById('stat-time').textContent = formatDuration(elapsedSec);
+      elapsedSec++; document.getElementById('stat-time').textContent = formatDuration(elapsedSec);
       if (elapsedSec % 5 === 0) saveProgress();
     }, 1000);
 
