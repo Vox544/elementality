@@ -166,7 +166,6 @@
     .el-tile .sym { font-size: 0.92rem; font-weight: 800; line-height: 1.05; }
     .el-tile .ename { font-size: 0.48rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* Encyclopédie */
     .ency-view { display: none; flex: 1; padding: 12px; gap: 12px; flex-direction: column; max-width: 1180px; width: 100%; margin: 0 auto; }
     .ency-view.open { display: flex; }
     .ency-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -254,7 +253,6 @@
     }
     .shells-caption { font-size: 0.74rem; color: var(--muted); text-align: center; }
 
-    /* Rotation orbitale SVG */
     .orbit-shell { transform-box: fill-box; transform-origin: center; }
     @keyframes spin-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes spin-ccw { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
@@ -355,7 +353,6 @@
 
   <div class="legend desktop-visible" id="legend"></div>
 
-  <!-- Modale Modes / Stats / Sauvegarde -->
   <div class="modal-backdrop" id="modal-rules">
     <div class="modal">
       <h2>Modes, Stats &amp; Sauvegarde</h2>
@@ -441,7 +438,6 @@
     </div>
   </div>
 
-  <!-- Modale Fiche & Atome -->
   <div class="modal-backdrop" id="modal-info">
     <div class="modal">
       <h2 id="info-title">Élément</h2>
@@ -470,7 +466,6 @@
     </div>
   </div>
 
-  <!-- Chargement optionnel du fichier externe data/elements-details.js -->
   <script src="data/elements-details.js" onerror="window.__noExternalDetails=true"></script>
   <script>
     const STORAGE_KEY = 'elementality_save_v5';
@@ -565,20 +560,53 @@
     ];
 
     const DETAILS = {
-      1:  { melt: '-259 °C', boil: '-253 °C', disc: '1766', desc: 'Élément le plus léger et abondant de l’univers. Se liquéfie à très basse température.', use: 'Synthèse d’ammoniac, raffinage, piles à combustible, propulsion spatiale.', fact: 'Sur Terre, il est surtout lié à l’oxygène dans l’eau.' },
-      2:  { melt: '-272 °C', boil: '-269 °C', disc: '1868', desc: 'Gaz noble inerte qui reste liquide à pression ambiante uniquement près du zéro absolu.', use: 'Refroidissement d’aimants IRM/CERN, ballons, atmosphères contrôlées.', fact: 'Détecté dans le spectre du Soleil avant d’être isolé sur Terre.' },
-      6:  { melt: '3550 °C', boil: '4827 °C', disc: 'Antiquité', desc: 'Base de la chimie organique ; sublime/fond à très haute température selon la pression.', use: 'Matériaux composites, graphite, acier, électronique (graphène).', fact: 'Diamant et graphite sont deux formes allotropiques du seul carbone.' },
-      7:  { melt: '-210 °C', boil: '-196 °C', disc: '1772', desc: 'Constitue ~78 % de l’air ; très peu réactif sous forme N₂.', use: 'Engrais, cryogénie, inertage alimentaire et industriel.', fact: 'La triple liaison N≡N explique sa grande stabilité.' },
-      8:  { melt: '-219 °C', boil: '-183 °C', disc: '1774', desc: 'Gaz très réactif indispensable à la respiration et aux combustions.', use: 'Médecine, sidérurgie, découpe, synthèse chimique.', fact: 'L’ozone (O₃) est sa forme triatomique en haute atmosphère.' },
-      11: { melt: '98 °C',   boil: '883 °C',   disc: '1807', desc: 'Métal alcalin mou qui réagit violemment avec l’eau en libérant de l’hydrogène.', use: 'Lampes à vapeur, échanges thermiques, chimie fine.', fact: 'Sous forme ionique (Na⁺), il régule l’équilibre hydrique.' },
-      13: { melt: '660 °C',   boil: '2519 °C',  disc: '1825', desc: 'Métal léger protégé naturellement par une fine couche d’alumine.', use: 'Transport, bâtiment, câbles électriques, emballages.', fact: 'Son recyclage économise environ 95 % de l’énergie d’extraction.' },
-      14: { melt: '1414 °C',  boil: '3265 °C',  disc: '1824', desc: 'Métalloïde semi-conducteur au cœur de l’électronique moderne.', use: 'Puces, panneaux photovoltaïques, silicones, verres.', fact: 'Deuxième élément le plus abondant de la croûte continentale.' },
-      19: { melt: '63 °C',    boil: '759 °C',   disc: '1807', desc: 'Alcalin très réactif ; son isotope ⁴⁰K est naturellement faiblement radioactif.', use: 'Engrais (potasse), nutrition végétale et nerveuse.', fact: 'La banane est un exemple classique de source naturelle de ⁴⁰K.' },
-      26: { melt: '1538 °C',  boil: '2862 °C',  disc: 'Antiquité', desc: 'Métal ferromagnétique essentiel au noyau terrestre et à la métallurgie.', use: 'Aciers, infrastructures, transport d’oxygène (hémoglobine).', fact: 'La fusion du fer consomme de l’énergie au lieu d’en libérer dans les étoiles.' },
-      29: { melt: '1085 °C',  boil: '2562 °C',  disc: 'Antiquité', desc: 'Excellent conducteur thermique et électrique, se patine en vert-de-gris.', use: 'Câblage, moteurs, plomberie, alliages (bronze, laiton).', fact: 'L’un des premiers métaux travaillés par l’humanité.' },
-      79: { melt: '1064 °C',  boil: '2856 °C',  disc: 'Antiquité', desc: 'Métal noble inoxydable, extrêmement malléable et ductile.', use: 'Électronique de précision, bijouterie, réserves monétaires.', fact: 'Un gramme d’or peut être étiré en un fil de plus de 3 km.' },
-      80: { melt: '-39 °C',   boil: '357 °C',   disc: 'Antiquité', desc: 'Métal liquide à température ambiante à forte tension superficielle.', use: 'Instruments scientifiques spécifiques, amalgame historique.', fact: 'Sa conductivité électrique est modeste comparée au cuivre.' },
-      92: { melt: '1135 °C',  boil: '4131 °C',  disc: '1789', desc: 'Actinide lourd radioactif dont certains isotopes sont fissiles.', use: 'Énergie nucléaire, datation géologique.', fact: 'Découvert en 1789 par Martin Heinrich Klaproth.' }
+      1:  { melt:'-259 °C', boil:'-253 °C', disc:'1766', desc:'Élément le plus léger et le plus abondant de l’univers. Il alimente la fusion des étoiles et forme l’eau avec l’oxygène.', use:'Ammoniac, raffinage, piles à combustible, propulsion spatiale.', fact:'Sur Terre, il est surtout piégé dans l’eau plutôt qu’à l’état de gaz libre.' },
+      2:  { melt:'-272 °C', boil:'-269 °C', disc:'1868', desc:'Gaz noble inerte qui ne se solidifie à pression ambiante que près du zéro absolu.', use:'Refroidissement IRM/CERN, ballons, atmosphères contrôlées.', fact:'Repéré dans le spectre solaire avant d’être isolé sur Terre.' },
+      3:  { melt:'181 °C',  boil:'1342 °C',  disc:'1817', desc:'Métal alcalin le plus léger ; il flotte sur l’huile et réagit vivement avec l’eau.', use:'Batteries lithium-ion, céramiques, graisses techniques.', fact:'Son nom vient du grec lithos (« pierre ») car il fut isolé d’un minerai.' },
+      4:  { melt:'1287 °C', boil:'2470 °C',  disc:'1798', desc:'Métal léger et rigide, transparent aux rayons X et très résistant à la chaleur.', use:'Aéronautique, fenêtres de tubes à rayons X, miroirs spatiaux.', fact:'Ses composés sont toxiques par inhalation de poussières.' },
+      5:  { melt:'2076 °C', boil:'3927 °C',  disc:'1808', desc:'Métalloïde très dur utilisé en faibles doses pour renforcer verres et matériaux.', use:'Verres borosilicatés, fibres, détergents (borates), semi-conducteurs.', fact:'Le carbure de bore figure parmi les matériaux les plus durs connus.' },
+      6:  { melt:'3550 °C', boil:'4827 °C',  disc:'Antiquité', desc:'Charpente de la chimie organique, capable de former des chaînes et architectures variées.', use:'Composites, aciers, graphite, électronique, datation.', fact:'Diamant, graphite et graphène sont des formes du seul carbone.' },
+      7:  { melt:'-210 °C', boil:'-196 °C',  disc:'1772', desc:'Constitue ~78 % de l’air ; sa triple liaison le rend discret sous forme N₂.', use:'Engrais, cryogénie, inertage alimentaire et industriel.', fact:'L’azote liquide gèle en quelques secondes la plupart des tissus souples.' },
+      8:  { melt:'-219 °C', boil:'-183 °C',  disc:'1774', desc:'Gaz très réactif indispensable à la respiration cellulaire et aux combustions.', use:'Médecine, sidérurgie, découpe, synthèse chimique.', fact:'L’ozone (O₃) est sa forme triatomique en haute atmosphère.' },
+      9:  { melt:'-220 °C', boil:'-188 °C',  disc:'1886', desc:'Élément le plus électronégatif et le plus réactif de tous ; attaque presque tout.', use:'Dentifrices (fluorures), polymères PTFE, enrichissement, chimie.', fact:'Henri Moissan a reçu le Nobel en 1906 pour l’avoir isolé.' },
+      10: { melt:'-249 °C', boil:'-246 °C',  disc:'1898', desc:'Gaz noble incolore qui émet une lueur rouge-orangée vive sous décharge.', use:'Enseignes lumineuses, lasers, cryogénie de précision.', fact:'Malgré son image d’enseigne, il est rare dans l’atmosphère.' },
+      11: { melt:'98 °C',   boil:'883 °C',    disc:'1807', desc:'Métal alcalin mou qui réagit violemment avec l’eau en libérant de l’hydrogène.', use:'Lampes à vapeur, échanges thermiques, chimie fine.', fact:'Sous forme Na⁺, il régule l’équilibre hydrique et l’influx nerveux.' },
+      12: { melt:'650 °C',   boil:'1091 °C',   disc:'1755', desc:'Métal léger au cœur de la chlorophylle et de nombreux alliages résistants.', use:'Aéronautique, pièces auto, pyrotechnie, compléments.', fact:'En ruban ou poudre, il brûle avec une lumière blanche intense.' },
+      13: { melt:'660 °C',   boil:'2519 °C',   disc:'1825', desc:'Métal le plus abondant de la croûte terrestre, protégé par une fine couche d’oxyde.', use:'Canettes, avions, câbles électriques, emballages, fenêtres.', fact:'Au XIXe siècle, Napoléon III en faisait des couverts de prestige.' },
+      14: { melt:'1414 °C',  boil:'3265 °C',   disc:'1824', desc:'Métalloïde semi-conducteur au cœur de l’électronique et du photovoltaïque.', use:'Puces, panneaux solaires, silicones, verres.', fact:'Deuxième élément le plus abondant de la croûte continentale.' },
+      15: { melt:'44 °C',    boil:'280 °C',    disc:'1669', desc:'Non-métal aux formes contrastées, du phosphore blanc inflammable au rouge stable.', use:'Engrais phosphatés, détergents, chimie, surfaces d’allumage.', fact:'Isolé en distillant de l’urine dans une quête alchimique.' },
+      16: { melt:'115 °C',   boil:'445 °C',    disc:'Antiquité', desc:'Non-métal jaune citron abondant près des volcans et des évaporites.', use:'Acide sulfurique, vulcanisation du caoutchouc, viticulture.', fact:'Plusieurs de ses composés évoquent l’odeur de l’œuf pourri.' },
+      17: { melt:'-101 °C',  boil:'-34 °C',    disc:'1774', desc:'Halogène jaune-vert très oxydant, surtout connu dans le sel de table.', use:'Désinfection de l’eau, PVC, solvants, chimie minérale.', fact:'La chloration de l’eau a fortement réduit les épidémies hydriques.' },
+      18: { melt:'-189 °C',  boil:'-186 °C',   disc:'1894', desc:'Gaz noble le plus abondant de l’air (~0,93 %), chimiquement discret.', use:'Soudage TIG, double vitrage isolant, conservation.', fact:'Son nom vient du grec argos (« paresseux / inactif »).' },
+      19: { melt:'63 °C',    boil:'759 °C',    disc:'1807', desc:'Alcalin très réactif ; son isotope ⁴⁰K est naturellement faiblement radioactif.', use:'Engrais (potasse), nutrition végétale et nerveuse.', fact:'La banane est un exemple classique pour illustrer sa radioactivité naturelle.' },
+      20: { melt:'842 °C',   boil:'1484 °C',   disc:'1808', desc:'Métal alcalino-terreux essentiel aux squelettes, coquilles et roches calcaires.', use:'Ciment, plâtre, métallurgie, signalisation cellulaire.', fact:'Il forme l’essentiel de la craie, du marbre et du calcaire.' },
+      21: { melt:'1541 °C',  boil:'2836 °C',   disc:'1879', desc:'Métal léger de transition souvent ajouté en traces à l’aluminium.', use:'Alliages sportifs/aéro, éclairage haute intensité.', fact:'Sa présence dans la nature est très dispersée.' },
+      22: { melt:'1668 °C',  boil:'3287 °C',   disc:'1791', desc:'Métal léger, très résistant à la corrosion et remarquablement biocompatible.', use:'Aéronautique, implants médicaux, horlogerie, pigments blancs.', fact:'L’os adhère bien à sa surface, ce qui facilite les prothèses.' },
+      23: { melt:'1910 °C',  boil:'3407 °C',   disc:'1801', desc:'Métal dur qui confère ténacité et résistance aux aciers d’outillage.', use:'Aciers rapides, ressorts, catalyse, batteries redox.', fact:'Nommé d’après Vanadis, déesse nordique de la beauté.' },
+      24: { melt:'1907 °C',  boil:'2671 °C',   disc:'1797', desc:'Métal dur à l’éclat miroir qui protège l’acier inoxydable de la rouille.', use:'Inox, chromage, pigments, réfractaires.', fact:'Son nom vient de chroma (« couleur ») pour ses sels variés.' },
+      25: { melt:'1246 °C',  boil:'2061 °C',   disc:'1774', desc:'Auxiliaire clé de la sidérurgie, présent aussi dans la photosynthèse végétale.', use:'Aciers résistants, piles alcalines, engrais.', fact:'Le fond des océans est parsemé de nodules riches en manganèse.' },
+      26: { melt:'1538 °C',  boil:'2862 °C',   disc:'Antiquité', desc:'Métal ferromagnétique dominant du noyau terrestre et pilier des aciers.', use:'Aciers, charpentes, outillage, transport d’oxygène (hémoglobine).', fact:'Dans les étoiles massives, la fusion du fer marque une limite énergétique.' },
+      27: { melt:'1495 °C',  boil:'2927 °C',   disc:'1735', desc:'Métal dur bleuâtre recherché pour les aimants et alliages haute température.', use:'Superalliages, cathodes de batteries, pigments bleus.', fact:'Le verre bleu cobalt est employé depuis l’Égypte antique.' },
+      28: { melt:'1455 °C',  boil:'2913 °C',   disc:'1751', desc:'Métal résistant à l’oxydation, indispensable aux inox et à la catalyse.', use:'Inox, monnaies, catalyse, accumulateurs.', fact:'Les météorites métalliques en renferment souvent une part importante.' },
+      29: { melt:'1085 °C',  boil:'2562 °C',   disc:'Antiquité', desc:'Excellent conducteur thermique et électrique, patiné en vert-de-gris.', use:'Câblage, moteurs, plomberie, bronze et laiton.', fact:'L’un des tout premiers métaux façonnés par l’humanité.' },
+      30: { melt:'420 °C',   boil:'907 °C',    disc:'Antiquité', desc:'Métal surtout utilisé en revêtement protecteur contre la corrosion de l’acier.', use:'Galvanisation, piles, alliages (laiton), oligo-élément.', fact:'Intervient dans des centaines d’enzymes humaines.' },
+      31: { melt:'30 °C',    boil:'2204 °C',   disc:'1875', desc:'Métal qui fond dans la main mais bout à très haute température.', use:'Semi-conducteurs (GaAs), LED, optoélectronique.', fact:'Découvert par Paul-Émile Lecoq de Boisbaudran, qui lui donna le nom de Gaule.' },
+      32: { melt:'938 °C',   boil:'2833 °C',   disc:'1886', desc:'Métalloïde semi-conducteur utilisé en optique infrarouge et fibre.', use:'Fibres optiques, lentilles infrarouges, électronique.', fact:'Mendeleïev avait prédit ses propriétés sous le nom d’éka-silicium.' },
+      33: { melt:'817 °C',   boil:'614 °C',    disc:'Moyen Âge', desc:'Métalloïde toxique qui sublime à pression ambiante et dope certains semi-conducteurs.', use:'Composés électroniques, alliages, recherche.', fact:'Historiquement surnommé « poudre de succession ».' },
+      34: { melt:'221 °C',   boil:'685 °C',    disc:'1817', desc:'Non-métal photosensible utile en optique, verre et nutrition.', use:'Verres teintés, panneaux solaires couches minces, compléments.', fact:'Sa conductivité augmente nettement sous l’effet de la lumière.' },
+      35: { melt:'-7 °C',    boil:'59 °C',     disc:'1826', desc:'Unique non-métal liquide dans les conditions ordinaires, aux vapeurs âcres.', use:'Ignifugeants, synthèse organique, chimie.', fact:'Son nom vient du grec bromos (« puanteur »).' },
+      36: { melt:'-157 °C',  boil:'-153 °C',   disc:'1898', desc:'Gaz noble lourd qui produit une lumière blanche ou vive sous décharge.', use:'Éclairage spécialisé, photographie, isolation.', fact:'Son nom signifie « le caché » en grec.' },
+      47: { melt:'962 °C',   boil:'2162 °C',   disc:'Antiquité', desc:'Meilleur conducteur électrique de tous les éléments à température ambiante.', use:'Électronique, panneaux solaires, bijouterie, optique.', fact:'Ses propriétés antimicrobiennes sont exploitées dans certains pansements.' },
+      50: { melt:'232 °C',   boil:'2602 °C',   disc:'Antiquité', desc:'Métal malléable à bas point de fusion, clé du bronze et des soudures.', use:'Soudures électroniques, fer-blanc, bronze.', fact:'À froid extrême, il peut subir la « peste de l’étain ».' },
+      53: { melt:'114 °C',   boil:'184 °C',    disc:'1811', desc:'Halogène violet-noir qui se sublime facilement en vapeur violette.', use:'Antiseptiques, sel iodé, imagerie médicale.', fact:'Indispensable au fonctionnement de la glande thyroïde.' },
+      74: { melt:'3422 °C',  boil:'5555 °C',   disc:'1783', desc:'Record de point de fusion parmi les métaux purs ; très dense.', use:'Filaments, carbure de tungstène, blindages.', fact:'Son symbole W vient de wolfram.' },
+      78: { melt:'1768 °C',  boil:'3825 °C',   disc:'1748', desc:'Métal dense, inaltérable et catalyseur majeur, souvent plus rare que l’or.', use:'Pots catalytiques, bijoux, anticancéreux (cisplatine), piles.', fact:'Les Espagnols l’appelaient « petit argent » et le jugeaient gênant.' },
+      79: { melt:'1064 °C',  boil:'2856 °C',   disc:'Antiquité', desc:'Métal noble inoxydable, extrêmement malléable et ductile.', use:'Électronique, bijouterie, réserves monétaires.', fact:'Un gramme d’or peut être étiré en un fil de plus de 3 km.' },
+      80: { melt:'-39 °C',   boil:'357 °C',    disc:'Antiquité', desc:'Métal liquide à température ambiante à forte tension superficielle.', use:'Instruments scientifiques spécifiques, procédés encadrés.', fact:'Sa conductivité électrique est modeste comparée au cuivre.' },
+      82: { melt:'327 °C',   boil:'1749 °C',   disc:'Antiquité', desc:'Métal lourd mou et malléable, écran classique contre certains rayonnements.', use:'Batteries au plomb, radioprotection, lestage.', fact:'C’est l’aboutissement stable de plusieurs chaînes radioactives.' },
+      86: { melt:'-71 °C',   boil:'-62 °C',    disc:'1900', desc:'Gaz noble radioactif issu de la désintégration de l’uranium et du radium.', use:'Géophysique, mesures de radioprotection.', fact:'Peut s’accumuler dans des sous-sols mal ventilés.' },
+      92: { melt:'1135 °C',  boil:'4131 °C',   disc:'1789', desc:'Actinide lourd radioactif dont certains isotopes sont fissiles.', use:'Énergie nucléaire, datation géologique, recherche.', fact:'Découvert en 1789, il a donné son nom à la planète Uranus.' },
+      118:{ melt:'n/a',      boil:'n/a',       disc:'2002', desc:'Élément superlourd synthétique (oganesson), le plus lourd actuellement confirmé.', use:'Recherche fondamentale en physique nucléaire.', fact:'Sa demi-vie extrêmement courte limite toute étude chimique classique.' }
     };
 
     const SHELL_CAPS = [2, 8, 18, 32, 32, 18, 8];
@@ -609,16 +637,18 @@
       const d = { ...(DETAILS[z] || {}), ...(EXTERNAL_DETAILS[z] || {}) };
       const fam = e[3];
       const period = fam === 'lanthanide' ? 6 : fam === 'actinide' ? 7 : e[4];
+      const shells = electronShells(z);
+      const valence = shells[shells.length - 1];
       return {
         z, sym: e[1], name: e[2], fam, row: e[4], col: e[5], period,
         block: blockOf({ fam, col: e[5], z }),
         state: e[6], rad: !!e[7], mass: e[8],
-        melt: d.melt || 'Donnée variable',
-        boil: d.boil || 'Donnée variable',
-        disc: d.disc || (e[7] ? 'Synthèse / XXe–XXIe s.' : 'XIXe–XXe s.'),
-        desc: d.desc || `Élément chimique de numéro atomique ${z} (${FAMILIES[fam].label.toLowerCase()}, bloc ${blockOf({ fam, col: e[5], z })}).`,
-        use: d.use || 'Applications de laboratoire, alliages, catalyse ou recherche selon les isotopes.',
-        fact: d.fact || (e[7] ? 'Élément radioactif sans isotope stable connu.' : 'Étudié dans le cadre de la classification périodique.')
+        melt: d.melt || 'Non mesuré',
+        boil: d.boil || 'Non mesuré',
+        disc: d.disc || (e[7] ? 'Synthèse (XXe–XXIe s.)' : 'XIXe–XXe s.'),
+        desc: d.desc || `${e[2]} (${e[1]}) est un élément de numéro atomique ${z} appartenant aux ${FAMILIES[fam].label.toLowerCase()} (bloc ${blockOf({ fam, col: e[5], z })}, période ${period}). Sa configuration électronique compte ${shells.join('-')} électrons, dont ${valence} sur la couche externe.`,
+        use: d.use || (e[7] ? 'Recherche nucléaire, traçage isotopique ou applications spécialisées en laboratoire.' : 'Alliages, catalyse, optique ou matériaux fonctionnels selon les formulations.'),
+        fact: d.fact || (e[7] ? 'Élément radioactif sans isotope stable ; ses propriétés sont surtout étudiées à l’échelle de quelques atomes.' : `Son numéro atomique Z=${z} fixe le nombre de protons de son noyau et sa place en colonne ${e[5]}.`)
       };
     });
     const BY_Z = new Map(ELEMENTS.map(e => [e.z, e]));
