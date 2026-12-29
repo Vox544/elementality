@@ -220,17 +220,61 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px;
-      max-width: 560px; width: 100%; padding: 16px; max-height: 90dvh; overflow-y: auto;
+      max-width: 600px; width: 100%; padding: 16px; max-height: 90dvh; overflow-y: auto;
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     }
-    .modal h2 { margin: 0 0 10px; font-size: 1.12rem; color: var(--accent); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .modal h2 { margin: 0 0 12px; font-size: 1.12rem; color: var(--accent); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
     .form-row { margin-bottom: 10px; display: flex; flex-direction: column; gap: 4px; font-size: 0.86rem; }
     .form-row label { color: var(--muted); font-weight: 600; }
     .form-row select, textarea { background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 8px; padding: 8px; font-size: 0.82rem; }
-    .check-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.86rem; }
-    .modal-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 0.84rem; }
+    .modal-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
     .modal-footer-right { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Refonte sélection des modes */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 520px) { .mode-grid { grid-template-columns: 1fr; } }
+    .mode-card {
+      background: var(--panel-2);
+      border: 1.5px solid var(--panel-border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+    }
+    .mode-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .mode-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .mode-card-title { font-size: 0.88rem; font-weight: 800; color: var(--text); }
+    .mode-card-desc { font-size: 0.74rem; color: var(--muted); line-height: 1.3; }
+
+    .diff-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    @media (max-width: 520px) { .diff-pills { grid-template-columns: 1fr; } }
+    .diff-card {
+      background: var(--panel-2); border: 1.5px solid var(--panel-border);
+      border-radius: 9px; padding: 8px 10px; text-align: left;
+    }
+    .diff-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .diff-card strong { display: block; font-size: 0.82rem; }
+    .diff-card span { font-size: 0.7rem; color: var(--muted); }
+
+    .options-box {
+      background: var(--panel-2); border: 1px solid var(--panel-border);
+      border-radius: 10px; padding: 10px 12px; margin-top: 8px;
+    }
+    .options-box .check-row:last-child { margin-bottom: 0; }
 
     .fam-banner {
       display: flex; flex-direction: column; gap: 3px;
@@ -292,7 +336,8 @@
         <span>File:<strong id="stat-queue">0</strong></span>
       </div>
       <div class="actions">
-        <button class="btn" id="btn-rules">Modes &amp; Stats</button>
+        <button class="btn" id="btn-modes">Modes</button>
+        <button class="btn" id="btn-stats">Stats &amp; Historique</button>
         <button class="btn btn-primary" id="btn-restart">Reset</button>
       </div>
     </div>
@@ -353,60 +398,89 @@
 
   <div class="legend desktop-visible" id="legend"></div>
 
-  <div class="modal-backdrop" id="modal-rules">
+  <!-- MODALE DÉDIÉE : MODES DE JEU -->
+  <div class="modal-backdrop" id="modal-modes">
     <div class="modal">
-      <h2>Modes, Stats &amp; Sauvegarde</h2>
-      <div class="tabs">
-        <button class="btn active" data-tab="modes">Modes</button>
-        <button class="btn" data-tab="stats">Stats &amp; Historique</button>
-        <button class="btn" data-tab="backup">Export / Import</button>
+      <h2><span>Modes de jeu</span><button class="btn" id="btn-modes-close">✕</button></h2>
+
+      <div class="mode-grid" id="mode-cards">
+        <button type="button" class="mode-card" data-mode="all">
+          <span class="mode-card-title">Tableau complet</span>
+          <span class="mode-card-desc">Les 118 éléments, sans restriction.</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="group">
+          <span class="mode-card-title">Paliers &amp; groupes</span>
+          <span class="mode-card-desc">18, 36, 54, naturel (86) ou thèmes.</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="family">
+          <span class="mode-card-title">Famille chimique</span>
+          <span class="mode-card-desc">Une famille à la fois sur la grille.</span>
+        </button>
+        <button type="button" class="mode-card" data-mode="weak">
+          <span class="mode-card-title">Points faibles</span>
+          <span class="mode-card-desc">Révision ciblée de tes erreurs.</span>
+        </button>
       </div>
 
-      <div id="tab-modes">
-        <div class="form-row">
-          <label for="opt-mode">Mode de jeu</label>
-          <select id="opt-mode">
-            <option value="all">Tableau complet (118 éléments)</option>
-            <option value="family">Découverte par famille chimique</option>
-            <option value="group">Groupes intéressants</option>
-            <option value="weak">Mes points faibles</option>
-          </select>
-        </div>
-        <div class="form-row" id="row-family" style="display:none;">
-          <label for="opt-family">Famille</label>
-          <select id="opt-family"></select>
-        </div>
-        <div class="form-row" id="row-group" style="display:none;">
-          <label for="opt-group">Groupe thématique</label>
-          <select id="opt-group">
+      <div class="form-row" id="row-group" style="display:none;">
+        <label for="opt-group">Palier ou groupe thématique</label>
+        <select id="opt-group">
+          <optgroup label="Progression logique">
+            <option value="first18">Palier 1 — Les 18 premiers (périodes 1–3)</option>
+            <option value="first36">Palier 2 — Les 36 premiers (périodes 1–4)</option>
+            <option value="first54">Palier 3 — Les 54 premiers (périodes 1–5)</option>
+            <option value="natural86">Palier 4 — Naturels jusqu'au radon (1–86)</option>
+            <option value="first20">Repère — Les 20 premiers éléments</option>
+          </optgroup>
+          <optgroup label="Thématiques">
             <option value="life">Essentiels de la vie</option>
             <option value="precious">Métaux précieux &amp; monétaires</option>
             <option value="tech">Quotidien &amp; technologie</option>
             <option value="radio">Radioactifs célèbres</option>
-            <option value="first20">Les 20 premiers éléments</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label for="opt-diff">Difficulté</label>
-          <select id="opt-diff">
-            <option value="easy">Facile (Symbole + Nom + Famille)</option>
-            <option value="medium">Moyen (Symbole + Nom)</option>
-            <option value="hard">Difficile (Nom uniquement)</option>
-          </select>
-        </div>
-        <div class="check-row"><input type="checkbox" id="opt-icons" checked /><label for="opt-icons">Pictogrammes état physique &amp; radioactivité</label></div>
-        <div class="check-row"><input type="checkbox" id="opt-show-z" checked /><label for="opt-show-z">Numéros atomiques sur le tableau</label></div>
-        <div class="check-row"><input type="checkbox" id="opt-haptics" checked /><label for="opt-haptics">Vibration légère sur erreur / validation</label></div>
-        <div class="modal-footer">
-          <span></span>
-          <div class="modal-footer-right">
-            <button class="btn" id="btn-rules-cancel">Fermer</button>
-            <button class="btn btn-primary" id="btn-rules-apply">Lancer ce mode</button>
-          </div>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="form-row" id="row-family" style="display:none;">
+        <label for="opt-family">Famille chimique</label>
+        <select id="opt-family"></select>
+      </div>
+
+      <div class="form-row">
+        <label>Difficulté</label>
+        <div class="diff-pills" id="diff-cards">
+          <button type="button" class="diff-card" data-diff="easy"><strong>Facile</strong><span>Symbole + Nom + Famille</span></button>
+          <button type="button" class="diff-card" data-diff="medium"><strong>Moyen</strong><span>Symbole + Nom</span></button>
+          <button type="button" class="diff-card" data-diff="hard"><strong>Difficile</strong><span>Nom uniquement</span></button>
         </div>
       </div>
 
-      <div id="tab-stats" style="display:none;">
+      <div class="options-box">
+        <div class="check-row"><input type="checkbox" id="opt-icons" checked /><label for="opt-icons">Pictogrammes état physique &amp; radioactivité</label></div>
+        <div class="check-row"><input type="checkbox" id="opt-show-z" checked /><label for="opt-show-z">Numéros atomiques sur le tableau</label></div>
+        <div class="check-row"><input type="checkbox" id="opt-haptics" checked /><label for="opt-haptics">Vibration légère sur erreur / validation</label></div>
+      </div>
+
+      <div class="modal-footer">
+        <span></span>
+        <div class="modal-footer-right">
+          <button class="btn" id="btn-modes-cancel">Annuler</button>
+          <button class="btn btn-primary" id="btn-modes-apply">Lancer ce mode</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE DÉDIÉE : STATS, HISTORIQUE & SAUVEGARDE -->
+  <div class="modal-backdrop" id="modal-stats">
+    <div class="modal">
+      <h2><span>Stats, Historique &amp; Sauvegarde</span><button class="btn" id="btn-stats-x">✕</button></h2>
+      <div class="tabs">
+        <button class="btn active" data-stats-tab="stats">Stats &amp; Historique</button>
+        <button class="btn" data-stats-tab="backup">Export / Import</button>
+      </div>
+
+      <div id="tab-stats">
         <div class="info-grid" id="stats-grid"></div>
         <div class="form-row" style="margin-top:12px;">
           <label>Parties terminées</label>
@@ -438,6 +512,7 @@
     </div>
   </div>
 
+  <!-- MODALE ENCYCLOPÉDIE & ATOME -->
   <div class="modal-backdrop" id="modal-info">
     <div class="modal">
       <h2 id="info-title">Élément</h2>
@@ -486,17 +561,30 @@
       actinide:     { label: 'Actinides', color: '#f43f5e', summary: 'Éléments lourds de la période 7, tous radioactifs.' }
     };
 
+    const rangeZs = (start, end) => Array.from({ length: end - start + 1 }, (_, i) => start + i);
+
     const GROUPS = {
+      first18: rangeZs(1, 18),
+      first20: rangeZs(1, 20),
+      first36: rangeZs(1, 36),
+      first54: rangeZs(1, 54),
+      natural86: rangeZs(1, 86),
       life: [1, 6, 7, 8, 11, 12, 15, 16, 17, 19, 20, 26],
       precious: [29, 45, 46, 47, 76, 77, 78, 79],
       tech: [3, 13, 14, 22, 27, 28, 31, 32, 49, 60, 73, 74],
-      radio: [43, 61, 84, 86, 88, 90, 92, 93, 94, 95, 96, 98],
-      first20: Array.from({ length: 20 }, (_, i) => i + 1)
+      radio: [43, 61, 84, 86, 88, 90, 92, 93, 94, 95, 96, 98]
     };
 
     const GROUP_LABELS = {
-      life: 'Essentiels de la vie', precious: 'Métaux précieux',
-      tech: 'Quotidien & tech', radio: 'Radioactifs', first20: '20 premiers'
+      first18: '18 premiers (P1–P3)',
+      first20: '20 premiers',
+      first36: '36 premiers (P1–P4)',
+      first54: '54 premiers (P1–P5)',
+      natural86: 'Naturels (1–86)',
+      life: 'Essentiels de la vie',
+      precious: 'Métaux précieux',
+      tech: 'Quotidien & tech',
+      radio: 'Radioactifs'
     };
 
     const RAW_ELEMENTS = [
@@ -626,7 +714,8 @@
     const STATE_META = { s: { icon: '▪', label: 'Solide' }, l: { icon: '💧', label: 'Liquide' }, g: { icon: '☁', label: 'Gaz' } };
 
     const MAX_TRIES = 3;
-    let settings = { mode: 'all', family: 'alkali', group: 'life', diff: 'medium', showIcons: true, showZ: true, haptics: true };
+    let settings = { mode: 'all', family: 'alkali', group: 'first18', diff: 'medium', showIcons: true, showZ: true, haptics: true };
+    let draftSettings = { ...settings };
     let theme = 'lab', zoomMode = 'fit', activeView = 'game', encyMode = 'table';
     let activeSet = new Set(), solvedSet = new Set(), queue = [];
     let currentTarget = null, targetHadMistake = false, triesLeft = MAX_TRIES, hintLevel = 0;
@@ -776,7 +865,7 @@
       if (settings.mode === 'weak') {
         const weakZs = Object.entries(historyData.missByZ || {}).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([z]) => Number(z));
         const list = weakZs.map(z => BY_Z.get(z)).filter(Boolean);
-        return list.length ? list : GROUPS.first20.map(z => BY_Z.get(z));
+        return list.length ? list : GROUPS.first18.map(z => BY_Z.get(z));
       }
       return ELEMENTS;
     }
@@ -1101,13 +1190,19 @@
         : '<span style="color:var(--muted);font-size:0.82rem;">Aucune erreur enregistrée.</span>';
     }
 
-    function switchTab(tab) {
-      document.querySelectorAll('.tabs .btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      document.getElementById('tab-modes').style.display = tab === 'modes' ? 'block' : 'none';
+    function switchStatsTab(tab) {
+      document.querySelectorAll('[data-stats-tab]').forEach(b => b.classList.toggle('active', b.dataset.statsTab === tab));
       document.getElementById('tab-stats').style.display = tab === 'stats' ? 'block' : 'none';
       document.getElementById('tab-backup').style.display = tab === 'backup' ? 'block' : 'none';
       if (tab === 'stats') renderStatsTab();
       if (tab === 'backup') document.getElementById('backup-json').value = JSON.stringify(buildPayload(), null, 2);
+    }
+
+    function syncModesModalUi() {
+      document.querySelectorAll('#mode-cards .mode-card').forEach(c => c.classList.toggle('selected', c.dataset.mode === draftSettings.mode));
+      document.querySelectorAll('#diff-cards .diff-card').forEach(c => c.classList.toggle('selected', c.dataset.diff === draftSettings.diff));
+      document.getElementById('row-family').style.display = draftSettings.mode === 'family' ? 'flex' : 'none';
+      document.getElementById('row-group').style.display = draftSettings.mode === 'group' ? 'flex' : 'none';
     }
 
     const famSelect = document.getElementById('opt-family');
@@ -1116,10 +1211,12 @@
       const o1 = document.createElement('option'); o1.value = k; o1.textContent = v.label; famSelect.appendChild(o1);
       const o2 = document.createElement('option'); o2.value = k; o2.textContent = v.label; encyFamSelect.appendChild(o2);
     });
-    const optMode = document.getElementById('opt-mode');
-    optMode.addEventListener('change', () => {
-      document.getElementById('row-family').style.display = optMode.value === 'family' ? 'flex' : 'none';
-      document.getElementById('row-group').style.display = optMode.value === 'group' ? 'flex' : 'none';
+
+    document.querySelectorAll('#mode-cards .mode-card').forEach(card => {
+      card.addEventListener('click', () => { draftSettings.mode = card.dataset.mode; syncModesModalUi(); });
+    });
+    document.querySelectorAll('#diff-cards .diff-card').forEach(card => {
+      card.addEventListener('click', () => { draftSettings.diff = card.dataset.diff; syncModesModalUi(); });
     });
 
     document.getElementById('nav-game').addEventListener('click', () => setView('game'));
@@ -1131,27 +1228,45 @@
 
     document.querySelectorAll('.zoom-group .btn[data-zoom]').forEach(b => b.addEventListener('click', () => { zoomMode = b.dataset.zoom; applyZoom(); saveProgress(); }));
     document.querySelectorAll('[data-theme-btn]').forEach(b => b.addEventListener('click', () => { theme = b.dataset.themeBtn; applyTheme(); saveProgress(); }));
-    document.querySelectorAll('.tabs .btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.querySelectorAll('[data-stats-tab]').forEach(b => b.addEventListener('click', () => switchStatsTab(b.dataset.statsTab)));
 
     document.getElementById('btn-legend').addEventListener('click', () => legendEl.classList.toggle('open'));
-    document.getElementById('btn-rules').addEventListener('click', () => {
-      optMode.value = settings.mode; famSelect.value = settings.family;
-      document.getElementById('opt-group').value = settings.group; document.getElementById('opt-diff').value = settings.diff;
-      document.getElementById('opt-icons').checked = settings.showIcons; document.getElementById('opt-show-z').checked = settings.showZ;
-      document.getElementById('opt-haptics').checked = settings.haptics;
-      optMode.dispatchEvent(new Event('change')); switchTab('modes');
-      document.getElementById('modal-rules').classList.add('open');
+
+    document.getElementById('btn-modes').addEventListener('click', () => {
+      draftSettings = { ...settings };
+      famSelect.value = draftSettings.family;
+      document.getElementById('opt-group').value = draftSettings.group;
+      document.getElementById('opt-icons').checked = draftSettings.showIcons;
+      document.getElementById('opt-show-z').checked = draftSettings.showZ;
+      document.getElementById('opt-haptics').checked = draftSettings.haptics;
+      syncModesModalUi();
+      document.getElementById('modal-modes').classList.add('open');
     });
-    document.getElementById('btn-rules-cancel').addEventListener('click', () => document.getElementById('modal-rules').classList.remove('open'));
-    document.getElementById('btn-stats-close').addEventListener('click', () => document.getElementById('modal-rules').classList.remove('open'));
-    document.getElementById('btn-rules-apply').addEventListener('click', () => {
-      settings.mode = optMode.value; settings.family = famSelect.value;
-      settings.group = document.getElementById('opt-group').value; settings.diff = document.getElementById('opt-diff').value;
-      settings.showIcons = document.getElementById('opt-icons').checked; settings.showZ = document.getElementById('opt-show-z').checked;
-      settings.haptics = document.getElementById('opt-haptics').checked;
-      document.getElementById('modal-rules').classList.remove('open');
-      setView('game'); startGame();
+    const closeModesModal = () => document.getElementById('modal-modes').classList.remove('open');
+    document.getElementById('btn-modes-close').addEventListener('click', closeModesModal);
+    document.getElementById('btn-modes-cancel').addEventListener('click', closeModesModal);
+    document.getElementById('btn-modes-apply').addEventListener('click', () => {
+      settings = {
+        ...draftSettings,
+        family: famSelect.value,
+        group: document.getElementById('opt-group').value,
+        showIcons: document.getElementById('opt-icons').checked,
+        showZ: document.getElementById('opt-show-z').checked,
+        haptics: document.getElementById('opt-haptics').checked
+      };
+      closeModesModal();
+      setView('game');
+      startGame();
     });
+
+    document.getElementById('btn-stats').addEventListener('click', () => {
+      switchStatsTab('stats');
+      document.getElementById('modal-stats').classList.add('open');
+    });
+    const closeStatsModal = () => document.getElementById('modal-stats').classList.remove('open');
+    document.getElementById('btn-stats-x').addEventListener('click', closeStatsModal);
+    document.getElementById('btn-stats-close').addEventListener('click', closeStatsModal);
+
     document.getElementById('btn-clear-history').addEventListener('click', () => {
       historyData = { bestStreak: 0, completedGames: 0, firstTryWins: 0, totalSolved: 0, missByZ: {}, byMode: {}, runs: [] };
       saveProgress(); renderStatsTab();
@@ -1164,7 +1279,7 @@
     document.getElementById('btn-import-json').addEventListener('click', () => {
       try {
         const parsed = JSON.parse(document.getElementById('backup-json').value);
-        if (applyPayload(parsed)) { saveProgress(); document.getElementById('modal-rules').classList.remove('open'); setFeedback('Sauvegarde restaurée.', 'good'); }
+        if (applyPayload(parsed)) { saveProgress(); closeStatsModal(); setFeedback('Sauvegarde restaurée.', 'good'); }
       } catch (_) { setFeedback('JSON invalide.', 'bad'); }
     });
     document.getElementById('btn-info-prev').addEventListener('click', () => { if (modalElementZ > 1) openInfoModal(modalElementZ - 1); });
