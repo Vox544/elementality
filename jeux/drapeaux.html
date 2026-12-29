@@ -247,7 +247,7 @@
 
     <section id="atlas-stage" style="display:none;flex-direction:column;gap:12px;">
       <div class="atlas-bar">
-        <input id="atlas-search" type="search" placeholder="Rechercher un pays, une capitale, un indicatif (+33) ou une signification..." />
+        <input id="atlas-search" type="search" placeholder="Rechercher un pays, une capitale, un indicatif (+33), une devise ou une notice..." />
         <span class="atlas-meta" id="atlas-count"></span>
       </div>
       <div class="atlas-grid" id="atlas-grid"></div>
@@ -306,6 +306,7 @@
     const flagUrl = code => `https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/${code.toLowerCase()}.svg`;
     const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9+ ]+/g, ' ').trim();
     const shuffle = arr => arr.slice().sort(() => Math.random() - 0.5);
+    const fmtNum = n => (typeof n === 'number' && Number.isFinite(n) ? n.toLocaleString('fr-FR') : '—');
 
     let state = {
       theme: 'labo', mode: 'mcq', continent: 'all', choiceCount: 4, score: 0, streak: 0, best: 0, errors: 0,
@@ -429,14 +430,19 @@
       document.getElementById('modal-meta').textContent =
         `${country.continent} · Capitale : ${entry.capitalNote} · ${country.code.toUpperCase()} · ${status}`;
 
+      const popLabel = meta.population != null
+        ? `Pop.${meta.popYear ? ` (${meta.popYear})` : ''} : ${fmtNum(meta.population)}`
+        : 'Pop. : —';
+      const areaLabel = meta.areaKm2 != null
+        ? `Superficie : ${fmtNum(meta.areaKm2)} km²`
+        : 'Superficie : —';
+
       const chips = [
         `Tél. : ${meta.phone || '—'}`,
         `Monnaie : ${meta.currency || '—'}`,
-        `Format : ${meta.shape || '—'}`,
-        meta.population != null ? `Pop. : ${meta.population}` : null,
-        meta.areaKm2 != null ? `Sup. : ${meta.areaKm2} km²` : null,
-        meta.note || null
-      ].filter(Boolean);
+        areaLabel,
+        popLabel
+      ];
 
       document.getElementById('modal-chips').innerHTML =
         chips.map(txt => `<span class="chip">${txt}</span>`).join('');
@@ -669,7 +675,13 @@
         if (!q) return true;
         const entry = getEntry(c);
         const meta = getMeta(c);
-        return norm(`${c.name} ${c.capital} ${c.continent} ${c.code} ${entry.capitalNote} ${entry.country} ${entry.meaning} ${meta.phone || ''} ${meta.currency || ''}`).includes(q);
+        return norm([
+          c.name, c.capital, c.continent, c.code,
+          entry.capitalNote, entry.country, entry.meaning,
+          meta.phone || '', meta.currency || '',
+          meta.areaKm2 != null ? String(meta.areaKm2) : '',
+          meta.population != null ? String(meta.population) : ''
+        ].join(' ')).includes(q);
       });
 
       document.getElementById('atlas-count').textContent = `${list.length} fiche(s)`;
