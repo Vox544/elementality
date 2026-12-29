@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elementality — Tableau périodique & encyclopédie</title>
+  <title>Elementality — Atomarium & Jeux</title>
   <style>
     :root {
-      --bg: #171410;
-      --panel: #231e18;
-      --card: #2c251d;
+      --bg: #15120e;
+      --panel: #211c16;
+      --card: #2b241c;
       --ink: #f3ead8;
-      --muted: #b8aa92;
-      --line: #4b3f30;
+      --muted: #b7a88f;
+      --line: #493d2e;
       --accent: #d4a259;
+      --ok: #78c28a;
+      --err: #e06c6c;
       --paper: #f6f1e4;
       --paper-ink: #241e16;
       --paper-line: #d4c5a5;
@@ -34,14 +36,14 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
-      background: rgba(23, 20, 16, 0.95);
+      background: rgba(21, 18, 14, 0.96);
       border-bottom: 1px solid var(--line);
       backdrop-filter: blur(6px);
     }
-    .brand { display: flex; align-items: baseline; gap: 10px; }
-    h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.05em; color: var(--accent); }
-    .progress-pill { font-size: 0.82rem; color: var(--muted); }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.06em; color: var(--accent); }
+    .pill { font-size: 0.82rem; color: var(--muted); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
     input, select, button {
       font: inherit;
       padding: 7px 10px;
@@ -51,18 +53,35 @@
       color: var(--ink);
     }
     button { cursor: pointer; }
-    button.primary { background: var(--accent); color: #1b140b; font-weight: 600; border-color: var(--accent); }
-    button.active { outline: 2px solid var(--accent); }
+    button.primary { background: var(--accent); color: #1b140b; font-weight: 700; border-color: var(--accent); }
+    button.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 
-    main { max-width: 1480px; margin: 14px auto; padding: 0 12px 48px; overflow-x: auto; }
-    .periodic-wrap { min-width: 1040px; }
+    main { max-width: 1480px; margin: 14px auto; padding: 0 12px 48px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .quiz-bar {
+      margin-bottom: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      display: none;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .quiz-bar.open { display: flex; }
+
+    .periodic-wrap { overflow-x: auto; }
     .periodic-grid {
+      min-width: 1040px;
       display: grid;
       grid-template-columns: repeat(18, minmax(54px, 1fr));
       gap: 5px;
     }
     .series-label {
-      grid-column: 1 / span 3;
       display: flex;
       align-items: center;
       font-size: 0.78rem;
@@ -86,15 +105,15 @@
     .el-tile.seen::after {
       content: "✓";
       position: absolute;
-      top: 4px;
+      top: 3px;
       right: 5px;
-      font-size: 0.68rem;
-      color: #8fd19e;
+      font-size: 0.7rem;
+      color: var(--ok);
     }
-    .el-top { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--muted); padding-right: 12px; }
-    .el-sym { font-size: 1.15rem; font-weight: 700; line-height: 1.1; }
-    .el-name { font-size: 0.66rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .el-mass { font-size: 0.62rem; color: var(--muted); }
+    .el-top { display: flex; justify-content: space-between; font-size: 0.66rem; color: var(--muted); padding-right: 12px; }
+    .el-sym { font-size: 1.12rem; font-weight: 700; line-height: 1.1; }
+    .el-name { font-size: 0.65rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .el-mass { font-size: 0.61rem; color: var(--muted); }
 
     .fam-nonmetal { border-top: 3px solid #6ec6ff; }
     .fam-noble { border-top: 3px solid #c792ea; }
@@ -107,69 +126,85 @@
     .fam-actinide { border-top: 3px solid #ab47bc; }
     .fam-unknown { border-top: 3px solid #8d6e63; }
 
-    .quiz-bar {
-      margin: 14px 0 6px;
-      padding: 12px 14px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
+    /* Jeu des familles */
+    .game-card {
+      max-width: 780px;
+      margin: 18px auto;
       background: var(--panel);
-      display: none;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      gap: 16px;
     }
-    .quiz-bar.open { display: flex; }
+    .game-meta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; color: var(--muted); font-size: 0.9rem; }
+    .game-specimen {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 16px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    @media (max-width: 640px) { .game-specimen { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+    .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 9px; }
+    .choice-btn { text-align: left; padding: 11px 13px; border-radius: 10px; }
+    .choice-btn.ok { border-color: var(--ok); background: rgba(120, 194, 138, 0.16); }
+    .choice-btn.err { border-color: var(--err); background: rgba(224, 108, 108, 0.16); }
+    .feedback { min-height: 1.4em; font-weight: 600; }
 
+    /* Stats & Historique */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stat-box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+    .stat-box span { display: block; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+    .stat-box strong { font-size: 1.45rem; color: var(--accent); }
+    .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 900px) { .two-cols { grid-template-columns: 1fr; } }
+    .panel-box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .panel-box h2 { margin: 0 0 10px; font-size: 1rem; color: var(--accent); }
+    .fam-row { display: grid; grid-template-columns: 190px 1fr 64px; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 0.85rem; }
+    .bar { height: 9px; border-radius: 999px; background: var(--card); overflow: hidden; border: 1px solid var(--line); }
+    .bar > i { display: block; height: 100%; background: var(--accent); }
+    .history-list { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow: auto; display: grid; gap: 6px; }
+    .history-list li { font-size: 0.84rem; padding: 8px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px; }
+
+    /* Modale Atomarium */
     dialog.atomarium {
-      width: min(760px, calc(100vw - 20px));
+      width: min(800px, calc(100vw - 20px));
       max-height: 92vh;
       border: 1px solid var(--paper-line);
       border-radius: 14px;
       padding: 0;
       background: var(--paper);
       color: var(--paper-ink);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
     }
-    dialog.atomarium::backdrop { background: rgba(10, 8, 6, 0.72); }
+    dialog.atomarium::backdrop { background: rgba(10, 8, 6, 0.75); }
     .modal-head {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 18px;
-      background: #fbf7ed;
-      border-bottom: 1px solid var(--paper-line);
+      position: sticky; top: 0; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 13px 18px; background: #fbf7ed; border-bottom: 1px solid var(--paper-line);
     }
     .modal-body { padding: 14px 18px; display: grid; gap: 10px; }
-    .shells-box {
-      padding: 9px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--paper-line);
-      background: #fffdf8;
-      font-size: 0.86rem;
-      color: #5b5041;
+    .atom-hero {
+      display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;
+      border: 1px solid var(--paper-line); border-radius: 10px; padding: 10px 12px; background: #fffdf8;
     }
+    @media (max-width: 620px) { .atom-hero { grid-template-columns: 1fr; justify-items: center; } }
+    canvas.atom-canvas { width: 180px; height: 180px; border-radius: 12px; background: #1a1612; }
+    .shells-box { font-size: 0.86rem; color: #5b5041; margin-top: 6px; }
     .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
     .kpi { border: 1px solid var(--paper-line); border-radius: 9px; padding: 9px 11px; background: #fffdf8; }
     .kpi span { display: block; font-size: 0.68rem; text-transform: uppercase; color: #756856; }
     .kpi strong { font-size: 0.92rem; }
     .sec { border: 1px solid var(--paper-line); border-radius: 9px; padding: 10px 12px; background: #fffdf8; }
     .sec h3 { margin: 0 0 4px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #8c5d23; }
-    .sec p { margin: 0; line-height: 1.45; }
+    .sec p { margin: 0; line-height: 1.48; }
     .modal-foot {
-      position: sticky;
-      bottom: 0;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 12px 18px;
-      background: #fbf7ed;
-      border-top: 1px solid var(--paper-line);
+      position: sticky; bottom: 0; display: flex; justify-content: space-between; gap: 8px;
+      padding: 12px 18px; background: #fbf7ed; border-top: 1px solid var(--paper-line);
     }
     dialog.atomarium button { background: #ead8b7; color: #241e16; border-color: #9a6b2f; }
     dialog.atomarium a { color: #7a4e19; font-weight: 600; text-decoration: none; align-self: center; }
@@ -179,30 +214,75 @@
   <header>
     <div class="brand">
       <h1>ELEMENTALITY</h1>
-      <span id="progressPill" class="progress-pill">0 / 118 validés</span>
+      <span id="progressPill" class="pill">0 / 118 validés</span>
     </div>
     <div class="toolbar">
+      <button type="button" class="nav-btn active" data-view="table">Tableau</button>
+      <button type="button" class="nav-btn" data-view="families">Jeu : Familles</button>
+      <button type="button" class="nav-btn" data-view="stats">Stats & Historique</button>
       <input id="search" type="search" placeholder="Nom, symbole, Z..." />
       <select id="familyFilter"><option value="">Toutes les familles</option></select>
-      <button id="quizToggle" type="button">Mode Quiz</button>
-      <button id="resetSeen" type="button">Réinitialiser suivi</button>
+      <button id="quizToggle" type="button">Quiz Tableau</button>
+      <button id="resetAll" type="button">Réinitialiser</button>
     </div>
   </header>
 
   <main>
-    <section id="quizBar" class="quiz-bar" aria-live="polite">
-      <div>
-        <strong id="quizPrompt">Clique sur l’élément demandé.</strong>
-        <span id="quizScore" style="margin-left:10px;color:var(--muted);">Score : 0</span>
+    <!-- VUE 1 : TABLEAU + QUIZ -->
+    <section id="view-table" class="view active">
+      <div id="quizBar" class="quiz-bar" aria-live="polite">
+        <div>
+          <strong id="quizPrompt">Clique sur l’élément demandé.</strong>
+          <span id="quizScore" style="margin-left:10px;color:var(--muted);">Score : 0</span>
+        </div>
+        <button id="quizNext" type="button" class="primary">Nouvelle question</button>
       </div>
-      <button id="quizNext" type="button" class="primary">Nouvelle question</button>
+      <div class="periodic-wrap">
+        <div id="grid" class="periodic-grid"></div>
+      </div>
     </section>
 
-    <div class="periodic-wrap">
-      <div id="grid" class="periodic-grid"></div>
-    </div>
+    <!-- VUE 2 : JEU DES FAMILLES -->
+    <section id="view-families" class="view">
+      <div class="game-card">
+        <div class="game-meta">
+          <span id="famScore">Score : 0 / 0</span>
+          <span id="famStreak">Série : 0</span>
+          <button id="famInspect" type="button">Voir la fiche</button>
+        </div>
+        <div class="game-specimen">
+          <canvas id="gameAtom" class="atom-canvas" width="180" height="180"></canvas>
+          <div>
+            <div id="gameSym" style="font-size:2rem;font-weight:800;color:var(--accent);"></div>
+            <div id="gameName" style="font-size:1.25rem;font-weight:600;"></div>
+            <div id="gameSub" style="color:var(--muted);margin-top:4px;"></div>
+          </div>
+        </div>
+        <div id="famChoices" class="choices"></div>
+        <div id="famFeedback" class="feedback" aria-live="polite"></div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button id="famNext" type="button" class="primary">Élément suivant</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VUE 3 : STATS & HISTORIQUE -->
+    <section id="view-stats" class="view">
+      <div id="statsCards" class="stats-grid"></div>
+      <div class="two-cols">
+        <div class="panel-box">
+          <h2>Progression par famille</h2>
+          <div id="familyBars"></div>
+        </div>
+        <div class="panel-box">
+          <h2>Historique récent</h2>
+          <ul id="historyList" class="history-list"></ul>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <!-- MODALE ENCYCLOPÉDIE -->
   <dialog id="modal" class="atomarium">
     <div class="modal-head">
       <div>
@@ -212,12 +292,17 @@
       <button id="mClose" type="button">Fermer</button>
     </div>
     <div class="modal-body">
-      <div id="mShells" class="shells-box"></div>
-      <div id="mKpis" class="kpis"></div>
+      <div class="atom-hero">
+        <canvas id="modalAtom" class="atom-canvas" width="180" height="180"></canvas>
+        <div>
+          <div id="mShells" class="shells-box"></div>
+          <div id="mKpis" class="kpis" style="margin-top:8px;"></div>
+        </div>
+      </div>
       <div class="sec"><h3>Origine du nom</h3><p id="mOrigin"></p></div>
       <div class="sec"><h3>Description</h3><p id="mDesc"></p></div>
-      <div class="sec"><h3>À quoi ça sert</h3><p id="mUse"></p></div>
-      <div class="sec"><h3>Le saviez-vous ?</h3><p id="mFact"></p></div>
+      <div class="sec"><h3>Usages</h3><p id="mUse"></p></div>
+      <div class="sec"><h3>Anecdote</h3><p id="mFact"></p></div>
       <div class="sec"><h3>Pour aller plus loin</h3><p id="mMore"></p></div>
       <div class="sec" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
         <span id="mSeenStatus" style="font-size:0.88rem;color:#5b5041;"></span>
@@ -235,7 +320,6 @@
 
   <script src="data/elements-details.js"></script>
   <script>
-    // [Z, sym, name, mass, state, family, col, row]
     const LAYOUT = [
       [1,'H','Hydrogène','1,008','Gaz','Non-métaux',1,1],
       [2,'He','Hélium','4,0026','Gaz','Gaz nobles',18,1],
@@ -358,16 +442,10 @@
     ];
 
     const FAM_CLASS = {
-      'Non-métaux': 'fam-nonmetal',
-      'Gaz nobles': 'fam-noble',
-      'Alcalins': 'fam-alkali',
-      'Alcalino-terreux': 'fam-alkaline',
-      'Métalloïdes': 'fam-metalloid',
-      'Métaux pauvres': 'fam-post',
-      'Métaux de transition': 'fam-transition',
-      'Lanthanides': 'fam-lanthanide',
-      'Actinides': 'fam-actinide',
-      'Propriétés mal connues': 'fam-unknown'
+      'Non-métaux': 'fam-nonmetal', 'Gaz nobles': 'fam-noble', 'Alcalins': 'fam-alkali',
+      'Alcalino-terreux': 'fam-alkaline', 'Métalloïdes': 'fam-metalloid', 'Métaux pauvres': 'fam-post',
+      'Métaux de transition': 'fam-transition', 'Lanthanides': 'fam-lanthanide',
+      'Actinides': 'fam-actinide', 'Propriétés mal connues': 'fam-unknown'
     };
 
     const AUFBAU = [
@@ -375,6 +453,7 @@
       ['4p',6,4],['5s',2,5],['4d',10,4],['5p',6,5],['6s',2,6],['4f',14,4],['5d',10,5],
       ['6p',6,6],['7s',2,7],['5f',14,5],['6d',10,6],['7p',6,7]
     ];
+
     function electronConfig(z) {
       let rem = z;
       const shells = [0,0,0,0,0,0,0];
@@ -387,7 +466,7 @@
         rem -= take;
       }
       while (shells.length && shells[shells.length - 1] === 0) shells.pop();
-      return { shells: shells.join('-'), subshells: subshells.join(' ') };
+      return { shells, shellsText: shells.join('-'), subshellsText: subshells.join(' ') };
     }
 
     const RICH = window.ELEMENTS_RICH_DETAILS || {};
@@ -396,57 +475,132 @@
       return {
         z, sym, name, mass, state, family, col, row,
         disc: r.disc || '—',
-        melt: r.melt || 'Non mesuré',
-        boil: r.boil || 'Non mesuré',
         origin: r.origin || '—',
-        desc: r.desc || `${name} (${sym}), élément Z=${z}.`,
-        use: r.use || 'Recherche / usages selon formulations.',
+        desc: r.desc || `${name} (${sym}).`,
+        use: r.use || '—',
         fact: r.fact || '—',
         more: r.more || '—'
       };
     });
+    const FAMILIES = [...new Set(ELEMENTS.map(e => e.family))];
 
-    const STORAGE_KEY = 'elementality_seen_v1';
-    let seen = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
-    let currentZ = 1;
-    let quizActive = false;
-    let quizTarget = null;
-    let quizScore = 0;
+    const STORAGE_KEY = 'elementality_state_v2';
+    const defaultState = () => ({
+      seen: [],
+      history: [],
+      quizAttempts: 0,
+      quizCorrect: 0,
+      famAttempts: 0,
+      famCorrect: 0,
+      famStreak: 0
+    });
+    let state = Object.assign(defaultState(), JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
+    let seenSet = new Set(state.seen);
 
+    function logHistory(label) {
+      state.history.unshift({ label, ts: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) });
+      state.history = state.history.slice(0, 60);
+    }
+    function saveState() {
+      state.seen = [...seenSet];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      document.getElementById('progressPill').textContent = `${seenSet.size} / 118 validés`;
+    }
+
+    // Animation des électrons en orbite
+    const atomAnim = { modalZ: 1, gameZ: 1, t: 0 };
+    function drawAtom(canvas, z, t) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      const cx = w / 2, cy = h / 2;
+      ctx.clearRect(0, 0, w, h);
+
+      const shells = electronConfig(z).shells;
+      const maxR = Math.min(cx, cy) - 10;
+      const step = shells.length > 1 ? (maxR - 18) / (shells.length - 1) : 0;
+
+      shells.forEach((count, i) => {
+        const r = 18 + i * step;
+        ctx.strokeStyle = 'rgba(212, 162, 89, 0.35)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const speed = (i % 2 === 0 ? 1 : -1) * (1.4 / (i + 1));
+        const shown = Math.min(count, 16);
+        for (let k = 0; k < shown; k++) {
+          const ang = (k / shown) * Math.PI * 2 + t * speed;
+          const ex = cx + Math.cos(ang) * r;
+          const ey = cy + Math.sin(ang) * r;
+          ctx.fillStyle = '#7cd4ff';
+          ctx.beginPath();
+          ctx.arc(ex, ey, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      const el = ELEMENTS[z - 1] || ELEMENTS[0];
+      ctx.fillStyle = '#d4a259';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#18130d';
+      ctx.font = 'bold 11px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(el.sym, cx, cy);
+    }
+
+    function loopAtoms() {
+      atomAnim.t += 0.025;
+      if (document.getElementById('modal').open) {
+        drawAtom(document.getElementById('modalAtom'), atomAnim.modalZ, atomAnim.t);
+      }
+      if (document.getElementById('view-families').classList.contains('active')) {
+        drawAtom(document.getElementById('gameAtom'), atomAnim.gameZ, atomAnim.t);
+      }
+      requestAnimationFrame(loopAtoms);
+    }
+
+    // Navigation
+    const navBtns = [...document.querySelectorAll('.nav-btn')];
+    function showView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${name}`));
+      navBtns.forEach(b => b.classList.toggle('active', b.dataset.view === name));
+      if (name === 'stats') renderStats();
+      if (name === 'families' && !famCurrent) nextFamilyQuestion();
+    }
+    navBtns.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+
+    // Tableau périodique
     const gridEl = document.getElementById('grid');
     const searchEl = document.getElementById('search');
     const familyEl = document.getElementById('familyFilter');
-    const modal = document.getElementById('modal');
-
-    for (const f of [...new Set(ELEMENTS.map(e => e.family))]) {
+    for (const f of FAMILIES) {
       const opt = document.createElement('option');
-      opt.value = f;
-      opt.textContent = f;
+      opt.value = f; opt.textContent = f;
       familyEl.appendChild(opt);
-    }
-
-    function saveSeen() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...seen]));
-      document.getElementById('progressPill').textContent = `${seen.size} / 118 validés`;
     }
 
     function renderGrid() {
       const q = searchEl.value.trim().toLowerCase();
       const fam = familyEl.value;
-      const filtered = new Set(ELEMENTS.filter(e => {
+      const match = new Set(ELEMENTS.filter(e => {
         if (fam && e.family !== fam) return false;
         if (!q) return true;
         return String(e.z) === q || e.sym.toLowerCase().includes(q) || e.name.toLowerCase().includes(q);
       }).map(e => e.z));
 
-      const cells = [];
-      cells.push(`<div class="series-label" style="grid-column:1 / span 3;grid-row:8;">57–71 Lanthanides →</div>`);
-      cells.push(`<div class="series-label" style="grid-column:1 / span 3;grid-row:9;">89–103 Actinides →</div>`);
-
+      const out = [
+        `<div class="series-label" style="grid-column:1 / span 3;grid-row:8;">57–71 Lanthanides →</div>`,
+        `<div class="series-label" style="grid-column:1 / span 3;grid-row:9;">89–103 Actinides →</div>`
+      ];
       for (const e of ELEMENTS) {
-        const dim = !filtered.has(e.z) ? 'opacity:0.22;' : '';
-        const cls = `el-tile ${FAM_CLASS[e.family] || 'fam-unknown'} ${seen.has(e.z) ? 'seen' : ''}`;
-        cells.push(`
+        const dim = !match.has(e.z) ? 'opacity:0.22;' : '';
+        const cls = `el-tile ${FAM_CLASS[e.family] || 'fam-unknown'} ${seenSet.has(e.z) ? 'seen' : ''}`;
+        out.push(`
           <article class="${cls}" data-z="${e.z}" style="grid-column:${e.col};grid-row:${e.row};${dim}">
             <div class="el-top"><span>${e.z}</span><span>${e.sym}</span></div>
             <div class="el-sym">${e.sym}</div>
@@ -455,21 +609,24 @@
           </article>
         `);
       }
-      gridEl.innerHTML = cells.join('');
+      gridEl.innerHTML = out.join('');
     }
 
+    // Modale
+    const modal = document.getElementById('modal');
+    let currentZ = 1;
     function openModal(z) {
       const e = ELEMENTS.find(x => x.z === z) || ELEMENTS[0];
       currentZ = e.z;
+      atomAnim.modalZ = e.z;
       const cfg = electronConfig(e.z);
       document.getElementById('mTitle').textContent = `${e.z}. ${e.name} (${e.sym})`;
       document.getElementById('mSub').textContent = e.family;
-      document.getElementById('mShells').textContent = `Couches : ${cfg.shells} · Sous-couches : ${cfg.subshells}`;
+      document.getElementById('mShells').textContent = `Couches : ${cfg.shellsText} · Sous-couches : ${cfg.subshellsText}`;
       document.getElementById('mKpis').innerHTML = `
         <div class="kpi"><span>Masse atomique</span><strong>${e.mass} u</strong></div>
         <div class="kpi"><span>À 20 °C</span><strong>${e.state}</strong></div>
         <div class="kpi"><span>Découverte</span><strong>${e.disc}</strong></div>
-        <div class="kpi"><span>Fusion / Ébullition</span><strong>${e.melt} · ${e.boil}</strong></div>
       `;
       document.getElementById('mOrigin').textContent = e.origin;
       document.getElementById('mDesc').textContent = e.desc;
@@ -477,13 +634,19 @@
       document.getElementById('mFact').textContent = e.fact;
       document.getElementById('mMore').textContent = e.more;
 
-      const isSeen = seen.has(e.z);
-      document.getElementById('mSeenStatus').textContent = isSeen ? 'Élément validé dans ton suivi.' : 'Non validé.';
+      const isSeen = seenSet.has(e.z);
+      document.getElementById('mSeenStatus').textContent = isSeen ? 'Validé dans ton suivi.' : 'Non validé.';
       document.getElementById('mToggleSeen').textContent = isSeen ? 'Retirer validation' : 'Marquer validé';
       document.getElementById('mWiki').href = `https://fr.wikipedia.org/wiki/${encodeURIComponent(e.name)}`;
+
+      logHistory(`Consultation : ${e.z}. ${e.name}`);
+      saveState();
+      drawAtom(document.getElementById('modalAtom'), e.z, atomAnim.t);
       if (!modal.open) modal.showModal();
     }
 
+    // Quiz Tableau
+    let quizActive = false, quizTarget = null, quizScore = 0;
     function pickQuiz() {
       quizTarget = ELEMENTS[Math.floor(Math.random() * ELEMENTS.length)];
       document.getElementById('quizPrompt').textContent = `Trouve : ${quizTarget.name} (${quizTarget.sym})`;
@@ -495,49 +658,124 @@
       if (!tile) return;
       const z = Number(tile.dataset.z);
       if (quizActive && quizTarget) {
+        state.quizAttempts += 1;
         if (z === quizTarget.z) {
           quizScore += 1;
-          seen.add(z);
-          saveSeen();
-          renderGrid();
-          document.getElementById('quizPrompt').textContent = `Bravo ! C’était bien ${quizTarget.name} (${quizTarget.sym}).`;
-          document.getElementById('quizScore').textContent = `Score : ${quizScore}`;
-          setTimeout(pickQuiz, 900);
+          state.quizCorrect += 1;
+          seenSet.add(z);
+          logHistory(`Quiz OK : ${quizTarget.name}`);
+          document.getElementById('quizPrompt').textContent = `Bravo ! ${quizTarget.name} (${quizTarget.sym}).`;
+          saveState(); renderGrid();
+          setTimeout(pickQuiz, 850);
         } else {
-          document.getElementById('quizPrompt').textContent = `Raté (tu as cliqué sur Z=${z}). Cherche ${quizTarget.name} (${quizTarget.sym}).`;
+          logHistory(`Quiz raté : cherchait ${quizTarget.name}, cliqué Z=${z}`);
+          saveState();
+          document.getElementById('quizPrompt').textContent = `Raté (Z=${z}). Cherche ${quizTarget.name} (${quizTarget.sym}).`;
         }
+        document.getElementById('quizScore').textContent = `Score : ${quizScore}`;
         return;
       }
       openModal(z);
     });
 
+    // Jeu des familles
+    let famCurrent = null, famAnswered = false;
+    function nextFamilyQuestion() {
+      famAnswered = false;
+      famCurrent = ELEMENTS[Math.floor(Math.random() * ELEMENTS.length)];
+      atomAnim.gameZ = famCurrent.z;
+      document.getElementById('gameSym').textContent = `${famCurrent.z} · ${famCurrent.sym}`;
+      document.getElementById('gameName').textContent = famCurrent.name;
+      document.getElementById('gameSub').textContent = `Couches : ${electronConfig(famCurrent.z).shellsText} · État : ${famCurrent.state}`;
+      document.getElementById('famFeedback').textContent = '';
+
+      const distractors = FAMILIES.filter(f => f !== famCurrent.family).sort(() => Math.random() - 0.5).slice(0, 3);
+      const options = [famCurrent.family, ...distractors].sort(() => Math.random() - 0.5);
+      const box = document.getElementById('famChoices');
+      box.innerHTML = options.map(f => `<button type="button" class="choice-btn" data-fam="${f}">${f}</button>`).join('');
+      updateFamHeader();
+    }
+    function updateFamHeader() {
+      document.getElementById('famScore').textContent = `Score : ${state.famCorrect} / ${state.famAttempts}`;
+      document.getElementById('famStreak').textContent = `Série : ${state.famStreak}`;
+    }
+    document.getElementById('famChoices').addEventListener('click', ev => {
+      const btn = ev.target.closest('.choice-btn');
+      if (!btn || famAnswered || !famCurrent) return;
+      famAnswered = true;
+      state.famAttempts += 1;
+      const chosen = btn.dataset.fam;
+      const ok = chosen === famCurrent.family;
+      if (ok) {
+        state.famCorrect += 1;
+        state.famStreak += 1;
+        seenSet.add(famCurrent.z);
+        btn.classList.add('ok');
+        document.getElementById('famFeedback').textContent = `Exact ! ${famCurrent.name} appartient à « ${famCurrent.family} ».`;
+        logHistory(`Familles OK : ${famCurrent.name}`);
+      } else {
+        state.famStreak = 0;
+        btn.classList.add('err');
+        const rightBtn = [...document.querySelectorAll('.choice-btn')].find(b => b.dataset.fam === famCurrent.family);
+        if (rightBtn) rightBtn.classList.add('ok');
+        document.getElementById('famFeedback').textContent = `Non, c’était « ${famCurrent.family} ».`;
+        logHistory(`Familles raté : ${famCurrent.name}`);
+      }
+      saveState(); renderGrid(); updateFamHeader();
+    });
+    document.getElementById('famNext').addEventListener('click', nextFamilyQuestion);
+    document.getElementById('famInspect').addEventListener('click', () => famCurrent && openModal(famCurrent.z));
+
+    // Stats & Historique
+    function renderStats() {
+      const totalAtt = state.quizAttempts + state.famAttempts;
+      const totalOk = state.quizCorrect + state.famCorrect;
+      const acc = totalAtt ? Math.round((totalOk / totalAtt) * 100) : 0;
+      document.getElementById('statsCards').innerHTML = `
+        <div class="stat-box"><span>Éléments validés</span><strong>${seenSet.size} / 118</strong></div>
+        <div class="stat-box"><span>Précision jeux</span><strong>${acc}%</strong></div>
+        <div class="stat-box"><span>Quiz Tableau</span><strong>${state.quizCorrect} / ${state.quizAttempts}</strong></div>
+        <div class="stat-box"><span>Jeu des familles</span><strong>${state.famCorrect} / ${state.famAttempts}</strong></div>
+      `;
+      document.getElementById('familyBars').innerHTML = FAMILIES.map(f => {
+        const list = ELEMENTS.filter(e => e.family === f);
+        const done = list.filter(e => seenSet.has(e.z)).length;
+        const pct = Math.round((done / list.length) * 100);
+        return `<div class="fam-row"><span>${f}</span><div class="bar"><i style="width:${pct}%"></i></div><span>${done}/${list.length}</span></div>`;
+      }).join('');
+      document.getElementById('historyList').innerHTML = state.history.length
+        ? state.history.map(h => `<li><span>${h.label}</span><span style="color:var(--muted)">${h.ts}</span></li>`).join('')
+        : '<li><span>Aucune activité enregistrée.</span></li>';
+    }
+
+    // Contrôles divers
     searchEl.addEventListener('input', renderGrid);
     familyEl.addEventListener('change', renderGrid);
     document.getElementById('quizToggle').addEventListener('click', ev => {
+      showView('table');
       quizActive = !quizActive;
       ev.currentTarget.classList.toggle('active', quizActive);
       document.getElementById('quizBar').classList.toggle('open', quizActive);
       if (quizActive) pickQuiz();
     });
-    document.getElementById('quizNext').addEventListener('click', pickQuiz);
-    document.getElementById('resetSeen').addEventListener('click', () => {
-      seen.clear();
-      saveSeen();
-      renderGrid();
+    document.getElementById('resetAll').addEventListener('click', () => {
+      state = defaultState();
+      seenSet = new Set();
+      saveState(); renderGrid(); renderStats(); updateFamHeader();
     });
     document.getElementById('mToggleSeen').addEventListener('click', () => {
-      if (seen.has(currentZ)) seen.delete(currentZ);
-      else seen.add(currentZ);
-      saveSeen();
-      renderGrid();
-      openModal(currentZ);
+      if (seenSet.has(currentZ)) seenSet.delete(currentZ);
+      else seenSet.add(currentZ);
+      logHistory(`Validation ${seenSet.has(currentZ) ? '+' : '-'} : Z=${currentZ}`);
+      saveState(); renderGrid(); openModal(currentZ);
     });
     document.getElementById('mClose').addEventListener('click', () => modal.close());
     document.getElementById('mPrev').addEventListener('click', () => openModal(currentZ > 1 ? currentZ - 1 : 118));
     document.getElementById('mNext').addEventListener('click', () => openModal(currentZ < 118 ? currentZ + 1 : 1));
 
-    saveSeen();
+    saveState();
     renderGrid();
+    loopAtoms();
   </script>
 </body>
 </html>
