@@ -103,7 +103,11 @@
     .choice.good { border-color: var(--good); background: rgba(34,197,94,.2); }
     .choice.bad { border-color: var(--bad); background: rgba(239,68,68,.2); }
 
-    .flag-choices { display: grid; grid-template-columns: repeat(2, minmax(140px, 1fr)); gap: 10px; width: 100%; max-width: 640px; }
+    .flag-choices { display: grid; grid-template-columns: repeat(2, minmax(130px, 1fr)); gap: 10px; width: 100%; max-width: 680px; }
+    .flag-choices.six { grid-template-columns: repeat(3, minmax(105px, 1fr)); }
+    @media (max-width: 520px) {
+      .flag-choices.six { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+    }
     .flag-choice {
       background: var(--panel-2); border: 2px solid var(--border); border-radius: 12px; padding: 6px;
       aspect-ratio: 4 / 3; overflow: hidden; display: flex; align-items: center; justify-content: center;
@@ -171,7 +175,9 @@
         <button class="btn" type="button" data-cont="Amériques">Amériques</button>
         <button class="btn" type="button" data-cont="Océanie">Océanie</button>
       </div>
-      <div class="group">
+      <div class="group" id="choice-count-pills" aria-label="Nombre de propositions">
+        <button class="btn active" type="button" data-choices="4">4 choix</button>
+        <button class="btn" type="button" data-choices="6">6 choix</button>
         <button class="btn" id="btn-reset-series" type="button">Réinitialiser la série</button>
         <button class="btn" id="btn-clear-weak" type="button">Effacer les erreurs</button>
       </div>
@@ -238,9 +244,10 @@
 
     const flagUrl = code => `https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/${code.toLowerCase()}.svg`;
     const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').trim();
+    const shuffle = arr => arr.slice().sort(() => Math.random() - 0.5);
 
     let state = {
-      theme: 'labo', mode: 'mcq', continent: 'all', score: 0, streak: 0, best: 0, errors: 0,
+      theme: 'labo', mode: 'mcq', continent: 'all', choiceCount: 4, score: 0, streak: 0, best: 0, errors: 0,
       tries: 3, current: null, locked: false, hadMistake: false, hintStep: 0,
       mastered: [], missed: {},
       seriesKey: '', seriesSeen: [], seriesCorrect: 0, seriesErrors: 0, seriesFinished: false
@@ -253,6 +260,7 @@
           ...state,
           ...raw,
           theme: raw.theme || 'labo',
+          choiceCount: raw.choiceCount === 6 ? 6 : 4,
           mastered: Array.isArray(raw.mastered) ? raw.mastered : [],
           missed: raw.missed && typeof raw.missed === 'object' ? raw.missed : {},
           seriesSeen: Array.isArray(raw.seriesSeen) ? raw.seriesSeen : [],
@@ -273,8 +281,8 @@
     function save() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          theme: state.theme, mode: state.mode, continent: state.continent, score: state.score,
-          streak: state.streak, best: state.best, errors: state.errors,
+          theme: state.theme, mode: state.mode, continent: state.continent, choiceCount: state.choiceCount,
+          score: state.score, streak: state.streak, best: state.best, errors: state.errors,
           mastered: state.mastered, missed: state.missed,
           seriesKey: state.seriesKey, seriesSeen: state.seriesSeen,
           seriesCorrect: state.seriesCorrect, seriesErrors: state.seriesErrors,
@@ -323,11 +331,12 @@
       }
     }
 
-    function pickDistractors(target, count = 3) {
+    function pickDistractors(target, count) {
+      const sameContinent = shuffle(COUNTRIES.filter(c => c.code !== target.code && c.continent === target.continent));
       const zone = continentPool();
-      const sameZone = zone.filter(c => c.code !== target.code).sort(() => Math.random() - 0.5);
-      const outside = COUNTRIES.filter(c => c.code !== target.code && !zone.some(z => z.code === c.code)).sort(() => Math.random() - 0.5);
-      return [...sameZone, ...outside].slice(0, count);
+      const sameZone = shuffle(zone.filter(c => c.code !== target.code && c.continent !== target.continent));
+      const outside = shuffle(COUNTRIES.filter(c => c.code !== target.code && !zone.some(z => z.code === c.code)));
+      return [...sameContinent, ...sameZone, ...outside].slice(0, count);
     }
 
     function renderMastery() {
@@ -368,13 +377,16 @@
       document.getElementById('flag-box').style.display = (!isFinished && (isReverse || isCapital)) ? 'none' : (isFinished ? 'none' : 'flex');
       document.getElementById('prompt-card').style.display = (!isFinished && (isReverse || isCapital)) ? 'flex' : 'none';
       document.getElementById('flag-choices').style.display = (!isFinished && isTextMcq) ? 'grid' : 'none';
-      document.getElementById('flag-grid-choices').style.display = (!isFinished && isReverse) ? 'grid' : 'none';
+      const flagGrid = document.getElementById('flag-grid-choices');
+      flagGrid.style.display = (!isFinished && isReverse) ? 'grid' : 'none';
+      flagGrid.classList.toggle('six', state.choiceCount === 6);
       document.getElementById('type-form').style.display = (!isFinished && state.mode === 'type') ? 'flex' : 'none';
       document.getElementById('play-actions').style.display = isFinished ? 'none' : 'flex';
       document.getElementById('flag-fb').style.display = isFinished ? 'none' : 'block';
 
       document.querySelectorAll('#mode-pills .btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
       document.querySelectorAll('#cont-pills .btn').forEach(b => b.classList.toggle('active', b.dataset.cont === state.continent));
+      document.querySelectorAll('#choice-count-pills .btn[data-choices]').forEach(b => b.classList.toggle('active', Number(b.dataset.choices) === state.choiceCount));
       renderMastery();
     }
 
@@ -466,7 +478,8 @@
       updateStats();
       renderMastery();
 
-      const options = [target, ...pickDistractors(target, 3)].sort(() => Math.random() - 0.5);
+      const needed = Math.min(state.choiceCount, COUNTRIES.length) - 1;
+      const options = shuffle([target, ...pickDistractors(target, needed)]);
 
       if (state.mode === 'reverse') {
         const wrap = document.getElementById('flag-grid-choices');
@@ -557,6 +570,11 @@
     document.querySelectorAll('#cont-pills .btn').forEach(b => b.addEventListener('click', () => {
       state.continent = b.dataset.cont; save(); syncUi();
       if (state.mode === 'atlas') renderAtlas(); else nextRound();
+    }));
+    document.querySelectorAll('#choice-count-pills .btn[data-choices]').forEach(b => b.addEventListener('click', () => {
+      state.choiceCount = Number(b.dataset.choices) === 6 ? 6 : 4;
+      save(); syncUi();
+      if (state.mode !== 'atlas' && state.current) nextRound();
     }));
     document.querySelectorAll('#theme-pills .btn').forEach(b => b.addEventListener('click', () => {
       state.theme = b.dataset.theme; save(); applyTheme();
