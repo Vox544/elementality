@@ -80,7 +80,7 @@
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     }
     .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .brand-wrap { display: flex; align-items: center; gap: 8px; }
+    .brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .brand { font-weight: 900; font-size: 1rem; letter-spacing: 0.06em; color: var(--accent); }
     .nav-pills { display: flex; gap: 4px; }
 
@@ -167,7 +167,7 @@
     .el-tile .ename { font-size: 0.48rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     /* Encyclopédie */
-    .ency-view { display: none; flex: 1; padding: 12px; gap: 12px; flex-direction: column; max-width: 1120px; width: 100%; margin: 0 auto; }
+    .ency-view { display: none; flex: 1; padding: 12px; gap: 12px; flex-direction: column; max-width: 1180px; width: 100%; margin: 0 auto; }
     .ency-view.open { display: flex; }
     .ency-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .ency-search, .ency-select {
@@ -175,7 +175,23 @@
       border-radius: 9px; padding: 8px 10px; font-size: 0.85rem;
     }
     .ency-search { flex: 1; min-width: 190px; }
-    .ency-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .ency-table-wrap { overflow: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+    .ency-table-grid {
+      display: grid; grid-template-columns: repeat(18, var(--cell-size));
+      gap: 3px; width: max-content; margin: 0 auto;
+    }
+    .ency-tile {
+      position: relative; width: var(--cell-size); height: var(--cell-h);
+      border-radius: 7px; border: 1.5px solid var(--tile-border); background: var(--panel);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 2px; user-select: none;
+    }
+    .ency-tile.dimmed { opacity: 0.22; filter: saturate(0.2); }
+    .ency-tile .z-num { position: absolute; top: 2px; left: 3px; font-size: 0.6rem; font-weight: 700; line-height: 1; }
+    .ency-tile .sym { font-size: 0.9rem; font-weight: 800; line-height: 1.05; }
+    .ency-tile .ename { font-size: 0.46rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .ency-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 8px; }
     .ency-card {
       background: var(--panel); border: 1.5px solid var(--panel-border);
       border-radius: 11px; padding: 10px; text-align: left; display: flex; flex-direction: column; gap: 4px;
@@ -205,7 +221,7 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px;
-      max-width: 540px; width: 100%; padding: 16px; max-height: 90dvh; overflow-y: auto;
+      max-width: 560px; width: 100%; padding: 16px; max-height: 90dvh; overflow-y: auto;
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     }
     .modal h2 { margin: 0 0 10px; font-size: 1.12rem; color: var(--accent); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -226,7 +242,15 @@
       display: flex; flex-direction: column; align-items: center; gap: 4px;
       background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 12px; padding: 10px; margin-bottom: 10px;
     }
-    .shells-caption { font-size: 0.74rem; color: var(--muted); }
+    .shells-caption { font-size: 0.74rem; color: var(--muted); text-align: center; }
+
+    /* Rotation orbitale SVG */
+    .orbit-shell { transform-box: fill-box; transform-origin: center; }
+    @keyframes spin-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spin-ccw { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-shell { animation: none !important; }
+    }
 
     .weak-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .weak-chip { background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 999px; padding: 3px 9px; font-size: 0.76rem; }
@@ -308,8 +332,15 @@
       <select class="ency-select" id="ency-family">
         <option value="all">Toutes familles</option>
       </select>
+      <div class="nav-pills">
+        <button class="btn active" id="ency-view-table">Tableau</button>
+        <button class="btn" id="ency-view-cards">Cartes</button>
+      </div>
     </div>
-    <div class="ency-grid" id="ency-grid"></div>
+    <div class="ency-table-wrap" id="ency-table-wrap">
+      <div class="ency-table-grid" id="ency-table-grid"></div>
+    </div>
+    <div class="ency-grid" id="ency-grid" style="display:none;"></div>
   </div>
 
   <div class="legend desktop-visible" id="legend"></div>
@@ -405,7 +436,7 @@
     <div class="modal">
       <h2 id="info-title">Élément</h2>
       <div class="atom-box">
-        <svg id="atom-svg" width="210" height="210" viewBox="-105 -105 210 210" aria-label="Modèle de l'atome"></svg>
+        <svg id="atom-svg" width="218" height="218" viewBox="-109 -109 218 218" aria-label="Modèle orbital de l'atome"></svg>
         <div class="shells-caption" id="atom-caption"></div>
       </div>
       <div class="info-grid" id="info-grid"></div>
@@ -423,7 +454,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'elementality_save_v4';
+    const STORAGE_KEY = 'elementality_save_v5';
     const THEMES = ['lab', 'neon', 'parchment', 'contrast', 'glass', 'vintage'];
 
     const FAMILIES = {
@@ -515,21 +546,41 @@
     ];
 
     const DETAILS = {
-      1:  { melt: '-259 °C', boil: '-253 °C', desc: 'Élément le plus léger et abondant de l’univers. Se liquéfie à très basse température.', use: 'Synthèse d’ammoniac, raffinage, piles à combustible, propulsion spatiale.', fact: 'Sur Terre, il est surtout lié à l’oxygène dans l’eau.' },
-      2:  { melt: '-272 °C', boil: '-269 °C', desc: 'Gaz noble inerte qui reste liquide à pression ambiante uniquement près du zéro absolu.', use: 'Refroidissement d’aimants IRM/CERN, ballons, atmosphères contrôlées.', fact: 'Détecté dans le spectre du Soleil avant d’être isolé sur Terre.' },
-      6:  { melt: '3550 °C', boil: '4827 °C', desc: 'Base de la chimie organique ; sublime/fond à très haute température selon la pression.', use: 'Matériaux composites, graphite, acier, électronique (graphène).', fact: 'Diamant et graphite sont deux formes allotropiques du seul carbone.' },
-      7:  { melt: '-210 °C', boil: '-196 °C', desc: 'Constitue ~78 % de l’air ; très peu réactif sous forme N₂.', use: 'Engrais, cryogénie, inertage alimentaire et industriel.', fact: 'La triple liaison N≡N explique sa grande stabilité.' },
-      8:  { melt: '-219 °C', boil: '-183 °C', desc: 'Gaz très réactif indispensable à la respiration et aux combustions.', use: 'Médecine, sidérurgie, découpe, synthèse chimique.', fact: 'L’ozone (O₃) est sa forme triatomique en haute atmosphère.' },
-      11: { melt: '98 °C',   boil: '883 °C',   desc: 'Métal alcalin mou qui réagit violemment avec l’eau en libérant de l’hydrogène.', use: 'Lampes à vapeur, échanges thermiques, chimie fine.', fact: 'Sous forme ionique (Na⁺), il régule l’équilibre hydrique.' },
-      13: { melt: '660 °C',   boil: '2519 °C',  desc: 'Métal léger protégé naturellement par une fine couche d’alumine.', use: 'Transport, bâtiment, câbles électriques, emballages.', fact: 'Son recyclage économise environ 95 % de l’énergie d’extraction.' },
-      14: { melt: '1414 °C',  boil: '3265 °C',  desc: 'Métalloïde semi-conducteur au cœur de l’électronique moderne.', use: 'Puces, panneaux photovoltaïques, silicones, verres.', fact: 'Deuxième élément le plus abondant de la croûte continentale.' },
-      19: { melt: '63 °C',   boil: '759 °C',   desc: 'Alcalin très réactif ; son isotope ⁴⁰K est naturellement faiblement radioactif.', use: 'Engrais (potasse), nutrition végétale et nerveuse.', fact: 'La banane est un exemple classique de source naturelle de ⁴⁰K.' },
-      26: { melt: '1538 °C',  boil: '2862 °C',  desc: 'Métal ferromagnétique essentiel au noyau terrestre et à la métallurgie.', use: 'Aciers, infrastructures, transport d’oxygène (hémoglobine).', fact: 'La fusion du fer consomme de l’énergie au lieu d’en libérer dans les étoiles.' },
-      29: { melt: '1085 °C',  boil: '2562 °C',  desc: 'Excellent conducteur thermique et électrique, se patine en vert-de-gris.', use: 'Câblage, moteurs, plomberie, alliages (bronze, laiton).', fact: 'L’un des premiers métaux travaillés par l’humanité.' },
-      35: { melt: '-7 °C',    boil: '59 °C',    desc: 'Unique non-métal liquide dans les conditions ordinaires.', use: 'Ignifugeants, synthèse organique, photographie historique.', fact: 'Ses vapeurs sont corrosives et très odorantes.' },
-      79: { melt: '1064 °C',  boil: '2856 °C',  desc: 'Métal noble inoxydable, extrêmement malléable et ductile.', use: 'Électronique de précision, bijouterie, réserves monétaires.', fact: 'Un gramme d’or peut être étiré en un fil de plus de 3 km.' },
-      80: { melt: '-39 °C',   boil: '357 °C',   desc: 'Métal liquide à température ambiante à forte tension superficielle.', use: 'Instruments scientifiques spécifiques, amalgame historique.', fact: 'Sa conductivité électrique est modeste comparée au cuivre.' },
-      92: { melt: '1135 °C',  boil: '4131 °C',  desc: 'Actinide lourd radioactif dont l’isotope ²³⁵U est fissile.', use: 'Production d’énergie nucléaire, datation géologique.', fact: 'Découvert en 1789 par Martin Heinrich Klaproth.' }
+      1:  { melt: '-259 °C', boil: '-253 °C', disc: 'Cavendish (1766)', desc: 'Élément le plus léger et abondant de l’univers. Se liquéfie à très basse température.', use: 'Synthèse d’ammoniac, raffinage, piles à combustible, propulsion spatiale.', fact: 'Sur Terre, il est surtout lié à l’oxygène dans l’eau.' },
+      2:  { melt: '-272 °C', boil: '-269 °C', disc: 'Janssen & Lockyer (1868)', desc: 'Gaz noble inerte qui reste liquide à pression ambiante uniquement près du zéro absolu.', use: 'Refroidissement d’aimants IRM/CERN, ballons, atmosphères contrôlées.', fact: 'Détecté dans le spectre du Soleil avant d’être isolé sur Terre.' },
+      3:  { melt: '181 °C',  boil: '1342 °C',  disc: 'Arfwedson (1817)', desc: 'Métal alcalin le plus léger ; flotte sur l’huile et réagit vivement avec l’eau.', use: 'Batteries lithium-ion, céramiques, graisses hautes performances.', fact: 'Ses sels sont aussi utilisés en psychiatrie sous contrôle médical.' },
+      6:  { melt: '3550 °C', boil: '4827 °C', disc: 'Antiquité', desc: 'Base de la chimie organique ; sublime/fond à très haute température selon la pression.', use: 'Matériaux composites, graphite, acier, électronique (graphène).', fact: 'Diamant et graphite sont deux formes allotropiques du seul carbone.' },
+      7:  { melt: '-210 °C', boil: '-196 °C', disc: 'Rutherford (1772)', desc: 'Constitue ~78 % de l’air ; très peu réactif sous forme N₂.', use: 'Engrais, cryogénie, inertage alimentaire et industriel.', fact: 'La triple liaison N≡N explique sa grande stabilité.' },
+      8:  { melt: '-219 °C', boil: '-183 °C', disc: 'Priestley & Scheele (1774)', desc: 'Gaz très réactif indispensable à la respiration et aux combustions.', use: 'Médecine, sidérurgie, découpe, synthèse chimique.', fact: 'L’ozone (O₃) est sa forme triatomique en haute atmosphère.' },
+      10: { melt: '-249 °C', boil: '-246 °C', disc: 'Ramsay & Travers (1898)', desc: 'Gaz noble incolore qui émet une lueur rouge-orangée sous décharge électrique.', use: 'Enseignes lumineuses, lasers, cryogénie de précision.', fact: 'Malgré son nom, il est rare dans l’atmosphère terrestre.' },
+      11: { melt: '98 °C',   boil: '883 °C',   disc: 'Davy (1807)', desc: 'Métal alcalin mou qui réagit violemment avec l’eau en libérant de l’hydrogène.', use: 'Lampes à vapeur, échanges thermiques, chimie fine.', fact: 'Sous forme ionique (Na⁺), il régule l’équilibre hydrique.' },
+      12: { melt: '650 °C',   boil: '1091 °C',  disc: 'Black / Davy (1755/1808)', desc: 'Métal léger au cœur de la chlorophylle et de nombreux alliages.', use: 'Aéronautique, pièces auto, pyrotechnie, compléments.', fact: 'Brûle avec une flamme blanche très intense.' },
+      13: { melt: '660 °C',   boil: '2519 °C',  disc: 'Ørsted (1825)', desc: 'Métal léger protégé naturellement par une fine couche d’alumine.', use: 'Transport, bâtiment, câbles électriques, emballages.', fact: 'Son recyclage économise environ 95 % de l’énergie d’extraction.' },
+      14: { melt: '1414 °C',  boil: '3265 °C',  disc: 'Berzelius (1824)', desc: 'Métalloïde semi-conducteur au cœur de l’électronique moderne.', use: 'Puces, panneaux photovoltaïques, silicones, verres.', fact: 'Deuxième élément le plus abondant de la croûte continentale.' },
+      15: { melt: '44 °C',    boil: '280 °C',   disc: 'Brand (1669)', desc: 'Non-métal aux allotropes contrastés (blanc très réactif, rouge plus stable).', use: 'Engrais phosphatés, détergents, allumettes (phosphore rouge).', fact: 'Découvert en distillant de l’urine dans une quête de pierre philosophale.' },
+      16: { melt: '115 °C',   boil: '445 °C',   disc: 'Antiquité', desc: 'Non-métal jaune citron souvent associé au volcanisme.', use: 'Acide sulfurique, vulcanisation du caoutchouc, viticulture.', fact: 'Ses composés donnent l’odeur caractéristique de l’œuf pourri.' },
+      17: { melt: '-101 °C',  boil: '-34 °C',   disc: 'Scheele (1774)', desc: 'Halogène jaune-vert très oxydant, surtout connu sous forme de chlorures.', use: 'Désinfection de l’eau, PVC, solvants, chimie minérale.', fact: 'Premier gaz de combat utilisé à grande échelle en 1915.' },
+      18: { melt: '-189 °C',  boil: '-186 °C',  disc: 'Rayleigh & Ramsay (1894)', desc: 'Gaz noble le plus abondant de l’air (~0,93 %), chimiquement inerte.', use: 'Soudage TIG, double vitrage isolant, conservation d’archives.', fact: 'Son nom vient du grec argos (« paresseux / inactif »).' },
+      19: { melt: '63 °C',    boil: '759 °C',   disc: 'Davy (1807)', desc: 'Alcalin très réactif ; son isotope ⁴⁰K est naturellement faiblement radioactif.', use: 'Engrais (potasse), nutrition végétale et nerveuse.', fact: 'La banane est un exemple classique de source naturelle de ⁴⁰K.' },
+      20: { melt: '842 °C',   boil: '1484 °C',  disc: 'Davy (1808)', desc: 'Métal alcalino-terreux essentiel aux squelettes, coquilles et roches calcaires.', use: 'Ciment, plâtre, métallurgie, signalisation nerveuse.', fact: 'Cinquième élément le plus abondant de la croûte terrestre.' },
+      22: { melt: '1668 °C',  boil: '3287 °C',  disc: 'Gregor (1791)', desc: 'Métal résistant à la corrosion, aussi léger que l’aluminium en densité relative.', use: 'Aéronautique, implants médicaux, horlogerie, pigments blancs.', fact: 'Sa biocompatibilité évite le rejet des prothèses.' },
+      24: { melt: '1907 °C',  boil: '2671 °C',  disc: 'Vauquelin (1797)', desc: 'Métal dur au reflet miroir qui confère sa résistance à l’acier inoxydable.', use: 'Inox, chromage, pigments, réfractaires.', fact: 'Son nom vient de chroma (« couleur ») pour ses sels très variés.' },
+      26: { melt: '1538 °C',  boil: '2862 °C',  disc: 'Antiquité', desc: 'Métal ferromagnétique essentiel au noyau terrestre et à la métallurgie.', use: 'Aciers, infrastructures, transport d’oxygène (hémoglobine).', fact: 'La fusion du fer consomme de l’énergie au lieu d’en libérer dans les étoiles.' },
+      27: { melt: '1495 °C',  boil: '2927 °C',  disc: 'Brandt (1735)', desc: 'Métal dur bleuâtre utilisé dans les aimants et alliages haute température.', use: 'Superalliages, cathodes de batteries, pigments bleus.', fact: 'Le verre bleu cobalt est utilisé depuis l’Égypte antique.' },
+      28: { melt: '1455 °C',  boil: '2913 °C',  disc: 'Cronstedt (1751)', desc: 'Métal résistant à l’oxydation, clé des aciers inoxydables et pièces.', use: 'Inox, monnaies, catalyse, accumulateurs.', fact: 'Les météorites métalliques en contiennent souvent une forte proportion.' },
+      29: { melt: '1085 °C',  boil: '2562 °C',  disc: 'Antiquité', desc: 'Excellent conducteur thermique et électrique, se patine en vert-de-gris.', use: 'Câblage, moteurs, plomberie, alliages (bronze, laiton).', fact: 'L’un des premiers métaux travaillés par l’humanité.' },
+      30: { melt: '420 °C',   boil: '907 °C',   disc: 'Antiquité / Marggraf (1746)', desc: 'Métal utilisé surtout en revêtement protecteur contre la rouille.', use: 'Galvanisation, piles, alliages (laiton), oligo-élément.', fact: 'Intervient dans des centaines d’enzymes humaines.' },
+      35: { melt: '-7 °C',    boil: '59 °C',    desc: 'Balard & Löwig (1826)', desc: 'Unique non-métal liquide dans les conditions ordinaires.', use: 'Ignifugeants, synthèse organique, photographie historique.', fact: 'Ses vapeurs sont corrosives et très odorantes.' },
+      47: { melt: '962 °C',   boil: '2162 °C',  disc: 'Antiquité', desc: 'Meilleur conducteur électrique de tous les éléments à température ambiante.', use: 'Électronique, panneaux solaires, bijouterie, optique.', fact: 'Ses propriétés antibactériennes sont exploitées dans certains pansements.' },
+      50: { melt: '232 °C',   boil: '2602 °C',  disc: 'Antiquité', desc: 'Métal malléable à bas point de fusion, résistant à la corrosion.', use: 'Soudures électroniques, fer-blanc, bronze (avec le cuivre).', fact: 'À froid extrême, il peut subir la « peste de l’étain ».' },
+      53: { melt: '114 °C',   boil: '184 °C',   disc: 'Courtois (1811)', desc: 'Halogène violet-noir qui se sublime facilement en vapeur violette.', use: 'Antiseptiques, sel iodé, imagerie médicale, synthèse.', fact: 'Indispensable au fonctionnement de la glande thyroïde.' },
+      74: { melt: '3422 °C',  boil: '5555 °C',  disc: 'J. J. & F. d’Elhuyar (1783)', desc: 'Record de point de fusion parmi les métaux purs ; très dense.', use: 'Filaments, outils d’usinage (carbure de tungstène), blindages.', fact: 'Son symbole W vient de wolfram.' },
+      78: { melt: '1768 °C',  boil: '3825 °C',  disc: 'Ulloa / Scheffer (1735/1751)', desc: 'Métal précieux dense et très résistant à la corrosion.', use: 'Catalyseurs automobiles, chimie, bijouterie, électrodes.', fact: 'Souvent plus rare et plus coûteux que l’or à l’extraction.' },
+      79: { melt: '1064 °C',  boil: '2856 °C',  disc: 'Antiquité', desc: 'Métal noble inoxydable, extrêmement malléable et ductile.', use: 'Électronique de précision, bijouterie, réserves monétaires.', fact: 'Un gramme d’or peut être étiré en un fil de plus de 3 km.' },
+      80: { melt: '-39 °C',   boil: '357 °C',   disc: 'Antiquité', desc: 'Métal liquide à température ambiante à forte tension superficielle.', use: 'Instruments scientifiques spécifiques, amalgame historique.', fact: 'Sa conductivité électrique est modeste comparée au cuivre.' },
+      82: { melt: '327 °C',   boil: '1749 °C',  disc: 'Antiquité', desc: 'Métal lourd mou et malléable, bon écran contre certains rayonnements.', use: 'Batteries au plomb, radioprotection, lestage.', fact: 'C’est le terme final de plusieurs chaînes de désintégration radioactive.' },
+      86: { melt: '-71 °C',   boil: '-62 °C',   disc: 'Dorn (1900)', desc: 'Gaz noble radioactif issu de la désintégration de l’uranium/radium.', use: 'Recherche géophysique et radioprotection.', fact: 'Peut s’accumuler dans des sous-sols mal ventilés.' },
+      92: { melt: '1135 °C',  boil: '4131 °C',  disc: 'Klaproth (1789)', desc: 'Actinide lourd radioactif dont l’isotope ²³⁵U est fissile.', use: 'Production d’énergie nucléaire, datation géologique.', fact: 'Découvert en 1789 par Martin Heinrich Klaproth.' }
     };
 
     const SHELL_CAPS = [2, 8, 18, 32, 32, 18, 8];
@@ -546,15 +597,27 @@
       return shells;
     }
 
+    function blockOf(el) {
+      if (el.fam === 'lanthanide' || el.fam === 'actinide') return 'f';
+      if (el.col <= 2 || el.z === 2) return 's';
+      if (el.col >= 13) return 'p';
+      return 'd';
+    }
+
     const ELEMENTS = RAW_ELEMENTS.map(e => {
       const z = e[0];
       const d = DETAILS[z] || {};
+      const fam = e[3];
+      const period = fam === 'lanthanide' ? 6 : fam === 'actinide' ? 7 : e[4];
       return {
-        z, sym: e[1], name: e[2], fam: e[3], row: e[4], col: e[5], state: e[6], rad: !!e[7], mass: e[8],
+        z, sym: e[1], name: e[2], fam, row: e[4], col: e[5], period,
+        block: blockOf({ fam, col: e[5], z }),
+        state: e[6], rad: !!e[7], mass: e[8],
         melt: d.melt || 'Donnée variable',
         boil: d.boil || 'Donnée variable',
-        desc: d.desc || `Élément chimique de numéro atomique ${z} (${FAMILIES[e[3]].label.toLowerCase()}).`,
-        use: d.use || 'Applications de laboratoire, alliages ou recherche selon les isotopes.',
+        disc: d.disc || (e[7] ? 'Synthèse / XXe–XXIe s.' : 'XIXe–XXe s.'),
+        desc: d.desc || `Élément chimique de numéro atomique ${z} (${FAMILIES[fam].label.toLowerCase()}, bloc ${blockOf({ fam, col: e[5], z })}).`,
+        use: d.use || 'Applications de laboratoire, alliages, catalyse ou recherche selon les isotopes.',
         fact: d.fact || (e[7] ? 'Élément radioactif sans isotope stable connu.' : 'Étudié dans le cadre de la classification périodique.')
       };
     });
@@ -563,7 +626,7 @@
 
     const MAX_TRIES = 3;
     let settings = { mode: 'all', family: 'alkali', group: 'life', diff: 'medium', showIcons: true, showZ: true, haptics: true };
-    let theme = 'lab', zoomMode = 'fit', activeView = 'game';
+    let theme = 'lab', zoomMode = 'fit', activeView = 'game', encyMode = 'table';
     let activeSet = new Set(), solvedSet = new Set(), queue = [];
     let currentTarget = null, targetHadMistake = false, triesLeft = MAX_TRIES, hintLevel = 0;
     let streak = 0, runBestStreak = 0, runFirstTryWins = 0, errors = 0, elapsedSec = 0, runCompleted = false;
@@ -628,9 +691,19 @@
       else applyZoom();
     }
 
+    function setEncyMode(mode) {
+      encyMode = mode;
+      const isTable = mode === 'table';
+      document.getElementById('ency-view-table').classList.toggle('active', isTable);
+      document.getElementById('ency-view-cards').classList.toggle('active', !isTable);
+      document.getElementById('ency-table-wrap').style.display = isTable ? 'block' : 'none';
+      document.getElementById('ency-grid').style.display = isTable ? 'none' : 'grid';
+      renderEncyclopedia();
+    }
+
     function buildPayload() {
       return {
-        version: 4, theme, zoomMode, settings,
+        version: 5, theme, zoomMode, settings,
         solved: [...solvedSet], queue: queue.map(e => e.z),
         currentTargetZ: currentTarget ? currentTarget.z : null,
         targetHadMistake, triesLeft, hintLevel, streak, runBestStreak, runFirstTryWins,
@@ -680,7 +753,7 @@
 
     function loadProgress() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('elementality_save_v3') || localStorage.getItem('elementality_save_v2');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('elementality_save_v4') || localStorage.getItem('elementality_save_v3') || localStorage.getItem('elementality_save_v2');
         return raw ? applyPayload(JSON.parse(raw)) : false;
       } catch (_) { return false; }
     }
@@ -892,25 +965,32 @@
       const svg = document.getElementById('atom-svg');
       const shells = electronShells(el.z);
       const color = FAMILIES[el.fam].color;
-      const maxR = 92;
-      const step = shells.length ? Math.min(18, (maxR - 24) / shells.length) : 16;
+      const maxR = 96;
+      const step = shells.length ? Math.min(18, (maxR - 25) / shells.length) : 16;
 
-      let parts = [`<circle cx="0" cy="0" r="18" fill="${hexToRgba(color, 0.35)}" stroke="${color}" stroke-width="2" />`,
-        `<text x="0" y="-2" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">${el.sym}</text>`,
-        `<text x="0" y="10" text-anchor="middle" fill="currentColor" font-size="7" opacity="0.8">Z=${el.z}</text>`];
+      let parts = [
+        `<circle cx="0" cy="0" r="19" fill="${hexToRgba(color, 0.35)}" stroke="${color}" stroke-width="2" />`,
+        `<text x="0" y="-2" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">${el.sym}</text>`,
+        `<text x="0" y="10" text-anchor="middle" fill="currentColor" font-size="7.2" opacity="0.82">Z=${el.z}</text>`
+      ];
 
       shells.forEach((count, sIdx) => {
-        const r = 24 + sIdx * step;
+        const r = 25 + sIdx * step;
+        const dur = (7 + sIdx * 3.2).toFixed(1);
+        const dir = sIdx % 2 === 0 ? 'spin-cw' : 'spin-ccw';
         parts.push(`<circle cx="0" cy="0" r="${r.toFixed(1)}" fill="none" stroke="currentColor" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="3 2" />`);
         const dots = Math.min(count, 24);
+        const electronDots = [];
         for (let i = 0; i < dots; i++) {
           const angle = (i / dots) * Math.PI * 2 - Math.PI / 2;
           const x = Math.cos(angle) * r, y = Math.sin(angle) * r;
-          parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.7" fill="${color}" />`);
+          electronDots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="${color}" stroke="var(--panel-2)" stroke-width="0.8" />`);
         }
+        parts.push(`<g class="orbit-shell" style="animation:${dir} ${dur}s linear infinite;">${electronDots.join('')}</g>`);
       });
+
       svg.innerHTML = parts.join('');
-      document.getElementById('atom-caption').textContent = `Couches électroniques : [${shells.join(', ')}] · ${el.z} électrons`;
+      document.getElementById('atom-caption').textContent = `Couches électroniques : [${shells.join(', ')}] · ${el.z} électrons en orbite`;
     }
 
     function openInfoModal(z) {
@@ -922,9 +1002,11 @@
       renderAtomSvg(el);
       document.getElementById('info-grid').innerHTML = `
         <div class="info-box"><small>Masse atomique</small><strong>${el.mass} u</strong></div>
-        <div class="info-box"><small>Famille</small><strong>${FAMILIES[el.fam].label}</strong></div>
+        <div class="info-box"><small>Famille &amp; bloc</small><strong>${FAMILIES[el.fam].label} · bloc ${el.block}</strong></div>
         <div class="info-box"><small>Fusion / Ébullition</small><strong>${el.melt} · ${el.boil}</strong></div>
-        <div class="info-box"><small>État / Erreurs</small><strong>${STATE_META[el.state].icon} ${STATE_META[el.state].label}${el.rad ? ' · ☢' : ''} · ${miss}✕</strong></div>
+        <div class="info-box"><small>Période / Découverte</small><strong>P${el.period} · ${el.disc}</strong></div>
+        <div class="info-box"><small>État (20 °C)</small><strong>${STATE_META[el.state].icon} ${STATE_META[el.state].label}${el.rad ? ' · ☢' : ''}</strong></div>
+        <div class="info-box"><small>Suivi perso</small><strong>${solvedSet.has(el.z) ? 'Validé' : 'Non validé'} · ${miss}✕</strong></div>
       `;
       document.getElementById('info-desc').textContent = el.desc;
       document.getElementById('info-use').textContent = el.use;
@@ -937,11 +1019,29 @@
     function renderEncyclopedia() {
       const q = document.getElementById('ency-search').value.trim().toLowerCase();
       const fam = document.getElementById('ency-family').value;
-      const list = ELEMENTS.filter(el => {
+      const matches = el => {
         if (fam !== 'all' && el.fam !== fam) return false;
         if (!q) return true;
         return String(el.z) === q || el.sym.toLowerCase().includes(q) || el.name.toLowerCase().includes(q);
-      });
+      };
+
+      if (encyMode === 'table') {
+        const tableGrid = document.getElementById('ency-table-grid');
+        tableGrid.innerHTML = ELEMENTS.map(el => {
+          const c = FAMILIES[el.fam].color;
+          const ok = matches(el);
+          return `
+            <button class="ency-tile${ok ? '' : ' dimmed'}" data-z="${el.z}" style="grid-row:${el.row};grid-column:${el.col};background:${hexToRgba(c, 0.28)};border-color:${hexToRgba(c, 0.85)}">
+              <span class="z-num">${el.z}</span>
+              <span class="sym">${el.sym}</span>
+              <span class="ename">${el.name}</span>
+            </button>`;
+        }).join('');
+        tableGrid.querySelectorAll('.ency-tile').forEach(t => t.addEventListener('click', () => openInfoModal(Number(t.dataset.z))));
+        return;
+      }
+
+      const list = ELEMENTS.filter(matches);
       const grid = document.getElementById('ency-grid');
       grid.innerHTML = list.map(el => {
         const c = FAMILIES[el.fam].color;
@@ -1006,6 +1106,8 @@
 
     document.getElementById('nav-game').addEventListener('click', () => setView('game'));
     document.getElementById('nav-ency').addEventListener('click', () => setView('ency'));
+    document.getElementById('ency-view-table').addEventListener('click', () => setEncyMode('table'));
+    document.getElementById('ency-view-cards').addEventListener('click', () => setEncyMode('cards'));
     document.getElementById('ency-search').addEventListener('input', renderEncyclopedia);
     encyFamSelect.addEventListener('change', renderEncyclopedia);
 
