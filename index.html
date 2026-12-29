@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="atomarium">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elementality — Atomarium & Jeux</title>
+  <title>Elementality — Tableau, Encyclopédie & Jeux</title>
   <style>
-    :root {
+    :root,
+    [data-theme="atomarium"] {
       --bg: #15120e;
       --panel: #211c16;
       --card: #2b241c;
@@ -18,7 +19,58 @@
       --paper: #f6f1e4;
       --paper-ink: #241e16;
       --paper-line: #d4c5a5;
+      --canvas-bg: #17130f;
+      --electron: #7cd4ff;
     }
+    [data-theme="slate"] {
+      --bg: #0f141a;
+      --panel: #17202a;
+      --card: #1f2b38;
+      --ink: #e8eff6;
+      --muted: #9eb0c2;
+      --line: #324356;
+      --accent: #56b6c2;
+      --ok: #68d391;
+      --err: #f56565;
+      --paper: #eef3f8;
+      --paper-ink: #16202a;
+      --paper-line: #c6d3e0;
+      --canvas-bg: #0b1015;
+      --electron: #9ae6b4;
+    }
+    [data-theme="parchment"] {
+      --bg: #efe8d8;
+      --panel: #faf6ec;
+      --card: #fffdf8;
+      --ink: #241e16;
+      --muted: #6c5f4e;
+      --line: #d1c2a5;
+      --accent: #9a5b13;
+      --ok: #2f7d4a;
+      --err: #b83b3b;
+      --paper: #fffdf8;
+      --paper-ink: #241e16;
+      --paper-line: #d1c2a5;
+      --canvas-bg: #1f1a14;
+      --electron: #7cd4ff;
+    }
+    [data-theme="nebula"] {
+      --bg: #141022;
+      --panel: #1f1933;
+      --card: #292144;
+      --ink: #f2edff;
+      --muted: #b4a7d6;
+      --line: #463973;
+      --accent: #e082c8;
+      --ok: #6ee7b7;
+      --err: #fb7185;
+      --paper: #f7f4ff;
+      --paper-ink: #1f1933;
+      --paper-line: #cfc4ea;
+      --canvas-bg: #100c1c;
+      --electron: #67e8f9;
+    }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -36,9 +88,8 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
-      background: rgba(21, 18, 14, 0.96);
+      background: var(--panel);
       border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(6px);
     }
     .brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
     h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.06em; color: var(--accent); }
@@ -49,11 +100,11 @@
       padding: 7px 10px;
       border-radius: 8px;
       border: 1px solid var(--line);
-      background: var(--panel);
+      background: var(--card);
       color: var(--ink);
     }
     button { cursor: pointer; }
-    button.primary { background: var(--accent); color: #1b140b; font-weight: 700; border-color: var(--accent); }
+    button.primary { background: var(--accent); color: #14110d; font-weight: 700; border-color: var(--accent); }
     button.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 
     main { max-width: 1480px; margin: 14px auto; padding: 0 12px 48px; }
@@ -110,6 +161,8 @@
       font-size: 0.7rem;
       color: var(--ok);
     }
+    .el-tile.wrong-flash { border-color: var(--err); box-shadow: 0 0 0 2px rgba(224, 108, 108, 0.45); }
+    .el-tile.ok-flash { border-color: var(--ok); box-shadow: 0 0 0 2px rgba(120, 194, 138, 0.55); }
     .el-top { display: flex; justify-content: space-between; font-size: 0.66rem; color: var(--muted); padding-right: 12px; }
     .el-sym { font-size: 1.12rem; font-weight: 700; line-height: 1.1; }
     .el-name { font-size: 0.65rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -126,7 +179,26 @@
     .fam-actinide { border-top: 3px solid #ab47bc; }
     .fam-unknown { border-top: 3px solid #8d6e63; }
 
-    /* Jeu des familles */
+    .ency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 12px;
+    }
+    .ency-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 8px;
+    }
+    .ency-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .ency-head strong { font-size: 1.05rem; color: var(--accent); }
+    .ency-head span { font-size: 0.8rem; color: var(--muted); }
+    .ency-card p { margin: 0; font-size: 0.9rem; line-height: 1.45; }
+    .ency-meta { font-size: 0.78rem; color: var(--muted); }
+    .ency-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
+
     .game-card {
       max-width: 780px;
       margin: 18px auto;
@@ -155,7 +227,6 @@
     .choice-btn.err { border-color: var(--err); background: rgba(224, 108, 108, 0.16); }
     .feedback { min-height: 1.4em; font-weight: 600; }
 
-    /* Stats & Historique */
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 16px; }
     .stat-box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
     .stat-box span { display: block; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
@@ -170,9 +241,8 @@
     .history-list { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow: auto; display: grid; gap: 6px; }
     .history-list li { font-size: 0.84rem; padding: 8px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px; }
 
-    /* Modale Atomarium */
     dialog.atomarium {
-      width: min(800px, calc(100vw - 20px));
+      width: min(820px, calc(100vw - 20px));
       max-height: 92vh;
       border: 1px solid var(--paper-line);
       border-radius: 14px;
@@ -185,29 +255,29 @@
     .modal-head {
       position: sticky; top: 0; z-index: 2;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 13px 18px; background: #fbf7ed; border-bottom: 1px solid var(--paper-line);
+      padding: 13px 18px; background: var(--paper); border-bottom: 1px solid var(--paper-line);
     }
     .modal-body { padding: 14px 18px; display: grid; gap: 10px; }
     .atom-hero {
-      display: grid; grid-template-columns: 200px 1fr; gap: 14px; align-items: center;
-      border: 1px solid var(--paper-line); border-radius: 10px; padding: 10px 12px; background: #fffdf8;
+      display: grid; grid-template-columns: 196px 1fr; gap: 14px; align-items: center;
+      border: 1px solid var(--paper-line); border-radius: 10px; padding: 10px 12px; background: rgba(255,255,255,0.65);
     }
     @media (max-width: 620px) { .atom-hero { grid-template-columns: 1fr; justify-items: center; } }
-    canvas.atom-canvas { width: 180px; height: 180px; border-radius: 12px; background: #1a1612; }
-    .shells-box { font-size: 0.86rem; color: #5b5041; margin-top: 6px; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
-    .kpi { border: 1px solid var(--paper-line); border-radius: 9px; padding: 9px 11px; background: #fffdf8; }
-    .kpi span { display: block; font-size: 0.68rem; text-transform: uppercase; color: #756856; }
+    canvas.atom-canvas { width: 180px; height: 180px; border-radius: 12px; background: var(--canvas-bg); }
+    .shells-box { font-size: 0.86rem; color: var(--paper-ink); opacity: 0.85; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+    .kpi { border: 1px solid var(--paper-line); border-radius: 9px; padding: 9px 11px; background: rgba(255,255,255,0.7); }
+    .kpi span { display: block; font-size: 0.68rem; text-transform: uppercase; opacity: 0.75; }
     .kpi strong { font-size: 0.92rem; }
-    .sec { border: 1px solid var(--paper-line); border-radius: 9px; padding: 10px 12px; background: #fffdf8; }
-    .sec h3 { margin: 0 0 4px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #8c5d23; }
+    .sec { border: 1px solid var(--paper-line); border-radius: 9px; padding: 10px 12px; background: rgba(255,255,255,0.7); }
+    .sec h3 { margin: 0 0 4px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
     .sec p { margin: 0; line-height: 1.48; }
     .modal-foot {
       position: sticky; bottom: 0; display: flex; justify-content: space-between; gap: 8px;
-      padding: 12px 18px; background: #fbf7ed; border-top: 1px solid var(--paper-line);
+      padding: 12px 18px; background: var(--paper); border-top: 1px solid var(--paper-line);
     }
-    dialog.atomarium button { background: #ead8b7; color: #241e16; border-color: #9a6b2f; }
-    dialog.atomarium a { color: #7a4e19; font-weight: 600; text-decoration: none; align-self: center; }
+    dialog.atomarium button { background: var(--paper); color: var(--paper-ink); border-color: var(--paper-line); }
+    dialog.atomarium a { color: var(--accent); font-weight: 600; text-decoration: none; align-self: center; }
   </style>
 </head>
 <body>
@@ -218,31 +288,55 @@
     </div>
     <div class="toolbar">
       <button type="button" class="nav-btn active" data-view="table">Tableau</button>
+      <button type="button" class="nav-btn" data-view="encyclopedia">Encyclopédie</button>
       <button type="button" class="nav-btn" data-view="families">Jeu : Familles</button>
       <button type="button" class="nav-btn" data-view="stats">Stats & Historique</button>
       <input id="search" type="search" placeholder="Nom, symbole, Z..." />
       <select id="familyFilter"><option value="">Toutes les familles</option></select>
-      <button id="quizToggle" type="button">Quiz Tableau</button>
+      <select id="collectionFilter" aria-label="Collection thématique">
+        <option value="all">Collection : Tous (118)</option>
+        <option value="human">Corps humain</option>
+        <option value="computer">Ordinateur</option>
+        <option value="precious">Métaux précieux</option>
+        <option value="radioactive">Radioactifs & nucléaire</option>
+        <option value="noble_gases">Gaz nobles</option>
+      </select>
+      <select id="themeSelect" aria-label="Thème de couleurs">
+        <option value="atomarium">Thème : Atomarium</option>
+        <option value="slate">Thème : Ardoise</option>
+        <option value="parchment">Thème : Parchemin</option>
+        <option value="nebula">Thème : Nébuleuse</option>
+      </select>
+      <button id="quizToggle" type="button">Jeu Elementality</button>
       <button id="resetAll" type="button">Réinitialiser</button>
     </div>
   </header>
 
   <main>
-    <!-- VUE 1 : TABLEAU + QUIZ -->
     <section id="view-table" class="view active">
       <div id="quizBar" class="quiz-bar" aria-live="polite">
-        <div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <select id="quizMode">
+            <option value="name">Nom → Case</option>
+            <option value="symbol">Symbole → Case</option>
+            <option value="mass">Masse atomique → Case</option>
+          </select>
           <strong id="quizPrompt">Clique sur l’élément demandé.</strong>
-          <span id="quizScore" style="margin-left:10px;color:var(--muted);">Score : 0</span>
+          <span id="quizRemaining" class="pill">Restants : —</span>
+          <span id="quizScore" class="pill">Score : 0 · Série : 0</span>
         </div>
-        <button id="quizNext" type="button" class="primary">Nouvelle question</button>
+        <button id="quizNext" type="button" class="primary">Nouvelle manche / cible</button>
       </div>
       <div class="periodic-wrap">
         <div id="grid" class="periodic-grid"></div>
       </div>
     </section>
 
-    <!-- VUE 2 : JEU DES FAMILLES -->
+    <section id="view-encyclopedia" class="view">
+      <div id="encyCount" class="pill" style="margin-bottom:10px;"></div>
+      <div id="encyGrid" class="ency-grid"></div>
+    </section>
+
     <section id="view-families" class="view">
       <div class="game-card">
         <div class="game-meta">
@@ -266,7 +360,6 @@
       </div>
     </section>
 
-    <!-- VUE 3 : STATS & HISTORIQUE -->
     <section id="view-stats" class="view">
       <div id="statsCards" class="stats-grid"></div>
       <div class="two-cols">
@@ -282,12 +375,11 @@
     </section>
   </main>
 
-  <!-- MODALE ENCYCLOPÉDIE -->
   <dialog id="modal" class="atomarium">
     <div class="modal-head">
       <div>
         <strong id="mTitle" style="font-size:1.05rem;"></strong>
-        <span id="mSub" style="color:#6c6152;margin-left:8px;font-size:0.9rem;"></span>
+        <span id="mSub" style="opacity:0.75;margin-left:8px;font-size:0.9rem;"></span>
       </div>
       <button id="mClose" type="button">Fermer</button>
     </div>
@@ -305,7 +397,7 @@
       <div class="sec"><h3>Anecdote</h3><p id="mFact"></p></div>
       <div class="sec"><h3>Pour aller plus loin</h3><p id="mMore"></p></div>
       <div class="sec" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span id="mSeenStatus" style="font-size:0.88rem;color:#5b5041;"></span>
+        <span id="mSeenStatus" style="font-size:0.88rem;"></span>
         <div style="display:flex;gap:8px;align-items:center;">
           <button id="mToggleSeen" type="button">Marquer validé</button>
           <a id="mWiki" href="#" target="_blank" rel="noopener">Wikipédia →</a>
@@ -441,6 +533,15 @@
       [118,'Og','Oganesson','[294]','Incertain','Propriétés mal connues',18,7]
     ];
 
+    const COLLECTIONS = {
+      all: { label: 'Tous (118)', zs: null },
+      human: { label: 'Corps humain', zs: [1,6,7,8,9,11,12,15,16,17,19,20,24,25,26,27,28,29,30,34,53] },
+      computer: { label: 'Ordinateur', zs: [6,13,14,22,26,27,28,29,30,31,32,33,47,49,50,73,74,78,79,82] },
+      precious: { label: 'Métaux précieux', zs: [29,44,45,46,47,76,77,78,79] },
+      radioactive: { label: 'Radioactifs & nucléaire', zs: [43,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103] },
+      noble_gases: { label: 'Gaz nobles', zs: [2,10,18,36,54,86,118] }
+    };
+
     const FAM_CLASS = {
       'Non-métaux': 'fam-nonmetal', 'Gaz nobles': 'fam-noble', 'Alcalins': 'fam-alkali',
       'Alcalino-terreux': 'fam-alkaline', 'Métalloïdes': 'fam-metalloid', 'Métaux pauvres': 'fam-post',
@@ -484,12 +585,14 @@
     });
     const FAMILIES = [...new Set(ELEMENTS.map(e => e.family))];
 
-    const STORAGE_KEY = 'elementality_state_v2';
+    const STORAGE_KEY = 'elementality_state_v4';
     const defaultState = () => ({
+      theme: 'atomarium',
       seen: [],
       history: [],
       quizAttempts: 0,
       quizCorrect: 0,
+      quizStreak: 0,
       famAttempts: 0,
       famCorrect: 0,
       famStreak: 0
@@ -497,9 +600,14 @@
     let state = Object.assign(defaultState(), JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
     let seenSet = new Set(state.seen);
 
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('themeSelect').value = theme;
+    }
     function logHistory(label) {
       state.history.unshift({ label, ts: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) });
-      state.history = state.history.slice(0, 60);
+      state.history = state.history.slice(0, 80);
     }
     function saveState() {
       state.seen = [...seenSet];
@@ -507,7 +615,6 @@
       document.getElementById('progressPill').textContent = `${seenSet.size} / 118 validés`;
     }
 
-    // Animation des électrons en orbite
     const atomAnim = { modalZ: 1, gameZ: 1, t: 0 };
     function drawAtom(canvas, z, t) {
       if (!canvas) return;
@@ -516,6 +623,8 @@
       const cx = w / 2, cy = h / 2;
       ctx.clearRect(0, 0, w, h);
 
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#d4a259';
+      const electron = getComputedStyle(document.documentElement).getPropertyValue('--electron').trim() || '#7cd4ff';
       const shells = electronConfig(z).shells;
       const maxR = Math.min(cx, cy) - 10;
       const step = shells.length > 1 ? (maxR - 18) / (shells.length - 1) : 0;
@@ -534,7 +643,7 @@
           const ang = (k / shown) * Math.PI * 2 + t * speed;
           const ex = cx + Math.cos(ang) * r;
           const ey = cy + Math.sin(ang) * r;
-          ctx.fillStyle = '#7cd4ff';
+          ctx.fillStyle = electron;
           ctx.beginPath();
           ctx.arc(ex, ey, 3.2, 0, Math.PI * 2);
           ctx.fill();
@@ -542,11 +651,11 @@
       });
 
       const el = ELEMENTS[z - 1] || ELEMENTS[0];
-      ctx.fillStyle = '#d4a259';
+      ctx.fillStyle = accent;
       ctx.beginPath();
       ctx.arc(cx, cy, 14, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#18130d';
+      ctx.fillStyle = '#14110d';
       ctx.font = 'bold 11px system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -564,41 +673,52 @@
       requestAnimationFrame(loopAtoms);
     }
 
-    // Navigation
     const navBtns = [...document.querySelectorAll('.nav-btn')];
     function showView(name) {
       document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${name}`));
       navBtns.forEach(b => b.classList.toggle('active', b.dataset.view === name));
+      if (name === 'encyclopedia') renderEncyclopedia();
       if (name === 'stats') renderStats();
       if (name === 'families' && !famCurrent) nextFamilyQuestion();
     }
     navBtns.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
 
-    // Tableau périodique
     const gridEl = document.getElementById('grid');
+    const encyGridEl = document.getElementById('encyGrid');
     const searchEl = document.getElementById('search');
     const familyEl = document.getElementById('familyFilter');
+    const collectionEl = document.getElementById('collectionFilter');
     for (const f of FAMILIES) {
       const opt = document.createElement('option');
       opt.value = f; opt.textContent = f;
       familyEl.appendChild(opt);
     }
 
-    function renderGrid() {
+    function collectionSet() {
+      const col = COLLECTIONS[collectionEl.value];
+      return col && col.zs ? new Set(col.zs) : null;
+    }
+
+    function filteredElements() {
       const q = searchEl.value.trim().toLowerCase();
       const fam = familyEl.value;
-      const match = new Set(ELEMENTS.filter(e => {
+      const colSet = collectionSet();
+      return ELEMENTS.filter(e => {
+        if (colSet && !colSet.has(e.z)) return false;
         if (fam && e.family !== fam) return false;
         if (!q) return true;
-        return String(e.z) === q || e.sym.toLowerCase().includes(q) || e.name.toLowerCase().includes(q);
-      }).map(e => e.z));
+        return String(e.z) === q || e.sym.toLowerCase().includes(q) || e.name.toLowerCase().includes(q) || e.family.toLowerCase().includes(q);
+      });
+    }
 
+    function renderGrid() {
+      const match = new Set(filteredElements().map(e => e.z));
       const out = [
         `<div class="series-label" style="grid-column:1 / span 3;grid-row:8;">57–71 Lanthanides →</div>`,
         `<div class="series-label" style="grid-column:1 / span 3;grid-row:9;">89–103 Actinides →</div>`
       ];
       for (const e of ELEMENTS) {
-        const dim = !match.has(e.z) ? 'opacity:0.22;' : '';
+        const dim = !match.has(e.z) ? 'opacity:0.2;' : '';
         const cls = `el-tile ${FAM_CLASS[e.family] || 'fam-unknown'} ${seenSet.has(e.z) ? 'seen' : ''}`;
         out.push(`
           <article class="${cls}" data-z="${e.z}" style="grid-column:${e.col};grid-row:${e.row};${dim}">
@@ -612,7 +732,29 @@
       gridEl.innerHTML = out.join('');
     }
 
-    // Modale
+    function renderEncyclopedia() {
+      const list = filteredElements();
+      document.getElementById('encyCount').textContent = `${list.length} élément(s) affiché(s)`;
+      encyGridEl.innerHTML = list.map(e => `
+        <article class="ency-card ${FAM_CLASS[e.family] || 'fam-unknown'}">
+          <div class="ency-head">
+            <strong>${e.z}. ${e.name} (${e.sym})</strong>
+            <span>${e.family}</span>
+          </div>
+          <div class="ency-meta">Masse : ${e.mass} u · État : ${e.state} · Découverte : ${e.disc}</div>
+          <p>${e.desc}</p>
+          <div class="ency-actions">
+            <span class="pill">${seenSet.has(e.z) ? '✓ Validé' : 'À explorer'}</span>
+            <button type="button" class="open-modal-btn" data-z="${e.z}">Fiche & atome</button>
+          </div>
+        </article>
+      `).join('');
+    }
+    encyGridEl.addEventListener('click', ev => {
+      const btn = ev.target.closest('.open-modal-btn');
+      if (btn) openModal(Number(btn.dataset.z));
+    });
+
     const modal = document.getElementById('modal');
     let currentZ = 1;
     function openModal(z) {
@@ -645,12 +787,35 @@
       if (!modal.open) modal.showModal();
     }
 
-    // Quiz Tableau
-    let quizActive = false, quizTarget = null, quizScore = 0;
+    let quizActive = false, quizTarget = null, quizScore = 0, quizPool = [], quizFound = new Set();
+    const quizModeEl = document.getElementById('quizMode');
+    function activePool() {
+      const colSet = collectionSet();
+      return colSet ? ELEMENTS.filter(e => colSet.has(e.z)) : ELEMENTS;
+    }
+    function resetQuizRound() {
+      quizPool = [...activePool()];
+      quizFound = new Set();
+      quizScore = 0;
+      pickQuiz();
+    }
     function pickQuiz() {
-      quizTarget = ELEMENTS[Math.floor(Math.random() * ELEMENTS.length)];
-      document.getElementById('quizPrompt').textContent = `Trouve : ${quizTarget.name} (${quizTarget.sym})`;
-      document.getElementById('quizScore').textContent = `Score : ${quizScore}`;
+      if (!quizPool.length) { quizPool = [...activePool()]; quizFound = new Set(); }
+      const remaining = quizPool.filter(e => !quizFound.has(e.z));
+      if (!remaining.length) {
+        document.getElementById('quizPrompt').textContent = `Manche terminée (${quizFound.size}/${quizPool.length}) — clique « Nouvelle manche / cible ».`;
+        document.getElementById('quizRemaining').textContent = `Restants : 0 / ${quizPool.length}`;
+        quizFound = new Set();
+        return;
+      }
+      quizTarget = remaining[Math.floor(Math.random() * remaining.length)];
+      const mode = quizModeEl.value;
+      const clue = mode === 'symbol' ? `Symbole « ${quizTarget.sym} »`
+        : mode === 'mass' ? `Masse ${quizTarget.mass} u`
+        : `${quizTarget.name} (${quizTarget.sym})`;
+      document.getElementById('quizPrompt').textContent = `Trouve : ${clue}`;
+      document.getElementById('quizRemaining').textContent = `Restants : ${remaining.length} / ${quizPool.length}`;
+      document.getElementById('quizScore').textContent = `Score : ${quizScore} · Série : ${state.quizStreak}`;
     }
 
     gridEl.addEventListener('click', ev => {
@@ -661,28 +826,35 @@
         state.quizAttempts += 1;
         if (z === quizTarget.z) {
           quizScore += 1;
+          quizFound.add(z);
           state.quizCorrect += 1;
+          state.quizStreak += 1;
           seenSet.add(z);
-          logHistory(`Quiz OK : ${quizTarget.name}`);
-          document.getElementById('quizPrompt').textContent = `Bravo ! ${quizTarget.name} (${quizTarget.sym}).`;
+          tile.classList.add('ok-flash');
+          setTimeout(() => tile.classList.remove('ok-flash'), 600);
+          logHistory(`Elementality [${collectionEl.value}] OK : ${quizTarget.name}`);
+          document.getElementById('quizPrompt').textContent = `Bravo ! ${quizTarget.z}. ${quizTarget.name} (${quizTarget.sym}).`;
           saveState(); renderGrid();
-          setTimeout(pickQuiz, 850);
+          setTimeout(pickQuiz, 800);
         } else {
-          logHistory(`Quiz raté : cherchait ${quizTarget.name}, cliqué Z=${z}`);
+          state.quizStreak = 0;
+          tile.classList.add('wrong-flash');
+          setTimeout(() => tile.classList.remove('wrong-flash'), 600);
+          logHistory(`Elementality raté : cherchait ${quizTarget.name}, cliqué Z=${z}`);
           saveState();
           document.getElementById('quizPrompt').textContent = `Raté (Z=${z}). Cherche ${quizTarget.name} (${quizTarget.sym}).`;
         }
-        document.getElementById('quizScore').textContent = `Score : ${quizScore}`;
+        document.getElementById('quizScore').textContent = `Score : ${quizScore} · Série : ${state.quizStreak}`;
         return;
       }
       openModal(z);
     });
 
-    // Jeu des familles
     let famCurrent = null, famAnswered = false;
     function nextFamilyQuestion() {
       famAnswered = false;
-      famCurrent = ELEMENTS[Math.floor(Math.random() * ELEMENTS.length)];
+      const pool = activePool();
+      famCurrent = pool[Math.floor(Math.random() * pool.length)];
       atomAnim.gameZ = famCurrent.z;
       document.getElementById('gameSym').textContent = `${famCurrent.z} · ${famCurrent.sym}`;
       document.getElementById('gameName').textContent = famCurrent.name;
@@ -691,8 +863,8 @@
 
       const distractors = FAMILIES.filter(f => f !== famCurrent.family).sort(() => Math.random() - 0.5).slice(0, 3);
       const options = [famCurrent.family, ...distractors].sort(() => Math.random() - 0.5);
-      const box = document.getElementById('famChoices');
-      box.innerHTML = options.map(f => `<button type="button" class="choice-btn" data-fam="${f}">${f}</button>`).join('');
+      document.getElementById('famChoices').innerHTML = options
+        .map(f => `<button type="button" class="choice-btn" data-fam="${f}">${f}</button>`).join('');
       updateFamHeader();
     }
     function updateFamHeader() {
@@ -705,8 +877,7 @@
       famAnswered = true;
       state.famAttempts += 1;
       const chosen = btn.dataset.fam;
-      const ok = chosen === famCurrent.family;
-      if (ok) {
+      if (chosen === famCurrent.family) {
         state.famCorrect += 1;
         state.famStreak += 1;
         seenSet.add(famCurrent.z);
@@ -726,7 +897,6 @@
     document.getElementById('famNext').addEventListener('click', nextFamilyQuestion);
     document.getElementById('famInspect').addEventListener('click', () => famCurrent && openModal(famCurrent.z));
 
-    // Stats & Historique
     function renderStats() {
       const totalAtt = state.quizAttempts + state.famAttempts;
       const totalOk = state.quizCorrect + state.famCorrect;
@@ -734,7 +904,7 @@
       document.getElementById('statsCards').innerHTML = `
         <div class="stat-box"><span>Éléments validés</span><strong>${seenSet.size} / 118</strong></div>
         <div class="stat-box"><span>Précision jeux</span><strong>${acc}%</strong></div>
-        <div class="stat-box"><span>Quiz Tableau</span><strong>${state.quizCorrect} / ${state.quizAttempts}</strong></div>
+        <div class="stat-box"><span>Jeu Elementality</span><strong>${state.quizCorrect} / ${state.quizAttempts}</strong></div>
         <div class="stat-box"><span>Jeu des familles</span><strong>${state.famCorrect} / ${state.famAttempts}</strong></div>
       `;
       document.getElementById('familyBars').innerHTML = FAMILIES.map(f => {
@@ -744,35 +914,48 @@
         return `<div class="fam-row"><span>${f}</span><div class="bar"><i style="width:${pct}%"></i></div><span>${done}/${list.length}</span></div>`;
       }).join('');
       document.getElementById('historyList').innerHTML = state.history.length
-        ? state.history.map(h => `<li><span>${h.label}</span><span style="color:var(--muted)">${h.ts}</span></li>`).join('')
+        ? state.history.map(h => `<li><span>${h.label}</span><span class="pill">${h.ts}</span></li>`).join('')
         : '<li><span>Aucune activité enregistrée.</span></li>';
     }
 
-    // Contrôles divers
-    searchEl.addEventListener('input', renderGrid);
-    familyEl.addEventListener('change', renderGrid);
+    function refreshFilteredViews() {
+      renderGrid();
+      if (document.getElementById('view-encyclopedia').classList.contains('active')) renderEncyclopedia();
+    }
+    searchEl.addEventListener('input', refreshFilteredViews);
+    familyEl.addEventListener('change', refreshFilteredViews);
+    collectionEl.addEventListener('change', () => {
+      refreshFilteredViews();
+      if (quizActive) resetQuizRound();
+      if (document.getElementById('view-families').classList.contains('active')) nextFamilyQuestion();
+    });
+    document.getElementById('themeSelect').addEventListener('change', ev => { applyTheme(ev.target.value); saveState(); });
+    quizModeEl.addEventListener('change', pickQuiz);
+    document.getElementById('quizNext').addEventListener('click', pickQuiz);
     document.getElementById('quizToggle').addEventListener('click', ev => {
       showView('table');
       quizActive = !quizActive;
       ev.currentTarget.classList.toggle('active', quizActive);
       document.getElementById('quizBar').classList.toggle('open', quizActive);
-      if (quizActive) pickQuiz();
+      if (quizActive) resetQuizRound();
     });
     document.getElementById('resetAll').addEventListener('click', () => {
-      state = defaultState();
+      const keepTheme = state.theme;
+      state = Object.assign(defaultState(), { theme: keepTheme });
       seenSet = new Set();
-      saveState(); renderGrid(); renderStats(); updateFamHeader();
+      saveState(); renderGrid(); renderEncyclopedia(); renderStats(); updateFamHeader();
     });
     document.getElementById('mToggleSeen').addEventListener('click', () => {
       if (seenSet.has(currentZ)) seenSet.delete(currentZ);
       else seenSet.add(currentZ);
       logHistory(`Validation ${seenSet.has(currentZ) ? '+' : '-'} : Z=${currentZ}`);
-      saveState(); renderGrid(); openModal(currentZ);
+      saveState(); renderGrid(); renderEncyclopedia(); openModal(currentZ);
     });
     document.getElementById('mClose').addEventListener('click', () => modal.close());
     document.getElementById('mPrev').addEventListener('click', () => openModal(currentZ > 1 ? currentZ - 1 : 118));
     document.getElementById('mNext').addEventListener('click', () => openModal(currentZ < 118 ? currentZ + 1 : 1));
 
+    applyTheme(state.theme);
     saveState();
     renderGrid();
     loopAtoms();
