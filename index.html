@@ -352,7 +352,7 @@
       background: var(--panel);
       border: 1px solid var(--panel-border);
       border-radius: 14px;
-      max-width: 480px;
+      max-width: 500px;
       width: 100%;
       padding: 16px;
       max-height: 88dvh;
@@ -376,8 +376,21 @@
     .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.86rem; }
     .info-box { background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 8px; padding: 8px; }
     .info-box small { display: block; color: var(--muted); font-size: 0.7rem; }
-    .weak-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .weak-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .weak-chip { background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 999px; padding: 3px 9px; font-size: 0.76rem; }
+    .runs-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; max-height: 240px; overflow-y: auto; }
+    .run-item {
+      background: var(--panel-2);
+      border: 1px solid var(--panel-border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .run-top { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
+    .run-meta { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 0.72rem; }
 
     @media (min-width: 900px) {
       .legend { display: flex; }
@@ -392,6 +405,7 @@
       <span class="brand">ELEMENTALITY</span>
       <div class="stats-mini">
         <span><strong id="stat-found">0/118</strong></span>
+        <span>⏱<strong id="stat-time">00:00</strong></span>
         <span>🔥<strong id="stat-streak">0</strong></span>
         <span>✕<strong id="stat-errors">0</strong></span>
         <span>File:<strong id="stat-queue">0</strong></span>
@@ -495,6 +509,10 @@
       <div id="tab-stats" style="display:none;">
         <div class="info-grid" id="stats-grid"></div>
         <div class="form-row" style="margin-top:12px;">
+          <label>Parties terminées</label>
+          <div class="runs-list" id="runs-list"></div>
+        </div>
+        <div class="form-row" style="margin-top:10px;">
           <label>Éléments les plus ratés</label>
           <div class="weak-list" id="weak-list"></div>
         </div>
@@ -527,7 +545,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'elementality_save_v2';
+    const STORAGE_KEY = 'elementality_save_v3';
     const THEMES = ['lab', 'neon', 'parchment', 'contrast', 'glass', 'vintage'];
 
     const FAMILIES = {
@@ -549,6 +567,14 @@
       tech: [3, 13, 14, 22, 27, 28, 31, 32, 49, 60, 73, 74],
       radio: [43, 61, 84, 86, 88, 90, 92, 93, 94, 95, 96, 98],
       first20: Array.from({ length: 20 }, (_, i) => i + 1)
+    };
+
+    const GROUP_LABELS = {
+      life: 'Essentiels de la vie',
+      precious: 'Métaux précieux',
+      tech: 'Quotidien & tech',
+      radio: 'Radioactifs',
+      first20: '20 premiers'
     };
 
     const RAW_ELEMENTS = [
@@ -632,7 +658,11 @@
     let triesLeft = MAX_TRIES;
     let hintLevel = 0;
     let streak = 0;
+    let runBestStreak = 0;
+    let runFirstTryWins = 0;
     let errors = 0;
+    let elapsedSec = 0;
+    let runCompleted = false;
     let activeFilter = null;
     let lastFeedback = { msg: 'Touche la case correspondante.', kind: '' };
 
@@ -642,7 +672,8 @@
       firstTryWins: 0,
       totalSolved: 0,
       missByZ: {},
-      byMode: {}
+      byMode: {},
+      runs: []
     };
 
     const gridEl = document.getElementById('grid');
@@ -659,6 +690,12 @@
       }
       return a;
     }
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
     function periodLabel(el) {
       if (el.fam === 'lanthanide') return 'Lanthanides (P6)';
       if (el.fam === 'actinide') return 'Actinides (P7)';
@@ -668,6 +705,12 @@
       if (settings.mode === 'family') return `family:${settings.family}`;
       if (settings.mode === 'group') return `group:${settings.group}`;
       return settings.mode;
+    }
+    function modeLabel() {
+      if (settings.mode === 'family') return `Famille : ${FAMILIES[settings.family]?.label || settings.family}`;
+      if (settings.mode === 'group') return `Groupe : ${GROUP_LABELS[settings.group] || settings.group}`;
+      if (settings.mode === 'weak') return 'Points faibles';
+      return 'Complet (118)';
     }
     function vibrate(pattern) {
       if (settings.haptics && navigator.vibrate) {
@@ -681,7 +724,7 @@
 
     function buildPayload() {
       return {
-        version: 2,
+        version: 3,
         theme,
         zoomMode,
         settings,
@@ -692,7 +735,11 @@
         triesLeft,
         hintLevel,
         streak,
+        runBestStreak,
+        runFirstTryWins,
         errors,
+        elapsedSec,
+        runCompleted,
         lastFeedback,
         historyData
       };
@@ -708,9 +755,10 @@
       theme = THEMES.includes(data.theme) ? data.theme : 'lab';
       zoomMode = ['fit', '100', '130'].includes(data.zoomMode) ? data.zoomMode : 'fit';
       historyData = {
-        bestStreak: 0, completedGames: 0, firstTryWins: 0, totalSolved: 0, missByZ: {}, byMode: {},
+        bestStreak: 0, completedGames: 0, firstTryWins: 0, totalSolved: 0, missByZ: {}, byMode: {}, runs: [],
         ...(data.historyData || {})
       };
+      if (!Array.isArray(historyData.runs)) historyData.runs = [];
       applyTheme();
 
       const activeList = getActiveElements();
@@ -730,7 +778,11 @@
       }
 
       streak = Number(data.streak) || 0;
+      runBestStreak = Number(data.runBestStreak) || streak;
+      runFirstTryWins = Number(data.runFirstTryWins) || 0;
       errors = Number(data.errors) || 0;
+      elapsedSec = Number(data.elapsedSec) || 0;
+      runCompleted = !!data.runCompleted;
       activeFilter = null;
       lastFeedback = data.lastFeedback || { msg: 'Partie reprise.', kind: '' };
 
@@ -746,7 +798,7 @@
 
     function loadProgress() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('elementality_save_v2');
         return raw ? applyPayload(JSON.parse(raw)) : false;
       } catch (_) { return false; }
     }
@@ -777,6 +829,37 @@
       return ELEMENTS;
     }
 
+    function recordCompletedRun() {
+      if (runCompleted) return;
+      runCompleted = true;
+      historyData.completedGames++;
+      const mk = modeKey();
+      historyData.byMode[mk] = (historyData.byMode[mk] || 0) + 1;
+
+      const total = activeSet.size || solvedSet.size;
+      const attempts = solvedSet.size + errors;
+      const accuracy = attempts ? Math.round((solvedSet.size / attempts) * 100) : 100;
+      const firstTryPct = solvedSet.size ? Math.round((runFirstTryWins / solvedSet.size) * 100) : 0;
+      const now = new Date();
+
+      historyData.runs.unshift({
+        id: Date.now(),
+        dateLabel: now.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' }),
+        timeLabel: now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+        mode: modeLabel(),
+        diff: settings.diff,
+        theme,
+        durationSec: elapsedSec,
+        solved: solvedSet.size,
+        total,
+        errors,
+        accuracy,
+        firstTryPct,
+        bestStreak: runBestStreak
+      });
+      if (historyData.runs.length > 50) historyData.runs.length = 50;
+    }
+
     function renderFinished() {
       currentTarget = null;
       hintLevel = 0;
@@ -784,7 +867,7 @@
       document.getElementById('target-name').textContent = 'Terminé !';
       document.getElementById('target-hint').className = 'target-hint';
       document.getElementById('target-hint').innerHTML = '';
-      setFeedback(`Erreurs : ${errors}`, 'good', false);
+      setFeedback(`Temps ${formatDuration(elapsedSec)} · Erreurs : ${errors}`, 'good', false);
       document.getElementById('tries-wrap').innerHTML = '';
     }
 
@@ -793,7 +876,9 @@
       activeSet = new Set(list.map(e => e.z));
       solvedSet = new Set();
       queue = shuffle(list);
-      streak = 0; errors = 0; activeFilter = null; targetHadMistake = false;
+      streak = 0; runBestStreak = 0; runFirstTryWins = 0;
+      errors = 0; elapsedSec = 0; runCompleted = false;
+      activeFilter = null; targetHadMistake = false;
       nextTarget(false);
       renderBoard(); renderLegend(); updateStats(); applyZoom();
       saveProgress();
@@ -801,9 +886,7 @@
 
     function nextTarget(shouldSave = true) {
       if (!queue.length) {
-        historyData.completedGames++;
-        const mk = modeKey();
-        historyData.byMode[mk] = (historyData.byMode[mk] || 0) + 1;
+        recordCompletedRun();
         renderFinished();
         if (shouldSave) saveProgress();
         return;
@@ -855,6 +938,7 @@
 
     function updateStats() {
       document.getElementById('stat-found').textContent = `${solvedSet.size}/${activeSet.size}`;
+      document.getElementById('stat-time').textContent = formatDuration(elapsedSec);
       document.getElementById('stat-streak').textContent = streak;
       document.getElementById('stat-errors').textContent = errors;
       document.getElementById('stat-queue').textContent = queue.length + (currentTarget ? 1 : 0);
@@ -904,6 +988,8 @@
       if (el.z === currentTarget.z) {
         solvedSet.add(el.z);
         streak++;
+        runBestStreak = Math.max(runBestStreak, streak);
+        if (!targetHadMistake) runFirstTryWins++;
         historyData.bestStreak = Math.max(historyData.bestStreak, streak);
         historyData.totalSolved++;
         if (!targetHadMistake) historyData.firstTryWins++;
@@ -973,10 +1059,31 @@
       const rate = historyData.totalSolved ? Math.round((historyData.firstTryWins / historyData.totalSolved) * 100) : 0;
       document.getElementById('stats-grid').innerHTML = `
         <div class="info-box"><small>Meilleure série</small><strong>🔥 ${historyData.bestStreak}</strong></div>
-        <div class="info-box"><small>1er coup</small><strong>${rate}%</strong></div>
+        <div class="info-box"><small>1er coup global</small><strong>${rate}%</strong></div>
         <div class="info-box"><small>Éléments validés</small><strong>${historyData.totalSolved}</strong></div>
-        <div class="info-box"><small>Modes finis</small><strong>${historyData.completedGames}</strong></div>
+        <div class="info-box"><small>Parties finies</small><strong>${historyData.runs.length || historyData.completedGames}</strong></div>
       `;
+
+      const runsEl = document.getElementById('runs-list');
+      runsEl.innerHTML = historyData.runs.length
+        ? historyData.runs.map(r => `
+            <div class="run-item">
+              <div class="run-top">
+                <span>${r.mode}</span>
+                <span>⏱ ${formatDuration(r.durationSec || 0)} · ${r.errors} ✕</span>
+              </div>
+              <div class="run-meta">
+                <span>${r.dateLabel} ${r.timeLabel}</span>
+                <span>${r.solved}/${r.total}</span>
+                <span>Précision ${r.accuracy}%</span>
+                <span>1er coup ${r.firstTryPct ?? 0}%</span>
+                <span>🔥 ${r.bestStreak ?? 0}</span>
+                <span>${r.diff}</span>
+              </div>
+            </div>
+          `).join('')
+        : '<span style="color:var(--muted);font-size:0.82rem;">Aucune partie terminée enregistrée.</span>';
+
       const topMiss = Object.entries(historyData.missByZ || {})
         .filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 10);
       document.getElementById('weak-list').innerHTML = topMiss.length
@@ -1051,7 +1158,7 @@
       startGame();
     });
     document.getElementById('btn-clear-history').addEventListener('click', () => {
-      historyData = { bestStreak: 0, completedGames: 0, firstTryWins: 0, totalSolved: 0, missByZ: {}, byMode: {} };
+      historyData = { bestStreak: 0, completedGames: 0, firstTryWins: 0, totalSolved: 0, missByZ: {}, byMode: {}, runs: [] };
       saveProgress(); renderStatsTab();
     });
     document.getElementById('btn-copy-json').addEventListener('click', async () => {
@@ -1072,6 +1179,13 @@
     document.getElementById('btn-info-close').addEventListener('click', () => document.getElementById('modal-info').classList.remove('open'));
     document.getElementById('btn-restart').addEventListener('click', startGame);
     window.addEventListener('resize', applyZoom);
+
+    setInterval(() => {
+      if (document.hidden || !currentTarget || runCompleted) return;
+      elapsedSec++;
+      document.getElementById('stat-time').textContent = formatDuration(elapsedSec);
+      if (elapsedSec % 5 === 0) saveProgress();
+    }, 1000);
 
     if (!loadProgress()) startGame();
   </script>
