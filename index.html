@@ -233,11 +233,21 @@
     .modal-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
     .modal-footer-right { display: flex; gap: 8px; flex-wrap: wrap; }
 
+    .fam-banner {
+      display: flex; flex-direction: column; gap: 3px;
+      background: var(--panel-2); border-left: 4px solid var(--accent);
+      border-radius: 9px; padding: 8px 10px; margin-bottom: 10px;
+    }
+    .fam-banner strong { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .fam-banner span { font-size: 0.8rem; color: var(--muted); }
+
     .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 0.84rem; }
     .info-box { background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 9px; padding: 8px; }
     .info-box small { display: block; color: var(--muted); font-size: 0.69rem; }
     .info-section { background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 0.84rem; line-height: 1.45; }
     .info-section strong { display: block; font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+    .info-section a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .info-section a:hover { text-decoration: underline; }
     .atom-box {
       display: flex; flex-direction: column; align-items: center; gap: 4px;
       background: var(--panel-2); border: 1px solid var(--panel-border); border-radius: 12px; padding: 10px; margin-bottom: 10px;
@@ -435,14 +445,21 @@
   <div class="modal-backdrop" id="modal-info">
     <div class="modal">
       <h2 id="info-title">Élément</h2>
+      <div class="fam-banner" id="info-fam-banner">
+        <strong id="info-fam-label">Famille</strong>
+        <span id="info-fam-summary"></span>
+      </div>
       <div class="atom-box">
         <svg id="atom-svg" width="218" height="218" viewBox="-109 -109 218 218" aria-label="Modèle orbital de l'atome"></svg>
         <div class="shells-caption" id="atom-caption"></div>
       </div>
       <div class="info-grid" id="info-grid"></div>
-      <div class="info-section"><strong>Description &amp; changements d'état</strong><span id="info-desc"></span></div>
-      <div class="info-section"><strong>Utilité &amp; applications</strong><span id="info-use"></span></div>
-      <div class="info-section"><strong>Anecdote</strong><span id="info-fact"></span></div>
+      <div class="info-section"><strong>Description</strong><span id="info-desc"></span></div>
+      <div class="info-section"><strong>À quoi ça sert</strong><span id="info-use"></span></div>
+      <div class="info-section"><strong>Le saviez-vous ?</strong><span id="info-fact"></span></div>
+      <div class="info-section">
+        <a id="info-wiki" href="#" target="_blank" rel="noopener noreferrer">En savoir plus sur Wikipédia →</a>
+      </div>
       <div class="modal-footer">
         <button class="btn" id="btn-info-prev">← Précédent</button>
         <div class="modal-footer-right">
@@ -453,21 +470,23 @@
     </div>
   </div>
 
+  <!-- Chargement optionnel du fichier externe data/elements-details.js -->
+  <script src="data/elements-details.js" onerror="window.__noExternalDetails=true"></script>
   <script>
     const STORAGE_KEY = 'elementality_save_v5';
     const THEMES = ['lab', 'neon', 'parchment', 'contrast', 'glass', 'vintage'];
 
     const FAMILIES = {
-      alkali:       { label: 'Alcalins', color: '#ef4444' },
-      alkaline:     { label: 'Alcalino-terreux', color: '#f97316' },
-      transition:   { label: 'Transition', color: '#3b82f6' },
-      'post-trans': { label: 'Métaux pauvres', color: '#14b8a6' },
-      metalloid:    { label: 'Métalloïdes', color: '#84cc16' },
-      nonmetal:     { label: 'Non-métaux', color: '#22c55e' },
-      halogen:      { label: 'Halogènes', color: '#eab308' },
-      noble:        { label: 'Gaz nobles', color: '#a855f7' },
-      lanthanide:   { label: 'Lanthanides', color: '#ec4899' },
-      actinide:     { label: 'Actinides', color: '#f43f5e' }
+      alkali:       { label: 'Alcalins', color: '#ef4444', summary: 'Métaux très réactifs de la colonne 1 (hors hydrogène).' },
+      alkaline:     { label: 'Alcalino-terreux', color: '#f97316', summary: 'Métaux réactifs de la colonne 2, fréquents dans les roches.' },
+      transition:   { label: 'Métaux de transition', color: '#3b82f6', summary: 'Colonnes 3 à 12 : alliages, catalyse et conductivité.' },
+      'post-trans': { label: 'Métaux pauvres', color: '#14b8a6', summary: 'Métaux situés à droite des métaux de transition.' },
+      metalloid:    { label: 'Métalloïdes', color: '#84cc16', summary: 'Propriétés intermédiaires entre métaux et non-métaux.' },
+      nonmetal:     { label: 'Non-métaux', color: '#22c55e', summary: 'Éléments clés de l’atmosphère et de la chimie du vivant.' },
+      halogen:      { label: 'Halogènes', color: '#eab308', summary: 'Colonne 17 : éléments très réactifs formant des sels.' },
+      noble:        { label: 'Gaz nobles', color: '#a855f7', summary: 'Colonne 18 : gaz très stables et peu réactifs.' },
+      lanthanide:   { label: 'Lanthanides', color: '#ec4899', summary: 'Terres rares de la période 6 (magnétisme, optique).' },
+      actinide:     { label: 'Actinides', color: '#f43f5e', summary: 'Éléments lourds de la période 7, tous radioactifs.' }
     };
 
     const GROUPS = {
@@ -546,41 +565,20 @@
     ];
 
     const DETAILS = {
-      1:  { melt: '-259 °C', boil: '-253 °C', disc: 'Cavendish (1766)', desc: 'Élément le plus léger et abondant de l’univers. Se liquéfie à très basse température.', use: 'Synthèse d’ammoniac, raffinage, piles à combustible, propulsion spatiale.', fact: 'Sur Terre, il est surtout lié à l’oxygène dans l’eau.' },
-      2:  { melt: '-272 °C', boil: '-269 °C', disc: 'Janssen & Lockyer (1868)', desc: 'Gaz noble inerte qui reste liquide à pression ambiante uniquement près du zéro absolu.', use: 'Refroidissement d’aimants IRM/CERN, ballons, atmosphères contrôlées.', fact: 'Détecté dans le spectre du Soleil avant d’être isolé sur Terre.' },
-      3:  { melt: '181 °C',  boil: '1342 °C',  disc: 'Arfwedson (1817)', desc: 'Métal alcalin le plus léger ; flotte sur l’huile et réagit vivement avec l’eau.', use: 'Batteries lithium-ion, céramiques, graisses hautes performances.', fact: 'Ses sels sont aussi utilisés en psychiatrie sous contrôle médical.' },
+      1:  { melt: '-259 °C', boil: '-253 °C', disc: '1766', desc: 'Élément le plus léger et abondant de l’univers. Se liquéfie à très basse température.', use: 'Synthèse d’ammoniac, raffinage, piles à combustible, propulsion spatiale.', fact: 'Sur Terre, il est surtout lié à l’oxygène dans l’eau.' },
+      2:  { melt: '-272 °C', boil: '-269 °C', disc: '1868', desc: 'Gaz noble inerte qui reste liquide à pression ambiante uniquement près du zéro absolu.', use: 'Refroidissement d’aimants IRM/CERN, ballons, atmosphères contrôlées.', fact: 'Détecté dans le spectre du Soleil avant d’être isolé sur Terre.' },
       6:  { melt: '3550 °C', boil: '4827 °C', disc: 'Antiquité', desc: 'Base de la chimie organique ; sublime/fond à très haute température selon la pression.', use: 'Matériaux composites, graphite, acier, électronique (graphène).', fact: 'Diamant et graphite sont deux formes allotropiques du seul carbone.' },
-      7:  { melt: '-210 °C', boil: '-196 °C', disc: 'Rutherford (1772)', desc: 'Constitue ~78 % de l’air ; très peu réactif sous forme N₂.', use: 'Engrais, cryogénie, inertage alimentaire et industriel.', fact: 'La triple liaison N≡N explique sa grande stabilité.' },
-      8:  { melt: '-219 °C', boil: '-183 °C', disc: 'Priestley & Scheele (1774)', desc: 'Gaz très réactif indispensable à la respiration et aux combustions.', use: 'Médecine, sidérurgie, découpe, synthèse chimique.', fact: 'L’ozone (O₃) est sa forme triatomique en haute atmosphère.' },
-      10: { melt: '-249 °C', boil: '-246 °C', disc: 'Ramsay & Travers (1898)', desc: 'Gaz noble incolore qui émet une lueur rouge-orangée sous décharge électrique.', use: 'Enseignes lumineuses, lasers, cryogénie de précision.', fact: 'Malgré son nom, il est rare dans l’atmosphère terrestre.' },
-      11: { melt: '98 °C',   boil: '883 °C',   disc: 'Davy (1807)', desc: 'Métal alcalin mou qui réagit violemment avec l’eau en libérant de l’hydrogène.', use: 'Lampes à vapeur, échanges thermiques, chimie fine.', fact: 'Sous forme ionique (Na⁺), il régule l’équilibre hydrique.' },
-      12: { melt: '650 °C',   boil: '1091 °C',  disc: 'Black / Davy (1755/1808)', desc: 'Métal léger au cœur de la chlorophylle et de nombreux alliages.', use: 'Aéronautique, pièces auto, pyrotechnie, compléments.', fact: 'Brûle avec une flamme blanche très intense.' },
-      13: { melt: '660 °C',   boil: '2519 °C',  disc: 'Ørsted (1825)', desc: 'Métal léger protégé naturellement par une fine couche d’alumine.', use: 'Transport, bâtiment, câbles électriques, emballages.', fact: 'Son recyclage économise environ 95 % de l’énergie d’extraction.' },
-      14: { melt: '1414 °C',  boil: '3265 °C',  disc: 'Berzelius (1824)', desc: 'Métalloïde semi-conducteur au cœur de l’électronique moderne.', use: 'Puces, panneaux photovoltaïques, silicones, verres.', fact: 'Deuxième élément le plus abondant de la croûte continentale.' },
-      15: { melt: '44 °C',    boil: '280 °C',   disc: 'Brand (1669)', desc: 'Non-métal aux allotropes contrastés (blanc très réactif, rouge plus stable).', use: 'Engrais phosphatés, détergents, allumettes (phosphore rouge).', fact: 'Découvert en distillant de l’urine dans une quête de pierre philosophale.' },
-      16: { melt: '115 °C',   boil: '445 °C',   disc: 'Antiquité', desc: 'Non-métal jaune citron souvent associé au volcanisme.', use: 'Acide sulfurique, vulcanisation du caoutchouc, viticulture.', fact: 'Ses composés donnent l’odeur caractéristique de l’œuf pourri.' },
-      17: { melt: '-101 °C',  boil: '-34 °C',   disc: 'Scheele (1774)', desc: 'Halogène jaune-vert très oxydant, surtout connu sous forme de chlorures.', use: 'Désinfection de l’eau, PVC, solvants, chimie minérale.', fact: 'Premier gaz de combat utilisé à grande échelle en 1915.' },
-      18: { melt: '-189 °C',  boil: '-186 °C',  disc: 'Rayleigh & Ramsay (1894)', desc: 'Gaz noble le plus abondant de l’air (~0,93 %), chimiquement inerte.', use: 'Soudage TIG, double vitrage isolant, conservation d’archives.', fact: 'Son nom vient du grec argos (« paresseux / inactif »).' },
-      19: { melt: '63 °C',    boil: '759 °C',   disc: 'Davy (1807)', desc: 'Alcalin très réactif ; son isotope ⁴⁰K est naturellement faiblement radioactif.', use: 'Engrais (potasse), nutrition végétale et nerveuse.', fact: 'La banane est un exemple classique de source naturelle de ⁴⁰K.' },
-      20: { melt: '842 °C',   boil: '1484 °C',  disc: 'Davy (1808)', desc: 'Métal alcalino-terreux essentiel aux squelettes, coquilles et roches calcaires.', use: 'Ciment, plâtre, métallurgie, signalisation nerveuse.', fact: 'Cinquième élément le plus abondant de la croûte terrestre.' },
-      22: { melt: '1668 °C',  boil: '3287 °C',  disc: 'Gregor (1791)', desc: 'Métal résistant à la corrosion, aussi léger que l’aluminium en densité relative.', use: 'Aéronautique, implants médicaux, horlogerie, pigments blancs.', fact: 'Sa biocompatibilité évite le rejet des prothèses.' },
-      24: { melt: '1907 °C',  boil: '2671 °C',  disc: 'Vauquelin (1797)', desc: 'Métal dur au reflet miroir qui confère sa résistance à l’acier inoxydable.', use: 'Inox, chromage, pigments, réfractaires.', fact: 'Son nom vient de chroma (« couleur ») pour ses sels très variés.' },
+      7:  { melt: '-210 °C', boil: '-196 °C', disc: '1772', desc: 'Constitue ~78 % de l’air ; très peu réactif sous forme N₂.', use: 'Engrais, cryogénie, inertage alimentaire et industriel.', fact: 'La triple liaison N≡N explique sa grande stabilité.' },
+      8:  { melt: '-219 °C', boil: '-183 °C', disc: '1774', desc: 'Gaz très réactif indispensable à la respiration et aux combustions.', use: 'Médecine, sidérurgie, découpe, synthèse chimique.', fact: 'L’ozone (O₃) est sa forme triatomique en haute atmosphère.' },
+      11: { melt: '98 °C',   boil: '883 °C',   disc: '1807', desc: 'Métal alcalin mou qui réagit violemment avec l’eau en libérant de l’hydrogène.', use: 'Lampes à vapeur, échanges thermiques, chimie fine.', fact: 'Sous forme ionique (Na⁺), il régule l’équilibre hydrique.' },
+      13: { melt: '660 °C',   boil: '2519 °C',  disc: '1825', desc: 'Métal léger protégé naturellement par une fine couche d’alumine.', use: 'Transport, bâtiment, câbles électriques, emballages.', fact: 'Son recyclage économise environ 95 % de l’énergie d’extraction.' },
+      14: { melt: '1414 °C',  boil: '3265 °C',  disc: '1824', desc: 'Métalloïde semi-conducteur au cœur de l’électronique moderne.', use: 'Puces, panneaux photovoltaïques, silicones, verres.', fact: 'Deuxième élément le plus abondant de la croûte continentale.' },
+      19: { melt: '63 °C',    boil: '759 °C',   disc: '1807', desc: 'Alcalin très réactif ; son isotope ⁴⁰K est naturellement faiblement radioactif.', use: 'Engrais (potasse), nutrition végétale et nerveuse.', fact: 'La banane est un exemple classique de source naturelle de ⁴⁰K.' },
       26: { melt: '1538 °C',  boil: '2862 °C',  disc: 'Antiquité', desc: 'Métal ferromagnétique essentiel au noyau terrestre et à la métallurgie.', use: 'Aciers, infrastructures, transport d’oxygène (hémoglobine).', fact: 'La fusion du fer consomme de l’énergie au lieu d’en libérer dans les étoiles.' },
-      27: { melt: '1495 °C',  boil: '2927 °C',  disc: 'Brandt (1735)', desc: 'Métal dur bleuâtre utilisé dans les aimants et alliages haute température.', use: 'Superalliages, cathodes de batteries, pigments bleus.', fact: 'Le verre bleu cobalt est utilisé depuis l’Égypte antique.' },
-      28: { melt: '1455 °C',  boil: '2913 °C',  disc: 'Cronstedt (1751)', desc: 'Métal résistant à l’oxydation, clé des aciers inoxydables et pièces.', use: 'Inox, monnaies, catalyse, accumulateurs.', fact: 'Les météorites métalliques en contiennent souvent une forte proportion.' },
       29: { melt: '1085 °C',  boil: '2562 °C',  disc: 'Antiquité', desc: 'Excellent conducteur thermique et électrique, se patine en vert-de-gris.', use: 'Câblage, moteurs, plomberie, alliages (bronze, laiton).', fact: 'L’un des premiers métaux travaillés par l’humanité.' },
-      30: { melt: '420 °C',   boil: '907 °C',   disc: 'Antiquité / Marggraf (1746)', desc: 'Métal utilisé surtout en revêtement protecteur contre la rouille.', use: 'Galvanisation, piles, alliages (laiton), oligo-élément.', fact: 'Intervient dans des centaines d’enzymes humaines.' },
-      35: { melt: '-7 °C',    boil: '59 °C',    desc: 'Balard & Löwig (1826)', desc: 'Unique non-métal liquide dans les conditions ordinaires.', use: 'Ignifugeants, synthèse organique, photographie historique.', fact: 'Ses vapeurs sont corrosives et très odorantes.' },
-      47: { melt: '962 °C',   boil: '2162 °C',  disc: 'Antiquité', desc: 'Meilleur conducteur électrique de tous les éléments à température ambiante.', use: 'Électronique, panneaux solaires, bijouterie, optique.', fact: 'Ses propriétés antibactériennes sont exploitées dans certains pansements.' },
-      50: { melt: '232 °C',   boil: '2602 °C',  disc: 'Antiquité', desc: 'Métal malléable à bas point de fusion, résistant à la corrosion.', use: 'Soudures électroniques, fer-blanc, bronze (avec le cuivre).', fact: 'À froid extrême, il peut subir la « peste de l’étain ».' },
-      53: { melt: '114 °C',   boil: '184 °C',   disc: 'Courtois (1811)', desc: 'Halogène violet-noir qui se sublime facilement en vapeur violette.', use: 'Antiseptiques, sel iodé, imagerie médicale, synthèse.', fact: 'Indispensable au fonctionnement de la glande thyroïde.' },
-      74: { melt: '3422 °C',  boil: '5555 °C',  disc: 'J. J. & F. d’Elhuyar (1783)', desc: 'Record de point de fusion parmi les métaux purs ; très dense.', use: 'Filaments, outils d’usinage (carbure de tungstène), blindages.', fact: 'Son symbole W vient de wolfram.' },
-      78: { melt: '1768 °C',  boil: '3825 °C',  disc: 'Ulloa / Scheffer (1735/1751)', desc: 'Métal précieux dense et très résistant à la corrosion.', use: 'Catalyseurs automobiles, chimie, bijouterie, électrodes.', fact: 'Souvent plus rare et plus coûteux que l’or à l’extraction.' },
       79: { melt: '1064 °C',  boil: '2856 °C',  disc: 'Antiquité', desc: 'Métal noble inoxydable, extrêmement malléable et ductile.', use: 'Électronique de précision, bijouterie, réserves monétaires.', fact: 'Un gramme d’or peut être étiré en un fil de plus de 3 km.' },
       80: { melt: '-39 °C',   boil: '357 °C',   disc: 'Antiquité', desc: 'Métal liquide à température ambiante à forte tension superficielle.', use: 'Instruments scientifiques spécifiques, amalgame historique.', fact: 'Sa conductivité électrique est modeste comparée au cuivre.' },
-      82: { melt: '327 °C',   boil: '1749 °C',  disc: 'Antiquité', desc: 'Métal lourd mou et malléable, bon écran contre certains rayonnements.', use: 'Batteries au plomb, radioprotection, lestage.', fact: 'C’est le terme final de plusieurs chaînes de désintégration radioactive.' },
-      86: { melt: '-71 °C',   boil: '-62 °C',   disc: 'Dorn (1900)', desc: 'Gaz noble radioactif issu de la désintégration de l’uranium/radium.', use: 'Recherche géophysique et radioprotection.', fact: 'Peut s’accumuler dans des sous-sols mal ventilés.' },
-      92: { melt: '1135 °C',  boil: '4131 °C',  disc: 'Klaproth (1789)', desc: 'Actinide lourd radioactif dont l’isotope ²³⁵U est fissile.', use: 'Production d’énergie nucléaire, datation géologique.', fact: 'Découvert en 1789 par Martin Heinrich Klaproth.' }
+      92: { melt: '1135 °C',  boil: '4131 °C',  disc: '1789', desc: 'Actinide lourd radioactif dont certains isotopes sont fissiles.', use: 'Énergie nucléaire, datation géologique.', fact: 'Découvert en 1789 par Martin Heinrich Klaproth.' }
     };
 
     const SHELL_CAPS = [2, 8, 18, 32, 32, 18, 8];
@@ -604,9 +602,11 @@
       return 'd';
     }
 
+    const EXTERNAL_DETAILS = window.ELEMENTS_RICH_DETAILS || {};
+
     const ELEMENTS = RAW_ELEMENTS.map(e => {
       const z = e[0];
-      const d = DETAILS[z] || {};
+      const d = { ...(DETAILS[z] || {}), ...(EXTERNAL_DETAILS[z] || {}) };
       const fam = e[3];
       const period = fam === 'lanthanide' ? 6 : fam === 'actinide' ? 7 : e[4];
       return {
@@ -990,27 +990,36 @@
       });
 
       svg.innerHTML = parts.join('');
-      document.getElementById('atom-caption').textContent = `Couches électroniques : [${shells.join(', ')}] · ${el.z} électrons en orbite`;
+      document.getElementById('atom-caption').textContent = `Couches électroniques : ${shells.join('-')} · ${el.z} électrons en orbite`;
     }
 
     function openInfoModal(z) {
       const el = BY_Z.get(z);
       if (!el) return;
       modalElementZ = z;
+      const fam = FAMILIES[el.fam];
       const miss = historyData.missByZ[el.z] || 0;
+      const banner = document.getElementById('info-fam-banner');
+      banner.style.borderLeftColor = fam.color;
+      document.getElementById('info-fam-label').textContent = fam.label;
+      document.getElementById('info-fam-label').style.color = fam.color;
+      document.getElementById('info-fam-summary').textContent = fam.summary;
+
       document.getElementById('info-title').innerHTML = `<span>${el.name} (${el.sym})</span><span style="font-size:0.8rem;color:var(--muted)">Z=${el.z}</span>`;
       renderAtomSvg(el);
       document.getElementById('info-grid').innerHTML = `
         <div class="info-box"><small>Masse atomique</small><strong>${el.mass} u</strong></div>
-        <div class="info-box"><small>Famille &amp; bloc</small><strong>${FAMILIES[el.fam].label} · bloc ${el.block}</strong></div>
+        <div class="info-box"><small>Bloc</small><strong>Bloc ${el.block}</strong></div>
         <div class="info-box"><small>Fusion / Ébullition</small><strong>${el.melt} · ${el.boil}</strong></div>
         <div class="info-box"><small>Période / Découverte</small><strong>P${el.period} · ${el.disc}</strong></div>
-        <div class="info-box"><small>État (20 °C)</small><strong>${STATE_META[el.state].icon} ${STATE_META[el.state].label}${el.rad ? ' · ☢' : ''}</strong></div>
+        <div class="info-box"><small>À 20 °C</small><strong>${STATE_META[el.state].icon} ${STATE_META[el.state].label}${el.rad ? ' · ☢' : ''}</strong></div>
         <div class="info-box"><small>Suivi perso</small><strong>${solvedSet.has(el.z) ? 'Validé' : 'Non validé'} · ${miss}✕</strong></div>
       `;
       document.getElementById('info-desc').textContent = el.desc;
       document.getElementById('info-use').textContent = el.use;
       document.getElementById('info-fact').textContent = el.fact;
+      const slug = encodeURIComponent(el.name.replace(/\s+/g, '_'));
+      document.getElementById('info-wiki').href = `https://fr.wikipedia.org/wiki/${slug}`;
       document.getElementById('btn-info-prev').disabled = z <= 1;
       document.getElementById('btn-info-next').disabled = z >= 118;
       document.getElementById('modal-info').classList.add('open');
