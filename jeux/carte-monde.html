@@ -152,7 +152,7 @@
     .country {
       fill: var(--land);
       stroke: var(--border);
-      stroke-width: 0.45;
+      stroke-width: 0.35;
       vector-effect: non-scaling-stroke;
       cursor: pointer;
       transition: fill 0.1s ease;
@@ -162,12 +162,12 @@
     .country.selected {
       fill: var(--selected) !important;
       stroke: var(--accent);
-      stroke-width: 1.1;
+      stroke-width: 1.0;
     }
 
     #layer-labels {
       font-size: 4px;
-      stroke-width: 0.6px;
+      stroke-width: 0.55px;
     }
 
     .label {
@@ -186,50 +186,44 @@
     .cap-star {
       fill: var(--capital-fill);
       stroke: rgba(15, 23, 42, 0.55);
-      stroke-width: 0.4;
+      stroke-width: 0.3;
       cursor: pointer;
       transition: fill 0.15s ease;
     }
 
-    .cap-star.solved {
-      fill: var(--ok-fill);
-      opacity: 0.85;
-    }
-
-    .cap-star.wrong-flash {
-      fill: var(--guess-fill);
-    }
-
-    .cap-hit {
-      fill: transparent;
-      cursor: pointer;
-    }
+    .cap-star.solved { fill: var(--ok-fill); opacity: 0.85; }
+    .cap-star.wrong-flash { fill: var(--guess-fill); }
+    .cap-hit { fill: transparent; cursor: pointer; }
 
     .guess-marker {
       fill: var(--guess-fill);
+      stroke: rgba(15, 23, 42, 0.55);
+      stroke-width: 0.25;
       pointer-events: none;
     }
 
     .answer-star {
       fill: var(--capital-fill);
+      stroke: rgba(15, 23, 42, 0.65);
+      stroke-width: 0.28;
       pointer-events: none;
     }
 
     .distance-line {
       fill: none;
       stroke: var(--accent);
-      stroke-width: 0.9;
-      stroke-dasharray: 3 2.5;
+      stroke-width: 0.75;
+      stroke-dasharray: 2.5 2.2;
       vector-effect: non-scaling-stroke;
       pointer-events: none;
     }
 
     #touch-reticle {
       position: absolute;
-      width: 28px;
-      height: 28px;
-      margin-left: -14px;
-      margin-top: -14px;
+      width: 26px;
+      height: 26px;
+      margin-left: -13px;
+      margin-top: -13px;
       border: 1.5px solid var(--accent);
       border-radius: 999px;
       pointer-events: none;
@@ -239,10 +233,7 @@
       z-index: 3;
     }
 
-    #touch-reticle.active {
-      opacity: 0.95;
-      transform: scale(1);
-    }
+    #touch-reticle.active { opacity: 0.95; transform: scale(1); }
 
     .zoom-controls {
       position: absolute;
@@ -270,31 +261,34 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.6rem;
       align-items: center;
     }
 
     .prompt-box {
       display: flex;
       flex-direction: column;
-      gap: 0.15rem;
+      gap: 0.2rem;
+      max-width: 720px;
     }
 
-    #prompt-title {
-      font-size: 0.98rem;
-      font-weight: 700;
+    #prompt-title { font-size: 0.98rem; font-weight: 700; }
+    #prompt-sub { font-size: 0.82rem; color: var(--muted); }
+
+    .country-meta {
+      display: none;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text);
+      margin-top: 0.15rem;
     }
 
-    #prompt-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+    .country-meta.visible { display: flex; }
+    .country-meta span { color: var(--muted); }
+    .country-meta strong { color: var(--text); font-weight: 600; }
 
-    .hud-actions {
-      display: flex;
-      gap: 0.4rem;
-      align-items: center;
-    }
+    .hud-actions { display: flex; gap: 0.4rem; align-items: center; }
 
     #btn-next {
       border-color: var(--accent);
@@ -326,10 +320,7 @@
       gap: 0.7rem;
     }
 
-    .stats-card h2 {
-      margin: 0;
-      font-size: 1.05rem;
-    }
+    .stats-card h2 { margin: 0; font-size: 1.05rem; }
 
     .stats-grid {
       display: grid;
@@ -352,13 +343,7 @@
       margin-top: 0.15rem;
     }
 
-    .mistakes-list {
-      font-size: 0.82rem;
-      color: var(--muted);
-      max-height: 120px;
-      overflow: auto;
-    }
-
+    .mistakes-list { font-size: 0.82rem; color: var(--muted); max-height: 120px; overflow: auto; }
     #map-erreur { color: #f87171; padding: 0.35rem 0.85rem; display: none; }
     #map-erreur:not(:empty) { display: block; }
   </style>
@@ -390,9 +375,9 @@
     </div>
 
     <div class="stats">
-      <span>Restant <strong id="stat-remaining">0</strong></span>
-      <span>Score <strong id="stat-score">0</strong></span>
-      <span>Erreurs <strong id="stat-errors">0</strong></span>
+      <span id="stat-lbl-1">Restant <strong id="stat-remaining">0</strong></span>
+      <span id="stat-lbl-2">Score <strong id="stat-score">0</strong></span>
+      <span id="stat-lbl-3">Erreurs <strong id="stat-errors">0</strong></span>
     </div>
   </header>
 
@@ -411,6 +396,7 @@
           <g id="layer-countries"></g>
           <g id="layer-labels"></g>
           <g id="layer-targets"></g>
+          <g id="layer-explore"></g>
           <g id="layer-distance"></g>
         </g>
       </svg>
@@ -426,6 +412,11 @@
       <div class="prompt-box">
         <div id="prompt-title">Chargement...</div>
         <div id="prompt-sub"></div>
+        <div id="country-meta" class="country-meta">
+          <div><span>Capitale :</span> <strong id="meta-cap">—</strong></div>
+          <div><span>Superficie :</span> <strong id="meta-area">—</strong></div>
+          <div><span>Population :</span> <strong id="meta-pop">—</strong></div>
+        </div>
       </div>
       <div class="hud-actions">
         <button id="btn-skip" type="button">Passer</button>
@@ -455,6 +446,7 @@
     const MAP_URL = '../data/countries-110m.geojson';
     const WIDTH = 1000;
     const HEIGHT = 760;
+    const MIN_VB_W = 22;
     const MAX_LAT = 82;
     const DISTANCE_ROUNDS = 10;
     const THEME_STORAGE_KEY = 'map_monde_theme_pref';
@@ -579,6 +571,62 @@
       { id: 'antananarivo', ville: 'Antananarivo', pays: 'Madagascar', region: 'afrique', lon: 47.51, lat: -18.88 },
     ];
 
+    const COUNTRY_INFO = {
+      'France': { area: '551 695 km²', pop: '68,4 M', desc: 'Carrefour d’Europe occidentale entre Atlantique, Manche et Méditerranée.' },
+      'Allemagne': { area: '357 592 km²', pop: '84,4 M', desc: 'Première économie européenne, marquée par le Rhin, la forêt et ses Länder.' },
+      'Espagne': { area: '505 990 km²', pop: '48,6 M', desc: 'Péninsule ibérique aux hauts plateaux, côtes méditerranéennes et archipels.' },
+      'Italie': { area: '301 340 km²', pop: '58,9 M', desc: 'Péninsule méditerranéenne bordée par les Alpes, l’Apennin et de grandes îles.' },
+      'Royaume-Uni': { area: '242 495 km²', pop: '68,3 M', desc: 'État insulaire combinant Grande-Bretagne et Irlande du Nord.' },
+      'Portugal': { area: '92 212 km²', pop: '10,6 M', desc: 'Façade atlantique de la péninsule ibérique, incluant Madère et les Açores.' },
+      'Belgique': { area: '30 528 km²', pop: '11,8 M', desc: 'Petit État densément peuplé au cœur des réseaux européens.' },
+      'Pays-Bas': { area: '41 543 km²', pop: '17,9 M', desc: 'Deltas, polders et digues façonnés face à la mer du Nord.' },
+      'Suisse': { area: '41 285 km²', pop: '8,9 M', desc: 'Pays alpin fédéral partagé entre Alpes, Plateau et Jura.' },
+      'Autriche': { area: '83 879 km²', pop: '9,1 M', desc: 'Relief largement alpin traversé par le Danube.' },
+      'Pologne': { area: '312 696 km²', pop: '37,6 M', desc: 'Vaste plaine d’Europe centrale entre Baltique et Carpates.' },
+      'Tchéquie': { area: '78 866 km²', pop: '10,9 M', desc: 'Bassin historique de Bohême et Moravie entouré de montagnes.' },
+      'Slovaquie': { area: '49 035 km²', pop: '5,4 M', desc: 'Territoire dominé par les Carpates et le Danube au sud.' },
+      'Hongrie': { area: '93 028 km²', pop: '9,6 M', desc: 'Grande plaine pannonienne articulée autour du Danube et de la Tisza.' },
+      'Roumanie': { area: '238 397 km²', pop: '19,0 M', desc: 'Arc carpatique, Transylvanie et delta du Danube.' },
+      'Grèce': { area: '131 957 km²', pop: '10,4 M', desc: 'Péninsule balkanique et milliers d’îles en mer Égée et Ionienne.' },
+      'Suède': { area: '450 295 km²', pop: '10,5 M', desc: 'Forêts boréales, lacs et long littoral baltique.' },
+      'Norvège': { area: '385 207 km²', pop: '5,5 M', desc: 'Côte découpée de fjords et hauts plateaux scandinaves.' },
+      'Finlande': { area: '338 455 km²', pop: '5,6 M', desc: 'Pays des lacs, des forêts et de l’archipel baltique.' },
+      'Danemark': { area: '43 094 km²', pop: '6,0 M', desc: 'Péninsule du Jutland et archipel reliant mer du Nord et Baltique.' },
+      'Irlande': { area: '70 273 km²', pop: '5,3 M', desc: 'Île verdoyante de l’Atlantique Nord aux côtes battues par les vents.' },
+      'Islande': { area: '103 000 km²', pop: '0,4 M', desc: 'Île volcanique et glaciaire sur la dorsale médio-atlantique.' },
+      'Ukraine': { area: '603 550 km²', pop: '37,0 M', desc: 'Immenses terres noires, bassin du Dniepr et littoral de la mer Noire.' },
+      'Russie': { area: '17,1 M km²', pop: '144 M', desc: 'Plus vaste État du monde, s’étendant de l’Europe orientale au Pacifique.' },
+      'États-Unis': { area: '9,8 M km²', pop: '335 M', desc: 'République fédérale continentale de l’Atlantique au Pacifique, plus Alaska et Hawaï.' },
+      'Canada': { area: '9,98 M km²', pop: '41 M', desc: 'Deuxième plus grand pays par superficie, entre bouclier canadien, Prairies et Rocheuses.' },
+      'Mexique': { area: '1,96 M km²', pop: '129 M', desc: 'Lien entre Amérique du Nord et isthme centraméricain, hauts plateaux et déserts.' },
+      'Brésil': { area: '8,51 M km²', pop: '216 M', desc: 'Bassin amazonien, cerrado et longue façade atlantique.' },
+      'Argentine': { area: '2,78 M km²', pop: '46,6 M', desc: 'Pampa, Andes australes et steppes de Patagonie.' },
+      'Chili': { area: '756 102 km²', pop: '19,6 M', desc: 'Bande étroite entre cordillère des Andes et Pacifique, de l’Atacama au cap Horn.' },
+      'Pérou': { area: '1,28 M km²', pop: '34,3 M', desc: 'Côte désertique, hautes Andes et haute Amazonie.' },
+      'Colombie': { area: '1,14 M km²', pop: '52,3 M', desc: 'Seul pays sud-américain ouvert sur les Caraïbes et le Pacifique.' },
+      'Maroc': { area: '446 550 km²', pop: '37,8 M', desc: 'Entre Atlantique, Méditerranée, Atlas et marges sahariennes.' },
+      'Algérie': { area: '2,38 M km²', pop: '46,1 M', desc: 'Plus vaste pays d’Afrique, partagé entre Tell méditerranéen et Sahara.' },
+      'Tunisie': { area: '163 610 km²', pop: '12,4 M', desc: 'Pointe nord-africaine face à la Sicile, entre Atlas et Sahara.' },
+      'Égypte': { area: '1,00 M km²', pop: '112 M', desc: 'Vallée et delta du Nil au cœur du désert nord-africain.' },
+      'Nigeria': { area: '923 768 km²', pop: '223 M', desc: 'Pays le plus peuplé d’Afrique, du golfe de Guinée au Sahel.' },
+      'RD Congo': { area: '2,34 M km²', pop: '105 M', desc: 'Cœur de la forêt équatoriale du bassin du Congo.' },
+      'Éthiopie': { area: '1,10 M km²', pop: '126 M', desc: 'Hauts plateaux de la Corne de l’Afrique et vallée du Rift.' },
+      'Kenya': { area: '580 367 km²', pop: '55,1 M', desc: 'Savanes, Rift est-africain et façade sur l’océan Indien.' },
+      'Afrique du Sud': { area: '1,22 M km²', pop: '60,4 M', desc: 'Extrémité australe du continent entre océans Atlantique et Indien.' },
+      'Madagascar': { area: '587 041 km²', pop: '30,3 M', desc: 'Grande île de l’océan Indien à la biodiversité très marquée.' },
+      'Turquie': { area: '783 562 km²', pop: '85,3 M', desc: 'Pont anatolien et thrace entre Europe, mer Noire et Méditerranée.' },
+      'Arabie saoudite': { area: '2,15 M km²', pop: '36,9 M', desc: 'Majorité de la péninsule arabique entre mer Rouge et Golfe.' },
+      'Iran': { area: '1,65 M km²', pop: '89,2 M', desc: 'Plateau montagneux entre Caspienne, Zagros et golfe Persique.' },
+      'Inde': { area: '3,29 M km²', pop: '1,43 Md', desc: 'Sous-continent de l’Himalaya à l’océan Indien, plaines indo-gangétiques et Deccan.' },
+      'Chine': { area: '9,60 M km²', pop: '1,41 Md', desc: 'Immense mosaïque de bassins, plateaux tibétains, déserts et façades maritimes.' },
+      'Japon': { area: '377 975 km²', pop: '124 M', desc: 'Archipel volcanique et montagneux du Pacifique Nord.' },
+      'Corée du Sud': { area: '100 210 km²', pop: '51,7 M', desc: 'Moitié sud de la péninsule coréenne, très urbanisée.' },
+      'Indonésie': { area: '1,90 M km²', pop: '277 M', desc: 'Plus grand archipel du monde à cheval sur l’équateur.' },
+      'Thaïlande': { area: '513 120 km²', pop: '71,8 M', desc: 'Plaine de la Chao Phraya, péninsule malaise et golfe de Thaïlande.' },
+      'Vietnam': { area: '331 212 km²', pop: '99,5 M', desc: 'Littoral étiré entre deltas du Fleuve Rouge et du Mékong.' },
+      'Australie': { area: '7,69 M km²', pop: '26,6 M', desc: 'Continent insulaire dominé par l’outback, bordé à l’est et au sud.' },
+    };
+
     const PAYS_EN_FR = {
       'afghanistan': 'Afghanistan', 'albania': 'Albanie', 'algeria': 'Algérie', 'angola': 'Angola',
       'antarctica': 'Antarctique', 'argentina': 'Argentine', 'armenia': 'Arménie', 'australia': 'Australie',
@@ -645,6 +693,7 @@
       distanceRound: 0,
       distanceAnswered: false,
       distanceDistances: [],
+      totalKm: 0,
       currentCapital: null,
       sessionRecorded: false,
       pointers: new Map(),
@@ -661,13 +710,18 @@
     const layerCountries = document.getElementById('layer-countries');
     const layerLabels = document.getElementById('layer-labels');
     const layerTargets = document.getElementById('layer-targets');
+    const layerExplore = document.getElementById('layer-explore');
     const layerDistance = document.getElementById('layer-distance');
     const erreurEl = document.getElementById('map-erreur');
     const promptTitleEl = document.getElementById('prompt-title');
     const promptSubEl = document.getElementById('prompt-sub');
-    const statRemainingEl = document.getElementById('stat-remaining');
-    const statScoreEl = document.getElementById('stat-score');
-    const statErrorsEl = document.getElementById('stat-errors');
+    const countryMetaEl = document.getElementById('country-meta');
+    const metaCapEl = document.getElementById('meta-cap');
+    const metaAreaEl = document.getElementById('meta-area');
+    const metaPopEl = document.getElementById('meta-pop');
+    const statLbl1 = document.getElementById('stat-lbl-1');
+    const statLbl2 = document.getElementById('stat-lbl-2');
+    const statLbl3 = document.getElementById('stat-lbl-3');
     const selectMode = document.getElementById('select-mode');
     const selectRegion = document.getElementById('select-region');
     const btnLabels = document.getElementById('btn-labels');
@@ -790,8 +844,8 @@
 
     function updateScaling() {
       const zoom = WIDTH / viewBox.w;
-      const fontSize = Math.max(0.85, Math.min(4.0, 4.2 / Math.pow(zoom, 0.85)));
-      const strokeWidth = Math.max(0.14, fontSize * 0.2);
+      const fontSize = Math.max(0.55, Math.min(4.0, 4.2 / Math.pow(zoom, 0.85)));
+      const strokeWidth = Math.max(0.1, fontSize * 0.18);
 
       layerLabels.style.fontSize = `${fontSize.toFixed(2)}px`;
       layerLabels.style.strokeWidth = `${strokeWidth.toFixed(2)}px`;
@@ -801,29 +855,32 @@
         el.style.display = zoom >= minZoom ? '' : 'none';
       }
 
-      const scale = Math.max(0.32, Math.min(1.05, 1.05 / Math.pow(zoom, 0.65)));
+      const scale = Math.max(0.18, Math.min(0.78, 0.78 / Math.pow(zoom, 0.62)));
 
       for (const star of layerTargets.querySelectorAll('.cap-star')) {
-        const cx = Number(star.dataset.cx);
-        const cy = Number(star.dataset.cy);
-        star.setAttribute('d', starPath(cx, cy, 2.7 * scale));
+        star.setAttribute('d', starPath(Number(star.dataset.cx), Number(star.dataset.cy), 2.5 * scale));
       }
 
       for (const hit of layerTargets.querySelectorAll('.cap-hit')) {
-        hit.setAttribute('r', (8.5 * scale).toFixed(2));
+        hit.setAttribute('r', (8.0 * scale).toFixed(2));
+      }
+
+      const expStar = layerExplore.querySelector('.answer-star');
+      if (expStar) {
+        expStar.setAttribute('d', starPath(Number(expStar.dataset.cx), Number(expStar.dataset.cy), 3.3 * scale));
       }
 
       const guess = layerDistance.querySelector('.guess-marker');
-      if (guess) guess.setAttribute('r', (2.1 * scale).toFixed(2));
+      if (guess) guess.setAttribute('r', (1.35 * scale).toFixed(2));
 
       const ans = layerDistance.querySelector('.answer-star');
       if (ans) {
-        ans.setAttribute('d', starPath(Number(ans.dataset.cx), Number(ans.dataset.cy), 3.4 * scale));
+        ans.setAttribute('d', starPath(Number(ans.dataset.cx), Number(ans.dataset.cy), 2.2 * scale));
       }
     }
 
     function applyViewBox() {
-      viewBox.w = Math.max(45, Math.min(WIDTH, viewBox.w));
+      viewBox.w = Math.max(MIN_VB_W, Math.min(WIDTH, viewBox.w));
       viewBox.h = (viewBox.w / WIDTH) * HEIGHT;
       viewBox.x = Math.max(-80, Math.min(WIDTH - viewBox.w + 80, viewBox.x));
       viewBox.y = Math.max(-60, Math.min(HEIGHT - viewBox.h + 60, viewBox.y));
@@ -845,7 +902,7 @@
     }
 
     function zoomAt(factor, cx = viewBox.x + viewBox.w / 2, cy = viewBox.y + viewBox.h / 2) {
-      const newW = Math.max(45, Math.min(WIDTH, viewBox.w * factor));
+      const newW = Math.max(MIN_VB_W, Math.min(WIDTH, viewBox.w * factor));
       const newH = (newW / WIDTH) * HEIGHT;
       viewBox.x = cx - ((cx - viewBox.x) * (newW / viewBox.w));
       viewBox.y = cy - ((cy - viewBox.y) * (newH / viewBox.h));
@@ -899,6 +956,38 @@
       return [(minX + maxX) / 2, (minY + maxY) / 2];
     }
 
+    function showCountryExploreCard(pays, pathEl) {
+      state.selectedId = pays.id;
+      layerCountries.querySelectorAll('.country.selected').forEach((el) => el.classList.remove('selected'));
+      if (pathEl) pathEl.classList.add('selected');
+
+      layerExplore.innerHTML = '';
+      const cap = CAPITALS.find((c) => normalizeKey(c.pays) === normalizeKey(pays.nom));
+      if (cap) {
+        const [x, y] = project([cap.lon, cap.lat]);
+        const star = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        star.setAttribute('d', starPath(x, y, 3.3));
+        star.setAttribute('class', 'answer-star');
+        star.dataset.cx = String(x);
+        star.dataset.cy = String(y);
+        layerExplore.appendChild(star);
+        updateScaling();
+      }
+
+      const info = COUNTRY_INFO[pays.nom];
+      const geoPop = Number(pays.properties?.POP_EST || pays.properties?.pop_est || 0);
+      const popText = info?.pop || (geoPop > 0 ? `${(geoPop / 1e6).toFixed(1).replace('.', ',')} M` : '—');
+      const areaText = info?.area || '—';
+      const descText = info?.desc || 'Fiche détaillée non renseignée pour ce territoire.';
+
+      promptTitleEl.textContent = pays.nom;
+      promptSubEl.textContent = descText;
+      metaCapEl.textContent = cap ? cap.ville : '—';
+      metaAreaEl.textContent = areaText;
+      metaPopEl.textContent = popText;
+      countryMetaEl.classList.add('visible');
+    }
+
     function renderMap(paysList) {
       layerCountries.innerHTML = '';
       layerLabels.innerHTML = '';
@@ -914,11 +1003,7 @@
         path.addEventListener('click', (e) => {
           if (state.moved || state.mode !== 'explore') return;
           e.stopPropagation();
-          state.selectedId = pays.id;
-          layerCountries.querySelectorAll('.country.selected').forEach((el) => el.classList.remove('selected'));
-          path.classList.add('selected');
-          promptTitleEl.textContent = pays.nom;
-          promptSubEl.textContent = 'Exploration — change de mode pour jouer.';
+          showCountryExploreCard(pays, path);
         });
         layerCountries.appendChild(path);
 
@@ -986,8 +1071,7 @@
         stats.attempts += solved + state.errors;
       } else if (state.mode === 'distance') {
         const count = state.distanceDistances.length;
-        const avg = count ? state.distanceDistances.reduce((a, b) => a + b, 0) / count : 0;
-        stats.distanceSumKm += avg * count;
+        stats.distanceSumKm += state.totalKm;
         stats.distanceCount += count;
         stats.correct += state.distanceDistances.filter((d) => d <= 250).length;
         stats.attempts += count;
@@ -1018,14 +1102,20 @@
 
     function updateHudStats() {
       if (state.mode === 'targets') {
-        statRemainingEl.textContent = String(state.queue.length);
+        statLbl1.innerHTML = `Restant <strong id="stat-remaining">${state.queue.length}</strong>`;
+        statLbl2.innerHTML = `Score <strong id="stat-score">${state.score}</strong>`;
+        statLbl3.innerHTML = `Erreurs <strong id="stat-errors">${state.errors}</strong>`;
       } else if (state.mode === 'distance') {
-        statRemainingEl.textContent = String(Math.max(0, DISTANCE_ROUNDS - state.distanceRound));
+        const roundNum = Math.min(state.distanceRound + 1, state.queue.length || DISTANCE_ROUNDS);
+        const total = state.queue.length || DISTANCE_ROUNDS;
+        statLbl1.innerHTML = `Manche <strong>${roundNum}/${total}</strong>`;
+        statLbl2.innerHTML = `Cumul <strong>${Math.round(state.totalKm).toLocaleString('fr-FR')} km</strong>`;
+        statLbl3.innerHTML = `Score <strong>${state.score.toLocaleString('fr-FR')}</strong>`;
       } else {
-        statRemainingEl.textContent = '—';
+        statLbl1.innerHTML = `Pays <strong>${state.pays.length}</strong>`;
+        statLbl2.innerHTML = `Capitales <strong>${CAPITALS.length}</strong>`;
+        statLbl3.innerHTML = `Fiches <strong>${Object.keys(COUNTRY_INFO).length}</strong>`;
       }
-      statScoreEl.textContent = String(state.score);
-      statErrorsEl.textContent = String(state.errors);
     }
 
     function renderTargetStars() {
@@ -1038,7 +1128,7 @@
         const isSolved = state.solvedIds.has(cap.id);
 
         const star = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        star.setAttribute('d', starPath(x, y, 2.7));
+        star.setAttribute('d', starPath(x, y, 2.5));
         star.setAttribute('class', isSolved ? 'cap-star solved' : 'cap-star');
         star.dataset.id = cap.id;
         star.dataset.cx = String(x);
@@ -1048,7 +1138,7 @@
         const hit = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         hit.setAttribute('cx', x.toFixed(1));
         hit.setAttribute('cy', y.toFixed(1));
-        hit.setAttribute('r', '8.5');
+        hit.setAttribute('r', '8.0');
         hit.setAttribute('class', 'cap-hit');
         hit.addEventListener('click', (e) => {
           if (state.moved) return;
@@ -1098,10 +1188,15 @@
     }
 
     function startTargetsSeries() {
+      countryMetaEl.classList.remove('visible');
+      layerExplore.innerHTML = '';
       layerDistance.innerHTML = '';
+      btnSkip.style.display = '';
+      btnNext.textContent = 'Nouvelle série';
       state.solvedIds = new Set();
       state.errors = 0;
       state.score = 0;
+      state.totalKm = 0;
       state.mistakes = [];
       state.sessionRecorded = false;
       state.queue = shuffle(getRegionPool());
@@ -1110,12 +1205,17 @@
     }
 
     function startDistanceSeries() {
+      countryMetaEl.classList.remove('visible');
       layerTargets.innerHTML = '';
+      layerExplore.innerHTML = '';
       layerDistance.innerHTML = '';
+      btnSkip.style.display = '';
+      btnNext.textContent = 'Nouvelle série';
       state.queue = shuffle(getRegionPool()).slice(0, DISTANCE_ROUNDS);
       state.distanceRound = 0;
       state.distanceAnswered = false;
       state.distanceDistances = [];
+      state.totalKm = 0;
       state.errors = 0;
       state.score = 0;
       state.mistakes = [];
@@ -1126,16 +1226,17 @@
     function loadDistanceRound() {
       layerDistance.innerHTML = '';
       state.distanceAnswered = false;
+      btnNext.textContent = 'Nouvelle série';
       updateHudStats();
 
       if (state.distanceRound >= state.queue.length) {
         state.currentCapital = null;
         recordSessionStats();
         const avg = state.distanceDistances.length
-          ? Math.round(state.distanceDistances.reduce((a, b) => a + b, 0) / state.distanceDistances.length)
+          ? Math.round(state.totalKm / state.distanceDistances.length)
           : 0;
-        promptTitleEl.textContent = `Série terminée : ${state.score} pts`;
-        promptSubEl.textContent = `Distance moyenne : ${avg.toLocaleString('fr-FR')} km.`;
+        promptTitleEl.textContent = `Score final : ${state.score.toLocaleString('fr-FR')} / 50 000 pts`;
+        promptSubEl.textContent = `Distance cumulée : ${Math.round(state.totalKm).toLocaleString('fr-FR')} km (moy. ${avg.toLocaleString('fr-FR')} km).`;
         return;
       }
 
@@ -1151,8 +1252,9 @@
 
       const target = state.currentCapital;
       const distKm = Math.round(haversineKm(coords, target));
-      const pts = Math.max(0, Math.round(1000 * Math.exp(-distKm / 900)));
+      const pts = Math.round(5000 * Math.exp(-distKm / 2200));
       state.distanceDistances.push(distKm);
+      state.totalKm += distKm;
       state.score += pts;
       if (distKm > 400) {
         state.errors += 1;
@@ -1173,32 +1275,40 @@
       const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
       dot.setAttribute('cx', gx.toFixed(1));
       dot.setAttribute('cy', gy.toFixed(1));
-      dot.setAttribute('r', '2.1');
+      dot.setAttribute('r', '1.35');
       dot.setAttribute('class', 'guess-marker');
       layerDistance.appendChild(dot);
 
       const star = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      star.setAttribute('d', starPath(tx, ty, 3.4));
+      star.setAttribute('d', starPath(tx, ty, 2.2));
       star.setAttribute('class', 'answer-star');
       star.dataset.cx = String(tx);
       star.dataset.cy = String(ty);
       layerDistance.appendChild(star);
 
       updateScaling();
+      updateHudStats();
       promptTitleEl.textContent = `${target.ville} — ${distKm.toLocaleString('fr-FR')} km`;
-      promptSubEl.textContent = `+${pts} pts • ${target.pays}`;
+      promptSubEl.textContent = `+${pts.toLocaleString('fr-FR')} pts • Cumul : ${Math.round(state.totalKm).toLocaleString('fr-FR')} km`;
+      btnNext.textContent = state.distanceRound < state.queue.length - 1 ? 'Suivante' : 'Résultat final';
+    }
+
+    function startExploreMode() {
+      layerTargets.innerHTML = '';
+      layerDistance.innerHTML = '';
+      layerExplore.innerHTML = '';
+      btnSkip.style.display = 'none';
+      btnNext.textContent = 'Effacer';
+      countryMetaEl.classList.remove('visible');
+      promptTitleEl.textContent = 'Mode exploration';
+      promptSubEl.textContent = 'Clique sur un pays pour voir l’étoile de sa capitale et sa fiche.';
+      updateHudStats();
     }
 
     function startCurrentModeSeries() {
       if (state.mode === 'targets') startTargetsSeries();
       else if (state.mode === 'distance') startDistanceSeries();
-      else {
-        layerTargets.innerHTML = '';
-        layerDistance.innerHTML = '';
-        promptTitleEl.textContent = 'Mode exploration';
-        promptSubEl.textContent = 'Clique sur un pays pour voir son nom.';
-        updateHudStats();
-      }
+      else startExploreMode();
     }
 
     function getTwoPointers() {
@@ -1216,8 +1326,7 @@
       const [a, b] = pair;
       state.pinchStartDist = Math.max(10, pointerDistance(a, b));
       state.pinchStartVb = { ...viewBox };
-      const mid = clientToSvg((a.x + b.x) / 2, (a.y + b.y) / 2);
-      state.pinchStartSvgCenter = mid;
+      state.pinchStartSvgCenter = clientToSvg((a.x + b.x) / 2, (a.y + b.y) / 2);
     }
 
     svgEl.addEventListener('pointerdown', (e) => {
@@ -1243,7 +1352,7 @@
         if (!pair || !state.pinchStartVb) return;
         const [a, b] = pair;
         const scale = state.pinchStartDist / Math.max(10, pointerDistance(a, b));
-        const newW = Math.max(45, Math.min(WIDTH, state.pinchStartVb.w * scale));
+        const newW = Math.max(MIN_VB_W, Math.min(WIDTH, state.pinchStartVb.w * scale));
         const newH = (newW / WIDTH) * HEIGHT;
         const rect = svgEl.getBoundingClientRect();
         const midNormX = ((a.x + b.x) / 2 - rect.left) / rect.width;
@@ -1292,7 +1401,7 @@
     svgEl.addEventListener('wheel', (e) => {
       e.preventDefault();
       const pt = clientToSvg(e.clientX, e.clientY);
-      zoomAt(e.deltaY > 0 ? 1.2 : 0.8, pt.x, pt.y);
+      zoomAt(e.deltaY > 0 ? 1.38 : 0.72, pt.x, pt.y);
     }, { passive: false });
 
     svgEl.addEventListener('click', (e) => {
@@ -1301,8 +1410,8 @@
       handleDistanceGuess(unproject(pt.x, pt.y), e.clientX, e.clientY);
     });
 
-    document.getElementById('btn-zoom-in').addEventListener('click', () => zoomAt(0.7));
-    document.getElementById('btn-zoom-out').addEventListener('click', () => zoomAt(1.4));
+    document.getElementById('btn-zoom-in').addEventListener('click', () => zoomAt(0.55));
+    document.getElementById('btn-zoom-out').addEventListener('click', () => zoomAt(1.8));
     document.getElementById('btn-zoom-reset').addEventListener('click', () => focusRegion(state.region));
 
     btnLabels.addEventListener('click', () => {
@@ -1337,13 +1446,19 @@
         nextTargetRound(`${missed.ville} remis dans la série.`);
       } else if (state.mode === 'distance') {
         state.distanceDistances.push(5000);
+        state.totalKm += 5000;
         state.distanceRound += 1;
         loadDistanceRound();
       }
     });
 
     btnNext.addEventListener('click', () => {
-      if (state.mode === 'distance' && state.distanceAnswered && state.distanceRound < state.queue.length - 1) {
+      if (state.mode === 'explore') {
+        layerCountries.querySelectorAll('.country.selected').forEach((el) => el.classList.remove('selected'));
+        startExploreMode();
+        return;
+      }
+      if (state.mode === 'distance' && state.currentCapital && state.distanceAnswered) {
         state.distanceRound += 1;
         loadDistanceRound();
         return;
