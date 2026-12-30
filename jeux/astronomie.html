@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astronomie — À venir</title>
+  <style>
+    :root {
+      --bg: #e4ddd0;
+      --panel: #efe9dd;
+      --card: #f7f3eb;
+      --text: #2a241d;
+      --muted: #6c6256;
+      --accent: #b83b2a;
+      --border: rgba(76, 63, 48, 0.22);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #101622;
+      --panel: #172133;
+      --card: #1d293e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #e05a47;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+
+    :root[data-theme="light"] {
+      --bg: #eef2f6;
+      --panel: #ffffff;
+      --card: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #c2410c;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+
+    :root[data-theme="forest"] {
+      --bg: #0c1814;
+      --panel: #142620;
+      --card: #1a3129;
+      --text: #ecfdf5;
+      --muted: #95b8a8;
+      --accent: #34d399;
+      --border: rgba(134, 239, 172, 0.2);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    a.btn, button, select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.48rem;
+      padding: 0.38rem 0.68rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+    }
+
+    .box {
+      width: min(640px, 100%);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .tag {
+      align-self: flex-start;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    h1 { margin: 0; font-size: 1.35rem; }
+    p { margin: 0; color: var(--muted); line-height: 1.5; }
+
+    .astro-preview {
+      margin-top: 0.35rem;
+      padding: 0.8rem 0.9rem;
+      border-radius: 0.7rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .astro-preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .astro-preview-head strong { color: var(--text); }
+
+    .astro-modes {
+      margin: 0;
+      padding-left: 1.1rem;
+      display: grid;
+      gap: 0.25rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .astro-sample {
+      margin: 0;
+      padding: 0.65rem 0.75rem;
+      border-radius: 0.55rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="btn" id="link-hub" href="../index.html">← Hub</a>
+    <select id="select-theme" aria-label="Thème">
+      <option value="parchemin">Parchemin</option>
+      <option value="light">Clair</option>
+      <option value="dark">Sombre</option>
+      <option value="forest">Forêt</option>
+    </select>
+  </header>
+
+  <main>
+    <section class="box">
+      <span class="tag">À venir</span>
+      <h1>Astronomie</h1>
+      <p>Module en préparation : planètes, lunes, étoiles remarquables, constellations et galaxies majeures.</p>
+
+      <section class="astro-preview" aria-label="Aperçu du module Astronomie">
+        <div class="astro-preview-head">
+          <strong>À venir — 90 repères</strong>
+          <button id="btn-copy-sample" type="button">Copier JSON</button>
+        </div>
+        <ul class="astro-modes">
+          <li><strong>Échelle log :</strong> distances &amp; tailles (UA, al, pc)</li>
+          <li><strong>Radar de ciel :</strong> magnitude, zone, type physique</li>
+          <li><strong>Duel :</strong> comparaisons d’ordres de grandeur</li>
+        </ul>
+        <pre class="astro-sample"><code id="sample-json">[
+  { "id": "sun", "nom": "Soleil", "type": "etoile", "repere": "1,39 M km" },
+  { "id": "saturn", "nom": "Saturne", "type": "planete", "repere": "9,58 UA" },
+  { "id": "titan", "nom": "Titan", "type": "lune", "repere": "5 150 km" },
+  { "id": "orion", "nom": "Orion", "type": "constellation", "repere": "Hémisphère nord" },
+  { "id": "m31", "nom": "Andromède", "type": "galaxie", "repere": "2,5 M al" }
+]</code></pre>
+      </section>
+
+      <div class="meta">
+        <span>Objectif prévu : 90 entrées · Socle partagé Hub Ludique</span>
+        <span id="copy-status"></span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const KEY = 'hub_ludique_theme';
+    const sel = document.getElementById('select-theme');
+    const copyBtn = document.getElementById('btn-copy-sample');
+    const copyStatus = document.getElementById('copy-status');
+
+    function apply(t) {
+      document.documentElement.dataset.theme = t;
+      localStorage.setItem(KEY, t);
+      sel.value = t;
+      document.getElementById('link-hub').href = `../index.html?theme=${encodeURIComponent(t)}`;
+    }
+
+    copyBtn.addEventListener('click', async () => {
+      const text = document.getElementById('sample-json').textContent || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        copyStatus.textContent = 'JSON copié';
+      } catch {
+        copyStatus.textContent = 'Copie manuelle requise';
+      }
+      setTimeout(() => { copyStatus.textContent = ''; }, 1800);
+    });
+
+    sel.addEventListener('change', (e) => apply(e.target.value));
+    apply(new URLSearchParams(location.search).get('theme') || localStorage.getItem(KEY) || 'parchemin');
+  </script>
+</body>
+</html>
