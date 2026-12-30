@@ -133,7 +133,7 @@
     <section class="hero">
       <div>
         <h1>Atlas & Entraînement Interactif</h1>
-        <p>8 modules reliés au même socle de progression, de thèmes et de succès. Les modules déjà actifs lisent directement leur stockage local ; les suivants s’intègrent sur la même architecture.</p>
+        <p>7 modules reliés au même socle de progression, de thèmes et de succès (Pays & Capitales fusionnés dans Drapeaux ; Elementality renommé en Tableau périodique).</p>
       </div>
       <div class="global-progress">
         <div class="progress-row">
@@ -142,7 +142,7 @@
         </div>
         <div class="track"><div class="fill" id="global-fill"></div></div>
         <div class="kpis">
-          <div class="kpi"><span>Modules actifs</span><strong id="kpi-ready">1 / 8</strong></div>
+          <div class="kpi"><span>Modules actifs</span><strong id="kpi-ready">3 / 7</strong></div>
           <div class="kpi"><span>Succès</span><strong id="kpi-trophies">0 / 0</strong></div>
           <div class="kpi"><span>Erreurs à revoir</span><strong id="kpi-weak">0</strong></div>
         </div>
@@ -170,6 +170,7 @@
     const THEME_KEY = 'hub_theme_v1';
     const FLAGS_KEYS = ['hub_flags_v4', 'hub_flags_v3'];
     const ELEMENTS_KEY = 'hub_elements_v1';
+    const WORLD_MAP_KEY = 'hub_world_map_v1';
     const HUB_EXTRA_KEY = 'hub_modules_progress_v1';
 
     const MODULES = [
@@ -180,7 +181,7 @@
         href: 'jeux/elements.html',
         status: 'ready',
         totalItems: 118,
-        desc: 'Éléments chimiques, symboles, familles, quiz et révision sans conflit de nommage.',
+        desc: 'Éléments chimiques, symboles, familles, quiz et révision.',
         readProgress() {
           try {
             const raw = JSON.parse(localStorage.getItem(ELEMENTS_KEY) || 'null');
@@ -193,12 +194,12 @@
       },
       {
         id: 'flags',
-        title: 'Drapeaux',
+        title: 'Drapeaux, Pays & Capitales',
         subtitle: '195 pays',
         href: 'jeux/drapeaux.html',
         status: 'ready',
         totalItems: 195,
-        desc: 'Quiz, Pays → Drapeau, Capitale → Pays, saisie, révision et encyclopédie avec métadonnées.',
+        desc: 'Quiz, Pays → Drapeau, Capitale → Pays, saisie, révision et encyclopédie.',
         readProgress() {
           try {
             let raw = null;
@@ -214,24 +215,27 @@
         }
       },
       {
-        id: 'capitals',
-        title: 'Pays & Capitales',
-        subtitle: 'Géographie politique',
-        href: 'jeux/capitales.html',
-        status: 'wip',
-        totalItems: 195,
-        desc: 'Association rapide pays/capitales, formes courtes/officielles, saisie et file d’erreurs.',
-        readProgress: () => readExtra(HUB_EXTRA_KEY, 'capitals')
-      },
-      {
         id: 'world-map',
-        title: 'Carte du monde',
+        title: 'Mapmonde',
         subtitle: 'Relief & repères',
         href: 'jeux/carte-monde.html',
-        status: 'wip',
-        totalItems: 120,
-        desc: 'Placement de pays, capitales, frontières, grands fleuves, lacs, océans, continents et sommets.',
-        readProgress: () => readExtra(HUB_EXTRA_KEY, 'world-map')
+        status: 'ready',
+        totalItems: 260,
+        desc: 'Placement de pays, capitales, frontières, fleuves, lacs, océans, continents et sommets.',
+        readProgress() {
+          try {
+            const raw = JSON.parse(localStorage.getItem(WORLD_MAP_KEY) || 'null');
+            if (raw && Array.isArray(raw.mastered)) {
+              return {
+                mastered: raw.mastered.length,
+                missed: raw.missed && typeof raw.missed === 'object'
+                  ? Object.values(raw.missed).filter(n => n > 0).length : 0,
+                score: Number(raw?.score || 0)
+              };
+            }
+          } catch (_) {}
+          return readExtra(HUB_EXTRA_KEY, 'world-map');
+        }
       },
       {
         id: 'science-nature',
@@ -275,6 +279,17 @@
       }
     ];
 
+    const TROPHIES = [
+      { id: 'first-step', title: 'Premier pas', desc: 'Maîtriser au moins 10 entrées dans n’importe quel module.', check: rows => rows.some(r => r.mastered >= 10) },
+      { id: 'vexillo-50', title: 'Vexillologue', desc: 'Atteindre 50 drapeaux maîtrisés sur 195.', check: rows => rows.find(r => r.id === 'flags')?.mastered >= 50 },
+      { id: 'vexillo-195', title: 'Maître du globe', desc: 'Valider les 195 drapeaux du monde.', check: rows => rows.find(r => r.id === 'flags')?.mastered >= 195 },
+      { id: 'chimiste', title: 'Paillasse ouverte', desc: 'Maîtriser au moins 30 éléments du tableau périodique.', check: rows => rows.find(r => r.id === 'elements')?.mastered >= 30 },
+      { id: 'cartographe', title: 'Cartographe', desc: 'Placer au moins 40 repères sur la Mapmonde.', check: rows => (rows.find(r => r.id === 'world-map')?.mastered || 0) >= 40 },
+      { id: 'naturaliste', title: 'Naturaliste d’Europe', desc: 'Cumuler 40 espèces maîtrisées en Faune et Oiseaux d’Europe.', check: rows => { const f = rows.find(x => x.id === 'fauna-eu')?.mastered || 0; const b = rows.find(x => x.id === 'birds-eu')?.mastered || 0; return (f + b) >= 40; } },
+      { id: 'cosmos', title: 'Veilleur du ciel', desc: 'Atteindre 50 % dans le module Astronomie.', check: rows => { const r = rows.find(x => x.id === 'astronomy'); return r && r.mastered / r.totalItems >= 0.5; } },
+      { id: 'clean-slate', title: 'Sans rature', desc: 'Avoir 0 erreur active sur les modules démarrés.', check: rows => rows.some(r => r.mastered > 0) && rows.every(r => r.missed === 0) }
+    ];
+
     function readExtra(storageKey, id) {
       try {
         const raw = JSON.parse(localStorage.getItem(storageKey) || '{}');
@@ -304,19 +319,13 @@
           flagsRaw.theme = theme;
           localStorage.setItem('hub_flags_v4', JSON.stringify(flagsRaw));
         }
+        const mapRaw = JSON.parse(localStorage.getItem(WORLD_MAP_KEY) || 'null');
+        if (mapRaw && typeof mapRaw === 'object') {
+          mapRaw.theme = theme;
+          localStorage.setItem(WORLD_MAP_KEY, JSON.stringify(mapRaw));
+        }
       } catch (_) {}
     }
-
-    const TROPHIES = [
-      { id: 'first-step', title: 'Premier pas', desc: 'Maîtriser au moins 10 entrées dans n’importe quel module.', check: rows => rows.some(r => r.mastered >= 10) },
-      { id: 'vexillo-50', title: 'Vexillologue', desc: 'Atteindre 50 drapeaux maîtrisés sur 195.', check: rows => rows.find(r => r.id === 'flags')?.mastered >= 50 },
-      { id: 'vexillo-195', title: 'Maître du globe', desc: 'Valider les 195 drapeaux du monde.', check: rows => rows.find(r => r.id === 'flags')?.mastered >= 195 },
-      { id: 'chimiste', title: 'Paillasse ouverte', desc: 'Maîtriser au moins 30 éléments du tableau périodique.', check: rows => rows.find(r => r.id === 'elements')?.mastered >= 30 },
-      { id: 'geo-duo', title: 'Cartographe', desc: 'Atteindre 50 % sur Drapeaux ou Pays & Capitales.', check: rows => ['flags', 'capitals'].some(id => { const r = rows.find(x => x.id === id); return r && r.mastered / r.totalItems >= 0.5; }) },
-      { id: 'naturaliste', title: 'Naturaliste d’Europe', desc: 'Cumuler 40 espèces maîtrisées en Faune et Oiseaux d’Europe.', check: rows => { const f = rows.find(x => x.id === 'fauna-eu')?.mastered || 0; const b = rows.find(x => x.id === 'birds-eu')?.mastered || 0; return (f + b) >= 40; } },
-      { id: 'cosmos', title: 'Veilleur du ciel', desc: 'Atteindre 50 % dans le module Astronomie.', check: rows => { const r = rows.find(x => x.id === 'astronomy'); return r && r.mastered / r.totalItems >= 0.5; } },
-      { id: 'clean-slate', title: 'Sans rature', desc: 'Avoir 0 erreur active sur les modules démarrés.', check: rows => rows.some(r => r.mastered > 0) && rows.every(r => r.missed === 0) }
-    ];
 
     function render() {
       const rows = MODULES.map(m => ({ ...m, ...m.readProgress() }));
@@ -385,6 +394,7 @@
         theme: getTheme(),
         hub_flags_v4: localStorage.getItem('hub_flags_v4'),
         hub_elements_v1: localStorage.getItem(ELEMENTS_KEY),
+        hub_world_map_v1: localStorage.getItem(WORLD_MAP_KEY),
         hub_modules_progress_v1: localStorage.getItem(HUB_EXTRA_KEY)
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -404,6 +414,7 @@
         if (data.theme) setTheme(data.theme);
         if (data.hub_flags_v4) localStorage.setItem('hub_flags_v4', data.hub_flags_v4);
         if (data.hub_elements_v1) localStorage.setItem(ELEMENTS_KEY, data.hub_elements_v1);
+        if (data.hub_world_map_v1) localStorage.setItem(WORLD_MAP_KEY, data.hub_world_map_v1);
         if (data.hub_modules_progress_v1) localStorage.setItem(HUB_EXTRA_KEY, data.hub_modules_progress_v1);
         render();
       } catch (_) {}
