@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faune d'Europe — Atelier Naturaliste</title>
+  <style>
+    :root {
+      --bg: #e4ddd0;
+      --panel: #efe9dd;
+      --card: #f7f3eb;
+      --text: #2a241d;
+      --muted: #6c6256;
+      --accent: #b83b2a;
+      --accent-2: #2e6f40;
+      --ok: #2e6f40;
+      --err: #b91c1c;
+      --warn: #b45309;
+      --border: rgba(76, 63, 48, 0.22);
+      --pill: #e5ddd0;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #101622;
+      --panel: #172133;
+      --card: #1d293e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #e05a47;
+      --accent-2: #34d399;
+      --ok: #4ade80;
+      --err: #f87171;
+      --warn: #fbbf24;
+      --border: rgba(148, 163, 184, 0.22);
+      --pill: #111927;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #eef2f6;
+      --panel: #ffffff;
+      --card: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #c2410c;
+      --accent-2: #15803d;
+      --ok: #15803d;
+      --err: #dc2626;
+      --warn: #b45309;
+      --border: rgba(15, 23, 42, 0.14);
+      --pill: #f1f5f9;
+    }
+
+    :root[data-theme="forest"] {
+      --bg: #0c1814;
+      --panel: #142620;
+      --card: #1a3129;
+      --text: #ecfdf5;
+      --muted: #95b8a8;
+      --accent: #34d399;
+      --accent-2: #2dd4bf;
+      --ok: #4ade80;
+      --err: #f87171;
+      --warn: #fbbf24;
+      --border: rgba(134, 239, 172, 0.2);
+      --pill: #0f1f19;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      align-items: center;
+    }
+
+    a.btn, button, select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.48rem;
+      padding: 0.36rem 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .pill {
+      background: var(--pill);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.24rem 0.62rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .pill strong { color: var(--text); }
+
+    main {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 0.95rem;
+      flex: 1;
+    }
+
+    @media (max-width: 920px) { main { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .kicker {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    h1, h2, h3 { margin: 0; }
+    h1 { font-size: 1.22rem; }
+    h2 { font-size: 1rem; }
+
+    .clues {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .clue {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.82rem;
+    }
+
+    .clue small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      margin-bottom: 0.15rem;
+    }
+
+    .clue.locked { opacity: 0.55; border-style: dashed; }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .choice {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 0.7rem;
+      padding: 0.75rem 0.8rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      transition: transform 0.1s ease, border-color 0.1s ease;
+    }
+
+    .choice:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--accent); }
+    .choice.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--card)); }
+    .choice.ko { border-color: var(--err); background: color-mix(in srgb, var(--err) 14%, var(--card)); }
+    .choice .latin { font-style: italic; font-size: 0.76rem; color: var(--muted); }
+
+    .board {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.7rem;
+      padding: 0.65rem;
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    @media (max-width: 560px) { .board { grid-template-columns: 1fr; } }
+
+    .specimen-svg {
+      width: 120px;
+      height: 86px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+    }
+
+    .feedback {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      padding: 0.7rem 0.8rem;
+      font-size: 0.86rem;
+      line-height: 1.4;
+      min-height: 3.1rem;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .catalog-controls {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .catalog-controls input {
+      flex: 1;
+      min-width: 160px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.48rem;
+      padding: 0.36rem 0.65rem;
+      font-size: 0.82rem;
+    }
+
+    .species-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      max-height: 430px;
+      overflow: auto;
+      padding-right: 0.2rem;
+    }
+
+    .species-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      padding: 0.55rem 0.7rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .species-row:hover { border-color: var(--accent); }
+    .species-row strong { display: block; font-size: 0.88rem; }
+    .species-row small { color: var(--muted); font-size: 0.75rem; }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .tag.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, var(--border)); }
+    .tag.due { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--border)); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="group">
+      <a class="btn" id="link-hub" href="../index.html">← Hub</a>
+      <button id="mode-radar" type="button" class="active">Radar d'indices</button>
+      <button id="mode-duel" type="button">Duel de sosies</button>
+      <button id="mode-intruder" type="button">Chasse à l'intrus</button>
+      <select id="filter-class" aria-label="Classe zoologique">
+        <option value="all">Classe : Toutes</option>
+        <option value="mammifere">Mammifères</option>
+        <option value="amphibien">Amphibiens</option>
+      </select>
+      <select id="select-theme" aria-label="Thème">
+        <option value="parchemin">Parchemin</option>
+        <option value="light">Clair</option>
+        <option value="dark">Sombre</option>
+        <option value="forest">Forêt</option>
+      </select>
+    </div>
+
+    <div class="group">
+      <span class="pill">Score <strong id="hud-score">0</strong></span>
+      <span class="pill">Série <strong id="hud-streak">0</strong></span>
+      <span class="pill">Maîtrise <strong id="hud-mastered">0/60</strong></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="top-meta">
+        <span class="kicker" id="round-kicker">Radar d'indices</span>
+        <span class="pill" id="round-counter">Manche 1/10</span>
+      </div>
+
+      <div class="board">
+        <svg class="specimen-svg" id="specimen-svg" viewBox="0 0 120 86" aria-label="Silhouette schématique"></svg>
+        <div>
+          <h1 id="round-title">Chargement…</h1>
+          <p id="round-sub" style="margin:0.25rem 0 0;color:var(--muted);font-size:0.86rem;"></p>
+        </div>
+      </div>
+
+      <div class="clues" id="clues"></div>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback">Sélectionne la bonne réponse pour valider l'observation.</div>
+
+      <div class="actions">
+        <div class="group">
+          <button id="btn-clue" type="button">Révéler un indice (-20 pts)</button>
+          <button id="btn-review-toggle" type="button">Erreurs à revoir (0)</button>
+        </div>
+        <button id="btn-next" type="button" class="active" disabled>Suivant →</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="top-meta">
+        <h2>Carnet de terrain</h2>
+        <span class="pill" id="catalog-count">0 espèces</span>
+      </div>
+      <div class="catalog-controls">
+        <input id="search-species" type="search" placeholder="Filtrer espèce, trace, habitat…" />
+      </div>
+      <div class="species-list" id="species-list"></div>
+    </aside>
+  </main>
+
+  <script>
+    const THEME_KEY = 'hub_ludique_theme';
+    const PROGRESS_KEY = 'hub_ludique_progress_v1';
+
+    const SPECIES = [
+      { id: 'renard', nom: 'Renard roux', latin: 'Vulpes vulpes', classe: 'mammifere', silhouette: 'canid', habitat: 'Lisières, bocage, périurbain', trace: 'Piste rectiligne, pelote allongée torsadée', regime: 'Omnivore opportuniste', discriminant: 'Queue très fournie à pointe blanche', sosieId: 'chien-viverrin', sosieDiff: 'Pointe blanche de queue vs masque facial sombre plus large' },
+      { id: 'chien-viverrin', nom: 'Chien viverrin', latin: 'Nyctereutes procyonoides', classe: 'mammifere', silhouette: 'canid', habitat: 'Zones humides, forêts alluviales', trace: 'Latrines collectives, empreinte arrondie', regime: 'Omnivore, hivernation partielle', discriminant: 'Masque noir encadrant les joues, queue courte', sosieId: 'renard', sosieDiff: 'Pas de pointe blanche marquée, torpeur hivernale' },
+      { id: 'chevreuil', nom: 'Chevreuil européen', latin: 'Capreolus capreolus', classe: 'mammifere', silhouette: 'cervid', habitat: 'Bois clairs, lisières, cultures', trace: 'Sabots fins en cœur, aboiement rauque', regime: 'Sélectif (bourgeons, ronces, herbes)', discriminant: 'Miroir anal blanc en forme de cœur (femelle)', sosieId: 'daim', sosieDiff: 'Taille modeste sans palmure large ni taches estivales' },
+      { id: 'daim', nom: 'Daim européen', latin: 'Dama dama', classe: 'mammifere', silhouette: 'cervid', habitat: 'Forêts mixtes, parcs clos', trace: 'Sabots un peu plus larges, raïement', regime: 'Herbivore (feuilles, glands, graminées)', discriminant: 'Bois palmés chez le mâle, pelage souvent tacheté', sosieId: 'chevreuil', sosieDiff: 'Bois palmés et queue plus longue bordée de noir' },
+      { id: 'blaireau', nom: 'Blaireau européen', latin: 'Meles meles', classe: 'mammifere', silhouette: 'mustelid', habitat: 'Versants boisés, talus', trace: 'Grands terriers à seuil aplati, 5 doigts', regime: 'Insectivore / vers de terre, omnivore', discriminant: 'Deux bandes noires longitudinales sur la tête', sosieId: 'loutre', sosieDiff: 'Corps massif trapu et bandes faciales vs museau aquatique' },
+      { id: 'loutre', nom: 'Loutre d’Europe', latin: 'Lutra lutra', classe: 'mammifere', silhouette: 'mustelid', habitat: 'Rivières vives, étangs, littoraux', trace: 'Épreintes riches en arêtes, palmures', regime: 'Piscivore opportuniste', discriminant: 'Queue épaisse à la base, tête aplatie', sosieId: 'blaireau', sosieDiff: 'Inféodée aux cours d’eau, queue fuselée sans bandes blanches' },
+      { id: 'herisson', nom: 'Hérisson d’Europe', latin: 'Erinaceus europaeus', classe: 'mammifere', silhouette: 'hedgehog', habitat: 'Haies, jardins, lisières', trace: 'Crottes sombres à débris de coléoptères', regime: 'Insectivore (carabes, limaces, vers)', discriminant: 'Revêtement de piquants, mise en boule', sosieId: 'blaireau', sosieDiff: 'Piquants dorsaux et petite taille' },
+      { id: 'castor', nom: 'Castor d’Europe', latin: 'Castor fiber', classe: 'mammifere', silhouette: 'rodent', habitat: 'Cours d’eau bordés de saules/peupliers', trace: 'Coupes d’arbres en crayon, barrages, huttes', regime: 'Strictement herbivore / xylophage', discriminant: 'Queue large, plate et écailleuse', sosieId: 'loutre', sosieDiff: 'Queue aplatie en pagaie (pas ronde/fuselée)' },
+      { id: 'salamandre', nom: 'Salamandre tachetée', latin: 'Salamandra salamandra', classe: 'amphibien', silhouette: 'newt', habitat: 'Forêts feuillues fraîches et humides', trace: 'Larves branchiées dans ruisselets', regime: 'Prédateur nocturne (limaces, cloportes)', discriminant: 'Robe noire à taches jaunes contrastées, glandes parotoïdes', sosieId: 'triton-alpes', sosieDiff: 'Queue ronde (pas comprimée), taches jaunes massives' },
+      { id: 'triton-alpes', nom: 'Triton alpestre', latin: 'Ichthyosaura alpestris', classe: 'amphibien', silhouette: 'newt', habitat: 'Mares forestières, montagnes', trace: 'Œufs enveloppés un à un dans des feuilles', regime: 'Invertébrés aquatiques puis terrestres', discriminant: 'Ventre orangé uni sans taches, dos ardoisé', sosieId: 'salamandre', sosieDiff: 'Taille plus fine, ventre orangé vif non maculé' },
+      { id: 'crapaud-commun', nom: 'Crapaud commun', latin: 'Bufo bufo', classe: 'amphibien', silhouette: 'anuran', habitat: 'Forêts, prairies, mares profondes', trace: 'Cordons d’œufs doubles en chapelet', regime: 'Insectivore (fourmis, coléoptères)', discriminant: 'Peau verruqueuse sèche, pupilles horizontales dorées', sosieId: 'grenouille-rousse', sosieDiff: 'Cordons d’œufs et marche lourde (peu de bonds)' },
+      { id: 'grenouille-rousse', nom: 'Grenouille rousse', latin: 'Rana temporaria', classe: 'amphibien', silhouette: 'anuran', habitat: 'Prairies humides, forêts, tourbières', trace: 'Amas d’œufs flottants en surface', regime: 'Invertébrés terrestres', discriminant: 'Tache temporale sombre derrière l’œil', sosieId: 'crapaud-commun', sosieDiff: 'Peau plus lisse, amas d’œufs, bonds amples' },
+    ];
+
+    const state = {
+      mode: 'radar',
+      cls: 'all',
+      reviewOnly: false,
+      roundIndex: 0,
+      cluesShown: 1,
+      locked: false,
+      score: 0,
+      streak: 0,
+      mastered: new Set(),
+      due: new Set(),
+      current: null,
+      choices: [],
+    };
+
+    const elScore = document.getElementById('hud-score');
+    const elStreak = document.getElementById('hud-streak');
+    const elMastered = document.getElementById('hud-mastered');
+    const elKicker = document.getElementById('round-kicker');
+    const elCounter = document.getElementById('round-counter');
+    const elTitle = document.getElementById('round-title');
+    const elSub = document.getElementById('round-sub');
+    const elClues = document.getElementById('clues');
+    const elChoices = document.getElementById('choices');
+    const elFeedback = document.getElementById('feedback');
+    const elSvg = document.getElementById('specimen-svg');
+    const elBtnClue = document.getElementById('btn-clue');
+    const elBtnNext = document.getElementById('btn-next');
+    const elBtnReview = document.getElementById('btn-review-toggle');
+    const elSearch = document.getElementById('search-species');
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem(THEME_KEY, theme);
+      document.getElementById('select-theme').value = theme;
+      document.getElementById('link-hub').href = `../index.html?theme=${encodeURIComponent(theme)}`;
+    }
+
+    function loadSavedSets() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY));
+        if (Array.isArray(raw?.faunaMastered)) state.mastered = new Set(raw.faunaMastered);
+        if (Array.isArray(raw?.faunaDue)) state.due = new Set(raw.faunaDue);
+        if (raw?.scores?.fauna) state.score = Number(raw.scores.fauna) || 0;
+      } catch {}
+    }
+
+    function syncHubProgress() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {};
+        const masteredMap = { ...(raw.mastered || {}) };
+        const scoresMap = { ...(raw.scores || {}) };
+        const errorsMap = { ...(raw.errors || {}) };
+        masteredMap.fauna = Math.min(60, state.mastered.size * 5);
+        scoresMap.fauna = Math.max(scoresMap.fauna || 0, state.score);
+        errorsMap.fauna = state.due.size;
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify({
+          ...raw,
+          mastered: masteredMap,
+          scores: scoresMap,
+          errors: errorsMap,
+          faunaMastered: [...state.mastered],
+          faunaDue: [...state.due],
+        }));
+      } catch {}
+      elScore.textContent = String(state.score);
+      elStreak.textContent = String(state.streak);
+      elMastered.textContent = `${Math.min(60, state.mastered.size * 5)}/60`;
+      elBtnReview.textContent = `Erreurs à revoir (${state.due.size})`;
+    }
+
+    function drawSilhouette(kind, reveal = false) {
+      const fill = reveal ? 'var(--accent)' : 'var(--muted)';
+      const shapes = {
+        canid: `<path d="M18 58 L38 45 L72 44 L94 30 L96 42 L82 52 L82 72 L74 72 L74 56 L46 56 L46 72 L38 72 L38 56 L14 66 Z" fill="${fill}" opacity="0.85"/>`,
+        cervid: `<path d="M26 56 L44 43 L74 43 L88 26 L93 12 M89 24 L99 16 M78 55 L78 73 L71 73 L71 56 L47 56 L47 73 L40 73 L40 55 Z" fill="${fill}" stroke="${fill}" stroke-width="2" opacity="0.85"/>`,
+        mustelid: `<path d="M18 56 Q48 42 84 48 L98 44 L96 55 L82 57 L82 68 L74 68 L74 58 L38 58 L38 68 L30 68 Z" fill="${fill}" opacity="0.85"/>`,
+        hedgehog: `<path d="M24 62 Q48 24 88 54 Q96 59 94 65 L22 65 Z" fill="${fill}" opacity="0.85"/>`,
+        rodent: `<path d="M14 64 L34 54 Q58 42 84 48 L96 54 L92 64 L36 64 Z" fill="${fill}" opacity="0.85"/>`,
+        newt: `<path d="M14 58 Q48 44 86 48 L104 46 L94 55 L84 55 Q52 62 24 64 Z" fill="${fill}" opacity="0.85"/>`,
+        anuran: `<path d="M22 63 Q34 36 64 38 Q84 40 94 54 L96 64 L22 64 Z" fill="${fill}" opacity="0.85"/>`,
+      };
+      elSvg.innerHTML = shapes[kind] || shapes.canid;
+    }
+
+    function getPool() {
+      let base = state.cls === 'all' ? SPECIES : SPECIES.filter((s) => s.classe === state.cls);
+      if (state.reviewOnly && state.due.size) {
+        const filtered = base.filter((s) => state.due.has(s.id));
+        if (filtered.length) base = filtered;
+      }
+      return base;
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function renderCatalog() {
+      const q = elSearch.value.trim().toLowerCase();
+      const rows = SPECIES.filter((s) => {
+        if (state.cls !== 'all' && s.classe !== state.cls) return false;
+        if (!q) return true;
+        return `${s.nom} ${s.latin} ${s.habitat} ${s.trace} ${s.discriminant}`.toLowerCase().includes(q);
+      });
+      document.getElementById('catalog-count').textContent = `${rows.length} espèces`;
+      document.getElementById('species-list').innerHTML = rows.map((s) => {
+        const isOk = state.mastered.has(s.id);
+        const isDue = state.due.has(s.id);
+        const tag = isOk ? '<span class="tag ok">Maîtrisé</span>' : isDue ? '<span class="tag due">À revoir</span>' : '<span class="tag">Nouveau</span>';
+        return `
+          <div class="species-row" data-id="${s.id}">
+            <div>
+              <strong>${s.nom}</strong>
+              <small>${s.classe === 'mammifere' ? 'Mammifère' : 'Amphibien'} · ${s.habitat}</small>
+            </div>
+            ${tag}
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.species-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          const sp = SPECIES.find((x) => x.id === row.dataset.id);
+          if (!sp) return;
+          drawSilhouette(sp.silhouette, true);
+          elFeedback.innerHTML = `<strong>${sp.nom}</strong> (<em>${sp.latin}</em>) — ${sp.discriminant}. Trace : ${sp.trace}.`;
+        });
+      });
+    }
+
+    function buildRound() {
+      const pool = getPool();
+      if (!pool.length) return;
+      state.locked = false;
+      state.cluesShown = 1;
+      elBtnNext.disabled = true;
+      elBtnClue.disabled = false;
+
+      const target = pool[state.roundIndex % pool.length];
+      state.current = target;
+      elCounter.textContent = `Manche ${(state.roundIndex % pool.length) + 1}/${pool.length}`;
+      drawSilhouette(target.silhouette, false);
+
+      if (state.mode === 'duel') {
+        elKicker.textContent = 'Duel de sosies';
+        const rival = SPECIES.find((s) => s.id === target.sosieId) || pool.find((s) => s.id !== target.id) || target;
+        state.choices = shuffle([target, rival]);
+        elTitle.textContent = 'Critère discriminant';
+        elSub.textContent = target.discriminant;
+        elClues.innerHTML = `
+          <div class="clue"><small>Milieu</small>${target.habitat}</div>
+          <div class="clue locked"><small>Piège fréquent</small>${target.sosieDiff}</div>
+        `;
+        renderChoices(state.choices, target, `${target.nom} : ${target.discriminant}.`);
+        return;
+      }
+
+      if (state.mode === 'intruder') {
+        elKicker.textContent = "Chasse à l'intrus";
+        const distractors = shuffle(SPECIES.filter((s) => s.classe !== target.classe)).slice(0, 3);
+        const cards = shuffle([target, ...distractors]);
+        state.choices = cards;
+        elTitle.textContent = `Scène : ${target.habitat}`;
+        elSub.textContent = `Trace relevée : ${target.trace}. Quelle espèce ne colle pas à cette classe/scène ?`;
+        const intruder = distractors[0];
+        elClues.innerHTML = `<div class="clue"><small>Indice</small>Repère l'espèce d'une autre classe (${target.classe === 'mammifere' ? 'amphibien' : 'mammifère'} intrus).</div>`;
+        elChoices.innerHTML = '';
+        cards.forEach((sp) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'choice';
+          b.innerHTML = `<strong>${sp.nom}</strong><span class="latin">${sp.latin}</span><small style="color:var(--muted)">${sp.regime}</small>`;
+          b.addEventListener('click', () => resolveChoice(b, sp.id === intruder.id, intruder, `${intruder.nom} est un ${intruder.classe}, pas un ${target.classe}.`));
+          elChoices.appendChild(b);
+        });
+        elFeedback.textContent = "Clique l'intrus de la scène.";
+        return;
+      }
+
+      elKicker.textContent = "Radar d'indices";
+      elTitle.textContent = 'Identifier l’espèce';
+      elSub.textContent = 'Révèle au besoin avant de verrouiller.';
+      const distractors = shuffle(SPECIES.filter((s) => s.id !== target.id)).slice(0, 3);
+      state.choices = shuffle([target, ...distractors]);
+      renderRadarClues(target);
+      renderChoices(state.choices, target, `${target.nom} (${target.latin}) — ${target.discriminant}.`);
+    }
+
+    function renderRadarClues(target) {
+      const slots = [
+        { label: 'Habitat', val: target.habitat },
+        { label: 'Trace / Ponte', val: target.trace },
+        { label: 'Critère clé', val: target.discriminant },
+      ];
+      elClues.innerHTML = slots.map((s, i) => {
+        const locked = i >= state.cluesShown;
+        return `<div class="clue ${locked ? 'locked' : ''}"><small>${s.label}</small>${locked ? 'Masqué' : s.val}</div>`;
+      }).join('');
+    }
+
+    function renderChoices(list, target, explanation) {
+      elChoices.innerHTML = '';
+      list.forEach((sp) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'choice';
+        b.innerHTML = `<strong>${sp.nom}</strong><span class="latin">${sp.latin}</span><small style="color:var(--muted)">${sp.regime}</small>`;
+        b.addEventListener('click', () => resolveChoice(b, sp.id === target.id, target, explanation));
+        elChoices.appendChild(b);
+      });
+      elFeedback.textContent = 'Sélectionne la bonne espèce.';
+    }
+
+    function resolveChoice(btn, isOk, target, explanation) {
+      if (state.locked) return;
+      state.locked = true;
+      elBtnNext.disabled = false;
+      elBtnClue.disabled = true;
+      drawSilhouette(target.silhouette, true);
+
+      if (isOk) {
+        btn.classList.add('ok');
+        state.streak += 1;
+        state.score += Math.max(40, (120 - (state.cluesShown - 1) * 20) * Math.min(3, state.streak));
+        state.mastered.add(target.id);
+        state.due.delete(target.id);
+        elFeedback.innerHTML = `<strong>Validé :</strong> ${explanation}`;
+      } else {
+        btn.classList.add('ko');
+        state.streak = 0;
+        state.due.add(state.current.id);
+        elFeedback.innerHTML = `<strong>À revoir :</strong> ${explanation}`;
+      }
+      syncHubProgress();
+      renderCatalog();
+    }
+
+    document.getElementById('mode-radar').addEventListener('click', (e) => {
+      state.mode = 'radar';
+      document.querySelectorAll('header button[id^="mode-"]').forEach((b) => b.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      state.roundIndex = 0;
+      buildRound();
+    });
+
+    document.getElementById('mode-duel').addEventListener('click', (e) => {
+      state.mode = 'duel';
+      document.querySelectorAll('header button[id^="mode-"]').forEach((b) => b.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      state.roundIndex = 0;
+      buildRound();
+    });
+
+    document.getElementById('mode-intruder').addEventListener('click', (e) => {
+      state.mode = 'intruder';
+      document.querySelectorAll('header button[id^="mode-"]').forEach((b) => b.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      state.roundIndex = 0;
+      buildRound();
+    });
+
+    elBtnClue.addEventListener('click', () => {
+      if (state.locked || state.mode !== 'radar' || !state.current) return;
+      if (state.cluesShown < 3) {
+        state.cluesShown += 1;
+        state.score = Math.max(0, state.score - 20);
+        renderRadarClues(state.current);
+        syncHubProgress();
+      }
+    });
+
+    elBtnReview.addEventListener('click', () => {
+      state.reviewOnly = !state.reviewOnly;
+      elBtnReview.classList.toggle('active', state.reviewOnly);
+      state.roundIndex = 0;
+      buildRound();
+    });
+
+    elBtnNext.addEventListener('click', () => {
+      state.roundIndex += 1;
+      buildRound();
+    });
+
+    document.getElementById('filter-class').addEventListener('change', (e) => {
+      state.cls = e.target.value;
+      state.roundIndex = 0;
+      renderCatalog();
+      buildRound();
+    });
+
+    document.getElementById('select-theme').addEventListener('change', (e) => applyTheme(e.target.value));
+    elSearch.addEventListener('input', renderCatalog);
+
+    loadSavedSets();
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    applyTheme(urlTheme || localStorage.getItem(THEME_KEY) || 'parchemin');
+    syncHubProgress();
+    renderCatalog();
+    buildRound();
+  </script>
+</body>
+</html>
