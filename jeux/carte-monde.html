@@ -1,7 +1,4 @@
 const MAP_MONDE_CONFIG = {
-  // Adapte selon l'emplacement de ta page :
-  // - '../data/countries-110m.geojson' si la page est dans un sous-dossier (ex. jeux/)
-  // - './data/countries-110m.geojson' si la page est à la racine
   url: '../data/countries-110m.geojson',
   erreurSelector: '#map-erreur',
   conteneurSelector: '#map-monde',
@@ -66,9 +63,6 @@ function afficherErreurMapMonde(message) {
 }
 
 function rendreMapMonde({ geojson, pays }) {
-  // Branche ici ton moteur de rendu actuel :
-  // - Si tu as une fonction existante : dessinerCarte(geojson, pays);
-  // - Si tu utilises Leaflet : L.geoJSON(geojson).addTo(map);
   window.mapMondeData = { geojson, pays };
   console.log(`Map Monde prête : ${pays.length} pays chargés.`);
 }
