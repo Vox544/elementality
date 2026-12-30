@@ -12,7 +12,6 @@
       --text: #2a241d;
       --muted: #6c6256;
       --accent: #b83b2a;
-      --accent-soft: rgba(184, 59, 42, 0.12);
       --ok: #2e6f40;
       --draft: #7a6a58;
       --border: rgba(76, 63, 48, 0.22);
@@ -28,7 +27,6 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #e05a47;
-      --accent-soft: rgba(224, 90, 71, 0.18);
       --ok: #4ade80;
       --draft: #94a3b8;
       --border: rgba(148, 163, 184, 0.22);
@@ -44,7 +42,6 @@
       --text: #0f172a;
       --muted: #475569;
       --accent: #c2410c;
-      --accent-soft: rgba(194, 65, 12, 0.12);
       --ok: #15803d;
       --draft: #64748b;
       --border: rgba(15, 23, 42, 0.14);
@@ -60,7 +57,6 @@
       --text: #ecfdf5;
       --muted: #95b8a8;
       --accent: #34d399;
-      --accent-soft: rgba(52, 211, 153, 0.16);
       --ok: #4ade80;
       --draft: #86efac;
       --border: rgba(134, 239, 172, 0.2);
@@ -101,10 +97,7 @@
       white-space: nowrap;
     }
 
-    .header-center {
-      display: flex;
-      justify-content: center;
-    }
+    .header-center { display: flex; justify-content: center; }
 
     .header-actions {
       display: flex;
@@ -316,7 +309,7 @@
         <h1>Atlas &amp; Entraînement Interactif</h1>
         <p>
           7 modules reliés au même socle de progression, de thèmes et de succès
-          (Pays &amp; Capitales fusionnés dans Drapeaux ; Elementality renommé en Tableau périodique)[span_2](start_span)[span_2](end_span).
+          (Pays &amp; Capitales fusionnés dans Drapeaux ; Elementality renommé en Tableau périodique)[cite: 1].
         </p>
       </div>
       <div class="summary-box">
@@ -336,7 +329,7 @@
     <section>
       <div class="section-head">
         <h2>Modules</h2>
-        <span id="modules-meta">4 prêts · 3 à construire</span>
+        <span id="modules-meta">4 prêts · 3 à venir</span>
       </div>
       <div class="modules-grid" id="modules-grid"></div>
     </section>
@@ -439,10 +432,20 @@
       };
     }
 
+    function normalizeProgress(raw) {
+      const def = defaultProgress();
+      if (!raw || typeof raw !== 'object') return def;
+      return {
+        ...raw,
+        mastered: { ...def.mastered, ...(raw.mastered || {}) },
+        scores: { ...(raw.scores || {}) },
+        errors: { ...(raw.errors || {}) },
+      };
+    }
+
     function loadProgress() {
       try {
-        const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY));
-        return raw ? { ...defaultProgress(), ...raw, mastered: { ...defaultProgress().mastered, ...(raw.mastered || {}) } } : defaultProgress();
+        return normalizeProgress(JSON.parse(localStorage.getItem(PROGRESS_KEY)));
       } catch {
         return defaultProgress();
       }
@@ -468,7 +471,7 @@
       document.getElementById('global-pct').textContent = `${pct}% (${totalMastered} / ${totalEntries})`;
       document.getElementById('global-bar').style.width = `${pct}%`;
       document.getElementById('kpi-active').textContent = `${activeCount}/${MODULES.length}`;
-      document.getElementById('modules-meta').textContent = `${activeCount} prêts · ${MODULES.length - activeCount} à construire`;
+      document.getElementById('modules-meta').textContent = `${activeCount} prêts · ${MODULES.length - activeCount} à venir`;
       document.getElementById('kpi-errors').textContent = String(Object.values(p.errors || {}).reduce((a, b) => a + (b || 0), 0));
 
       document.getElementById('modules-grid').innerHTML = MODULES.map((m) => {
@@ -483,7 +486,7 @@
                 <h3>${m.title}</h3>
                 <div class="card-sub">${m.subtitle}</div>
               </div>
-              <span class="badge ${isActif ? 'actif' : 'draft'}">${isActif ? 'Actif' : 'À créer'}</span>
+              <span class="badge ${isActif ? 'actif' : 'draft'}">${isActif ? 'Actif' : 'À venir'}</span>
             </div>
             <p>${m.desc}</p>
             <div>
@@ -492,7 +495,7 @@
             </div>
             <div class="card-foot">
               <span>Score : ${score}</span>
-              <a class="action-link ${isActif ? 'primary' : ''}" data-href="${m.href}" href="${m.href}">${isActif ? 'Ouvrir →' : 'Préparer →'}</a>
+              <a class="action-link ${isActif ? 'primary' : ''}" data-href="${m.href}" href="${m.href}">${isActif ? 'Ouvrir →' : 'Aperçu →'}</a>
             </div>
           </article>
         `;
@@ -528,7 +531,18 @@
       if (!file) return;
       try {
         const parsed = JSON.parse(await file.text());
-        localStorage.setItem(PROGRESS_KEY, JSON.stringify({ ...defaultProgress(), ...parsed }));
+        const current = loadProgress();
+        const incoming = normalizeProgress(parsed);
+        const merged = {
+          ...current,
+          ...incoming,
+          mastered: Object.fromEntries(
+            Object.keys(defaultProgress().mastered).map((k) => [k, Math.max(current.mastered[k] || 0, incoming.mastered[k] || 0)])
+          ),
+          scores: { ...current.scores, ...incoming.scores },
+          errors: { ...current.errors, ...incoming.errors },
+        };
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(merged));
         render();
       } catch {
         alert('JSON invalide.');
@@ -536,7 +550,8 @@
       e.target.value = '';
     });
 
-    applyTheme(localStorage.getItem(THEME_KEY) || 'parchemin');
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    applyTheme(urlTheme || localStorage.getItem(THEME_KEY) || 'parchemin');
     render();
   </script>
 </body>
