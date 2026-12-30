@@ -18,11 +18,11 @@
       --selected: #0284c7;
       --border: #0b1220;
       --river: #38bdf8;
-      --road: rgba(251, 191, 36, 0.55);
-      --city-dot: #e2e8f0;
-      --capital-fill: #facc15;
+      --road: rgba(251, 191, 36, 0.5);
+      --city-dot: #cbd5e1;
+      --capital-fill: #f59e0b;
       --label-fill: #f1f5f9;
-      --label-stroke: rgba(9, 19, 34, 0.9);
+      --label-stroke: rgba(9, 19, 34, 0.92);
     }
 
     :root[data-theme="light"] {
@@ -38,11 +38,11 @@
       --selected: #0ea5e9;
       --border: #7c93a6;
       --river: #2563eb;
-      --road: rgba(217, 119, 6, 0.65);
+      --road: rgba(217, 119, 6, 0.55);
       --city-dot: #334155;
-      --capital-fill: #eab308;
+      --capital-fill: #d97706;
       --label-fill: #0f172a;
-      --label-stroke: rgba(255, 255, 255, 0.94);
+      --label-stroke: rgba(255, 255, 255, 0.95);
     }
 
     :root[data-theme="forest"] {
@@ -58,9 +58,9 @@
       --selected: #10b981;
       --border: #091612;
       --river: #5eead4;
-      --road: rgba(253, 224, 71, 0.5);
-      --city-dot: #bbf7d0;
-      --capital-fill: #fde047;
+      --road: rgba(253, 224, 71, 0.45);
+      --city-dot: #a7f3d0;
+      --capital-fill: #fbbf24;
       --label-fill: #ecfdf5;
       --label-stroke: rgba(6, 18, 22, 0.92);
     }
@@ -171,27 +171,16 @@
     #layer-topo { display: none; pointer-events: none; }
     .map-forest #layer-topo { display: block; }
 
-    .topo-forest {
-      fill: url(#grad-forest);
-      filter: url(#topo-blur);
-    }
-
-    .topo-arid {
-      fill: url(#grad-arid);
-      filter: url(#topo-blur);
-    }
-
-    .topo-mountain {
-      fill: url(#grad-mountain);
-      filter: url(#topo-blur);
-    }
+    .topo-forest { fill: url(#grad-forest); filter: url(#topo-blur); }
+    .topo-arid { fill: url(#grad-arid); filter: url(#topo-blur); }
+    .topo-mountain { fill: url(#grad-mountain); filter: url(#topo-blur); }
 
     .river {
       fill: none;
       stroke: var(--river);
       stroke-linecap: round;
       stroke-linejoin: round;
-      opacity: 0.72;
+      opacity: 0.68;
       pointer-events: none;
     }
 
@@ -205,14 +194,15 @@
 
     .city-marker-major {
       fill: var(--city-dot);
-      stroke: var(--bg);
+      stroke: none;
+      opacity: 0.85;
       pointer-events: none;
     }
 
     .city-marker-capital {
       fill: var(--capital-fill);
-      stroke: var(--bg);
-      stroke-linejoin: round;
+      stroke: none;
+      opacity: 0.95;
       pointer-events: none;
     }
 
@@ -236,6 +226,7 @@
       paint-order: stroke;
       stroke: var(--label-stroke);
       font-weight: 600;
+      opacity: 0.9;
     }
 
     .labels-hidden .label,
@@ -357,6 +348,44 @@
     const THEME_STORAGE_KEY = 'map_monde_theme_pref';
     const STYLE_STORAGE_KEY = 'map_monde_style_pref';
 
+    const PAYS_FR = {
+      FRA: 'France', DEU: 'Allemagne', GBR: 'Royaume-Uni', ITA: 'Italie', ESP: 'Espagne',
+      PRT: 'Portugal', BEL: 'Belgique', NLD: 'Pays-Bas', LUX: 'Luxembourg', CHE: 'Suisse',
+      AUT: 'Autriche', POL: 'Pologne', CZE: 'Tchéquie', SVK: 'Slovaquie', HUN: 'Hongrie',
+      ROU: 'Roumanie', BGR: 'Bulgarie', GRC: 'Grèce', SWE: 'Suède', NOR: 'Norvège',
+      FIN: 'Finlande', DNK: 'Danemark', IRL: 'Irlande', ISL: 'Islande', UKR: 'Ukraine',
+      BLR: 'Biélorussie', LTU: 'Lituanie', LVA: 'Lettonie', EST: 'Estonie', HRV: 'Croatie',
+      SVN: 'Slovénie', SRB: 'Serbie', BIH: 'Bosnie-Herzégovine', MNE: 'Monténégro',
+      ALB: 'Albanie', MKD: 'Macédoine du Nord', MDA: 'Moldavie', RUS: 'Russie', TUR: 'Turquie',
+      MAR: 'Maroc', DZA: 'Algérie', TUN: 'Tunisie', LBY: 'Libye', EGY: 'Égypte',
+      ESH: 'Sahara occidental', MRT: 'Mauritanie', MLI: 'Mali', NER: 'Niger', TCD: 'Tchad',
+      SDN: 'Soudan', SSD: 'Soudan du Sud', ETH: 'Éthiopie', ERI: 'Érythrée', DJI: 'Djibouti',
+      SOM: 'Somalie', KEN: 'Kenya', UGA: 'Ouganda', TZA: 'Tanzanie', RWA: 'Rwanda',
+      BDI: 'Burundi', COD: 'RD Congo', COG: 'Congo', GAB: 'Gabon', GNQ: 'Guinée équatoriale',
+      CAF: 'Centrafrique', CMR: 'Cameroun', NGA: 'Nigeria', BEN: 'Bénin', TGO: 'Togo',
+      GHA: 'Ghana', CIV: "Côte d'Ivoire", LBR: 'Liberia', SLE: 'Sierra Leone', GIN: 'Guinée',
+      GNB: 'Guinée-Bissau', GMB: 'Gambie', SEN: 'Sénégal', AGO: 'Angola', ZMB: 'Zambie',
+      MWI: 'Malawi', MOZ: 'Mozambique', ZWE: 'Zimbabwe', BWA: 'Botswana', NAM: 'Namibie',
+      ZAF: 'Afrique du Sud', LSO: 'Lesotho', SWZ: 'Eswatini', MDG: 'Madagascar',
+      USA: 'États-Unis', CAN: 'Canada', MEX: 'Mexique', GTM: 'Guatemala', BLZ: 'Belize',
+      HND: 'Honduras', SLV: 'Salvador', NIC: 'Nicaragua', CRI: 'Costa Rica', PAN: 'Panama',
+      CUB: 'Cuba', HTI: 'Haïti', DOM: 'République dominicaine', JAM: 'Jamaïque',
+      COL: 'Colombie', VEN: 'Venezuela', GUY: 'Guyana', SUR: 'Suriname', GUF: 'Guyane française',
+      ECU: 'Équateur', PER: 'Pérou', BRA: 'Brésil', BOL: 'Bolivie', PRY: 'Paraguay',
+      CHL: 'Chili', ARG: 'Argentine', URY: 'Uruguay',
+      SAU: 'Arabie saoudite', ARE: 'Émirats arabes unis', QAT: 'Qatar', KWT: 'Koweït',
+      OMN: 'Oman', YEM: 'Yémen', JOR: 'Jordanie', LBN: 'Liban', SYR: 'Syrie',
+      IRQ: 'Irak', IRN: 'Iran', ISR: 'Israël', PSE: 'Palestine', CYP: 'Chypre',
+      GEO: 'Géorgie', ARM: 'Arménie', AZE: 'Azerbaïdjan', KAZ: 'Kazakhstan', UZB: 'Ouzbékistan',
+      TKM: 'Turkménistan', KGZ: 'Kirghizistan', TJK: 'Tadjikistan', AFG: 'Afghanistan',
+      PAK: 'Pakistan', IND: 'Inde', NPL: 'Népal', BTN: 'Bhoutan', BGD: 'Bangladesh',
+      LKA: 'Sri Lanka', MMR: 'Birmanie', THA: 'Thaïlande', LAO: 'Laos', KHM: 'Cambodge',
+      VNM: 'Vietnam', MYS: 'Malaisie', IDN: 'Indonésie', PHL: 'Philippines', TWN: 'Taïwan',
+      CHN: 'Chine', MNG: 'Mongolie', KOR: 'Corée du Sud', PRK: 'Corée du Nord', JPN: 'Japon',
+      AUS: 'Australie', NZL: 'Nouvelle-Zélande', PNG: 'Papouasie-Nouvelle-Guinée', FJI: 'Fidji',
+      ATA: 'Antarctique', GRL: 'Groenland',
+    };
+
     const TOPO_ZONES = [
       { kind: 'forest', lon: -62, lat: -4, rx: 16, ry: 10 },
       { kind: 'forest', lon: 22, lat: 1, rx: 13, ry: 8 },
@@ -401,20 +430,19 @@
     ];
 
     const CITIES = [
-      // Europe
       { nom: 'Paris', lon: 2.35, lat: 48.85, type: 'capital', minZoom: 1.5 },
       { nom: 'Londres', lon: -0.12, lat: 51.5, type: 'capital', minZoom: 1.5 },
       { nom: 'Madrid', lon: -3.7, lat: 40.42, type: 'capital', minZoom: 1.7 },
       { nom: 'Lisbonne', lon: -9.14, lat: 38.72, type: 'capital', minZoom: 2.2 },
       { nom: 'Rome', lon: 12.5, lat: 41.9, type: 'capital', minZoom: 1.7 },
       { nom: 'Berlin', lon: 13.4, lat: 52.52, type: 'capital', minZoom: 1.8 },
-      { nom: 'Bruxelles', lon: 4.35, lat: 50.85, type: 'capital', minZoom: 2.5 },
-      { nom: 'Amsterdam', lon: 4.9, lat: 52.37, type: 'capital', minZoom: 2.5 },
-      { nom: 'Berne', lon: 7.45, lat: 46.95, type: 'capital', minZoom: 2.7 },
-      { nom: 'Vienne', lon: 16.37, lat: 48.21, type: 'capital', minZoom: 2.3 },
+      { nom: 'Bruxelles', lon: 4.35, lat: 50.85, type: 'capital', minZoom: 2.6 },
+      { nom: 'Amsterdam', lon: 4.9, lat: 52.37, type: 'capital', minZoom: 2.8 },
+      { nom: 'Berne', lon: 7.45, lat: 46.95, type: 'capital', minZoom: 2.9 },
+      { nom: 'Vienne', lon: 16.37, lat: 48.21, type: 'capital', minZoom: 2.4 },
       { nom: 'Varsovie', lon: 21.01, lat: 52.23, type: 'capital', minZoom: 2.1 },
-      { nom: 'Prague', lon: 14.42, lat: 50.08, type: 'capital', minZoom: 2.5 },
-      { nom: 'Budapest', lon: 19.04, lat: 47.5, type: 'capital', minZoom: 2.5 },
+      { nom: 'Prague', lon: 14.42, lat: 50.08, type: 'capital', minZoom: 2.6 },
+      { nom: 'Budapest', lon: 19.04, lat: 47.5, type: 'capital', minZoom: 2.6 },
       { nom: 'Athènes', lon: 23.73, lat: 37.98, type: 'capital', minZoom: 2.0 },
       { nom: 'Bucarest', lon: 26.1, lat: 44.43, type: 'capital', minZoom: 2.4 },
       { nom: 'Stockholm', lon: 18.06, lat: 59.33, type: 'capital', minZoom: 2.1 },
@@ -424,10 +452,8 @@
       { nom: 'Moscou', lon: 37.62, lat: 55.75, type: 'capital', minZoom: 1.5 },
       { nom: 'Kyiv', lon: 30.52, lat: 50.45, type: 'capital', minZoom: 2.0 },
       { nom: 'Istanbul', lon: 28.98, lat: 41.01, type: 'major', minZoom: 2.2 },
-      { nom: 'Milan', lon: 9.19, lat: 45.46, type: 'major', minZoom: 2.8 },
-      { nom: 'Barcelone', lon: 2.17, lat: 41.39, type: 'major', minZoom: 2.8 },
-
-      // Afrique
+      { nom: 'Milan', lon: 9.19, lat: 45.46, type: 'major', minZoom: 2.9 },
+      { nom: 'Barcelone', lon: 2.17, lat: 41.39, type: 'major', minZoom: 2.9 },
       { nom: 'Le Caire', lon: 31.24, lat: 30.04, type: 'capital', minZoom: 1.6 },
       { nom: 'Rabat', lon: -6.85, lat: 34.02, type: 'capital', minZoom: 2.1 },
       { nom: 'Alger', lon: 3.06, lat: 36.75, type: 'capital', minZoom: 2.0 },
@@ -442,10 +468,8 @@
       { nom: 'Khartoum', lon: 32.53, lat: 15.5, type: 'capital', minZoom: 2.2 },
       { nom: 'Luanda', lon: 13.23, lat: -8.84, type: 'capital', minZoom: 2.2 },
       { nom: 'Pretoria', lon: 28.19, lat: -25.75, type: 'capital', minZoom: 2.1 },
-      { nom: 'Johannesburg', lon: 28.05, lat: -26.2, type: 'major', minZoom: 2.3 },
+      { nom: 'Johannesburg', lon: 28.05, lat: -26.2, type: 'major', minZoom: 2.4 },
       { nom: 'Antananarivo', lon: 47.51, lat: -18.88, type: 'capital', minZoom: 2.3 },
-
-      // Amériques
       { nom: 'Washington', lon: -77.04, lat: 38.91, type: 'capital', minZoom: 1.7 },
       { nom: 'New York', lon: -74.0, lat: 40.71, type: 'major', minZoom: 1.8 },
       { nom: 'Los Angeles', lon: -118.24, lat: 34.05, type: 'major', minZoom: 2.1 },
@@ -458,8 +482,6 @@
       { nom: 'São Paulo', lon: -46.63, lat: -23.55, type: 'major', minZoom: 2.0 },
       { nom: 'Buenos Aires', lon: -58.38, lat: -34.6, type: 'capital', minZoom: 1.8 },
       { nom: 'Santiago', lon: -70.67, lat: -33.45, type: 'capital', minZoom: 2.1 },
-
-      // Asie & Moyen-Orient
       { nom: 'Riyad', lon: 46.72, lat: 24.71, type: 'capital', minZoom: 1.9 },
       { nom: 'Téhéran', lon: 51.39, lat: 35.69, type: 'capital', minZoom: 1.9 },
       { nom: 'Bagdad', lon: 44.37, lat: 33.31, type: 'capital', minZoom: 2.2 },
@@ -475,8 +497,6 @@
       { nom: 'Shanghai', lon: 121.47, lat: 31.23, type: 'major', minZoom: 1.9 },
       { nom: 'Séoul', lon: 126.98, lat: 37.57, type: 'capital', minZoom: 1.9 },
       { nom: 'Tokyo', lon: 139.69, lat: 35.69, type: 'capital', minZoom: 1.5 },
-
-      // Océanie
       { nom: 'Canberra', lon: 149.13, lat: -35.28, type: 'capital', minZoom: 2.0 },
       { nom: 'Sydney', lon: 151.21, lat: -33.87, type: 'major', minZoom: 2.0 },
       { nom: 'Wellington', lon: 174.78, lat: -41.29, type: 'capital', minZoom: 2.3 },
@@ -530,6 +550,36 @@
       return [x, y];
     }
 
+    function translateCountryName(props, fallbackId) {
+      const iso = String(props.ISO_A3 || props.iso_a3 || props.ADM0_A3 || fallbackId || '').toUpperCase();
+      if (PAYS_FR[iso]) return PAYS_FR[iso];
+      if (props.NAME_FR) return props.NAME_FR;
+      if (props.name_fr) return props.name_fr;
+      const raw = props.NAME || props.name || props.ADMIN || props.admin || '';
+      const byEn = Object.entries(PAYS_FR).find(([, fr]) => fr.toLowerCase() === raw.toLowerCase());
+      if (byEn) return byEn[1];
+      const aliases = {
+        'United States of America': 'États-Unis',
+        'United Kingdom': 'Royaume-Uni',
+        'Dem. Rep. Congo': 'RD Congo',
+        'Central African Rep.': 'Centrafrique',
+        'Dominican Rep.': 'République dominicaine',
+        'Eq. Guinea': 'Guinée équatoriale',
+        'S. Sudan': 'Soudan du Sud',
+        'W. Sahara': 'Sahara occidental',
+        'Bosnia and Herz.': 'Bosnie-Herzégovine',
+        'Czechia': 'Tchéquie',
+        'North Macedonia': 'Macédoine du Nord',
+        'N. Cyprus': 'Chypre du Nord',
+        'Solomon Is.': 'Îles Salomon',
+        'New Caledonia': 'Nouvelle-Calédonie',
+        'Greenland': 'Groenland',
+        'Falkland Is.': 'Îles Malouines',
+        'Puerto Rico': 'Porto Rico',
+      };
+      return aliases[raw] || raw || 'Pays';
+    }
+
     function detectHubTheme() {
       const urlTheme = new URLSearchParams(window.location.search).get('theme');
       if (urlTheme && ['dark', 'light', 'forest'].includes(urlTheme)) return urlTheme;
@@ -571,48 +621,60 @@
 
     function updateLabelsScale() {
       const zoom = WIDTH / viewBox.w;
-      const fontSize = Math.max(1.3, Math.min(4.8, 4.1 / Math.pow(zoom, 0.55)));
-      const strokeWidth = Math.max(0.25, fontSize * 0.22);
+      const fontSize = Math.max(0.95, Math.min(4.2, 4.4 / Math.pow(zoom, 0.82)));
+      const strokeWidth = Math.max(0.18, fontSize * 0.22);
 
       layerLabels.style.fontSize = `${fontSize.toFixed(2)}px`;
       layerLabels.style.strokeWidth = `${strokeWidth.toFixed(2)}px`;
 
-      for (const el of layerLabels.querySelectorAll('.label')) {
-        const minZoom = Number(el.dataset.minZoom || 1);
-        el.style.display = zoom >= minZoom ? '' : 'none';
-      }
-
-      const cityFont = Math.max(1.15, fontSize * 0.82);
-      const markerScale = Math.max(0.55, Math.min(1.6, 1.35 / Math.pow(zoom, 0.42)));
+      const visibleCityCoords = [];
+      const cityFont = Math.max(0.85, fontSize * 0.78);
+      const markerScale = Math.max(0.32, Math.min(1.05, 1.15 / Math.pow(zoom, 0.72)));
 
       for (const el of layerCities.querySelectorAll('[data-min-zoom]')) {
         const minZoom = Number(el.dataset.minZoom || 2.0);
         const visible = zoom >= minZoom;
         el.style.display = visible ? '' : 'none';
 
+        if (!visible) continue;
+
         if (el.classList.contains('city-label')) {
           el.style.fontSize = `${cityFont.toFixed(2)}px`;
-          el.style.strokeWidth = `${(cityFont * 0.24).toFixed(2)}px`;
+          el.style.strokeWidth = `${(cityFont * 0.22).toFixed(2)}px`;
           const baseX = Number(el.dataset.baseX);
-          el.setAttribute('x', (baseX + 2.8 * markerScale).toFixed(2));
+          const baseY = Number(el.dataset.baseY);
+          el.setAttribute('x', (baseX + 2.2 * markerScale).toFixed(2));
+          visibleCityCoords.push({ x: baseX, y: baseY });
         } else if (el.classList.contains('city-marker-major')) {
-          el.setAttribute('r', (1.7 * markerScale).toFixed(2));
-          el.style.strokeWidth = `${(0.75 * markerScale).toFixed(2)}px`;
+          el.setAttribute('r', (1.45 * markerScale).toFixed(2));
         } else if (el.classList.contains('city-marker-capital')) {
           const cx = Number(el.dataset.cx);
           const cy = Number(el.dataset.cy);
-          el.setAttribute('d', starPath(cx, cy, 3.3 * markerScale));
-          el.style.strokeWidth = `${(0.7 * markerScale).toFixed(2)}px`;
+          el.setAttribute('d', starPath(cx, cy, 2.75 * markerScale));
         }
       }
 
-      const topoStroke = Math.max(0.45, 1.15 / Math.pow(zoom, 0.4));
+      const collisionRadius = (fontSize * 3.1) / Math.sqrt(zoom);
+
+      for (const el of layerLabels.querySelectorAll('.label')) {
+        const minZoom = Number(el.dataset.minZoom || 1);
+        if (zoom < minZoom) {
+          el.style.display = 'none';
+          continue;
+        }
+        const lx = Number(el.dataset.cx);
+        const ly = Number(el.dataset.cy);
+        const nearCity = visibleCityCoords.some((c) => Math.hypot(c.x - lx, c.y - ly) < collisionRadius);
+        el.style.display = nearCity ? 'none' : '';
+      }
+
+      const topoStroke = Math.max(0.35, 1.0 / Math.pow(zoom, 0.45));
       for (const r of layerRivers.querySelectorAll('.river')) {
         r.style.strokeWidth = `${topoStroke.toFixed(2)}px`;
       }
       for (const road of layerRoads.querySelectorAll('.road')) {
-        road.style.strokeWidth = `${(topoStroke * 0.78).toFixed(2)}px`;
-        road.style.display = zoom >= 1.6 ? '' : 'none';
+        road.style.strokeWidth = `${(topoStroke * 0.72).toFixed(2)}px`;
+        road.style.display = zoom >= 1.7 ? '' : 'none';
       }
     }
 
@@ -739,7 +801,7 @@
 
         if (isCapital) {
           const star = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          star.setAttribute('d', starPath(x, y, 3.3));
+          star.setAttribute('d', starPath(x, y, 2.75));
           star.setAttribute('class', 'city-marker-capital');
           star.dataset.cx = String(x);
           star.dataset.cy = String(y);
@@ -749,17 +811,18 @@
           const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
           dot.setAttribute('cx', x.toFixed(1));
           dot.setAttribute('cy', y.toFixed(1));
-          dot.setAttribute('r', '1.7');
+          dot.setAttribute('r', '1.45');
           dot.setAttribute('class', 'city-marker-major');
           dot.dataset.minZoom = String(city.minZoom);
           layerCities.appendChild(dot);
         }
 
         const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        text.setAttribute('x', (x + 3.2).toFixed(1));
+        text.setAttribute('x', (x + 2.5).toFixed(1));
         text.setAttribute('y', y.toFixed(1));
         text.setAttribute('class', isCapital ? 'city-label is-capital' : 'city-label');
         text.dataset.baseX = String(x);
+        text.dataset.baseY = String(y);
         text.dataset.minZoom = String(city.minZoom);
         text.textContent = city.nom;
         layerCities.appendChild(text);
@@ -799,10 +862,12 @@
         if (center) {
           const box = path.getBBox();
           const span = Math.max(box.width, box.height);
-          const minZoom = span >= 42 ? 1 : span >= 16 ? 1.9 : 3.2;
+          const minZoom = span >= 45 ? 1 : span >= 18 ? 2.0 : 3.4;
 
           const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
           text.dataset.minZoom = String(minZoom);
+          text.dataset.cx = String(center[0]);
+          text.dataset.cy = String(center[1]);
           text.setAttribute('x', center[0].toFixed(1));
           text.setAttribute('y', center[1].toFixed(1));
           text.setAttribute('class', 'label');
@@ -965,9 +1030,10 @@
 
         state.pays = features.map((f, i) => {
           const props = f.properties || {};
+          const id = props.ISO_A3 || props.iso_a3 || props.ADM0_A3 || f.id || `PAYS_${i + 1}`;
           return {
-            id: props.ISO_A3 || props.iso_a3 || props.ADM0_A3 || f.id || `PAYS_${i + 1}`,
-            nom: props.NAME_FR || props.name_fr || props.NAME || props.name || props.ADMIN || `Pays ${i + 1}`,
+            id,
+            nom: translateCountryName(props, id),
             geometry: f.geometry,
             properties: props,
           };
