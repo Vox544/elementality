@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Éco-Enquêteur — Sciences &amp; Nature</title>
+  <style>
+    :root {
+      --bg: #08111e;
+      --panel: #122036;
+      --card: #0c1728;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+
+    :root[data-theme="light"] {
+      --bg: #eaf1f6;
+      --panel: #ffffff;
+      --card: #f4f8fb;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --err: #dc2626;
+      --border: rgba(15, 23, 42, 0.16);
+    }
+
+    :root[data-theme="forest"] {
+      --bg: #071410;
+      --panel: #10241d;
+      --card: #0a1914;
+      --text: #ecfdf5;
+      --muted: #86efac;
+      --accent: #34d399;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --err: #f87171;
+      --border: rgba(134, 239, 172, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--accent) 14%, transparent), var(--bg) 55%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.8rem;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .controls, .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    button, select, a.btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      padding: 0.38rem 0.62rem;
+      font-size: 0.82rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    button.active {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 20%, var(--card));
+    }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .pill strong { color: var(--text); }
+
+    main {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 0.9rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 0.9rem;
+      flex: 1;
+    }
+
+    @media (max-width: 880px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .case-tag {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    h1, h2 { margin: 0; }
+    h1 { font-size: 1.22rem; }
+    h2 { font-size: 1rem; }
+
+    .case-desc {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.48;
+      font-size: 0.92rem;
+    }
+
+    .meter-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .meter {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--card);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .meter > div {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, var(--warn), var(--accent), var(--ok));
+      transition: width 0.35s ease;
+    }
+
+    .choices {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .choice-btn {
+      text-align: left;
+      padding: 0.72rem 0.82rem;
+      border-radius: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .choice-btn:hover { transform: translateX(2px); border-color: var(--accent); }
+    .choice-btn.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 18%, var(--card)); }
+    .choice-btn.ko { border-color: var(--err); background: color-mix(in srgb, var(--err) 18%, var(--card)); }
+
+    .intervention-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+    .svg-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    svg.cut { width: 100%; height: 220px; display: block; border-radius: 0.5rem; }
+
+    .strata {
+      cursor: pointer;
+      stroke: rgba(15, 23, 42, 0.55);
+      stroke-width: 1.2;
+      opacity: 0.86;
+      transition: opacity 0.15s ease, stroke-width 0.15s ease;
+    }
+
+    .strata:hover, .strata.picked {
+      opacity: 1;
+      stroke: var(--accent);
+      stroke-width: 2.6;
+    }
+
+    .strata-txt {
+      fill: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      pointer-events: none;
+      paint-order: stroke;
+      stroke: rgba(15, 23, 42, 0.88);
+      stroke-width: 3px;
+    }
+
+    .log {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.75rem;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .log strong { color: var(--text); }
+
+    .footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+
+    #btn-next {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 22%, var(--card));
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="controls">
+      <a class="btn" href="./carte-monde.html">Atlas</a>
+      <button id="mode-cases" type="button" class="active">Enquêtes</button>
+      <button id="mode-duel" type="button">Duel d’échelles</button>
+      <select id="select-theme" aria-label="Thème">
+        <option value="hub">Thème : Hub</option>
+        <option value="dark">Thème : Sombre</option>
+        <option value="light">Thème : Clair</option>
+        <option value="forest">Thème : Forêt</option>
+      </select>
+    </div>
+    <div class="hud-stats">
+      <span class="pill">Score <strong id="stat-score">0</strong></span>
+      <span class="pill">Série <strong id="stat-streak">0</strong></span>
+      <span class="pill">Cas <strong id="stat-idx">1/6</strong></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" id="panel-play">
+      <div class="case-tag" id="case-tag">Terrain • Enquête</div>
+      <h1 id="case-title">Chargement...</h1>
+      <p class="case-desc" id="case-desc"></p>
+
+      <div class="meter-wrap">
+        <div class="meter-head">
+          <span>Résilience du milieu</span>
+          <strong id="resilience-pct">50%</strong>
+        </div>
+        <div class="meter"><div id="resilience-bar"></div></div>
+      </div>
+
+      <div class="choices" id="choices"></div>
+
+      <div class="intervention-box" id="intervention-box">
+        <div class="meter-head">
+          <span id="intervention-label">Dosage d’intervention</span>
+          <strong id="intervention-val">50%</strong>
+        </div>
+        <input id="intervention-slider" type="range" min="0" max="100" value="50" />
+        <small id="intervention-hint" style="color:var(--muted)"></small>
+      </div>
+
+      <div class="footer-actions">
+        <span id="case-status" style="font-size:0.82rem;color:var(--muted)">1. Clique la strate • 2. Choisis le mécanisme</span>
+        <button id="btn-next" type="button">Cas suivant →</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>Coupe interactive (clique une strate)</h2>
+      <div class="svg-box">
+        <svg class="cut" id="cut-svg" viewBox="0 0 440 220" aria-label="Coupe de terrain"></svg>
+        <div id="strata-note" style="font-size:0.82rem;color:var(--muted)"></div>
+      </div>
+      <div class="log" id="log">
+        <strong>Carnet de terrain :</strong> chaque bonne lecture de strate + mécanisme alimente ton multiplicateur de série.
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const THEME_KEY = 'map_monde_theme_pref';
+
+    const STRATA_PROFILES = {
+      soil: [
+        { id: 'O', label: 'Horizon O — Litière & humus vivant', y: 8, h: 36, color: '#3b2b1e', note: 'Protège l’impact des gouttes et nourrit la faune épigée.' },
+        { id: 'A', label: 'Horizon A — Sol structuré & racines', y: 44, h: 46, color: '#5c4033', note: 'Porosité, agrégats et échanges racinaires/mycorhiziens.' },
+        { id: 'E', label: 'Horizon E — Lessivage / percolation', y: 90, h: 38, color: '#64748b', note: 'Zone d’entraînement vertical quand le couvert manque.' },
+        { id: 'B', label: 'Horizon B — Accumulation & réserve', y: 128, h: 48, color: '#9a3412', note: 'Retient argiles, oxydes et eau ; peut compacter si piétiné.' },
+        { id: 'C', label: 'Horizon C — Roche altérée / nappe', y: 176, h: 36, color: '#334155', note: 'Transition vers le substrat et alimentation des sources.' },
+      ],
+      altitude: [
+        { id: 'nival', label: 'Étage nival — Glaces & névés', y: 8, h: 44, color: '#475569', note: 'Réservoir solide saisonnier ; fonte retardée.' },
+        { id: 'alpin', label: 'Étage alpin — Pelouses & tourbières', y: 52, h: 46, color: '#0284c7', note: 'Éponge d’altitude sensible au piétinement et au gel.' },
+        { id: 'subalpin', label: 'Étage subalpin — Résineux & pentes', y: 98, h: 58, color: '#15803d', note: 'Freine le ruissellement et stabilise les versants.' },
+        { id: 'collineen', label: 'Vallée & piémont — Sols profonds', y: 156, h: 56, color: '#4d7c0f', note: 'Zone d’accumulation sédimentaire et de cultures.' },
+      ],
+    };
+
+    const CASES = [
+      {
+        tag: 'Hydrologie & Sols',
+        title: 'Coulée boueuse après un orage d’été',
+        desc: 'Sur un versant labouré à nu, 40 mm tombent en une heure. L’eau ruisselle en surface au lieu de s’infiltrer.',
+        profile: 'soil',
+        targetStrata: 'O',
+        options: [
+          { label: 'Battance de surface par absence de litière/couvert', ok: true, why: 'Sans horizon O ni couvert, l’impact des gouttes colmate les pores.' },
+          { label: 'Évaporation trop rapide dans la roche mère', ok: false, why: 'L’évaporation ne déclenche pas un ruissellement de surface.' },
+          { label: 'Refroidissement de la nappe phréatique', ok: false, why: 'La nappe n’explique pas la déstructuration en surface.' },
+        ],
+        intervention: 'Couverture hivernale / paillage',
+        hint: 'Vise 70–90% pour protéger l’horizon O sans asphyxier le semis.',
+        idealRange: [65, 95],
+      },
+      {
+        tag: 'Écologie du sol',
+        title: 'Verger qui jaunit malgré un arrosage régulier',
+        desc: 'Les feuilles jaunissent en plaques et la croissance ralentit après un tassement répété des inter-rangs.',
+        profile: 'soil',
+        targetStrata: 'A',
+        options: [
+          { label: 'Asphyxie racinaire & rupture des échanges (compactage)', ok: true, why: 'Un sol tassé chasse l’oxygène et limite l’exploration racinaire.' },
+          { label: 'Excès de rayonnement infrarouge nocturne', ok: false, why: 'Le symptôme dominant ici est édaphique, pas radiatif.' },
+          { label: 'Minéralisation instantanée de l’horizon C', ok: false, why: 'La roche mère ne se minéralise pas ainsi.' },
+        ],
+        intervention: 'Enherbement maîtrisé + décompactage doux',
+        hint: 'Un dosage moyen-haut (55–85%) restaure la structure sans casser les racines.',
+        idealRange: [55, 85],
+      },
+      {
+        tag: 'Montagne & Cryosphère',
+        title: 'Crues éclairs plus sèches l’été en vallée',
+        desc: 'Les hivers sont plus courts : la neige fond tôt au printemps et les débits chutent dès juillet.',
+        profile: 'altitude',
+        targetStrata: 'nival',
+        options: [
+          { label: 'Perte du tampon nival (stockage tardif réduit)', ok: true, why: 'Moins de neige persistante = moins de soutien d’étiage estival.' },
+          { label: 'Capture totale des rivières par l’horizon B', ok: false, why: 'L’horizon B est un horizon de sol, pas un détournement fluvial.' },
+          { label: 'Augmentation de la salinité des glaciers', ok: false, why: 'Les glaciers d’altitude sont d’eau douce.' },
+        ],
+        intervention: 'Restauration zones humides & ripisylves',
+        hint: 'Vise 60–90% pour ralentir l’onde de crue en aval.',
+        idealRange: [60, 90],
+      },
+      {
+        tag: 'Zones humides',
+        title: 'Tourbière qui se met à libérer du CO₂',
+        desc: 'Un fossé de drainage ancien a abaissé le niveau d’eau de 60 cm sur le plateau.',
+        profile: 'soil',
+        targetStrata: 'O',
+        options: [
+          { label: 'Oxygénation de la tourbe → minéralisation accélérée', ok: true, why: 'L’air relance la décomposition microbienne d’un stock millénaire.' },
+          { label: 'Cristallisation du carbone en horizon C', ok: false, why: 'Le drainage oxyde la matière organique au lieu de la minéraliser.' },
+          { label: 'Déplacement tectonique de la nappe', ok: false, why: 'C’est un déséquilibre hydrique local.' },
+        ],
+        intervention: 'Remontée de nappe / seuils doux',
+        hint: 'Vise 75–100% pour ré-saturer durablement la tourbe.',
+        idealRange: [75, 100],
+      },
+      {
+        tag: 'Biogéochimie',
+        title: 'Source de piémont trouble après pluie',
+        desc: 'L’eau sort chargée en argiles fines à chaque épisode cévenol ou orageux.',
+        profile: 'altitude',
+        targetStrata: 'subalpin',
+        options: [
+          { label: 'Connexion rapide versant → drain sans filtre', ok: true, why: 'Sans couvert forestier/haies continues, les particules gagnent vite le réseau.' },
+          { label: 'Condensation directe dans les galeries', ok: false, why: 'La turbidité provient de l’érosion mécanique.' },
+          { label: 'Photosynthèse souterraine excessive', ok: false, why: 'Il n’y a pas de photosynthèse à l’obscurité.' },
+        ],
+        intervention: 'Continuité bocagère & bandes tampons',
+        hint: 'Vise 60–85% pour filtrer les sédiments.',
+        idealRange: [60, 85],
+      },
+      {
+        tag: 'Échelles de temps',
+        title: 'Parcelle abandonnée : pourquoi la forêt met des décennies ?',
+        desc: 'Dix ans après l’arrêt de la culture, des ligneux pionniers percent mais la futaie mature tarde.',
+        profile: 'soil',
+        targetStrata: 'B',
+        options: [
+          { label: 'Reconstruction lente des sols, symbioses & successions', ok: true, why: 'La pédogenèse et les cortèges forestiers suivent des rythmes longs.' },
+          { label: 'Absence totale de graines dans l’atmosphère', ok: false, why: 'La dispersion anémochore et ornithochore existe.' },
+          { label: 'Blocage magnétique des semis', ok: false, why: 'Aucun lien géomagnétique.' },
+        ],
+        intervention: 'Accompagnement doux (îlots de sénescence)',
+        hint: 'Vise 40–75% : laisser faire la dynamique sans sur-intervenir.',
+        idealRange: [40, 75],
+      },
+    ];
+
+    const DUELS = [
+      { a: 'Former 1 cm d’humus forestier', b: 'Séjour moyen d’une molécule d’eau dans l’air', pick: 'a', why: 'Quelques siècles (voire plus) pour 1 cm de sol, contre ~9 jours dans l’atmosphère.' },
+      { a: 'Profondeur max. du lac Baïkal (~1 642 m)', b: 'Hauteur du Mont Blanc (~4 806 m)', pick: 'b', why: 'Le Mont Blanc dépasse d’environ 3,1 km la profondeur maximale du Baïkal.' },
+      { a: 'Âge des plus anciens stromatolites (~3,5 Ga)', b: 'Durée de vie d’un chêne centenaire', pick: 'a', why: 'Les traces microbiennes précoces se comptent en milliards d’années.' },
+      { a: 'Débit moyen de l’Amazone', b: 'Débit moyen du Rhône', pick: 'a', why: 'L’Amazone (~209 000 m³/s) est plus de cent fois supérieur au Rhône (~1 700 m³/s).' },
+    ];
+
+    const state = {
+      mode: 'cases',
+      index: 0,
+      score: 0,
+      streak: 0,
+      resilience: 50,
+      pickedStrata: null,
+      pickedOption: null,
+      solvedCurrent: false,
+    };
+
+    const elTag = document.getElementById('case-tag');
+    const elTitle = document.getElementById('case-title');
+    const elDesc = document.getElementById('case-desc');
+    const elChoices = document.getElementById('choices');
+    const elCutSvg = document.getElementById('cut-svg');
+    const elStrataNote = document.getElementById('strata-note');
+    const elLog = document.getElementById('log');
+    const elStatus = document.getElementById('case-status');
+    const elSlider = document.getElementById('intervention-slider');
+    const elIntLabel = document.getElementById('intervention-label');
+    const elIntVal = document.getElementById('intervention-val');
+    const elIntHint = document.getElementById('intervention-hint');
+    const elIntBox = document.getElementById('intervention-box');
+    const elBar = document.getElementById('resilience-bar');
+    const elPct = document.getElementById('resilience-pct');
+
+    function applyTheme(pref) {
+      const t = pref === 'hub'
+        ? (new URLSearchParams(location.search).get('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'))
+        : pref;
+      document.documentElement.dataset.theme = t;
+      localStorage.setItem(THEME_KEY, pref);
+      document.getElementById('select-theme').value = pref;
+    }
+
+    function updateHud(total) {
+      document.getElementById('stat-score').textContent = String(state.score);
+      document.getElementById('stat-streak').textContent = String(state.streak);
+      document.getElementById('stat-idx').textContent = `${(state.index % total) + 1}/${total}`;
+      elPct.textContent = `${Math.round(state.resilience)}%`;
+      elBar.style.width = `${Math.max(5, Math.min(100, state.resilience))}%`;
+    }
+
+    function renderStrata(profileKey) {
+      const list = STRATA_PROFILES[profileKey] || STRATA_PROFILES.soil;
+      elCutSvg.innerHTML = list.map((s) => `
+        <g>
+          <rect class="strata ${state.pickedStrata === s.id ? 'picked' : ''}" data-id="${s.id}" x="10" y="${s.y}" width="420" height="${s.h - 3}" rx="6" fill="${s.color}" />
+          <text class="strata-txt" x="22" y="${s.y + 22}">${s.label}</text>
+        </g>
+      `).join('');
+
+      elCutSvg.querySelectorAll('.strata').forEach((rect) => {
+        rect.addEventListener('click', () => {
+          state.pickedStrata = rect.dataset.id;
+          const found = list.find((x) => x.id === state.pickedStrata);
+          elStrataNote.textContent = found ? found.note : '';
+          renderStrata(profileKey);
+          evaluateCaseIfReady();
+        });
+      });
+    }
+
+    function evaluateCaseIfReady() {
+      if (state.mode !== 'cases' || state.solvedCurrent) return;
+      const c = CASES[state.index % CASES.length];
+      if (!state.pickedStrata || state.pickedOption === null) return;
+
+      state.solvedCurrent = true;
+      const opt = c.options[state.pickedOption];
+      const strataOk = state.pickedStrata === c.targetStrata;
+      const dose = Number(elSlider.value);
+      const doseOk = dose >= c.idealRange[0] && dose <= c.idealRange[1];
+
+      const btns = elChoices.querySelectorAll('.choice-btn');
+      c.options.forEach((o, i) => {
+        if (o.ok) btns[i].classList.add('ok');
+        else if (i === state.pickedOption) btns[i].classList.add('ko');
+      });
+
+      const points = (opt.ok ? 120 : 0) + (strataOk ? 80 : 0) + (doseOk ? 60 : 0);
+      if (opt.ok && strataOk) {
+        state.streak += 1;
+        state.resilience = Math.min(100, state.resilience + (doseOk ? 16 : 8));
+        state.score += points * Math.max(1, Math.min(3, state.streak));
+        elLog.innerHTML = `<strong>Diagnostic validé (+${points} pts) :</strong> ${opt.why} ${doseOk ? 'Dosage optimal.' : 'Ajuste le dosage sur le prochain cas.'}`;
+      } else {
+        state.streak = 0;
+        state.resilience = Math.max(8, state.resilience - 14);
+        elLog.innerHTML = `<strong>À revoir :</strong> ${opt.why} Strate attendue : <code>${c.targetStrata}</code>.`;
+      }
+      elStatus.textContent = 'Enquête clôturée — passe au cas suivant.';
+      updateHud(CASES.length);
+    }
+
+    function renderCase() {
+      state.pickedStrata = null;
+      state.pickedOption = null;
+      state.solvedCurrent = false;
+      elIntBox.style.display = '';
+
+      const c = CASES[state.index % CASES.length];
+      elTag.textContent = `${c.tag} • Enquête`;
+      elTitle.textContent = c.title;
+      elDesc.textContent = c.desc;
+      elIntLabel.textContent = c.intervention;
+      elIntHint.textContent = c.hint;
+      elSlider.value = '50';
+      elIntVal.textContent = '50%';
+      elStrataNote.textContent = 'Clique la strate la plus impliquée dans le mécanisme.';
+      elStatus.textContent = '1. Clique la strate • 2. Choisis le mécanisme';
+
+      renderStrata(c.profile);
+
+      elChoices.innerHTML = '';
+      c.options.forEach((o, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'choice-btn';
+        b.innerHTML = `<strong>${o.label}</strong>`;
+        b.addEventListener('click', () => {
+          if (state.solvedCurrent) return;
+          state.pickedOption = i;
+          evaluateCaseIfReady();
+        });
+        elChoices.appendChild(b);
+      });
+      updateHud(CASES.length);
+    }
+
+    function renderDuel() {
+      state.solvedCurrent = false;
+      elIntBox.style.display = 'none';
+      const d = DUELS[state.index % DUELS.length];
+      elTag.textContent = 'Ordres de grandeur • Duel';
+      elTitle.textContent = 'Lequel pèse le plus lourd / dure le plus longtemps ?';
+      elDesc.textContent = 'Compare deux repères issus de l’atlas et de l’écologie.';
+      renderStrata('altitude');
+
+      elChoices.innerHTML = '';
+      [['a', d.a], ['b', d.b]].forEach(([key, label]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'choice-btn';
+        b.innerHTML = `<strong>${label}</strong>`;
+        b.addEventListener('click', () => {
+          if (state.solvedCurrent) return;
+          state.solvedCurrent = true;
+          if (key === d.pick) {
+            b.classList.add('ok');
+            state.streak += 1;
+            state.score += 100 * Math.max(1, Math.min(3, state.streak));
+            state.resilience = Math.min(100, state.resilience + 10);
+            elLog.innerHTML = `<strong>Bien vu :</strong> ${d.why}`;
+          } else {
+            b.classList.add('ko');
+            state.streak = 0;
+            state.resilience = Math.max(8, state.resilience - 10);
+            elLog.innerHTML = `<strong>Raté :</strong> ${d.why}`;
+          }
+          updateHud(DUELS.length);
+        });
+        elChoices.appendChild(b);
+      });
+      elStatus.textContent = 'Choisis l’un des deux repères.';
+      updateHud(DUELS.length);
+    }
+
+    function renderCurrent() {
+      if (state.mode === 'cases') renderCase();
+      else renderDuel();
+    }
+
+    elSlider.addEventListener('input', () => {
+      elIntVal.textContent = `${elSlider.value}%`;
+    });
+
+    document.getElementById('mode-cases').addEventListener('click', () => {
+      state.mode = 'cases';
+      state.index = 0;
+      document.getElementById('mode-cases').classList.add('active');
+      document.getElementById('mode-duel').classList.remove('active');
+      renderCurrent();
+    });
+
+    document.getElementById('mode-duel').addEventListener('click', () => {
+      state.mode = 'duel';
+      state.index = 0;
+      document.getElementById('mode-duel').classList.add('active');
+      document.getElementById('mode-cases').classList.remove('active');
+      renderCurrent();
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      state.index += 1;
+      renderCurrent();
+    });
+
+    document.getElementById('select-theme').addEventListener('change', (e) => applyTheme(e.target.value));
+
+    applyTheme(localStorage.getItem(THEME_KEY) || 'hub');
+    renderCurrent();
+  </script>
+</body>
+</html>
