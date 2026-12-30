@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Capitales — Map Monde</title>
   <style>
     :root {
@@ -16,7 +16,7 @@
       --land: #2d425c;
       --land-hover: #3c5778;
       --selected: #0284c7;
-      --border: #0b1220;
+      --border: rgba(15, 23, 42, 0.72);
       --capital-fill: #f59e0b;
       --guess-fill: #ef4444;
       --ok-fill: #22c55e;
@@ -35,7 +35,7 @@
       --land: #dce6dd;
       --land-hover: #c7d8c9;
       --selected: #0ea5e9;
-      --border: #7c93a6;
+      --border: rgba(71, 85, 105, 0.55);
       --capital-fill: #d97706;
       --guess-fill: #dc2626;
       --ok-fill: #16a34a;
@@ -54,7 +54,7 @@
       --land: #1c4234;
       --land-hover: #275946;
       --selected: #10b981;
-      --border: #091612;
+      --border: rgba(9, 22, 18, 0.8);
       --capital-fill: #fbbf24;
       --guess-fill: #f87171;
       --ok-fill: #4ade80;
@@ -144,6 +144,7 @@
       cursor: grab;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     svg:active { cursor: grabbing; }
@@ -151,22 +152,22 @@
     .country {
       fill: var(--land);
       stroke: var(--border);
-      stroke-width: 0.65;
+      stroke-width: 0.45;
       vector-effect: non-scaling-stroke;
       cursor: pointer;
-      transition: fill 0.12s ease;
+      transition: fill 0.1s ease;
     }
 
     .country:hover { fill: var(--land-hover); }
     .country.selected {
       fill: var(--selected) !important;
       stroke: var(--accent);
-      stroke-width: 1.4;
+      stroke-width: 1.1;
     }
 
     #layer-labels {
       font-size: 4px;
-      stroke-width: 0.8px;
+      stroke-width: 0.6px;
     }
 
     .label {
@@ -182,6 +183,28 @@
 
     .labels-hidden .label { display: none; }
 
+    .cap-star {
+      fill: var(--capital-fill);
+      stroke: rgba(15, 23, 42, 0.55);
+      stroke-width: 0.4;
+      cursor: pointer;
+      transition: fill 0.15s ease;
+    }
+
+    .cap-star.solved {
+      fill: var(--ok-fill);
+      opacity: 0.85;
+    }
+
+    .cap-star.wrong-flash {
+      fill: var(--guess-fill);
+    }
+
+    .cap-hit {
+      fill: transparent;
+      cursor: pointer;
+    }
+
     .guess-marker {
       fill: var(--guess-fill);
       pointer-events: none;
@@ -195,8 +218,30 @@
     .distance-line {
       fill: none;
       stroke: var(--accent);
-      stroke-dasharray: 4 3;
+      stroke-width: 0.9;
+      stroke-dasharray: 3 2.5;
+      vector-effect: non-scaling-stroke;
       pointer-events: none;
+    }
+
+    #touch-reticle {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      margin-left: -14px;
+      margin-top: -14px;
+      border: 1.5px solid var(--accent);
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 3;
+    }
+
+    #touch-reticle.active {
+      opacity: 0.95;
+      transform: scale(1);
     }
 
     .zoom-controls {
@@ -257,6 +302,63 @@
       font-weight: 600;
     }
 
+    #stats-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 20;
+    }
+
+    #stats-modal.open { display: flex; }
+
+    .stats-card {
+      width: min(440px, 100%);
+      background: var(--panel);
+      border: 1px solid rgba(128, 128, 128, 0.35);
+      border-radius: 0.8rem;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .stats-card h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+    }
+
+    .stat-tile {
+      background: var(--bg);
+      border-radius: 0.55rem;
+      padding: 0.6rem 0.7rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .stat-tile strong {
+      display: block;
+      font-size: 1.08rem;
+      color: var(--text);
+      margin-top: 0.15rem;
+    }
+
+    .mistakes-list {
+      font-size: 0.82rem;
+      color: var(--muted);
+      max-height: 120px;
+      overflow: auto;
+    }
+
     #map-erreur { color: #f87171; padding: 0.35rem 0.85rem; display: none; }
     #map-erreur:not(:empty) { display: block; }
   </style>
@@ -265,6 +367,11 @@
   <header>
     <div class="controls">
       <a class="btn" href="../index.html">Accueil</a>
+      <select id="select-mode" aria-label="Mode de jeu">
+        <option value="targets">Mode : Cibles (étoiles)</option>
+        <option value="distance">Mode : Distance</option>
+        <option value="explore">Mode : Exploration</option>
+      </select>
       <select id="select-region" aria-label="Zone géographique">
         <option value="monde">Zone : Monde</option>
         <option value="europe">Zone : Europe</option>
@@ -272,8 +379,8 @@
         <option value="asie">Zone : Asie</option>
         <option value="afrique">Zone : Afrique</option>
       </select>
-      <button id="btn-mode" type="button">Mode : Jeu</button>
       <button id="btn-labels" type="button">Labels : OFF</button>
+      <button id="btn-stats" type="button">Stats</button>
       <select id="select-theme" aria-label="Thème">
         <option value="hub">Thème : Hub</option>
         <option value="dark">Thème : Sombre</option>
@@ -283,9 +390,9 @@
     </div>
 
     <div class="stats">
-      <span>Manche <strong id="stat-round">0/10</strong></span>
+      <span>Restant <strong id="stat-remaining">0</strong></span>
       <span>Score <strong id="stat-score">0</strong></span>
-      <span>Série <strong id="stat-streak">0</strong></span>
+      <span>Erreurs <strong id="stat-errors">0</strong></span>
     </div>
   </header>
 
@@ -293,6 +400,7 @@
 
   <main>
     <div id="map-monde">
+      <div id="touch-reticle"></div>
       <svg id="carte-svg" viewBox="0 0 1000 760" class="labels-hidden" aria-label="Carte du monde">
         <defs>
           <clipPath id="world-clip">
@@ -302,7 +410,8 @@
         <g clip-path="url(#world-clip)">
           <g id="layer-countries"></g>
           <g id="layer-labels"></g>
-          <g id="layer-game"></g>
+          <g id="layer-targets"></g>
+          <g id="layer-distance"></g>
         </g>
       </svg>
 
@@ -320,18 +429,36 @@
       </div>
       <div class="hud-actions">
         <button id="btn-skip" type="button">Passer</button>
-        <button id="btn-next" type="button">Suivante</button>
+        <button id="btn-next" type="button">Nouvelle série</button>
       </div>
     </section>
   </main>
+
+  <div id="stats-modal" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+    <div class="stats-card">
+      <h2 id="stats-title">Statistiques de partie</h2>
+      <div class="stats-grid">
+        <div class="stat-tile">Parties jouées<strong id="hist-games">0</strong></div>
+        <div class="stat-tile">Précision globale<strong id="hist-accuracy">0%</strong></div>
+        <div class="stat-tile">Distance moy. (Distance)<strong id="hist-avg-km">—</strong></div>
+        <div class="stat-tile">Meilleur score<strong id="hist-best-score">0</strong></div>
+      </div>
+      <div class="mistakes-list" id="session-mistakes"></div>
+      <div class="hud-actions" style="justify-content: flex-end;">
+        <button id="btn-reset-stats" type="button">Réinitialiser</button>
+        <button id="btn-close-stats" type="button" class="active">Fermer</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const MAP_URL = '../data/countries-110m.geojson';
     const WIDTH = 1000;
     const HEIGHT = 760;
     const MAX_LAT = 82;
-    const ROUNDS_PER_GAME = 10;
+    const DISTANCE_ROUNDS = 10;
     const THEME_STORAGE_KEY = 'map_monde_theme_pref';
+    const STATS_STORAGE_KEY = 'map_monde_capitales_stats_v1';
 
     const REGION_BOXES = {
       monde: { x: 0, y: 0, w: WIDTH, h: HEIGHT },
@@ -342,118 +469,114 @@
     };
 
     const CAPITALS = [
-      // Europe
-      { ville: 'Paris', pays: 'France', region: 'europe', lon: 2.35, lat: 48.85 },
-      { ville: 'Londres', pays: 'Royaume-Uni', region: 'europe', lon: -0.12, lat: 51.5 },
-      { ville: 'Madrid', pays: 'Espagne', region: 'europe', lon: -3.7, lat: 40.42 },
-      { ville: 'Lisbonne', pays: 'Portugal', region: 'europe', lon: -9.14, lat: 38.72 },
-      { ville: 'Rome', pays: 'Italie', region: 'europe', lon: 12.5, lat: 41.9 },
-      { ville: 'Berlin', pays: 'Allemagne', region: 'europe', lon: 13.4, lat: 52.52 },
-      { ville: 'Bruxelles', pays: 'Belgique', region: 'europe', lon: 4.35, lat: 50.85 },
-      { ville: 'Amsterdam', pays: 'Pays-Bas', region: 'europe', lon: 4.9, lat: 52.37 },
-      { ville: 'Luxembourg', pays: 'Luxembourg', region: 'europe', lon: 6.13, lat: 49.61 },
-      { ville: 'Berne', pays: 'Suisse', region: 'europe', lon: 7.45, lat: 46.95 },
-      { ville: 'Vienne', pays: 'Autriche', region: 'europe', lon: 16.37, lat: 48.21 },
-      { ville: 'Bratislava', pays: 'Slovaquie', region: 'europe', lon: 17.11, lat: 48.15 },
-      { ville: 'Prague', pays: 'Tchéquie', region: 'europe', lon: 14.42, lat: 50.08 },
-      { ville: 'Varsovie', pays: 'Pologne', region: 'europe', lon: 21.01, lat: 52.23 },
-      { ville: 'Budapest', pays: 'Hongrie', region: 'europe', lon: 19.04, lat: 47.5 },
-      { ville: 'Zagreb', pays: 'Croatie', region: 'europe', lon: 15.98, lat: 45.81 },
-      { ville: 'Ljubljana', pays: 'Slovénie', region: 'europe', lon: 14.51, lat: 46.05 },
-      { ville: 'Sarajevo', pays: 'Bosnie-Herzégovine', region: 'europe', lon: 18.41, lat: 43.86 },
-      { ville: 'Belgrade', pays: 'Serbie', region: 'europe', lon: 20.46, lat: 44.82 },
-      { ville: 'Podgorica', pays: 'Monténégro', region: 'europe', lon: 19.26, lat: 42.44 },
-      { ville: 'Tirana', pays: 'Albanie', region: 'europe', lon: 19.82, lat: 41.33 },
-      { ville: 'Skopje', pays: 'Macédoine du Nord', region: 'europe', lon: 21.43, lat: 42.0 },
-      { ville: 'Athènes', pays: 'Grèce', region: 'europe', lon: 23.73, lat: 37.98 },
-      { ville: 'Sofia', pays: 'Bulgarie', region: 'europe', lon: 23.32, lat: 42.7 },
-      { ville: 'Bucarest', pays: 'Roumanie', region: 'europe', lon: 26.1, lat: 44.43 },
-      { ville: 'Chișinău', pays: 'Moldavie', region: 'europe', lon: 28.86, lat: 47.01 },
-      { ville: 'Kyiv', pays: 'Ukraine', region: 'europe', lon: 30.52, lat: 50.45 },
-      { ville: 'Minsk', pays: 'Biélorussie', region: 'europe', lon: 27.56, lat: 53.9 },
-      { ville: 'Vilnius', pays: 'Lituanie', region: 'europe', lon: 25.28, lat: 54.69 },
-      { ville: 'Riga', pays: 'Lettonie', region: 'europe', lon: 24.11, lat: 56.95 },
-      { ville: 'Tallinn', pays: 'Estonie', region: 'europe', lon: 24.75, lat: 59.44 },
-      { ville: 'Helsinki', pays: 'Finlande', region: 'europe', lon: 24.94, lat: 60.17 },
-      { ville: 'Stockholm', pays: 'Suède', region: 'europe', lon: 18.06, lat: 59.33 },
-      { ville: 'Oslo', pays: 'Norvège', region: 'europe', lon: 10.75, lat: 59.91 },
-      { ville: 'Copenhague', pays: 'Danemark', region: 'europe', lon: 12.57, lat: 55.68 },
-      { ville: 'Dublin', pays: 'Irlande', region: 'europe', lon: -6.26, lat: 53.35 },
-      { ville: 'Reykjavik', pays: 'Islande', region: 'europe', lon: -21.94, lat: 64.15 },
-      { ville: 'Moscou', pays: 'Russie', region: 'europe', lon: 37.62, lat: 55.75 },
+      { id: 'paris', ville: 'Paris', pays: 'France', region: 'europe', lon: 2.35, lat: 48.85 },
+      { id: 'londres', ville: 'Londres', pays: 'Royaume-Uni', region: 'europe', lon: -0.12, lat: 51.5 },
+      { id: 'madrid', ville: 'Madrid', pays: 'Espagne', region: 'europe', lon: -3.7, lat: 40.42 },
+      { id: 'lisbonne', ville: 'Lisbonne', pays: 'Portugal', region: 'europe', lon: -9.14, lat: 38.72 },
+      { id: 'rome', ville: 'Rome', pays: 'Italie', region: 'europe', lon: 12.5, lat: 41.9 },
+      { id: 'berlin', ville: 'Berlin', pays: 'Allemagne', region: 'europe', lon: 13.4, lat: 52.52 },
+      { id: 'bruxelles', ville: 'Bruxelles', pays: 'Belgique', region: 'europe', lon: 4.35, lat: 50.85 },
+      { id: 'amsterdam', ville: 'Amsterdam', pays: 'Pays-Bas', region: 'europe', lon: 4.9, lat: 52.37 },
+      { id: 'luxembourg', ville: 'Luxembourg', pays: 'Luxembourg', region: 'europe', lon: 6.13, lat: 49.61 },
+      { id: 'berne', ville: 'Berne', pays: 'Suisse', region: 'europe', lon: 7.45, lat: 46.95 },
+      { id: 'vienne', ville: 'Vienne', pays: 'Autriche', region: 'europe', lon: 16.37, lat: 48.21 },
+      { id: 'bratislava', ville: 'Bratislava', pays: 'Slovaquie', region: 'europe', lon: 17.11, lat: 48.15 },
+      { id: 'prague', ville: 'Prague', pays: 'Tchéquie', region: 'europe', lon: 14.42, lat: 50.08 },
+      { id: 'varsovie', ville: 'Varsovie', pays: 'Pologne', region: 'europe', lon: 21.01, lat: 52.23 },
+      { id: 'budapest', ville: 'Budapest', pays: 'Hongrie', region: 'europe', lon: 19.04, lat: 47.5 },
+      { id: 'zagreb', ville: 'Zagreb', pays: 'Croatie', region: 'europe', lon: 15.98, lat: 45.81 },
+      { id: 'ljubljana', ville: 'Ljubljana', pays: 'Slovénie', region: 'europe', lon: 14.51, lat: 46.05 },
+      { id: 'sarajevo', ville: 'Sarajevo', pays: 'Bosnie-Herzégovine', region: 'europe', lon: 18.41, lat: 43.86 },
+      { id: 'belgrade', ville: 'Belgrade', pays: 'Serbie', region: 'europe', lon: 20.46, lat: 44.82 },
+      { id: 'podgorica', ville: 'Podgorica', pays: 'Monténégro', region: 'europe', lon: 19.26, lat: 42.44 },
+      { id: 'tirana', ville: 'Tirana', pays: 'Albanie', region: 'europe', lon: 19.82, lat: 41.33 },
+      { id: 'skopje', ville: 'Skopje', pays: 'Macédoine du Nord', region: 'europe', lon: 21.43, lat: 42.0 },
+      { id: 'athenes', ville: 'Athènes', pays: 'Grèce', region: 'europe', lon: 23.73, lat: 37.98 },
+      { id: 'sofia', ville: 'Sofia', pays: 'Bulgarie', region: 'europe', lon: 23.32, lat: 42.7 },
+      { id: 'bucarest', ville: 'Bucarest', pays: 'Roumanie', region: 'europe', lon: 26.1, lat: 44.43 },
+      { id: 'chisinau', ville: 'Chișinău', pays: 'Moldavie', region: 'europe', lon: 28.86, lat: 47.01 },
+      { id: 'kyiv', ville: 'Kyiv', pays: 'Ukraine', region: 'europe', lon: 30.52, lat: 50.45 },
+      { id: 'minsk', ville: 'Minsk', pays: 'Biélorussie', region: 'europe', lon: 27.56, lat: 53.9 },
+      { id: 'vilnius', ville: 'Vilnius', pays: 'Lituanie', region: 'europe', lon: 25.28, lat: 54.69 },
+      { id: 'riga', ville: 'Riga', pays: 'Lettonie', region: 'europe', lon: 24.11, lat: 56.95 },
+      { id: 'tallinn', ville: 'Tallinn', pays: 'Estonie', region: 'europe', lon: 24.75, lat: 59.44 },
+      { id: 'helsinki', ville: 'Helsinki', pays: 'Finlande', region: 'europe', lon: 24.94, lat: 60.17 },
+      { id: 'stockholm', ville: 'Stockholm', pays: 'Suède', region: 'europe', lon: 18.06, lat: 59.33 },
+      { id: 'oslo', ville: 'Oslo', pays: 'Norvège', region: 'europe', lon: 10.75, lat: 59.91 },
+      { id: 'copenhague', ville: 'Copenhague', pays: 'Danemark', region: 'europe', lon: 12.57, lat: 55.68 },
+      { id: 'dublin', ville: 'Dublin', pays: 'Irlande', region: 'europe', lon: -6.26, lat: 53.35 },
+      { id: 'reykjavik', ville: 'Reykjavik', pays: 'Islande', region: 'europe', lon: -21.94, lat: 64.15 },
+      { id: 'moscou', ville: 'Moscou', pays: 'Russie', region: 'europe', lon: 37.62, lat: 55.75 },
 
-      // Amériques
-      { ville: 'Ottawa', pays: 'Canada', region: 'ameriques', lon: -75.7, lat: 45.42 },
-      { ville: 'Washington', pays: 'États-Unis', region: 'ameriques', lon: -77.04, lat: 38.91 },
-      { ville: 'Mexico', pays: 'Mexique', region: 'ameriques', lon: -99.13, lat: 19.43 },
-      { ville: 'La Havane', pays: 'Cuba', region: 'ameriques', lon: -82.37, lat: 23.11 },
-      { ville: 'Guatemala', pays: 'Guatemala', region: 'ameriques', lon: -90.51, lat: 14.63 },
-      { ville: 'San José', pays: 'Costa Rica', region: 'ameriques', lon: -84.09, lat: 9.93 },
-      { ville: 'Panama', pays: 'Panama', region: 'ameriques', lon: -79.52, lat: 8.98 },
-      { ville: 'Bogota', pays: 'Colombie', region: 'ameriques', lon: -74.07, lat: 4.71 },
-      { ville: 'Caracas', pays: 'Venezuela', region: 'ameriques', lon: -66.9, lat: 10.48 },
-      { ville: 'Quito', pays: 'Équateur', region: 'ameriques', lon: -78.47, lat: -0.18 },
-      { ville: 'Lima', pays: 'Pérou', region: 'ameriques', lon: -77.04, lat: -12.05 },
-      { ville: 'La Paz', pays: 'Bolivie', region: 'ameriques', lon: -68.15, lat: -16.5 },
-      { ville: 'Brasilia', pays: 'Brésil', region: 'ameriques', lon: -47.88, lat: -15.79 },
-      { ville: 'Asunción', pays: 'Paraguay', region: 'ameriques', lon: -57.58, lat: -25.26 },
-      { ville: 'Montevideo', pays: 'Uruguay', region: 'ameriques', lon: -56.16, lat: -34.9 },
-      { ville: 'Buenos Aires', pays: 'Argentine', region: 'ameriques', lon: -58.38, lat: -34.6 },
-      { ville: 'Santiago', pays: 'Chili', region: 'ameriques', lon: -70.67, lat: -33.45 },
+      { id: 'ottawa', ville: 'Ottawa', pays: 'Canada', region: 'ameriques', lon: -75.7, lat: 45.42 },
+      { id: 'washington', ville: 'Washington', pays: 'États-Unis', region: 'ameriques', lon: -77.04, lat: 38.91 },
+      { id: 'mexico', ville: 'Mexico', pays: 'Mexique', region: 'ameriques', lon: -99.13, lat: 19.43 },
+      { id: 'havane', ville: 'La Havane', pays: 'Cuba', region: 'ameriques', lon: -82.37, lat: 23.11 },
+      { id: 'guatemala', ville: 'Guatemala', pays: 'Guatemala', region: 'ameriques', lon: -90.51, lat: 14.63 },
+      { id: 'sanjose', ville: 'San José', pays: 'Costa Rica', region: 'ameriques', lon: -84.09, lat: 9.93 },
+      { id: 'panama', ville: 'Panama', pays: 'Panama', region: 'ameriques', lon: -79.52, lat: 8.98 },
+      { id: 'bogota', ville: 'Bogota', pays: 'Colombie', region: 'ameriques', lon: -74.07, lat: 4.71 },
+      { id: 'caracas', ville: 'Caracas', pays: 'Venezuela', region: 'ameriques', lon: -66.9, lat: 10.48 },
+      { id: 'quito', ville: 'Quito', pays: 'Équateur', region: 'ameriques', lon: -78.47, lat: -0.18 },
+      { id: 'lima', ville: 'Lima', pays: 'Pérou', region: 'ameriques', lon: -77.04, lat: -12.05 },
+      { id: 'lapaz', ville: 'La Paz', pays: 'Bolivie', region: 'ameriques', lon: -68.15, lat: -16.5 },
+      { id: 'brasilia', ville: 'Brasilia', pays: 'Brésil', region: 'ameriques', lon: -47.88, lat: -15.79 },
+      { id: 'asuncion', ville: 'Asunción', pays: 'Paraguay', region: 'ameriques', lon: -57.58, lat: -25.26 },
+      { id: 'montevideo', ville: 'Montevideo', pays: 'Uruguay', region: 'ameriques', lon: -56.16, lat: -34.9 },
+      { id: 'buenosaires', ville: 'Buenos Aires', pays: 'Argentine', region: 'ameriques', lon: -58.38, lat: -34.6 },
+      { id: 'santiago', ville: 'Santiago', pays: 'Chili', region: 'ameriques', lon: -70.67, lat: -33.45 },
 
-      // Asie
-      { ville: 'Ankara', pays: 'Turquie', region: 'asie', lon: 32.85, lat: 39.93 },
-      { ville: 'Riyad', pays: 'Arabie saoudite', region: 'asie', lon: 46.72, lat: 24.71 },
-      { ville: 'Téhéran', pays: 'Iran', region: 'asie', lon: 51.39, lat: 35.69 },
-      { ville: 'Bagdad', pays: 'Irak', region: 'asie', lon: 44.37, lat: 33.31 },
-      { ville: 'Damas', pays: 'Syrie', region: 'asie', lon: 36.29, lat: 33.51 },
-      { ville: 'Jérusalem', pays: 'Israël', region: 'asie', lon: 35.21, lat: 31.77 },
-      { ville: 'Amman', pays: 'Jordanie', region: 'asie', lon: 35.95, lat: 31.95 },
-      { ville: 'Bakou', pays: 'Azerbaïdjan', region: 'asie', lon: 49.87, lat: 40.41 },
-      { ville: 'Tbilissi', pays: 'Géorgie', region: 'asie', lon: 44.79, lat: 41.72 },
-      { ville: 'Erevan', pays: 'Arménie', region: 'asie', lon: 44.51, lat: 40.18 },
-      { ville: 'Astana', pays: 'Kazakhstan', region: 'asie', lon: 71.45, lat: 51.17 },
-      { ville: 'Kaboul', pays: 'Afghanistan', region: 'asie', lon: 69.18, lat: 34.53 },
-      { ville: 'Islamabad', pays: 'Pakistan', region: 'asie', lon: 73.05, lat: 33.68 },
-      { ville: 'New Delhi', pays: 'Inde', region: 'asie', lon: 77.21, lat: 28.61 },
-      { ville: 'Katmandou', pays: 'Népal', region: 'asie', lon: 85.32, lat: 27.72 },
-      { ville: 'Dacca', pays: 'Bangladesh', region: 'asie', lon: 90.41, lat: 23.81 },
-      { ville: 'Bangkok', pays: 'Thaïlande', region: 'asie', lon: 100.5, lat: 13.76 },
-      { ville: 'Hanoï', pays: 'Vietnam', region: 'asie', lon: 105.85, lat: 21.03 },
-      { ville: 'Kuala Lumpur', pays: 'Malaisie', region: 'asie', lon: 101.69, lat: 3.14 },
-      { ville: 'Jakarta', pays: 'Indonésie', region: 'asie', lon: 106.85, lat: -6.21 },
-      { ville: 'Manille', pays: 'Philippines', region: 'asie', lon: 120.98, lat: 14.6 },
-      { ville: 'Pékin', pays: 'Chine', region: 'asie', lon: 116.4, lat: 39.9 },
-      { ville: 'Oulan-Bator', pays: 'Mongolie', region: 'asie', lon: 106.91, lat: 47.92 },
-      { ville: 'Séoul', pays: 'Corée du Sud', region: 'asie', lon: 126.98, lat: 37.57 },
-      { ville: 'Pyongyang', pays: 'Corée du Nord', region: 'asie', lon: 125.75, lat: 39.04 },
-      { ville: 'Tokyo', pays: 'Japon', region: 'asie', lon: 139.69, lat: 35.69 },
+      { id: 'ankara', ville: 'Ankara', pays: 'Turquie', region: 'asie', lon: 32.85, lat: 39.93 },
+      { id: 'riyad', ville: 'Riyad', pays: 'Arabie saoudite', region: 'asie', lon: 46.72, lat: 24.71 },
+      { id: 'teheran', ville: 'Téhéran', pays: 'Iran', region: 'asie', lon: 51.39, lat: 35.69 },
+      { id: 'bagdad', ville: 'Bagdad', pays: 'Irak', region: 'asie', lon: 44.37, lat: 33.31 },
+      { id: 'damas', ville: 'Damas', pays: 'Syrie', region: 'asie', lon: 36.29, lat: 33.51 },
+      { id: 'jerusalem', ville: 'Jérusalem', pays: 'Israël', region: 'asie', lon: 35.21, lat: 31.77 },
+      { id: 'amman', ville: 'Amman', pays: 'Jordanie', region: 'asie', lon: 35.95, lat: 31.95 },
+      { id: 'bakou', ville: 'Bakou', pays: 'Azerbaïdjan', region: 'asie', lon: 49.87, lat: 40.41 },
+      { id: 'tbilissi', ville: 'Tbilissi', pays: 'Géorgie', region: 'asie', lon: 44.79, lat: 41.72 },
+      { id: 'erevan', ville: 'Erevan', pays: 'Arménie', region: 'asie', lon: 44.51, lat: 40.18 },
+      { id: 'astana', ville: 'Astana', pays: 'Kazakhstan', region: 'asie', lon: 71.45, lat: 51.17 },
+      { id: 'kaboul', ville: 'Kaboul', pays: 'Afghanistan', region: 'asie', lon: 69.18, lat: 34.53 },
+      { id: 'islamabad', ville: 'Islamabad', pays: 'Pakistan', region: 'asie', lon: 73.05, lat: 33.68 },
+      { id: 'newdelhi', ville: 'New Delhi', pays: 'Inde', region: 'asie', lon: 77.21, lat: 28.61 },
+      { id: 'katmandou', ville: 'Katmandou', pays: 'Népal', region: 'asie', lon: 85.32, lat: 27.72 },
+      { id: 'dacca', ville: 'Dacca', pays: 'Bangladesh', region: 'asie', lon: 90.41, lat: 23.81 },
+      { id: 'bangkok', ville: 'Bangkok', pays: 'Thaïlande', region: 'asie', lon: 100.5, lat: 13.76 },
+      { id: 'hanoi', ville: 'Hanoï', pays: 'Vietnam', region: 'asie', lon: 105.85, lat: 21.03 },
+      { id: 'kualalumpur', ville: 'Kuala Lumpur', pays: 'Malaisie', region: 'asie', lon: 101.69, lat: 3.14 },
+      { id: 'jakarta', ville: 'Jakarta', pays: 'Indonésie', region: 'asie', lon: 106.85, lat: -6.21 },
+      { id: 'manille', ville: 'Manille', pays: 'Philippines', region: 'asie', lon: 120.98, lat: 14.6 },
+      { id: 'pekin', ville: 'Pékin', pays: 'Chine', region: 'asie', lon: 116.4, lat: 39.9 },
+      { id: 'oulanbator', ville: 'Oulan-Bator', pays: 'Mongolie', region: 'asie', lon: 106.91, lat: 47.92 },
+      { id: 'seoul', ville: 'Séoul', pays: 'Corée du Sud', region: 'asie', lon: 126.98, lat: 37.57 },
+      { id: 'pyongyang', ville: 'Pyongyang', pays: 'Corée du Nord', region: 'asie', lon: 125.75, lat: 39.04 },
+      { id: 'tokyo', ville: 'Tokyo', pays: 'Japon', region: 'asie', lon: 139.69, lat: 35.69 },
 
-      // Afrique
-      { ville: 'Rabat', pays: 'Maroc', region: 'afrique', lon: -6.85, lat: 34.02 },
-      { ville: 'Alger', pays: 'Algérie', region: 'afrique', lon: 3.06, lat: 36.75 },
-      { ville: 'Tunis', pays: 'Tunisie', region: 'afrique', lon: 10.18, lat: 36.81 },
-      { ville: 'Tripoli', pays: 'Libye', region: 'afrique', lon: 13.18, lat: 32.89 },
-      { ville: 'Le Caire', pays: 'Égypte', region: 'afrique', lon: 31.24, lat: 30.04 },
-      { ville: 'Dakar', pays: 'Sénégal', region: 'afrique', lon: -17.44, lat: 14.72 },
-      { ville: 'Bamako', pays: 'Mali', region: 'afrique', lon: -8.0, lat: 12.64 },
-      { ville: 'Ouagadougou', pays: 'Burkina Faso', region: 'afrique', lon: -1.52, lat: 12.37 },
-      { ville: 'Niamey', pays: 'Niger', region: 'afrique', lon: 2.11, lat: 13.51 },
-      { ville: "N'Djamena", pays: 'Tchad', region: 'afrique', lon: 15.05, lat: 12.13 },
-      { ville: 'Abuja', pays: 'Nigeria', region: 'afrique', lon: 7.49, lat: 9.06 },
-      { ville: 'Accra', pays: 'Ghana', region: 'afrique', lon: -0.19, lat: 5.6 },
-      { ville: 'Kinshasa', pays: 'RD Congo', region: 'afrique', lon: 15.31, lat: -4.32 },
-      { ville: 'Addis-Abeba', pays: 'Éthiopie', region: 'afrique', lon: 38.76, lat: 9.03 },
-      { ville: 'Nairobi', pays: 'Kenya', region: 'afrique', lon: 36.82, lat: -1.29 },
-      { ville: 'Kampala', pays: 'Ouganda', region: 'afrique', lon: 32.58, lat: 0.35 },
-      { ville: 'Khartoum', pays: 'Soudan', region: 'afrique', lon: 32.53, lat: 15.5 },
-      { ville: 'Djouba', pays: 'Soudan du Sud', region: 'afrique', lon: 31.58, lat: 4.85 },
-      { ville: 'Luanda', pays: 'Angola', region: 'afrique', lon: 13.23, lat: -8.84 },
-      { ville: 'Lusaka', pays: 'Zambie', region: 'afrique', lon: 28.28, lat: -15.39 },
-      { ville: 'Harare', pays: 'Zimbabwe', region: 'afrique', lon: 31.03, lat: -17.83 },
-      { ville: 'Windhoek', pays: 'Namibie', region: 'afrique', lon: 17.07, lat: -22.56 },
-      { ville: 'Pretoria', pays: 'Afrique du Sud', region: 'afrique', lon: 28.19, lat: -25.75 },
-      { ville: 'Antananarivo', pays: 'Madagascar', region: 'afrique', lon: 47.51, lat: -18.88 },
+      { id: 'rabat', ville: 'Rabat', pays: 'Maroc', region: 'afrique', lon: -6.85, lat: 34.02 },
+      { id: 'alger', ville: 'Alger', pays: 'Algérie', region: 'afrique', lon: 3.06, lat: 36.75 },
+      { id: 'tunis', ville: 'Tunis', pays: 'Tunisie', region: 'afrique', lon: 10.18, lat: 36.81 },
+      { id: 'tripoli', ville: 'Tripoli', pays: 'Libye', region: 'afrique', lon: 13.18, lat: 32.89 },
+      { id: 'caire', ville: 'Le Caire', pays: 'Égypte', region: 'afrique', lon: 31.24, lat: 30.04 },
+      { id: 'dakar', ville: 'Dakar', pays: 'Sénégal', region: 'afrique', lon: -17.44, lat: 14.72 },
+      { id: 'bamako', ville: 'Bamako', pays: 'Mali', region: 'afrique', lon: -8.0, lat: 12.64 },
+      { id: 'ouagadougou', ville: 'Ouagadougou', pays: 'Burkina Faso', region: 'afrique', lon: -1.52, lat: 12.37 },
+      { id: 'niamey', ville: 'Niamey', pays: 'Niger', region: 'afrique', lon: 2.11, lat: 13.51 },
+      { id: 'ndjamena', ville: "N'Djamena", pays: 'Tchad', region: 'afrique', lon: 15.05, lat: 12.13 },
+      { id: 'abuja', ville: 'Abuja', pays: 'Nigeria', region: 'afrique', lon: 7.49, lat: 9.06 },
+      { id: 'accra', ville: 'Accra', pays: 'Ghana', region: 'afrique', lon: -0.19, lat: 5.6 },
+      { id: 'kinshasa', ville: 'Kinshasa', pays: 'RD Congo', region: 'afrique', lon: 15.31, lat: -4.32 },
+      { id: 'addisabeba', ville: 'Addis-Abeba', pays: 'Éthiopie', region: 'afrique', lon: 38.76, lat: 9.03 },
+      { id: 'nairobi', ville: 'Nairobi', pays: 'Kenya', region: 'afrique', lon: 36.82, lat: -1.29 },
+      { id: 'kampala', ville: 'Kampala', pays: 'Ouganda', region: 'afrique', lon: 32.58, lat: 0.35 },
+      { id: 'khartoum', ville: 'Khartoum', pays: 'Soudan', region: 'afrique', lon: 32.53, lat: 15.5 },
+      { id: 'djouba', ville: 'Djouba', pays: 'Soudan du Sud', region: 'afrique', lon: 31.58, lat: 4.85 },
+      { id: 'luanda', ville: 'Luanda', pays: 'Angola', region: 'afrique', lon: 13.23, lat: -8.84 },
+      { id: 'lusaka', ville: 'Lusaka', pays: 'Zambie', region: 'afrique', lon: 28.28, lat: -15.39 },
+      { id: 'harare', ville: 'Harare', pays: 'Zimbabwe', region: 'afrique', lon: 31.03, lat: -17.83 },
+      { id: 'windhoek', ville: 'Windhoek', pays: 'Namibie', region: 'afrique', lon: 17.07, lat: -22.56 },
+      { id: 'pretoria', ville: 'Pretoria', pays: 'Afrique du Sud', region: 'afrique', lon: 28.19, lat: -25.75 },
+      { id: 'antananarivo', ville: 'Antananarivo', pays: 'Madagascar', region: 'afrique', lon: 47.51, lat: -18.88 },
     ];
 
     const PAYS_EN_FR = {
@@ -512,15 +635,18 @@
       pays: [],
       selectedId: null,
       showLabels: false,
-      mode: 'game', // 'game' | 'explore'
+      mode: 'targets', // 'targets' | 'distance' | 'explore'
       region: 'monde',
-      deck: [],
-      roundIndex: 0,
+      queue: [],
+      solvedIds: new Set(),
+      errors: 0,
       score: 0,
-      streak: 0,
-      answered: false,
+      mistakes: [],
+      distanceRound: 0,
+      distanceAnswered: false,
+      distanceDistances: [],
       currentCapital: null,
-      guessCoords: null,
+      sessionRecorded: false,
       pointers: new Map(),
       pinchStartDist: 0,
       pinchStartVb: null,
@@ -531,21 +657,25 @@
     };
 
     const svgEl = document.getElementById('carte-svg');
+    const reticleEl = document.getElementById('touch-reticle');
     const layerCountries = document.getElementById('layer-countries');
     const layerLabels = document.getElementById('layer-labels');
-    const layerGame = document.getElementById('layer-game');
+    const layerTargets = document.getElementById('layer-targets');
+    const layerDistance = document.getElementById('layer-distance');
     const erreurEl = document.getElementById('map-erreur');
     const promptTitleEl = document.getElementById('prompt-title');
     const promptSubEl = document.getElementById('prompt-sub');
-    const statRoundEl = document.getElementById('stat-round');
+    const statRemainingEl = document.getElementById('stat-remaining');
     const statScoreEl = document.getElementById('stat-score');
-    const statStreakEl = document.getElementById('stat-streak');
+    const statErrorsEl = document.getElementById('stat-errors');
+    const selectMode = document.getElementById('select-mode');
     const selectRegion = document.getElementById('select-region');
-    const btnMode = document.getElementById('btn-mode');
     const btnLabels = document.getElementById('btn-labels');
+    const btnStats = document.getElementById('btn-stats');
     const selectTheme = document.getElementById('select-theme');
     const btnSkip = document.getElementById('btn-skip');
     const btnNext = document.getElementById('btn-next');
+    const statsModal = document.getElementById('stats-modal');
 
     function mercatorY(latDeg) {
       const clamped = Math.max(-MAX_LAT, Math.min(MAX_LAT, latDeg));
@@ -557,9 +687,10 @@
     const Y_BOTTOM = mercatorY(-MAX_LAT);
 
     function project([lon, lat]) {
-      const x = ((lon + 180) / 360) * WIDTH;
-      const y = ((Y_TOP - mercatorY(lat)) / (Y_TOP - Y_BOTTOM)) * HEIGHT;
-      return [x, y];
+      return [
+        ((lon + 180) / 360) * WIDTH,
+        ((Y_TOP - mercatorY(lat)) / (Y_TOP - Y_BOTTOM)) * HEIGHT,
+      ];
     }
 
     function unproject(x, y) {
@@ -632,10 +763,35 @@
       return `${pts.join(' ')} Z`;
     }
 
-    function updateLabelsScale() {
+    function clientToSvg(clientX, clientY) {
+      const ctm = svgEl.getScreenCTM();
+      if (ctm) {
+        const pt = svgEl.createSVGPoint();
+        pt.x = clientX;
+        pt.y = clientY;
+        const converted = pt.matrixTransform(ctm.inverse());
+        return { x: converted.x, y: converted.y };
+      }
+      const rect = svgEl.getBoundingClientRect();
+      return {
+        x: viewBox.x + ((clientX - rect.left) / rect.width) * viewBox.w,
+        y: viewBox.y + ((clientY - rect.top) / rect.height) * viewBox.h,
+      };
+    }
+
+    function showReticle(clientX, clientY) {
+      const hostRect = document.getElementById('map-monde').getBoundingClientRect();
+      reticleEl.style.left = `${clientX - hostRect.left}px`;
+      reticleEl.style.top = `${clientY - hostRect.top}px`;
+      reticleEl.classList.add('active');
+      clearTimeout(showReticle._t);
+      showReticle._t = setTimeout(() => reticleEl.classList.remove('active'), 420);
+    }
+
+    function updateScaling() {
       const zoom = WIDTH / viewBox.w;
-      const fontSize = Math.max(0.9, Math.min(4.2, 4.4 / Math.pow(zoom, 0.85)));
-      const strokeWidth = Math.max(0.16, fontSize * 0.22);
+      const fontSize = Math.max(0.85, Math.min(4.0, 4.2 / Math.pow(zoom, 0.85)));
+      const strokeWidth = Math.max(0.14, fontSize * 0.2);
 
       layerLabels.style.fontSize = `${fontSize.toFixed(2)}px`;
       layerLabels.style.strokeWidth = `${strokeWidth.toFixed(2)}px`;
@@ -645,18 +801,24 @@
         el.style.display = zoom >= minZoom ? '' : 'none';
       }
 
-      const markerScale = Math.max(0.35, Math.min(1.2, 1.15 / Math.pow(zoom, 0.65)));
-      const line = layerGame.querySelector('.distance-line');
-      if (line) line.style.strokeWidth = `${(1.2 * markerScale).toFixed(2)}px`;
+      const scale = Math.max(0.32, Math.min(1.05, 1.05 / Math.pow(zoom, 0.65)));
 
-      const guess = layerGame.querySelector('.guess-marker');
-      if (guess) guess.setAttribute('r', (2.6 * markerScale).toFixed(2));
-
-      const star = layerGame.querySelector('.answer-star');
-      if (star) {
+      for (const star of layerTargets.querySelectorAll('.cap-star')) {
         const cx = Number(star.dataset.cx);
         const cy = Number(star.dataset.cy);
-        star.setAttribute('d', starPath(cx, cy, 4.2 * markerScale));
+        star.setAttribute('d', starPath(cx, cy, 2.7 * scale));
+      }
+
+      for (const hit of layerTargets.querySelectorAll('.cap-hit')) {
+        hit.setAttribute('r', (8.5 * scale).toFixed(2));
+      }
+
+      const guess = layerDistance.querySelector('.guess-marker');
+      if (guess) guess.setAttribute('r', (2.1 * scale).toFixed(2));
+
+      const ans = layerDistance.querySelector('.answer-star');
+      if (ans) {
+        ans.setAttribute('d', starPath(Number(ans.dataset.cx), Number(ans.dataset.cy), 3.4 * scale));
       }
     }
 
@@ -669,7 +831,7 @@
         'viewBox',
         `${viewBox.x.toFixed(1)} ${viewBox.y.toFixed(1)} ${viewBox.w.toFixed(1)} ${viewBox.h.toFixed(1)}`
       );
-      updateLabelsScale();
+      updateScaling();
     }
 
     function focusRegion(region) {
@@ -680,14 +842,6 @@
       viewBox.w = box.w;
       viewBox.h = (box.w / WIDTH) * HEIGHT;
       applyViewBox();
-    }
-
-    function clientToSvg(clientX, clientY) {
-      const rect = svgEl.getBoundingClientRect();
-      return {
-        x: viewBox.x + ((clientX - rect.left) / rect.width) * viewBox.w,
-        y: viewBox.y + ((clientY - rect.top) / rect.height) * viewBox.h,
-      };
     }
 
     function zoomAt(factor, cx = viewBox.x + viewBox.w / 2, cy = viewBox.y + viewBox.h / 2) {
@@ -764,7 +918,7 @@
           layerCountries.querySelectorAll('.country.selected').forEach((el) => el.classList.remove('selected'));
           path.classList.add('selected');
           promptTitleEl.textContent = pays.nom;
-          promptSubEl.textContent = 'Mode exploration — passe en Mode : Jeu pour placer les capitales.';
+          promptSubEl.textContent = 'Exploration — change de mode pour jouer.';
         });
         layerCountries.appendChild(path);
 
@@ -782,7 +936,13 @@
           layerLabels.appendChild(text);
         }
       }
-      updateLabelsScale();
+      updateScaling();
+    }
+
+    function getRegionPool() {
+      return state.region === 'monde'
+        ? [...CAPITALS]
+        : CAPITALS.filter((c) => c.region === state.region);
     }
 
     function shuffle(arr) {
@@ -794,52 +954,212 @@
       return copy;
     }
 
-    function updateStats() {
-      const total = Math.min(ROUNDS_PER_GAME, state.deck.length);
-      statRoundEl.textContent = `${Math.min(state.roundIndex + 1, total)}/${total}`;
+    function loadStats() {
+      try {
+        return JSON.parse(localStorage.getItem(STATS_STORAGE_KEY)) || {
+          games: 0,
+          correct: 0,
+          attempts: 0,
+          bestScore: 0,
+          distanceSumKm: 0,
+          distanceCount: 0,
+        };
+      } catch {
+        return { games: 0, correct: 0, attempts: 0, bestScore: 0, distanceSumKm: 0, distanceCount: 0 };
+      }
+    }
+
+    function saveStats(stats) {
+      localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(stats));
+    }
+
+    function recordSessionStats() {
+      if (state.sessionRecorded) return;
+      state.sessionRecorded = true;
+      const stats = loadStats();
+      stats.games += 1;
+      stats.bestScore = Math.max(stats.bestScore, state.score);
+
+      if (state.mode === 'targets') {
+        const solved = state.solvedIds.size;
+        stats.correct += solved;
+        stats.attempts += solved + state.errors;
+      } else if (state.mode === 'distance') {
+        const count = state.distanceDistances.length;
+        const avg = count ? state.distanceDistances.reduce((a, b) => a + b, 0) / count : 0;
+        stats.distanceSumKm += avg * count;
+        stats.distanceCount += count;
+        stats.correct += state.distanceDistances.filter((d) => d <= 250).length;
+        stats.attempts += count;
+      }
+      saveStats(stats);
+    }
+
+    function renderStatsModal() {
+      const stats = loadStats();
+      const acc = stats.attempts ? Math.round((stats.correct / stats.attempts) * 100) : 0;
+      const avgKm = stats.distanceCount ? Math.round(stats.distanceSumKm / stats.distanceCount) : null;
+
+      document.getElementById('hist-games').textContent = String(stats.games);
+      document.getElementById('hist-accuracy').textContent = `${acc}%`;
+      document.getElementById('hist-avg-km').textContent = avgKm !== null ? `${avgKm.toLocaleString('fr-FR')} km` : '—';
+      document.getElementById('hist-best-score').textContent = String(stats.bestScore);
+
+      const mistakesEl = document.getElementById('session-mistakes');
+      if (!state.mistakes.length) {
+        mistakesEl.textContent = 'Aucune erreur enregistrée sur cette série.';
+      } else {
+        const counts = new Map();
+        for (const m of state.mistakes) counts.set(m, (counts.get(m) || 0) + 1);
+        mistakesEl.innerHTML = '<strong>Erreurs de la série :</strong> ' +
+          Array.from(counts.entries()).map(([v, n]) => `${v} (×${n})`).join(', ');
+      }
+    }
+
+    function updateHudStats() {
+      if (state.mode === 'targets') {
+        statRemainingEl.textContent = String(state.queue.length);
+      } else if (state.mode === 'distance') {
+        statRemainingEl.textContent = String(Math.max(0, DISTANCE_ROUNDS - state.distanceRound));
+      } else {
+        statRemainingEl.textContent = '—';
+      }
       statScoreEl.textContent = String(state.score);
-      statStreakEl.textContent = String(state.streak);
+      statErrorsEl.textContent = String(state.errors);
     }
 
-    function clearGameMarkers() {
-      layerGame.innerHTML = '';
+    function renderTargetStars() {
+      layerTargets.innerHTML = '';
+      if (state.mode !== 'targets') return;
+
+      const pool = getRegionPool();
+      for (const cap of pool) {
+        const [x, y] = project([cap.lon, cap.lat]);
+        const isSolved = state.solvedIds.has(cap.id);
+
+        const star = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        star.setAttribute('d', starPath(x, y, 2.7));
+        star.setAttribute('class', isSolved ? 'cap-star solved' : 'cap-star');
+        star.dataset.id = cap.id;
+        star.dataset.cx = String(x);
+        star.dataset.cy = String(y);
+        layerTargets.appendChild(star);
+
+        const hit = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        hit.setAttribute('cx', x.toFixed(1));
+        hit.setAttribute('cy', y.toFixed(1));
+        hit.setAttribute('r', '8.5');
+        hit.setAttribute('class', 'cap-hit');
+        hit.addEventListener('click', (e) => {
+          if (state.moved) return;
+          e.stopPropagation();
+          handleTargetClick(cap, star);
+        });
+        layerTargets.appendChild(hit);
+      }
+      updateScaling();
     }
 
-    function startNewGame() {
-      const pool = state.region === 'monde'
-        ? CAPITALS
-        : CAPITALS.filter((c) => c.region === state.region);
+    function handleTargetClick(clickedCap, starEl) {
+      if (state.mode !== 'targets' || !state.currentCapital) return;
+      const target = state.currentCapital;
 
-      state.deck = shuffle(pool).slice(0, ROUNDS_PER_GAME);
-      state.roundIndex = 0;
-      state.score = 0;
-      state.streak = 0;
-      loadRound();
+      if (clickedCap.id === target.id) {
+        state.solvedIds.add(target.id);
+        state.score += 100;
+        state.queue.shift();
+        starEl.classList.add('solved');
+        nextTargetRound(`Bravo : ${target.ville}`);
+      } else {
+        state.errors += 1;
+        state.mistakes.push(target.ville);
+        starEl.classList.add('wrong-flash');
+        setTimeout(() => starEl.classList.remove('wrong-flash'), 450);
+
+        const missed = state.queue.shift();
+        const insertAt = Math.min(state.queue.length, 2 + Math.floor(Math.random() * 3));
+        state.queue.splice(insertAt, 0, missed);
+        nextTargetRound(`Raté : c'était ${clickedCap.ville} — ${target.ville} revient plus tard`);
+      }
     }
 
-    function loadRound() {
-      clearGameMarkers();
-      state.answered = false;
-      state.guessCoords = null;
-
-      if (state.roundIndex >= state.deck.length) {
+    function nextTargetRound(feedback = '') {
+      updateHudStats();
+      if (!state.queue.length) {
         state.currentCapital = null;
-        promptTitleEl.textContent = `Partie terminée : ${state.score} pts`;
-        promptSubEl.textContent = 'Clique sur "Suivante" ou change de zone pour rejouer.';
-        btnNext.textContent = 'Rejouer';
+        recordSessionStats();
+        promptTitleEl.textContent = `Série terminée ! ${state.score} pts`;
+        promptSubEl.textContent = `${state.errors} erreur(s) — clique sur "Stats" ou "Nouvelle série".`;
+        return;
+      }
+      state.currentCapital = state.queue[0];
+      promptTitleEl.textContent = `Trouve : ${state.currentCapital.ville}`;
+      promptSubEl.textContent = feedback || `${state.currentCapital.pays} — clique sur son étoile.`;
+    }
+
+    function startTargetsSeries() {
+      layerDistance.innerHTML = '';
+      state.solvedIds = new Set();
+      state.errors = 0;
+      state.score = 0;
+      state.mistakes = [];
+      state.sessionRecorded = false;
+      state.queue = shuffle(getRegionPool());
+      renderTargetStars();
+      nextTargetRound();
+    }
+
+    function startDistanceSeries() {
+      layerTargets.innerHTML = '';
+      layerDistance.innerHTML = '';
+      state.queue = shuffle(getRegionPool()).slice(0, DISTANCE_ROUNDS);
+      state.distanceRound = 0;
+      state.distanceAnswered = false;
+      state.distanceDistances = [];
+      state.errors = 0;
+      state.score = 0;
+      state.mistakes = [];
+      state.sessionRecorded = false;
+      loadDistanceRound();
+    }
+
+    function loadDistanceRound() {
+      layerDistance.innerHTML = '';
+      state.distanceAnswered = false;
+      updateHudStats();
+
+      if (state.distanceRound >= state.queue.length) {
+        state.currentCapital = null;
+        recordSessionStats();
+        const avg = state.distanceDistances.length
+          ? Math.round(state.distanceDistances.reduce((a, b) => a + b, 0) / state.distanceDistances.length)
+          : 0;
+        promptTitleEl.textContent = `Série terminée : ${state.score} pts`;
+        promptSubEl.textContent = `Distance moyenne : ${avg.toLocaleString('fr-FR')} km.`;
         return;
       }
 
-      btnNext.textContent = 'Suivante';
-      state.currentCapital = state.deck[state.roundIndex];
+      state.currentCapital = state.queue[state.distanceRound];
       promptTitleEl.textContent = `Place : ${state.currentCapital.ville}`;
-      promptSubEl.textContent = `Capitale de ${state.currentCapital.pays}`;
-      updateStats();
+      promptSubEl.textContent = `Capitale de ${state.currentCapital.pays} (sans étoile).`;
     }
 
-    function drawResult(guess, target) {
-      clearGameMarkers();
-      const [gx, gy] = project([guess.lon, guess.lat]);
+    function handleDistanceGuess(coords, clientX, clientY) {
+      if (state.mode !== 'distance' || state.distanceAnswered || !state.currentCapital) return;
+      state.distanceAnswered = true;
+      showReticle(clientX, clientY);
+
+      const target = state.currentCapital;
+      const distKm = Math.round(haversineKm(coords, target));
+      const pts = Math.max(0, Math.round(1000 * Math.exp(-distKm / 900)));
+      state.distanceDistances.push(distKm);
+      state.score += pts;
+      if (distKm > 400) {
+        state.errors += 1;
+        state.mistakes.push(`${target.ville} (${distKm} km)`);
+      }
+
+      const [gx, gy] = project([coords.lon, coords.lat]);
       const [tx, ty] = project([target.lon, target.lat]);
 
       const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
@@ -848,45 +1168,37 @@
       line.setAttribute('x2', tx.toFixed(1));
       line.setAttribute('y2', ty.toFixed(1));
       line.setAttribute('class', 'distance-line');
-      layerGame.appendChild(line);
+      layerDistance.appendChild(line);
 
       const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
       dot.setAttribute('cx', gx.toFixed(1));
       dot.setAttribute('cy', gy.toFixed(1));
-      dot.setAttribute('r', '2.6');
+      dot.setAttribute('r', '2.1');
       dot.setAttribute('class', 'guess-marker');
-      layerGame.appendChild(dot);
+      layerDistance.appendChild(dot);
 
       const star = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      star.setAttribute('d', starPath(tx, ty, 4.2));
+      star.setAttribute('d', starPath(tx, ty, 3.4));
       star.setAttribute('class', 'answer-star');
       star.dataset.cx = String(tx);
       star.dataset.cy = String(ty);
-      layerGame.appendChild(star);
+      layerDistance.appendChild(star);
 
-      updateLabelsScale();
-    }
-
-    function handleGuess(coords) {
-      if (state.mode !== 'game' || state.answered || !state.currentCapital) return;
-      state.answered = true;
-      state.guessCoords = coords;
-
-      const target = state.currentCapital;
-      const distKm = Math.round(haversineKm(coords, target));
-      const pts = Math.max(0, Math.round(1000 * Math.exp(-distKm / 900)));
-
-      if (distKm <= 250) {
-        state.streak += 1;
-      } else {
-        state.streak = 0;
-      }
-      state.score += pts;
-
-      drawResult(coords, target);
+      updateScaling();
       promptTitleEl.textContent = `${target.ville} — ${distKm.toLocaleString('fr-FR')} km`;
       promptSubEl.textContent = `+${pts} pts • ${target.pays}`;
-      updateStats();
+    }
+
+    function startCurrentModeSeries() {
+      if (state.mode === 'targets') startTargetsSeries();
+      else if (state.mode === 'distance') startDistanceSeries();
+      else {
+        layerTargets.innerHTML = '';
+        layerDistance.innerHTML = '';
+        promptTitleEl.textContent = 'Mode exploration';
+        promptSubEl.textContent = 'Clique sur un pays pour voir son nom.';
+        updateHudStats();
+      }
     }
 
     function getTwoPointers() {
@@ -904,7 +1216,8 @@
       const [a, b] = pair;
       state.pinchStartDist = Math.max(10, pointerDistance(a, b));
       state.pinchStartVb = { ...viewBox };
-      state.pinchStartSvgCenter = clientToSvg((a.x + b.x) / 2, (a.y + b.y) / 2);
+      const mid = clientToSvg((a.x + b.x) / 2, (a.y + b.y) / 2);
+      state.pinchStartSvgCenter = mid;
     }
 
     svgEl.addEventListener('pointerdown', (e) => {
@@ -948,7 +1261,7 @@
       if (state.dragStartClient && state.dragStartVb) {
         const dx = e.clientX - state.dragStartClient.x;
         const dy = e.clientY - state.dragStartClient.y;
-        if (Math.hypot(dx, dy) > 5) state.moved = true;
+        if (Math.hypot(dx, dy) > 6) state.moved = true;
         const rect = svgEl.getBoundingClientRect();
         viewBox.x = state.dragStartVb.x - (dx / rect.width) * viewBox.w;
         viewBox.y = state.dragStartVb.y - (dy / rect.height) * viewBox.h;
@@ -983,9 +1296,9 @@
     }, { passive: false });
 
     svgEl.addEventListener('click', (e) => {
-      if (state.moved || state.mode !== 'game') return;
+      if (state.moved || state.mode !== 'distance') return;
       const pt = clientToSvg(e.clientX, e.clientY);
-      handleGuess(unproject(pt.x, pt.y));
+      handleDistanceGuess(unproject(pt.x, pt.y), e.clientX, e.clientY);
     });
 
     document.getElementById('btn-zoom-in').addEventListener('click', () => zoomAt(0.7));
@@ -999,22 +1312,14 @@
       btnLabels.textContent = `Labels : ${state.showLabels ? 'ON' : 'OFF'}`;
     });
 
-    btnMode.addEventListener('click', () => {
-      state.mode = state.mode === 'game' ? 'explore' : 'game';
-      btnMode.classList.toggle('active', state.mode === 'explore');
-      btnMode.textContent = `Mode : ${state.mode === 'game' ? 'Jeu' : 'Exploration'}`;
-      if (state.mode === 'game') {
-        loadRound();
-      } else {
-        clearGameMarkers();
-        promptTitleEl.textContent = 'Mode exploration';
-        promptSubEl.textContent = 'Clique sur un pays pour voir son nom.';
-      }
+    selectMode.addEventListener('change', (e) => {
+      state.mode = e.target.value;
+      startCurrentModeSeries();
     });
 
     selectRegion.addEventListener('change', (e) => {
       focusRegion(e.target.value);
-      if (state.mode === 'game') startNewGame();
+      startCurrentModeSeries();
     });
 
     selectTheme.addEventListener('change', (e) => applyTheme(e.target.value));
@@ -1023,20 +1328,41 @@
     });
 
     btnSkip.addEventListener('click', () => {
-      if (state.mode !== 'game' || !state.currentCapital) return;
-      state.streak = 0;
-      state.roundIndex += 1;
-      loadRound();
+      if (!state.currentCapital) return;
+      state.errors += 1;
+      state.mistakes.push(state.currentCapital.ville);
+      if (state.mode === 'targets') {
+        const missed = state.queue.shift();
+        state.queue.splice(Math.min(state.queue.length, 2), 0, missed);
+        nextTargetRound(`${missed.ville} remis dans la série.`);
+      } else if (state.mode === 'distance') {
+        state.distanceDistances.push(5000);
+        state.distanceRound += 1;
+        loadDistanceRound();
+      }
     });
 
     btnNext.addEventListener('click', () => {
-      if (state.mode !== 'game') return;
-      if (!state.currentCapital) {
-        startNewGame();
+      if (state.mode === 'distance' && state.distanceAnswered && state.distanceRound < state.queue.length - 1) {
+        state.distanceRound += 1;
+        loadDistanceRound();
         return;
       }
-      state.roundIndex += 1;
-      loadRound();
+      startCurrentModeSeries();
+    });
+
+    btnStats.addEventListener('click', () => {
+      renderStatsModal();
+      statsModal.classList.add('open');
+    });
+
+    document.getElementById('btn-close-stats').addEventListener('click', () => {
+      statsModal.classList.remove('open');
+    });
+
+    document.getElementById('btn-reset-stats').addEventListener('click', () => {
+      localStorage.removeItem(STATS_STORAGE_KEY);
+      renderStatsModal();
     });
 
     async function init() {
@@ -1060,7 +1386,7 @@
 
         renderMap(state.pays);
         focusRegion('monde');
-        startNewGame();
+        startCurrentModeSeries();
       } catch (err) {
         console.error('[Capitales]', err);
         promptTitleEl.textContent = 'Erreur de chargement';
