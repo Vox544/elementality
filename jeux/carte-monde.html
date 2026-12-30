@@ -6,15 +6,15 @@
   <title>Map Monde — Hub Ludique</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
+      --bg: #0b1220;
+      --panel: #162033;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --land: #334155;
-      --land-hover: #475569;
+      --land: #2c3e55;
+      --land-hover: #3e5473;
       --selected: #0284c7;
-      --border: #0f172a;
+      --border: #0b1220;
     }
 
     * { box-sizing: border-box; }
@@ -26,24 +26,26 @@
       color: var(--text);
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
     }
 
     header {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.5rem;
       align-items: center;
       justify-content: space-between;
-      padding: 0.85rem 1rem;
+      padding: 0.6rem 0.85rem;
       background: var(--panel);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 2;
     }
 
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.4rem;
       align-items: center;
     }
 
@@ -52,86 +54,118 @@
       color: var(--text);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 0.5rem;
-      padding: 0.5rem 0.75rem;
-      font-size: 0.9rem;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.85rem;
       text-decoration: none;
       cursor: pointer;
     }
 
     button.active {
       border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.18);
+      background: rgba(56, 189, 248, 0.2);
     }
 
     main {
       flex: 1;
-      display: grid;
-      grid-template-rows: 1fr auto;
-      gap: 0.5rem;
-      padding: 0.75rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
     }
 
     #map-monde {
+      flex: 1;
       width: 100%;
-      height: 62vh;
-      min-height: 320px;
-      background: #091122;
-      border-radius: 0.75rem;
+      background: radial-gradient(circle at 50% 45%, #11223a 0%, #091322 100%);
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      touch-action: none;
     }
 
     svg {
       width: 100%;
       height: 100%;
       display: block;
-      touch-action: manipulation;
+      cursor: grab;
     }
+
+    svg:active { cursor: grabbing; }
 
     .country {
       fill: var(--land);
       stroke: var(--border);
       stroke-width: 0.6;
+      vector-effect: non-scaling-stroke;
       cursor: pointer;
-      transition: fill 0.12s ease;
+      transition: fill 0.1s ease;
     }
 
     .country:hover { fill: var(--land-hover); }
-    .country.selected { fill: var(--selected); stroke: #e0f2fe; stroke-width: 1; }
+    .country.selected {
+      fill: var(--selected);
+      stroke: #e0f2fe;
+      stroke-width: 1.2;
+    }
+
+    #layer-labels {
+      font-size: 3.5px;
+      stroke-width: 0.8px;
+    }
 
     .label {
-      font-size: 8px;
-      fill: #e2e8f0;
+      fill: #f1f5f9;
       text-anchor: middle;
+      dominant-baseline: middle;
       pointer-events: none;
       paint-order: stroke;
-      stroke: #091122;
-      stroke-width: 2px;
+      stroke: rgba(9, 19, 34, 0.88);
+      font-weight: 500;
     }
 
     .labels-hidden .label { display: none; }
 
+    .zoom-controls {
+      position: absolute;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      z-index: 2;
+    }
+
+    .zoom-controls button {
+      width: 2.3rem;
+      height: 2.3rem;
+      padding: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.88);
+    }
+
     #hud {
       background: var(--panel);
-      border-radius: 0.75rem;
-      padding: 0.85rem 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.65rem 0.9rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 0.5rem;
+      gap: 0.4rem;
       align-items: center;
+      font-size: 0.9rem;
     }
 
     #info-pays { font-weight: 600; }
-    #status { color: var(--muted); font-size: 0.9rem; }
-    #map-erreur { color: #fca5a5; padding: 0.5rem 1rem; }
+    #status { color: var(--muted); font-size: 0.82rem; }
+    #map-erreur { color: #fca5a5; padding: 0.4rem 0.85rem; display: none; }
+    #map-erreur:not(:empty) { display: block; }
   </style>
 </head>
 <body>
   <header>
     <div class="controls">
       <a class="btn" href="../index.html">Accueil</a>
-      <button id="btn-labels" type="button" class="active">Labels : ON</button>
+      <button id="btn-labels" type="button">Labels : OFF</button>
       <button id="btn-mode" type="button" data-mode="selection">Mode : Sélection</button>
     </div>
     <div id="status">Chargement...</div>
@@ -141,10 +175,16 @@
 
   <main>
     <div id="map-monde">
-      <svg id="carte-svg" viewBox="0 0 1000 500" aria-label="Carte du monde">
+      <svg id="carte-svg" viewBox="0 0 1000 500" class="labels-hidden" aria-label="Carte du monde">
         <g id="layer-countries"></g>
         <g id="layer-labels"></g>
       </svg>
+
+      <div class="zoom-controls">
+        <button id="btn-zoom-in" type="button" title="Zoomer">+</button>
+        <button id="btn-zoom-out" type="button" title="Dézoomer">−</button>
+        <button id="btn-zoom-reset" type="button" title="Réinitialiser">↺</button>
+      </div>
     </div>
 
     <section id="hud">
@@ -158,23 +198,68 @@
     const WIDTH = 1000;
     const HEIGHT = 500;
 
+    const viewBox = { x: 0, y: 0, w: WIDTH, h: HEIGHT };
+
     const state = {
       pays: [],
       selectedId: null,
-      showLabels: true,
+      showLabels: false,
       mode: 'selection',
       cible: null,
+      dragging: false,
+      moved: false,
+      startX: 0,
+      startY: 0,
+      startVbX: 0,
+      startVbY: 0,
     };
 
+    const svgEl = document.getElementById('carte-svg');
     const layerCountries = document.getElementById('layer-countries');
     const layerLabels = document.getElementById('layer-labels');
-    const svgEl = document.getElementById('carte-svg');
     const statusEl = document.getElementById('status');
     const erreurEl = document.getElementById('map-erreur');
     const infoPaysEl = document.getElementById('info-pays');
     const coordsCibleEl = document.getElementById('coords-cible');
     const btnLabels = document.getElementById('btn-labels');
     const btnMode = document.getElementById('btn-mode');
+
+    function updateLabelsScale() {
+      const zoom = WIDTH / viewBox.w;
+      const fontSize = Math.max(1.2, Math.min(4.2, 3.6 / Math.pow(zoom, 0.55)));
+      const strokeWidth = Math.max(0.25, fontSize * 0.24);
+
+      layerLabels.style.fontSize = `${fontSize.toFixed(2)}px`;
+      layerLabels.style.strokeWidth = `${strokeWidth.toFixed(2)}px`;
+
+      const labels = layerLabels.querySelectorAll('.label');
+      for (const el of labels) {
+        const minZoom = Number(el.dataset.minZoom || 1);
+        el.style.display = zoom >= minZoom ? '' : 'none';
+      }
+    }
+
+    function applyViewBox() {
+      viewBox.w = Math.max(80, Math.min(WIDTH, viewBox.w));
+      viewBox.h = (viewBox.w / WIDTH) * HEIGHT;
+      viewBox.x = Math.max(-50, Math.min(WIDTH - viewBox.w + 50, viewBox.x));
+      viewBox.y = Math.max(-30, Math.min(HEIGHT - viewBox.h + 30, viewBox.y));
+      svgEl.setAttribute(
+        'viewBox',
+        `${viewBox.x.toFixed(1)} ${viewBox.y.toFixed(1)} ${viewBox.w.toFixed(1)} ${viewBox.h.toFixed(1)}`
+      );
+      updateLabelsScale();
+    }
+
+    function zoomAt(factor, cx = viewBox.x + viewBox.w / 2, cy = viewBox.y + viewBox.h / 2) {
+      const newW = Math.max(80, Math.min(WIDTH, viewBox.w * factor));
+      const newH = (newW / WIDTH) * HEIGHT;
+      viewBox.x = cx - ((cx - viewBox.x) * (newW / viewBox.w));
+      viewBox.y = cy - ((cy - viewBox.y) * (newH / viewBox.h));
+      viewBox.w = newW;
+      viewBox.h = newH;
+      applyViewBox();
+    }
 
     function project([lon, lat]) {
       const x = ((lon + 180) / 360) * WIDTH;
@@ -205,30 +290,33 @@
       return '';
     }
 
-    function centroidOfGeometry(geometry) {
-      let sumX = 0;
-      let sumY = 0;
-      let count = 0;
+    function mainPolygonCentroid(geometry) {
+      let bestRing = null;
+      let maxPoints = 0;
 
-      const rings = [];
-      if (geometry?.type === 'Polygon') {
-        rings.push(geometry.coordinates[0]);
+      if (geometry?.type === 'Polygon' && geometry.coordinates[0]) {
+        bestRing = geometry.coordinates[0];
       } else if (geometry?.type === 'MultiPolygon') {
         for (const poly of geometry.coordinates) {
-          if (poly[0]) rings.push(poly[0]);
+          const ring = poly[0];
+          if (Array.isArray(ring) && ring.length > maxPoints) {
+            maxPoints = ring.length;
+            bestRing = ring;
+          }
         }
       }
 
-      for (const ring of rings) {
-        if (!Array.isArray(ring)) continue;
-        for (const pt of ring) {
-          const [x, y] = project(pt);
-          sumX += x;
-          sumY += y;
-          count += 1;
-        }
+      if (!bestRing || bestRing.length === 0) return null;
+
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const pt of bestRing) {
+        const [x, y] = project(pt);
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
       }
-      return count ? [sumX / count, sumY / count] : null;
+      return [(minX + maxX) / 2, (minY + maxY) / 2];
     }
 
     function selectCountry(pays) {
@@ -256,14 +344,20 @@
         path.setAttribute('class', 'country');
         path.setAttribute('data-id', String(pays.id));
         path.addEventListener('click', (e) => {
+          if (state.moved) return;
           e.stopPropagation();
           selectCountry(pays);
         });
         layerCountries.appendChild(path);
 
-        const center = centroidOfGeometry(pays.geometry);
+        const center = mainPolygonCentroid(pays.geometry);
         if (center) {
+          const box = path.getBBox();
+          const span = Math.max(box.width, box.height);
+          const minZoom = span >= 35 ? 1 : span >= 14 ? 1.8 : 3.2;
+
           const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.dataset.minZoom = String(minZoom);
           text.setAttribute('x', center[0].toFixed(1));
           text.setAttribute('y', center[1].toFixed(1));
           text.setAttribute('class', 'label');
@@ -271,7 +365,47 @@
           layerLabels.appendChild(text);
         }
       }
+
+      updateLabelsScale();
     }
+
+    svgEl.addEventListener('pointerdown', (e) => {
+      state.dragging = true;
+      state.moved = false;
+      state.startX = e.clientX;
+      state.startY = e.clientY;
+      state.startVbX = viewBox.x;
+      state.startVbY = viewBox.y;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!state.dragging) return;
+      const dx = e.clientX - state.startX;
+      const dy = e.clientY - state.startY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) state.moved = true;
+
+      const rect = svgEl.getBoundingClientRect();
+      viewBox.x = state.startVbX - (dx / rect.width) * viewBox.w;
+      viewBox.y = state.startVbY - (dy / rect.height) * viewBox.h;
+      applyViewBox();
+    });
+
+    window.addEventListener('pointerup', () => {
+      state.dragging = false;
+      setTimeout(() => { state.moved = false; }, 0);
+    });
+
+    svgEl.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      zoomAt(e.deltaY > 0 ? 1.2 : 0.8);
+    }, { passive: false });
+
+    document.getElementById('btn-zoom-in').addEventListener('click', () => zoomAt(0.7));
+    document.getElementById('btn-zoom-out').addEventListener('click', () => zoomAt(1.4));
+    document.getElementById('btn-zoom-reset').addEventListener('click', () => {
+      viewBox.x = 0; viewBox.y = 0; viewBox.w = WIDTH; viewBox.h = HEIGHT;
+      applyViewBox();
+    });
 
     btnLabels.addEventListener('click', () => {
       state.showLabels = !state.showLabels;
@@ -285,16 +419,14 @@
       btnMode.dataset.mode = state.mode;
       btnMode.textContent = `Mode : ${state.mode === 'selection' ? 'Sélection' : 'Placement'}`;
       coordsCibleEl.textContent =
-        state.mode === 'placement'
-          ? 'Clique sur la carte pour placer une cible.'
-          : '';
+        state.mode === 'placement' ? 'Clique pour placer une cible.' : '';
     });
 
     svgEl.addEventListener('click', (e) => {
-      if (state.mode !== 'placement') return;
+      if (state.mode !== 'placement' || state.moved) return;
       const rect = svgEl.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * WIDTH;
-      const y = ((e.clientY - rect.top) / rect.height) * HEIGHT;
+      const x = viewBox.x + ((e.clientX - rect.left) / rect.width) * viewBox.w;
+      const y = viewBox.y + ((e.clientY - rect.top) / rect.height) * viewBox.h;
       const lon = (x / WIDTH) * 360 - 180;
       const lat = 90 - (y / HEIGHT) * 180;
       state.cible = { lon, lat };
@@ -304,30 +436,26 @@
     async function initMapMonde() {
       try {
         const response = await fetch(MAP_URL, { cache: 'no-store' });
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status} sur ${MAP_URL}`);
-        }
+        if (!response.ok) throw new Error(`HTTP ${response.status} sur ${MAP_URL}`);
         const geojson = await response.json();
         const features = Array.isArray(geojson.features) ? geojson.features : [];
-        if (features.length === 0) {
-          throw new Error('GeoJSON vide (aucune feature).');
-        }
+        if (features.length === 0) throw new Error('GeoJSON vide.');
 
         state.pays = features.map((f, i) => {
           const props = f.properties || {};
           return {
             id: props.ISO_A3 || props.iso_a3 || props.ADM0_A3 || f.id || `PAYS_${i + 1}`,
-            nom: props.NAME || props.name || props.ADMIN || props.admin || `Pays ${i + 1}`,
+            nom: props.NAME_FR || props.name_fr || props.NAME || props.name || props.ADMIN || `Pays ${i + 1}`,
             geometry: f.geometry,
             properties: props,
           };
         });
 
         renderMap(state.pays);
-        statusEl.textContent = `${state.pays.length} pays chargés`;
+        statusEl.textContent = `${state.pays.length} pays`;
       } catch (err) {
         console.error('[Map Monde]', err);
-        statusEl.textContent = 'Erreur de chargement';
+        statusEl.textContent = 'Erreur';
         erreurEl.textContent = `Impossible de charger la carte : ${err.message}`;
       }
     }
