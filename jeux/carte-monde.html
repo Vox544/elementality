@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Map Monde — Hub Ludique</title>
+  <title>Capitales — Map Monde</title>
   <style>
     :root {
       --bg: #0b1220;
@@ -17,10 +17,9 @@
       --land-hover: #3c5778;
       --selected: #0284c7;
       --border: #0b1220;
-      --river: #38bdf8;
-      --road: rgba(251, 191, 36, 0.5);
-      --city-dot: #cbd5e1;
       --capital-fill: #f59e0b;
+      --guess-fill: #ef4444;
+      --ok-fill: #22c55e;
       --label-fill: #f1f5f9;
       --label-stroke: rgba(9, 19, 34, 0.92);
     }
@@ -33,14 +32,13 @@
       --accent: #0284c7;
       --ocean-a: #d8ecf8;
       --ocean-b: #b3d8ee;
-      --land: #e8efe6;
-      --land-hover: #d8e6d7;
+      --land: #dce6dd;
+      --land-hover: #c7d8c9;
       --selected: #0ea5e9;
       --border: #7c93a6;
-      --river: #2563eb;
-      --road: rgba(217, 119, 6, 0.55);
-      --city-dot: #334155;
       --capital-fill: #d97706;
+      --guess-fill: #dc2626;
+      --ok-fill: #16a34a;
       --label-fill: #0f172a;
       --label-stroke: rgba(255, 255, 255, 0.95);
     }
@@ -57,10 +55,9 @@
       --land-hover: #275946;
       --selected: #10b981;
       --border: #091612;
-      --river: #5eead4;
-      --road: rgba(253, 224, 71, 0.45);
-      --city-dot: #a7f3d0;
       --capital-fill: #fbbf24;
+      --guess-fill: #f87171;
+      --ok-fill: #4ade80;
       --label-fill: #ecfdf5;
       --label-stroke: rgba(6, 18, 22, 0.92);
     }
@@ -81,10 +78,10 @@
     header {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.4rem;
       align-items: center;
       justify-content: space-between;
-      padding: 0.55rem 0.75rem;
+      padding: 0.5rem 0.7rem;
       background: var(--panel);
       border-bottom: 1px solid rgba(128, 128, 128, 0.22);
       z-index: 2;
@@ -102,8 +99,8 @@
       color: var(--text);
       border: 1px solid rgba(128, 128, 128, 0.35);
       border-radius: 0.5rem;
-      padding: 0.38rem 0.6rem;
-      font-size: 0.82rem;
+      padding: 0.36rem 0.58rem;
+      font-size: 0.8rem;
       text-decoration: none;
       cursor: pointer;
     }
@@ -112,6 +109,16 @@
       border-color: var(--accent);
       background: color-mix(in srgb, var(--accent) 20%, transparent);
     }
+
+    .stats {
+      display: flex;
+      gap: 0.65rem;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .stats strong { color: var(--text); }
 
     main {
       flex: 1;
@@ -157,66 +164,10 @@
       stroke-width: 1.4;
     }
 
-    .map-forest .country {
-      fill: #dcece0;
-      stroke: #5a7d6b;
+    #layer-labels {
+      font-size: 4px;
+      stroke-width: 0.8px;
     }
-
-    :root[data-theme="dark"] .map-forest .country,
-    :root[data-theme="forest"] .map-forest .country {
-      fill: #183a2d;
-      stroke: #3f7a62;
-    }
-
-    #layer-topo { display: none; pointer-events: none; }
-    .map-forest #layer-topo { display: block; }
-
-    .topo-forest { fill: url(#grad-forest); filter: url(#topo-blur); }
-    .topo-arid { fill: url(#grad-arid); filter: url(#topo-blur); }
-    .topo-mountain { fill: url(#grad-mountain); filter: url(#topo-blur); }
-
-    .river {
-      fill: none;
-      stroke: var(--river);
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      opacity: 0.68;
-      pointer-events: none;
-    }
-
-    .road {
-      fill: none;
-      stroke: var(--road);
-      stroke-dasharray: 3.5 2.5;
-      stroke-linecap: round;
-      pointer-events: none;
-    }
-
-    .city-marker-major {
-      fill: var(--city-dot);
-      stroke: none;
-      opacity: 0.88;
-      pointer-events: none;
-    }
-
-    .city-marker-capital {
-      fill: var(--capital-fill);
-      stroke: none;
-      opacity: 0.96;
-      pointer-events: none;
-    }
-
-    .city-label {
-      fill: var(--label-fill);
-      stroke: var(--label-stroke);
-      paint-order: stroke;
-      text-anchor: start;
-      dominant-baseline: central;
-      pointer-events: none;
-      font-weight: 500;
-    }
-
-    .city-label.is-capital { font-weight: 700; }
 
     .label {
       fill: var(--label-fill);
@@ -226,13 +177,27 @@
       paint-order: stroke;
       stroke: var(--label-stroke);
       font-weight: 600;
-      opacity: 0.85;
+      opacity: 0.88;
     }
 
-    .labels-hidden .label,
-    .labels-hidden .city-label,
-    .labels-hidden .city-marker-major,
-    .labels-hidden .city-marker-capital { display: none; }
+    .labels-hidden .label { display: none; }
+
+    .guess-marker {
+      fill: var(--guess-fill);
+      pointer-events: none;
+    }
+
+    .answer-star {
+      fill: var(--capital-fill);
+      pointer-events: none;
+    }
+
+    .distance-line {
+      fill: none;
+      stroke: var(--accent);
+      stroke-dasharray: 4 3;
+      pointer-events: none;
+    }
 
     .zoom-controls {
       position: absolute;
@@ -256,18 +221,43 @@
     #hud {
       background: var(--panel);
       border-top: 1px solid rgba(128, 128, 128, 0.22);
-      padding: 0.6rem 0.85rem;
+      padding: 0.65rem 0.85rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 0.4rem;
+      gap: 0.5rem;
       align-items: center;
-      font-size: 0.88rem;
     }
 
-    #info-pays { font-weight: 600; }
-    #status { color: var(--muted); font-size: 0.8rem; }
-    #map-erreur { color: #f87171; padding: 0.4rem 0.85rem; display: none; }
+    .prompt-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    #prompt-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    #prompt-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .hud-actions {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    #btn-next {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      font-weight: 600;
+    }
+
+    #map-erreur { color: #f87171; padding: 0.35rem 0.85rem; display: none; }
     #map-erreur:not(:empty) { display: block; }
   </style>
 </head>
@@ -275,12 +265,15 @@
   <header>
     <div class="controls">
       <a class="btn" href="../index.html">Accueil</a>
-      <button id="btn-labels" type="button">Labels : OFF</button>
-      <button id="btn-mode" type="button" data-mode="selection">Mode : Sélection</button>
-      <select id="select-style" aria-label="Style de carte">
-        <option value="neutral">Carte : Neutre</option>
-        <option value="forest">Carte : Topographie</option>
+      <select id="select-region" aria-label="Zone géographique">
+        <option value="monde">Zone : Monde</option>
+        <option value="europe">Zone : Europe</option>
+        <option value="ameriques">Zone : Amériques</option>
+        <option value="asie">Zone : Asie</option>
+        <option value="afrique">Zone : Afrique</option>
       </select>
+      <button id="btn-mode" type="button">Mode : Jeu</button>
+      <button id="btn-labels" type="button">Labels : OFF</button>
       <select id="select-theme" aria-label="Thème">
         <option value="hub">Thème : Hub</option>
         <option value="dark">Thème : Sombre</option>
@@ -288,7 +281,12 @@
         <option value="forest">Thème : Forêt</option>
       </select>
     </div>
-    <div id="status">Chargement...</div>
+
+    <div class="stats">
+      <span>Manche <strong id="stat-round">0/10</strong></span>
+      <span>Score <strong id="stat-score">0</strong></span>
+      <span>Série <strong id="stat-streak">0</strong></span>
+    </div>
   </header>
 
   <div id="map-erreur" role="alert"></div>
@@ -297,33 +295,14 @@
     <div id="map-monde">
       <svg id="carte-svg" viewBox="0 0 1000 760" class="labels-hidden" aria-label="Carte du monde">
         <defs>
-          <filter id="topo-blur" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="16" />
-          </filter>
-          <radialGradient id="grad-forest">
-            <stop offset="0%" stop-color="#2e8b57" stop-opacity="0.52" />
-            <stop offset="100%" stop-color="#2e8b57" stop-opacity="0" />
-          </radialGradient>
-          <radialGradient id="grad-arid">
-            <stop offset="0%" stop-color="#d4a359" stop-opacity="0.45" />
-            <stop offset="100%" stop-color="#d4a359" stop-opacity="0" />
-          </radialGradient>
-          <radialGradient id="grad-mountain">
-            <stop offset="0%" stop-color="#8c7a6b" stop-opacity="0.48" />
-            <stop offset="100%" stop-color="#8c7a6b" stop-opacity="0" />
-          </radialGradient>
           <clipPath id="world-clip">
             <rect x="0" y="0" width="1000" height="760" />
           </clipPath>
         </defs>
-
         <g clip-path="url(#world-clip)">
           <g id="layer-countries"></g>
-          <g id="layer-topo"></g>
-          <g id="layer-rivers"></g>
-          <g id="layer-roads"></g>
-          <g id="layer-cities"></g>
           <g id="layer-labels"></g>
+          <g id="layer-game"></g>
         </g>
       </svg>
 
@@ -335,8 +314,14 @@
     </div>
 
     <section id="hud">
-      <div id="info-pays">Aucun pays sélectionné</div>
-      <div id="coords-cible"></div>
+      <div class="prompt-box">
+        <div id="prompt-title">Chargement...</div>
+        <div id="prompt-sub"></div>
+      </div>
+      <div class="hud-actions">
+        <button id="btn-skip" type="button">Passer</button>
+        <button id="btn-next" type="button">Suivante</button>
+      </div>
     </section>
   </main>
 
@@ -345,375 +330,181 @@
     const WIDTH = 1000;
     const HEIGHT = 760;
     const MAX_LAT = 82;
+    const ROUNDS_PER_GAME = 10;
     const THEME_STORAGE_KEY = 'map_monde_theme_pref';
-    const STYLE_STORAGE_KEY = 'map_monde_style_pref';
 
-    const PAYS_EN_FR = {
-      'afghanistan': 'Afghanistan',
-      'albania': 'Albanie',
-      'algeria': 'Algérie',
-      'andorra': 'Andorre',
-      'angola': 'Angola',
-      'antarctica': 'Antarctique',
-      'argentina': 'Argentine',
-      'armenia': 'Arménie',
-      'australia': 'Australie',
-      'austria': 'Autriche',
-      'azerbaijan': 'Azerbaïdjan',
-      'bahamas': 'Bahamas',
-      'bangladesh': 'Bangladesh',
-      'belarus': 'Biélorussie',
-      'belgium': 'Belgique',
-      'belize': 'Belize',
-      'benin': 'Bénin',
-      'bhutan': 'Bhoutan',
-      'bolivia': 'Bolivie',
-      'bosnia and herz.': 'Bosnie-Herzégovine',
-      'bosnia and herzegovina': 'Bosnie-Herzégovine',
-      'botswana': 'Botswana',
-      'brazil': 'Brésil',
-      'brunei': 'Brunei',
-      'bulgaria': 'Bulgarie',
-      'burkina faso': 'Burkina Faso',
-      'burundi': 'Burundi',
-      'cambodia': 'Cambodge',
-      'cameroon': 'Cameroun',
-      'canada': 'Canada',
-      'central african rep.': 'Centrafrique',
-      'central african republic': 'Centrafrique',
-      'chad': 'Tchad',
-      'chile': 'Chili',
-      'china': 'Chine',
-      'colombia': 'Colombie',
-      'congo': 'Congo',
-      'costa rica': 'Costa Rica',
-      'croatia': 'Croatie',
-      'cuba': 'Cuba',
-      'cyprus': 'Chypre',
-      'czechia': 'Tchéquie',
-      'czech republic': 'Tchéquie',
-      'dem. rep. congo': 'RD Congo',
-      'democratic republic of the congo': 'RD Congo',
-      'denmark': 'Danemark',
-      'djibouti': 'Djibouti',
-      'dominican rep.': 'République dominicaine',
-      'dominican republic': 'République dominicaine',
-      'ecuador': 'Équateur',
-      'egypt': 'Égypte',
-      'el salvador': 'Salvador',
-      'eq. guinea': 'Guinée équatoriale',
-      'equatorial guinea': 'Guinée équatoriale',
-      'eritrea': 'Érythrée',
-      'estonia': 'Estonie',
-      'eswatini': 'Eswatini',
-      'ethiopia': 'Éthiopie',
-      'falkland is.': 'Îles Malouines',
-      'fiji': 'Fidji',
-      'finland': 'Finlande',
-      'france': 'France',
-      'french guiana': 'Guyane française',
-      'gabon': 'Gabon',
-      'gambia': 'Gambie',
-      'georgia': 'Géorgie',
-      'germany': 'Allemagne',
-      'ghana': 'Ghana',
-      'greece': 'Grèce',
-      'greenland': 'Groenland',
-      'guatemala': 'Guatemala',
-      'guinea': 'Guinée',
-      'guinea-bissau': 'Guinée-Bissau',
-      'guyana': 'Guyana',
-      'haiti': 'Haïti',
-      'honduras': 'Honduras',
-      'hungary': 'Hongrie',
-      'iceland': 'Islande',
-      'india': 'Inde',
-      'indonesia': 'Indonésie',
-      'iran': 'Iran',
-      'iraq': 'Irak',
-      'ireland': 'Irlande',
-      'israel': 'Israël',
-      'italy': 'Italie',
-      'ivory coast': "Côte d'Ivoire",
-      "cote d'ivoire": "Côte d'Ivoire",
-      'jamaica': 'Jamaïque',
-      'japan': 'Japon',
-      'jordan': 'Jordanie',
-      'kazakhstan': 'Kazakhstan',
-      'kenya': 'Kenya',
-      'kosovo': 'Kosovo',
-      'kuwait': 'Koweït',
-      'kyrgyzstan': 'Kirghizistan',
-      'laos': 'Laos',
-      'latvia': 'Lettonie',
-      'lebanon': 'Liban',
-      'lesotho': 'Lesotho',
-      'liberia': 'Liberia',
-      'libya': 'Libye',
-      'lithuania': 'Lituanie',
-      'luxembourg': 'Luxembourg',
-      'madagascar': 'Madagascar',
-      'malawi': 'Malawi',
-      'malaysia': 'Malaisie',
-      'mali': 'Mali',
-      'mauritania': 'Mauritanie',
-      'mexico': 'Mexique',
-      'moldova': 'Moldavie',
-      'mongolia': 'Mongolie',
-      'montenegro': 'Monténégro',
-      'morocco': 'Maroc',
-      'mozambique': 'Mozambique',
-      'myanmar': 'Birmanie',
-      'n. cyprus': 'Chypre du Nord',
-      'namibia': 'Namibie',
-      'nepal': 'Népal',
-      'netherlands': 'Pays-Bas',
-      'new caledonia': 'Nouvelle-Calédonie',
-      'new zealand': 'Nouvelle-Zélande',
-      'nicaragua': 'Nicaragua',
-      'niger': 'Niger',
-      'nigeria': 'Nigeria',
-      'north korea': 'Corée du Nord',
-      'north macedonia': 'Macédoine du Nord',
-      'northern cyprus': 'Chypre du Nord',
-      'norway': 'Norvège',
-      'oman': 'Oman',
-      'pakistan': 'Pakistan',
-      'palestine': 'Palestine',
-      'panama': 'Panama',
-      'papua new guinea': 'Papouasie-Nouvelle-Guinée',
-      'paraguay': 'Paraguay',
-      'peru': 'Pérou',
-      'philippines': 'Philippines',
-      'poland': 'Pologne',
-      'portugal': 'Portugal',
-      'puerto rico': 'Porto Rico',
-      'qatar': 'Qatar',
-      'republic of serbia': 'Serbie',
-      'romania': 'Roumanie',
-      'russia': 'Russie',
-      'rwanda': 'Rwanda',
-      's. sudan': 'Soudan du Sud',
-      'saudi arabia': 'Arabie saoudite',
-      'senegal': 'Sénégal',
-      'serbia': 'Serbie',
-      'sierra leone': 'Sierra Leone',
-      'slovakia': 'Slovaquie',
-      'slovenia': 'Slovénie',
-      'solomon is.': 'Îles Salomon',
-      'somalia': 'Somalie',
-      'somaliland': 'Somaliland',
-      'south africa': 'Afrique du Sud',
-      'south korea': 'Corée du Sud',
-      'south sudan': 'Soudan du Sud',
-      'spain': 'Espagne',
-      'sri lanka': 'Sri Lanka',
-      'sudan': 'Soudan',
-      'suriname': 'Suriname',
-      'sweden': 'Suède',
-      'switzerland': 'Suisse',
-      'syria': 'Syrie',
-      'taiwan': 'Taïwan',
-      'tajikistan': 'Tadjikistan',
-      'tanzania': 'Tanzanie',
-      'thailand': 'Thaïlande',
-      'timor-leste': 'Timor oriental',
-      'togo': 'Togo',
-      'trinidad and tobago': 'Trinité-et-Tobago',
-      'tunisia': 'Tunisie',
-      'turkey': 'Turquie',
-      'turkmenistan': 'Turkménistan',
-      'uganda': 'Ouganda',
-      'ukraine': 'Ukraine',
-      'united arab emirates': 'Émirats arabes unis',
-      'united kingdom': 'Royaume-Uni',
-      'united republic of tanzania': 'Tanzanie',
-      'united states of america': 'États-Unis',
-      'uruguay': 'Uruguay',
-      'uzbekistan': 'Ouzbékistan',
-      'vanuatu': 'Vanuatu',
-      'venezuela': 'Venezuela',
-      'vietnam': 'Vietnam',
-      'w. sahara': 'Sahara occidental',
-      'western sahara': 'Sahara occidental',
-      'yemen': 'Yémen',
-      'zambia': 'Zambie',
-      'zimbabwe': 'Zimbabwe',
+    const REGION_BOXES = {
+      monde: { x: 0, y: 0, w: WIDTH, h: HEIGHT },
+      europe: { x: 455, y: 78, w: 185, h: 140 },
+      ameriques: { x: 105, y: 120, w: 285, h: 430 },
+      asie: { x: 615, y: 115, w: 325, h: 255 },
+      afrique: { x: 445, y: 245, w: 215, h: 250 },
     };
 
-    const TOPO_ZONES = [
-      { kind: 'forest', lon: -62, lat: -4, rx: 16, ry: 10 },
-      { kind: 'forest', lon: 22, lat: 1, rx: 13, ry: 8 },
-      { kind: 'forest', lon: 114, lat: 1, rx: 10, ry: 6 },
-      { kind: 'forest', lon: -115, lat: 55, rx: 25, ry: 7 },
-      { kind: 'forest', lon: 95, lat: 60, rx: 38, ry: 8 },
-      { kind: 'forest', lon: 14, lat: 49, rx: 12, ry: 5 },
-      { kind: 'arid', lon: 14, lat: 24, rx: 28, ry: 8 },
-      { kind: 'arid', lon: 48, lat: 24, rx: 14, ry: 7 },
-      { kind: 'arid', lon: 134, lat: -25, rx: 14, ry: 7 },
-      { kind: 'arid', lon: -112, lat: 33, rx: 10, ry: 6 },
-      { kind: 'mountain', lon: 10, lat: 46.5, rx: 7, ry: 3 },
-      { kind: 'mountain', lon: -71, lat: -18, rx: 5, ry: 16 },
-      { kind: 'mountain', lon: 86, lat: 31, rx: 16, ry: 6 },
-    ];
-
-    const RIVERS = [
-      [[31.1, -2.5], [32.3, 1.8], [32.6, 5.2], [31.5, 9.6], [32.4, 15.6], [32.9, 22.0], [32.5, 29.9], [31.2, 31.3]],
-      [[15.5, -10.5], [17.8, -6.2], [16.3, -4.3], [21.5, -1.8], [25.2, -5.5], [27.6, -10.8]],
-      [[-10.5, 9.2], [-7.2, 11.4], [-4.1, 14.6], [-0.3, 16.3], [3.5, 16.6], [5.8, 11.2], [6.6, 5.5]],
-      [[-78.0, -4.5], [-74.5, -3.8], [-70.2, -3.6], [-64.5, -3.3], [-59.8, -3.1], [-54.5, -2.1], [-50.0, -0.5]],
-      [[-58.5, -15.5], [-58.8, -20.5], [-58.2, -25.4], [-59.6, -30.5], [-58.4, -34.6]],
-      [[-95.2, 46.2], [-93.4, 42.1], [-91.2, 38.6], [-90.8, 34.2], [-90.1, 29.9]],
-      [[7.5, 47.5], [7.9, 48.8], [8.3, 50.0], [7.1, 50.9], [6.7, 51.9]],
-      [[8.8, 47.9], [12.1, 48.3], [16.4, 48.2], [18.9, 47.5], [22.5, 44.5], [26.2, 44.2], [29.6, 45.2]],
-      [[37.6, 55.7], [41.5, 54.4], [45.2, 52.8], [47.4, 49.5], [48.0, 46.3]],
-      [[91.0, 34.0], [98.5, 31.4], [106.0, 30.8], [112.5, 29.8], [116.8, 30.6], [121.5, 31.2]],
-      [[98.0, 28.0], [99.8, 22.8], [100.5, 17.0], [104.8, 13.2], [106.6, 10.8]],
-      [[79.0, 30.5], [81.5, 27.2], [83.0, 25.3], [86.0, 24.4], [88.5, 22.5]],
-    ];
-
-    const ROADS = [
-      [[-122.4, 37.7], [-111.9, 40.7], [-104.9, 39.7], [-96.8, 39.1], [-87.6, 41.8], [-74.0, 40.7]],
-      [[-99.1, 19.4], [-98.5, 25.8], [-96.8, 32.7], [-90.1, 29.9]],
-      [[-46.6, -23.5], [-51.2, -26.8], [-56.0, -30.2], [-58.4, -34.6], [-65.0, -33.0], [-70.6, -33.4]],
-      [[-9.1, 38.7], [-3.7, 40.4], [-1.5, 44.8], [2.3, 48.8], [8.5, 47.4], [12.5, 41.9], [18.5, 39.8], [23.7, 37.9]],
-      [[2.3, 48.8], [7.8, 50.6], [13.4, 52.5], [17.0, 52.3], [21.0, 52.2], [29.0, 53.9], [37.6, 55.7]],
-      [[31.2, 30.0], [33.0, 31.2], [35.2, 31.7], [40.2, 32.8], [44.4, 33.3], [51.4, 35.7]],
-      [[3.4, 6.5], [8.2, 2.0], [15.3, -4.3], [21.5, -14.0], [25.9, -20.5], [28.0, -26.2]],
-      [[37.6, 55.7], [49.0, 56.2], [60.6, 56.8], [72.0, 55.9], [82.9, 55.0], [93.5, 54.0], [104.3, 52.3], [135.0, 48.5]],
-      [[116.4, 39.9], [112.8, 37.2], [108.9, 34.3], [99.5, 32.0], [91.1, 29.6], [77.2, 28.6]],
-    ];
-
-    const CITIES = [
+    const CAPITALS = [
       // Europe
-      { nom: 'Paris', lon: 2.35, lat: 48.85, type: 'capital', minZoom: 1.4 },
-      { nom: 'Londres', lon: -0.12, lat: 51.5, type: 'capital', minZoom: 1.4 },
-      { nom: 'Madrid', lon: -3.7, lat: 40.42, type: 'capital', minZoom: 1.5 },
-      { nom: 'Lisbonne', lon: -9.14, lat: 38.72, type: 'capital', minZoom: 1.8 },
-      { nom: 'Rome', lon: 12.5, lat: 41.9, type: 'capital', minZoom: 1.5 },
-      { nom: 'Berlin', lon: 13.4, lat: 52.52, type: 'capital', minZoom: 1.5 },
-      { nom: 'Bruxelles', lon: 4.35, lat: 50.85, type: 'capital', minZoom: 1.8 },
-      { nom: 'Amsterdam', lon: 4.9, lat: 52.37, type: 'capital', minZoom: 1.8 },
-      { nom: 'Luxembourg', lon: 6.13, lat: 49.61, type: 'capital', minZoom: 2.2 },
-      { nom: 'Berne', lon: 7.45, lat: 46.95, type: 'capital', minZoom: 1.9 },
-      { nom: 'Vienne', lon: 16.37, lat: 48.21, type: 'capital', minZoom: 1.7 },
-      { nom: 'Bratislava', lon: 17.11, lat: 48.15, type: 'capital', minZoom: 2.1 },
-      { nom: 'Prague', lon: 14.42, lat: 50.08, type: 'capital', minZoom: 1.8 },
-      { nom: 'Varsovie', lon: 21.01, lat: 52.23, type: 'capital', minZoom: 1.6 },
-      { nom: 'Budapest', lon: 19.04, lat: 47.5, type: 'capital', minZoom: 1.8 },
-      { nom: 'Zagreb', lon: 15.98, lat: 45.81, type: 'capital', minZoom: 2.0 },
-      { nom: 'Ljubljana', lon: 14.51, lat: 46.05, type: 'capital', minZoom: 2.2 },
-      { nom: 'Sarajevo', lon: 18.41, lat: 43.86, type: 'capital', minZoom: 2.2 },
-      { nom: 'Belgrade', lon: 20.46, lat: 44.82, type: 'capital', minZoom: 1.9 },
-      { nom: 'Podgorica', lon: 19.26, lat: 42.44, type: 'capital', minZoom: 2.4 },
-      { nom: 'Tirana', lon: 19.82, lat: 41.33, type: 'capital', minZoom: 2.2 },
-      { nom: 'Skopje', lon: 21.43, lat: 42.0, type: 'capital', minZoom: 2.3 },
-      { nom: 'Pristina', lon: 21.17, lat: 42.66, type: 'capital', minZoom: 2.5 },
-      { nom: 'Athènes', lon: 23.73, lat: 37.98, type: 'capital', minZoom: 1.7 },
-      { nom: 'Sofia', lon: 23.32, lat: 42.7, type: 'capital', minZoom: 1.9 },
-      { nom: 'Bucarest', lon: 26.1, lat: 44.43, type: 'capital', minZoom: 1.8 },
-      { nom: 'Chișinău', lon: 28.86, lat: 47.01, type: 'capital', minZoom: 2.2 },
-      { nom: 'Kyiv', lon: 30.52, lat: 50.45, type: 'capital', minZoom: 1.6 },
-      { nom: 'Minsk', lon: 27.56, lat: 53.9, type: 'capital', minZoom: 1.9 },
-      { nom: 'Vilnius', lon: 25.28, lat: 54.69, type: 'capital', minZoom: 2.1 },
-      { nom: 'Riga', lon: 24.11, lat: 56.95, type: 'capital', minZoom: 2.1 },
-      { nom: 'Tallinn', lon: 24.75, lat: 59.44, type: 'capital', minZoom: 2.1 },
-      { nom: 'Helsinki', lon: 24.94, lat: 60.17, type: 'capital', minZoom: 1.8 },
-      { nom: 'Stockholm', lon: 18.06, lat: 59.33, type: 'capital', minZoom: 1.7 },
-      { nom: 'Oslo', lon: 10.75, lat: 59.91, type: 'capital', minZoom: 1.8 },
-      { nom: 'Copenhague', lon: 12.57, lat: 55.68, type: 'capital', minZoom: 1.9 },
-      { nom: 'Dublin', lon: -6.26, lat: 53.35, type: 'capital', minZoom: 1.9 },
-      { nom: 'Reykjavik', lon: -21.94, lat: 64.15, type: 'capital', minZoom: 1.8 },
-      { nom: 'Moscou', lon: 37.62, lat: 55.75, type: 'capital', minZoom: 1.4 },
-      { nom: 'Ankara', lon: 32.85, lat: 39.93, type: 'capital', minZoom: 1.7 },
-      { nom: 'Istanbul', lon: 28.98, lat: 41.01, type: 'major', minZoom: 2.0 },
-      { nom: 'Milan', lon: 9.19, lat: 45.46, type: 'major', minZoom: 2.4 },
-      { nom: 'Barcelone', lon: 2.17, lat: 41.39, type: 'major', minZoom: 2.4 },
-
-      // Afrique
-      { nom: 'Le Caire', lon: 31.24, lat: 30.04, type: 'capital', minZoom: 1.5 },
-      { nom: 'Rabat', lon: -6.85, lat: 34.02, type: 'capital', minZoom: 1.9 },
-      { nom: 'Alger', lon: 3.06, lat: 36.75, type: 'capital', minZoom: 1.8 },
-      { nom: 'Tunis', lon: 10.18, lat: 36.81, type: 'capital', minZoom: 1.9 },
-      { nom: 'Tripoli', lon: 13.18, lat: 32.89, type: 'capital', minZoom: 2.0 },
-      { nom: 'Dakar', lon: -17.44, lat: 14.72, type: 'capital', minZoom: 2.0 },
-      { nom: 'Bamako', lon: -8.0, lat: 12.64, type: 'capital', minZoom: 2.1 },
-      { nom: 'Ouagadougou', lon: -1.52, lat: 12.37, type: 'capital', minZoom: 2.2 },
-      { nom: 'Niamey', lon: 2.11, lat: 13.51, type: 'capital', minZoom: 2.2 },
-      { nom: "N'Djamena", lon: 15.05, lat: 12.13, type: 'capital', minZoom: 2.2 },
-      { nom: 'Abuja', lon: 7.49, lat: 9.06, type: 'capital', minZoom: 1.9 },
-      { nom: 'Lagos', lon: 3.38, lat: 6.52, type: 'major', minZoom: 2.1 },
-      { nom: 'Accra', lon: -0.19, lat: 5.6, type: 'capital', minZoom: 2.1 },
-      { nom: 'Abidjan', lon: -4.03, lat: 5.36, type: 'major', minZoom: 2.2 },
-      { nom: 'Kinshasa', lon: 15.31, lat: -4.32, type: 'capital', minZoom: 1.8 },
-      { nom: 'Brazzaville', lon: 15.28, lat: -4.27, type: 'capital', minZoom: 2.4 },
-      { nom: 'Addis-Abeba', lon: 38.76, lat: 9.03, type: 'capital', minZoom: 1.8 },
-      { nom: 'Nairobi', lon: 36.82, lat: -1.29, type: 'capital', minZoom: 1.8 },
-      { nom: 'Kampala', lon: 32.58, lat: 0.35, type: 'capital', minZoom: 2.2 },
-      { nom: 'Khartoum', lon: 32.53, lat: 15.5, type: 'capital', minZoom: 2.0 },
-      { nom: 'Djouba', lon: 31.58, lat: 4.85, type: 'capital', minZoom: 2.2 },
-      { nom: 'Luanda', lon: 13.23, lat: -8.84, type: 'capital', minZoom: 2.0 },
-      { nom: 'Lusaka', lon: 28.28, lat: -15.39, type: 'capital', minZoom: 2.1 },
-      { nom: 'Harare', lon: 31.03, lat: -17.83, type: 'capital', minZoom: 2.1 },
-      { nom: 'Windhoek', lon: 17.07, lat: -22.56, type: 'capital', minZoom: 2.1 },
-      { nom: 'Pretoria', lon: 28.19, lat: -25.75, type: 'capital', minZoom: 1.9 },
-      { nom: 'Johannesburg', lon: 28.05, lat: -26.2, type: 'major', minZoom: 2.3 },
-      { nom: 'Antananarivo', lon: 47.51, lat: -18.88, type: 'capital', minZoom: 2.1 },
+      { ville: 'Paris', pays: 'France', region: 'europe', lon: 2.35, lat: 48.85 },
+      { ville: 'Londres', pays: 'Royaume-Uni', region: 'europe', lon: -0.12, lat: 51.5 },
+      { ville: 'Madrid', pays: 'Espagne', region: 'europe', lon: -3.7, lat: 40.42 },
+      { ville: 'Lisbonne', pays: 'Portugal', region: 'europe', lon: -9.14, lat: 38.72 },
+      { ville: 'Rome', pays: 'Italie', region: 'europe', lon: 12.5, lat: 41.9 },
+      { ville: 'Berlin', pays: 'Allemagne', region: 'europe', lon: 13.4, lat: 52.52 },
+      { ville: 'Bruxelles', pays: 'Belgique', region: 'europe', lon: 4.35, lat: 50.85 },
+      { ville: 'Amsterdam', pays: 'Pays-Bas', region: 'europe', lon: 4.9, lat: 52.37 },
+      { ville: 'Luxembourg', pays: 'Luxembourg', region: 'europe', lon: 6.13, lat: 49.61 },
+      { ville: 'Berne', pays: 'Suisse', region: 'europe', lon: 7.45, lat: 46.95 },
+      { ville: 'Vienne', pays: 'Autriche', region: 'europe', lon: 16.37, lat: 48.21 },
+      { ville: 'Bratislava', pays: 'Slovaquie', region: 'europe', lon: 17.11, lat: 48.15 },
+      { ville: 'Prague', pays: 'Tchéquie', region: 'europe', lon: 14.42, lat: 50.08 },
+      { ville: 'Varsovie', pays: 'Pologne', region: 'europe', lon: 21.01, lat: 52.23 },
+      { ville: 'Budapest', pays: 'Hongrie', region: 'europe', lon: 19.04, lat: 47.5 },
+      { ville: 'Zagreb', pays: 'Croatie', region: 'europe', lon: 15.98, lat: 45.81 },
+      { ville: 'Ljubljana', pays: 'Slovénie', region: 'europe', lon: 14.51, lat: 46.05 },
+      { ville: 'Sarajevo', pays: 'Bosnie-Herzégovine', region: 'europe', lon: 18.41, lat: 43.86 },
+      { ville: 'Belgrade', pays: 'Serbie', region: 'europe', lon: 20.46, lat: 44.82 },
+      { ville: 'Podgorica', pays: 'Monténégro', region: 'europe', lon: 19.26, lat: 42.44 },
+      { ville: 'Tirana', pays: 'Albanie', region: 'europe', lon: 19.82, lat: 41.33 },
+      { ville: 'Skopje', pays: 'Macédoine du Nord', region: 'europe', lon: 21.43, lat: 42.0 },
+      { ville: 'Athènes', pays: 'Grèce', region: 'europe', lon: 23.73, lat: 37.98 },
+      { ville: 'Sofia', pays: 'Bulgarie', region: 'europe', lon: 23.32, lat: 42.7 },
+      { ville: 'Bucarest', pays: 'Roumanie', region: 'europe', lon: 26.1, lat: 44.43 },
+      { ville: 'Chișinău', pays: 'Moldavie', region: 'europe', lon: 28.86, lat: 47.01 },
+      { ville: 'Kyiv', pays: 'Ukraine', region: 'europe', lon: 30.52, lat: 50.45 },
+      { ville: 'Minsk', pays: 'Biélorussie', region: 'europe', lon: 27.56, lat: 53.9 },
+      { ville: 'Vilnius', pays: 'Lituanie', region: 'europe', lon: 25.28, lat: 54.69 },
+      { ville: 'Riga', pays: 'Lettonie', region: 'europe', lon: 24.11, lat: 56.95 },
+      { ville: 'Tallinn', pays: 'Estonie', region: 'europe', lon: 24.75, lat: 59.44 },
+      { ville: 'Helsinki', pays: 'Finlande', region: 'europe', lon: 24.94, lat: 60.17 },
+      { ville: 'Stockholm', pays: 'Suède', region: 'europe', lon: 18.06, lat: 59.33 },
+      { ville: 'Oslo', pays: 'Norvège', region: 'europe', lon: 10.75, lat: 59.91 },
+      { ville: 'Copenhague', pays: 'Danemark', region: 'europe', lon: 12.57, lat: 55.68 },
+      { ville: 'Dublin', pays: 'Irlande', region: 'europe', lon: -6.26, lat: 53.35 },
+      { ville: 'Reykjavik', pays: 'Islande', region: 'europe', lon: -21.94, lat: 64.15 },
+      { ville: 'Moscou', pays: 'Russie', region: 'europe', lon: 37.62, lat: 55.75 },
 
       // Amériques
-      { nom: 'Washington', lon: -77.04, lat: 38.91, type: 'capital', minZoom: 1.6 },
-      { nom: 'New York', lon: -74.0, lat: 40.71, type: 'major', minZoom: 1.8 },
-      { nom: 'Los Angeles', lon: -118.24, lat: 34.05, type: 'major', minZoom: 2.0 },
-      { nom: 'Chicago', lon: -87.63, lat: 41.88, type: 'major', minZoom: 2.2 },
-      { nom: 'Ottawa', lon: -75.7, lat: 45.42, type: 'capital', minZoom: 1.8 },
-      { nom: 'Mexico', lon: -99.13, lat: 19.43, type: 'capital', minZoom: 1.6 },
-      { nom: 'La Havane', lon: -82.37, lat: 23.11, type: 'capital', minZoom: 2.1 },
-      { nom: 'Bogota', lon: -74.07, lat: 4.71, type: 'capital', minZoom: 1.8 },
-      { nom: 'Caracas', lon: -66.9, lat: 10.48, type: 'capital', minZoom: 2.0 },
-      { nom: 'Lima', lon: -77.04, lat: -12.05, type: 'capital', minZoom: 1.8 },
-      { nom: 'La Paz', lon: -68.15, lat: -16.5, type: 'capital', minZoom: 2.1 },
-      { nom: 'Brasilia', lon: -47.88, lat: -15.79, type: 'capital', minZoom: 1.7 },
-      { nom: 'São Paulo', lon: -46.63, lat: -23.55, type: 'major', minZoom: 2.0 },
-      { nom: 'Buenos Aires', lon: -58.38, lat: -34.6, type: 'capital', minZoom: 1.7 },
-      { nom: 'Montevideo', lon: -56.16, lat: -34.9, type: 'capital', minZoom: 2.2 },
-      { nom: 'Asunción', lon: -57.58, lat: -25.26, type: 'capital', minZoom: 2.2 },
-      { nom: 'Santiago', lon: -70.67, lat: -33.45, type: 'capital', minZoom: 1.9 },
+      { ville: 'Ottawa', pays: 'Canada', region: 'ameriques', lon: -75.7, lat: 45.42 },
+      { ville: 'Washington', pays: 'États-Unis', region: 'ameriques', lon: -77.04, lat: 38.91 },
+      { ville: 'Mexico', pays: 'Mexique', region: 'ameriques', lon: -99.13, lat: 19.43 },
+      { ville: 'La Havane', pays: 'Cuba', region: 'ameriques', lon: -82.37, lat: 23.11 },
+      { ville: 'Guatemala', pays: 'Guatemala', region: 'ameriques', lon: -90.51, lat: 14.63 },
+      { ville: 'San José', pays: 'Costa Rica', region: 'ameriques', lon: -84.09, lat: 9.93 },
+      { ville: 'Panama', pays: 'Panama', region: 'ameriques', lon: -79.52, lat: 8.98 },
+      { ville: 'Bogota', pays: 'Colombie', region: 'ameriques', lon: -74.07, lat: 4.71 },
+      { ville: 'Caracas', pays: 'Venezuela', region: 'ameriques', lon: -66.9, lat: 10.48 },
+      { ville: 'Quito', pays: 'Équateur', region: 'ameriques', lon: -78.47, lat: -0.18 },
+      { ville: 'Lima', pays: 'Pérou', region: 'ameriques', lon: -77.04, lat: -12.05 },
+      { ville: 'La Paz', pays: 'Bolivie', region: 'ameriques', lon: -68.15, lat: -16.5 },
+      { ville: 'Brasilia', pays: 'Brésil', region: 'ameriques', lon: -47.88, lat: -15.79 },
+      { ville: 'Asunción', pays: 'Paraguay', region: 'ameriques', lon: -57.58, lat: -25.26 },
+      { ville: 'Montevideo', pays: 'Uruguay', region: 'ameriques', lon: -56.16, lat: -34.9 },
+      { ville: 'Buenos Aires', pays: 'Argentine', region: 'ameriques', lon: -58.38, lat: -34.6 },
+      { ville: 'Santiago', pays: 'Chili', region: 'ameriques', lon: -70.67, lat: -33.45 },
 
-      // Asie & Moyen-Orient
-      { nom: 'Riyad', lon: 46.72, lat: 24.71, type: 'capital', minZoom: 1.7 },
-      { nom: 'Téhéran', lon: 51.39, lat: 35.69, type: 'capital', minZoom: 1.7 },
-      { nom: 'Bagdad', lon: 44.37, lat: 33.31, type: 'capital', minZoom: 1.9 },
-      { nom: 'Damas', lon: 36.29, lat: 33.51, type: 'capital', minZoom: 2.2 },
-      { nom: 'Beyrouth', lon: 35.5, lat: 33.89, type: 'capital', minZoom: 2.4 },
-      { nom: 'Jérusalem', lon: 35.21, lat: 31.77, type: 'capital', minZoom: 2.3 },
-      { nom: 'Amman', lon: 35.95, lat: 31.95, type: 'capital', minZoom: 2.4 },
-      { nom: 'Bakou', lon: 49.87, lat: 40.41, type: 'capital', minZoom: 2.1 },
-      { nom: 'Tbilissi', lon: 44.79, lat: 41.72, type: 'capital', minZoom: 2.2 },
-      { nom: 'Erevan', lon: 44.51, lat: 40.18, type: 'capital', minZoom: 2.4 },
-      { nom: 'Astana', lon: 71.45, lat: 51.17, type: 'capital', minZoom: 1.9 },
-      { nom: 'Kaboul', lon: 69.18, lat: 34.53, type: 'capital', minZoom: 2.0 },
-      { nom: 'Islamabad', lon: 73.05, lat: 33.68, type: 'capital', minZoom: 2.0 },
-      { nom: 'New Delhi', lon: 77.21, lat: 28.61, type: 'capital', minZoom: 1.5 },
-      { nom: 'Bombay', lon: 72.88, lat: 19.08, type: 'major', minZoom: 2.0 },
-      { nom: 'Katmandou', lon: 85.32, lat: 27.72, type: 'capital', minZoom: 2.3 },
-      { nom: 'Dacca', lon: 90.41, lat: 23.81, type: 'capital', minZoom: 2.0 },
-      { nom: 'Bangkok', lon: 100.5, lat: 13.76, type: 'capital', minZoom: 1.8 },
-      { nom: 'Hanoï', lon: 105.85, lat: 21.03, type: 'capital', minZoom: 2.0 },
-      { nom: 'Kuala Lumpur', lon: 101.69, lat: 3.14, type: 'capital', minZoom: 2.1 },
-      { nom: 'Jakarta', lon: 106.85, lat: -6.21, type: 'capital', minZoom: 1.8 },
-      { nom: 'Manille', lon: 120.98, lat: 14.6, type: 'capital', minZoom: 2.0 },
-      { nom: 'Pékin', lon: 116.4, lat: 39.9, type: 'capital', minZoom: 1.4 },
-      { nom: 'Shanghai', lon: 121.47, lat: 31.23, type: 'major', minZoom: 1.8 },
-      { nom: 'Oulan-Bator', lon: 106.91, lat: 47.92, type: 'capital', minZoom: 2.0 },
-      { nom: 'Séoul', lon: 126.98, lat: 37.57, type: 'capital', minZoom: 1.8 },
-      { nom: 'Pyongyang', lon: 125.75, lat: 39.04, type: 'capital', minZoom: 2.1 },
-      { nom: 'Tokyo', lon: 139.69, lat: 35.69, type: 'capital', minZoom: 1.4 },
+      // Asie
+      { ville: 'Ankara', pays: 'Turquie', region: 'asie', lon: 32.85, lat: 39.93 },
+      { ville: 'Riyad', pays: 'Arabie saoudite', region: 'asie', lon: 46.72, lat: 24.71 },
+      { ville: 'Téhéran', pays: 'Iran', region: 'asie', lon: 51.39, lat: 35.69 },
+      { ville: 'Bagdad', pays: 'Irak', region: 'asie', lon: 44.37, lat: 33.31 },
+      { ville: 'Damas', pays: 'Syrie', region: 'asie', lon: 36.29, lat: 33.51 },
+      { ville: 'Jérusalem', pays: 'Israël', region: 'asie', lon: 35.21, lat: 31.77 },
+      { ville: 'Amman', pays: 'Jordanie', region: 'asie', lon: 35.95, lat: 31.95 },
+      { ville: 'Bakou', pays: 'Azerbaïdjan', region: 'asie', lon: 49.87, lat: 40.41 },
+      { ville: 'Tbilissi', pays: 'Géorgie', region: 'asie', lon: 44.79, lat: 41.72 },
+      { ville: 'Erevan', pays: 'Arménie', region: 'asie', lon: 44.51, lat: 40.18 },
+      { ville: 'Astana', pays: 'Kazakhstan', region: 'asie', lon: 71.45, lat: 51.17 },
+      { ville: 'Kaboul', pays: 'Afghanistan', region: 'asie', lon: 69.18, lat: 34.53 },
+      { ville: 'Islamabad', pays: 'Pakistan', region: 'asie', lon: 73.05, lat: 33.68 },
+      { ville: 'New Delhi', pays: 'Inde', region: 'asie', lon: 77.21, lat: 28.61 },
+      { ville: 'Katmandou', pays: 'Népal', region: 'asie', lon: 85.32, lat: 27.72 },
+      { ville: 'Dacca', pays: 'Bangladesh', region: 'asie', lon: 90.41, lat: 23.81 },
+      { ville: 'Bangkok', pays: 'Thaïlande', region: 'asie', lon: 100.5, lat: 13.76 },
+      { ville: 'Hanoï', pays: 'Vietnam', region: 'asie', lon: 105.85, lat: 21.03 },
+      { ville: 'Kuala Lumpur', pays: 'Malaisie', region: 'asie', lon: 101.69, lat: 3.14 },
+      { ville: 'Jakarta', pays: 'Indonésie', region: 'asie', lon: 106.85, lat: -6.21 },
+      { ville: 'Manille', pays: 'Philippines', region: 'asie', lon: 120.98, lat: 14.6 },
+      { ville: 'Pékin', pays: 'Chine', region: 'asie', lon: 116.4, lat: 39.9 },
+      { ville: 'Oulan-Bator', pays: 'Mongolie', region: 'asie', lon: 106.91, lat: 47.92 },
+      { ville: 'Séoul', pays: 'Corée du Sud', region: 'asie', lon: 126.98, lat: 37.57 },
+      { ville: 'Pyongyang', pays: 'Corée du Nord', region: 'asie', lon: 125.75, lat: 39.04 },
+      { ville: 'Tokyo', pays: 'Japon', region: 'asie', lon: 139.69, lat: 35.69 },
 
-      // Océanie
-      { nom: 'Canberra', lon: 149.13, lat: -35.28, type: 'capital', minZoom: 1.9 },
-      { nom: 'Sydney', lon: 151.21, lat: -33.87, type: 'major', minZoom: 2.0 },
-      { nom: 'Wellington', lon: 174.78, lat: -41.29, type: 'capital', minZoom: 2.1 },
+      // Afrique
+      { ville: 'Rabat', pays: 'Maroc', region: 'afrique', lon: -6.85, lat: 34.02 },
+      { ville: 'Alger', pays: 'Algérie', region: 'afrique', lon: 3.06, lat: 36.75 },
+      { ville: 'Tunis', pays: 'Tunisie', region: 'afrique', lon: 10.18, lat: 36.81 },
+      { ville: 'Tripoli', pays: 'Libye', region: 'afrique', lon: 13.18, lat: 32.89 },
+      { ville: 'Le Caire', pays: 'Égypte', region: 'afrique', lon: 31.24, lat: 30.04 },
+      { ville: 'Dakar', pays: 'Sénégal', region: 'afrique', lon: -17.44, lat: 14.72 },
+      { ville: 'Bamako', pays: 'Mali', region: 'afrique', lon: -8.0, lat: 12.64 },
+      { ville: 'Ouagadougou', pays: 'Burkina Faso', region: 'afrique', lon: -1.52, lat: 12.37 },
+      { ville: 'Niamey', pays: 'Niger', region: 'afrique', lon: 2.11, lat: 13.51 },
+      { ville: "N'Djamena", pays: 'Tchad', region: 'afrique', lon: 15.05, lat: 12.13 },
+      { ville: 'Abuja', pays: 'Nigeria', region: 'afrique', lon: 7.49, lat: 9.06 },
+      { ville: 'Accra', pays: 'Ghana', region: 'afrique', lon: -0.19, lat: 5.6 },
+      { ville: 'Kinshasa', pays: 'RD Congo', region: 'afrique', lon: 15.31, lat: -4.32 },
+      { ville: 'Addis-Abeba', pays: 'Éthiopie', region: 'afrique', lon: 38.76, lat: 9.03 },
+      { ville: 'Nairobi', pays: 'Kenya', region: 'afrique', lon: 36.82, lat: -1.29 },
+      { ville: 'Kampala', pays: 'Ouganda', region: 'afrique', lon: 32.58, lat: 0.35 },
+      { ville: 'Khartoum', pays: 'Soudan', region: 'afrique', lon: 32.53, lat: 15.5 },
+      { ville: 'Djouba', pays: 'Soudan du Sud', region: 'afrique', lon: 31.58, lat: 4.85 },
+      { ville: 'Luanda', pays: 'Angola', region: 'afrique', lon: 13.23, lat: -8.84 },
+      { ville: 'Lusaka', pays: 'Zambie', region: 'afrique', lon: 28.28, lat: -15.39 },
+      { ville: 'Harare', pays: 'Zimbabwe', region: 'afrique', lon: 31.03, lat: -17.83 },
+      { ville: 'Windhoek', pays: 'Namibie', region: 'afrique', lon: 17.07, lat: -22.56 },
+      { ville: 'Pretoria', pays: 'Afrique du Sud', region: 'afrique', lon: 28.19, lat: -25.75 },
+      { ville: 'Antananarivo', pays: 'Madagascar', region: 'afrique', lon: 47.51, lat: -18.88 },
     ];
+
+    const PAYS_EN_FR = {
+      'afghanistan': 'Afghanistan', 'albania': 'Albanie', 'algeria': 'Algérie', 'angola': 'Angola',
+      'antarctica': 'Antarctique', 'argentina': 'Argentine', 'armenia': 'Arménie', 'australia': 'Australie',
+      'austria': 'Autriche', 'azerbaijan': 'Azerbaïdjan', 'bangladesh': 'Bangladesh', 'belarus': 'Biélorussie',
+      'belgium': 'Belgique', 'belize': 'Belize', 'benin': 'Bénin', 'bhutan': 'Bhoutan', 'bolivia': 'Bolivie',
+      'bosnia and herz.': 'Bosnie-Herzégovine', 'bosnia and herzegovina': 'Bosnie-Herzégovine',
+      'botswana': 'Botswana', 'brazil': 'Brésil', 'bulgaria': 'Bulgarie', 'burkina faso': 'Burkina Faso',
+      'burundi': 'Burundi', 'cambodia': 'Cambodge', 'cameroon': 'Cameroun', 'canada': 'Canada',
+      'central african rep.': 'Centrafrique', 'chad': 'Tchad', 'chile': 'Chili', 'china': 'Chine',
+      'colombia': 'Colombie', 'congo': 'Congo', 'costa rica': 'Costa Rica', 'croatia': 'Croatie',
+      'cuba': 'Cuba', 'cyprus': 'Chypre', 'czechia': 'Tchéquie', 'czech republic': 'Tchéquie',
+      'dem. rep. congo': 'RD Congo', 'denmark': 'Danemark', 'djibouti': 'Djibouti',
+      'dominican rep.': 'République dominicaine', 'ecuador': 'Équateur', 'egypt': 'Égypte',
+      'el salvador': 'Salvador', 'eq. guinea': 'Guinée équatoriale', 'eritrea': 'Érythrée',
+      'estonia': 'Estonie', 'eswatini': 'Eswatini', 'ethiopia': 'Éthiopie', 'falkland is.': 'Îles Malouines',
+      'fiji': 'Fidji', 'finland': 'Finlande', 'france': 'France', 'gabon': 'Gabon', 'gambia': 'Gambie',
+      'georgia': 'Géorgie', 'germany': 'Allemagne', 'ghana': 'Ghana', 'greece': 'Grèce',
+      'greenland': 'Groenland', 'guatemala': 'Guatemala', 'guinea': 'Guinée', 'guinea-bissau': 'Guinée-Bissau',
+      'guyana': 'Guyana', 'haiti': 'Haïti', 'honduras': 'Honduras', 'hungary': 'Hongrie',
+      'iceland': 'Islande', 'india': 'Inde', 'indonesia': 'Indonésie', 'iran': 'Iran', 'iraq': 'Irak',
+      'ireland': 'Irlande', 'israel': 'Israël', 'italy': 'Italie', 'ivory coast': "Côte d'Ivoire",
+      'jamaica': 'Jamaïque', 'japan': 'Japon', 'jordan': 'Jordanie', 'kazakhstan': 'Kazakhstan',
+      'kenya': 'Kenya', 'kosovo': 'Kosovo', 'kuwait': 'Koweït', 'kyrgyzstan': 'Kirghizistan',
+      'laos': 'Laos', 'latvia': 'Lettonie', 'lebanon': 'Liban', 'lesotho': 'Lesotho', 'liberia': 'Liberia',
+      'libya': 'Libye', 'lithuania': 'Lituanie', 'luxembourg': 'Luxembourg', 'madagascar': 'Madagascar',
+      'malawi': 'Malawi', 'malaysia': 'Malaisie', 'mali': 'Mali', 'mauritania': 'Mauritanie',
+      'mexico': 'Mexique', 'moldova': 'Moldavie', 'mongolia': 'Mongolie', 'montenegro': 'Monténégro',
+      'morocco': 'Maroc', 'mozambique': 'Mozambique', 'myanmar': 'Birmanie', 'n. cyprus': 'Chypre du Nord',
+      'namibia': 'Namibie', 'nepal': 'Népal', 'netherlands': 'Pays-Bas', 'new caledonia': 'Nouvelle-Calédonie',
+      'new zealand': 'Nouvelle-Zélande', 'nicaragua': 'Nicaragua', 'niger': 'Niger', 'nigeria': 'Nigeria',
+      'north korea': 'Corée du Nord', 'north macedonia': 'Macédoine du Nord', 'norway': 'Norvège',
+      'oman': 'Oman', 'pakistan': 'Pakistan', 'palestine': 'Palestine', 'panama': 'Panama',
+      'papua new guinea': 'Papouasie-Nouvelle-Guinée', 'paraguay': 'Paraguay', 'peru': 'Pérou',
+      'philippines': 'Philippines', 'poland': 'Pologne', 'portugal': 'Portugal', 'puerto rico': 'Porto Rico',
+      'qatar': 'Qatar', 'republic of serbia': 'Serbie', 'romania': 'Roumanie', 'russia': 'Russie',
+      'rwanda': 'Rwanda', 's. sudan': 'Soudan du Sud', 'saudi arabia': 'Arabie saoudite',
+      'senegal': 'Sénégal', 'serbia': 'Serbie', 'sierra leone': 'Sierra Leone', 'slovakia': 'Slovaquie',
+      'slovenia': 'Slovénie', 'solomon is.': 'Îles Salomon', 'somalia': 'Somalie',
+      'south africa': 'Afrique du Sud', 'south korea': 'Corée du Sud', 'south sudan': 'Soudan du Sud',
+      'spain': 'Espagne', 'sri lanka': 'Sri Lanka', 'sudan': 'Soudan', 'suriname': 'Suriname',
+      'sweden': 'Suède', 'switzerland': 'Suisse', 'syria': 'Syrie', 'taiwan': 'Taïwan',
+      'tajikistan': 'Tadjikistan', 'tanzania': 'Tanzanie', 'thailand': 'Thaïlande', 'timor-leste': 'Timor oriental',
+      'togo': 'Togo', 'tunisia': 'Tunisie', 'turkey': 'Turquie', 'turkmenistan': 'Turkménistan',
+      'uganda': 'Ouganda', 'ukraine': 'Ukraine', 'united arab emirates': 'Émirats arabes unis',
+      'united kingdom': 'Royaume-Uni', 'united states of america': 'États-Unis', 'uruguay': 'Uruguay',
+      'uzbekistan': 'Ouzbékistan', 'vanuatu': 'Vanuatu', 'venezuela': 'Venezuela', 'vietnam': 'Vietnam',
+      'w. sahara': 'Sahara occidental', 'western sahara': 'Sahara occidental', 'yemen': 'Yémen',
+      'zambia': 'Zambie', 'zimbabwe': 'Zimbabwe',
+    };
 
     const viewBox = { x: 0, y: 0, w: WIDTH, h: HEIGHT };
 
@@ -721,8 +512,15 @@
       pays: [],
       selectedId: null,
       showLabels: false,
-      mode: 'selection',
-      cible: null,
+      mode: 'game', // 'game' | 'explore'
+      region: 'monde',
+      deck: [],
+      roundIndex: 0,
+      score: 0,
+      streak: 0,
+      answered: false,
+      currentCapital: null,
+      guessCoords: null,
       pointers: new Map(),
       pinchStartDist: 0,
       pinchStartVb: null,
@@ -734,19 +532,20 @@
 
     const svgEl = document.getElementById('carte-svg');
     const layerCountries = document.getElementById('layer-countries');
-    const layerTopo = document.getElementById('layer-topo');
-    const layerRivers = document.getElementById('layer-rivers');
-    const layerRoads = document.getElementById('layer-roads');
-    const layerCities = document.getElementById('layer-cities');
     const layerLabels = document.getElementById('layer-labels');
-    const statusEl = document.getElementById('status');
+    const layerGame = document.getElementById('layer-game');
     const erreurEl = document.getElementById('map-erreur');
-    const infoPaysEl = document.getElementById('info-pays');
-    const coordsCibleEl = document.getElementById('coords-cible');
-    const btnLabels = document.getElementById('btn-labels');
+    const promptTitleEl = document.getElementById('prompt-title');
+    const promptSubEl = document.getElementById('prompt-sub');
+    const statRoundEl = document.getElementById('stat-round');
+    const statScoreEl = document.getElementById('stat-score');
+    const statStreakEl = document.getElementById('stat-streak');
+    const selectRegion = document.getElementById('select-region');
     const btnMode = document.getElementById('btn-mode');
-    const selectStyle = document.getElementById('select-style');
+    const btnLabels = document.getElementById('btn-labels');
     const selectTheme = document.getElementById('select-theme');
+    const btnSkip = document.getElementById('btn-skip');
+    const btnNext = document.getElementById('btn-next');
 
     function mercatorY(latDeg) {
       const clamped = Math.max(-MAX_LAT, Math.min(MAX_LAT, latDeg));
@@ -763,6 +562,22 @@
       return [x, y];
     }
 
+    function unproject(x, y) {
+      const lon = (x / WIDTH) * 360 - 180;
+      const lat = (Math.atan(Math.sinh(Y_TOP - (y / HEIGHT) * (Y_TOP - Y_BOTTOM))) * 180) / Math.PI;
+      return { lon, lat };
+    }
+
+    function haversineKm(a, b) {
+      const R = 6371;
+      const dLat = ((b.lat - a.lat) * Math.PI) / 180;
+      const dLon = ((b.lon - a.lon) * Math.PI) / 180;
+      const lat1 = (a.lat * Math.PI) / 180;
+      const lat2 = (b.lat * Math.PI) / 180;
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+    }
+
     function normalizeKey(str) {
       return String(str || '')
         .toLowerCase()
@@ -776,13 +591,12 @@
       for (const k of ['NAME_FR', 'name_fr', 'NAME_FRENCH', 'name_french']) {
         if (props[k] && String(props[k]).trim()) return String(props[k]).trim();
       }
-      const candidates = [props.name, props.NAME, props.admin, props.ADMIN, props.sovereignt, props.NAME_LONG];
-      for (const raw of candidates) {
+      for (const raw of [props.name, props.NAME, props.admin, props.ADMIN, props.sovereignt]) {
         if (!raw) continue;
-        const norm = normalizeKey(raw);
-        if (PAYS_EN_FR[norm]) return PAYS_EN_FR[norm];
+        const hit = PAYS_EN_FR[normalizeKey(raw)];
+        if (hit) return hit;
       }
-      return props.name || props.NAME || props.admin || props.ADMIN || 'Pays';
+      return props.name || props.NAME || props.admin || 'Pays';
     }
 
     function detectHubTheme() {
@@ -808,12 +622,6 @@
       selectTheme.value = pref;
     }
 
-    function applyMapStyle(styleMode) {
-      svgEl.classList.toggle('map-forest', styleMode === 'forest');
-      localStorage.setItem(STYLE_STORAGE_KEY, styleMode);
-      selectStyle.value = styleMode;
-    }
-
     function starPath(cx, cy, outerR, innerR = outerR * 0.44) {
       const pts = [];
       for (let i = 0; i < 10; i++) {
@@ -826,67 +634,34 @@
 
     function updateLabelsScale() {
       const zoom = WIDTH / viewBox.w;
-      const fontSize = Math.max(0.95, Math.min(4.2, 4.4 / Math.pow(zoom, 0.82)));
-      const strokeWidth = Math.max(0.18, fontSize * 0.22);
+      const fontSize = Math.max(0.9, Math.min(4.2, 4.4 / Math.pow(zoom, 0.85)));
+      const strokeWidth = Math.max(0.16, fontSize * 0.22);
 
       layerLabels.style.fontSize = `${fontSize.toFixed(2)}px`;
       layerLabels.style.strokeWidth = `${strokeWidth.toFixed(2)}px`;
 
-      const visibleCityCoords = [];
-      const cityFont = Math.max(0.85, fontSize * 0.8);
-      const markerScale = Math.max(0.32, Math.min(1.05, 1.15 / Math.pow(zoom, 0.72)));
-
-      for (const el of layerCities.querySelectorAll('[data-min-zoom]')) {
-        const minZoom = Number(el.dataset.minZoom || 1.8);
-        const visible = zoom >= minZoom;
-        el.style.display = visible ? '' : 'none';
-
-        if (!visible) continue;
-
-        if (el.classList.contains('city-label')) {
-          el.style.fontSize = `${cityFont.toFixed(2)}px`;
-          el.style.strokeWidth = `${(cityFont * 0.22).toFixed(2)}px`;
-          const baseX = Number(el.dataset.baseX);
-          const baseY = Number(el.dataset.baseY);
-          const isCap = el.classList.contains('is-capital');
-          el.setAttribute('x', (baseX + 2.3 * markerScale).toFixed(2));
-          el.setAttribute('y', (baseY + (isCap ? -1.1 : 0) * markerScale).toFixed(2));
-          visibleCityCoords.push({ x: baseX, y: baseY });
-        } else if (el.classList.contains('city-marker-major')) {
-          el.setAttribute('r', (1.45 * markerScale).toFixed(2));
-        } else if (el.classList.contains('city-marker-capital')) {
-          const cx = Number(el.dataset.cx);
-          const cy = Number(el.dataset.cy);
-          el.setAttribute('d', starPath(cx, cy, 2.75 * markerScale));
-        }
-      }
-
-      const collisionRadius = (fontSize * 2.8) / Math.sqrt(zoom);
-
       for (const el of layerLabels.querySelectorAll('.label')) {
         const minZoom = Number(el.dataset.minZoom || 1);
-        if (zoom < minZoom) {
-          el.style.display = 'none';
-          continue;
-        }
-        const lx = Number(el.dataset.cx);
-        const ly = Number(el.dataset.cy);
-        const nearCity = visibleCityCoords.some((c) => Math.hypot(c.x - lx, c.y - ly) < collisionRadius);
-        el.style.display = nearCity ? 'none' : '';
+        el.style.display = zoom >= minZoom ? '' : 'none';
       }
 
-      const topoStroke = Math.max(0.35, 1.0 / Math.pow(zoom, 0.45));
-      for (const r of layerRivers.querySelectorAll('.river')) {
-        r.style.strokeWidth = `${topoStroke.toFixed(2)}px`;
-      }
-      for (const road of layerRoads.querySelectorAll('.road')) {
-        road.style.strokeWidth = `${(topoStroke * 0.72).toFixed(2)}px`;
-        road.style.display = zoom >= 1.7 ? '' : 'none';
+      const markerScale = Math.max(0.35, Math.min(1.2, 1.15 / Math.pow(zoom, 0.65)));
+      const line = layerGame.querySelector('.distance-line');
+      if (line) line.style.strokeWidth = `${(1.2 * markerScale).toFixed(2)}px`;
+
+      const guess = layerGame.querySelector('.guess-marker');
+      if (guess) guess.setAttribute('r', (2.6 * markerScale).toFixed(2));
+
+      const star = layerGame.querySelector('.answer-star');
+      if (star) {
+        const cx = Number(star.dataset.cx);
+        const cy = Number(star.dataset.cy);
+        star.setAttribute('d', starPath(cx, cy, 4.2 * markerScale));
       }
     }
 
     function applyViewBox() {
-      viewBox.w = Math.max(50, Math.min(WIDTH, viewBox.w));
+      viewBox.w = Math.max(45, Math.min(WIDTH, viewBox.w));
       viewBox.h = (viewBox.w / WIDTH) * HEIGHT;
       viewBox.x = Math.max(-80, Math.min(WIDTH - viewBox.w + 80, viewBox.x));
       viewBox.y = Math.max(-60, Math.min(HEIGHT - viewBox.h + 60, viewBox.y));
@@ -895,6 +670,16 @@
         `${viewBox.x.toFixed(1)} ${viewBox.y.toFixed(1)} ${viewBox.w.toFixed(1)} ${viewBox.h.toFixed(1)}`
       );
       updateLabelsScale();
+    }
+
+    function focusRegion(region) {
+      state.region = region;
+      const box = REGION_BOXES[region] || REGION_BOXES.monde;
+      viewBox.x = box.x;
+      viewBox.y = box.y;
+      viewBox.w = box.w;
+      viewBox.h = (box.w / WIDTH) * HEIGHT;
+      applyViewBox();
     }
 
     function clientToSvg(clientX, clientY) {
@@ -906,7 +691,7 @@
     }
 
     function zoomAt(factor, cx = viewBox.x + viewBox.w / 2, cy = viewBox.y + viewBox.h / 2) {
-      const newW = Math.max(50, Math.min(WIDTH, viewBox.w * factor));
+      const newW = Math.max(45, Math.min(WIDTH, viewBox.w * factor));
       const newH = (newW / WIDTH) * HEIGHT;
       viewBox.x = cx - ((cx - viewBox.x) * (newW / viewBox.w));
       viewBox.y = cy - ((cy - viewBox.y) * (newH / viewBox.h));
@@ -937,7 +722,6 @@
     function mainPolygonCentroid(geometry) {
       let bestRing = null;
       let maxPoints = 0;
-
       if (geometry?.type === 'Polygon' && geometry.coordinates[0]) {
         bestRing = geometry.coordinates[0];
       } else if (geometry?.type === 'MultiPolygon') {
@@ -950,7 +734,6 @@
         }
       }
       if (!bestRing || bestRing.length === 0) return null;
-
       let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
       for (const pt of bestRing) {
         const [x, y] = project(pt);
@@ -960,90 +743,6 @@
         if (y > maxY) maxY = y;
       }
       return [(minX + maxX) / 2, (minY + maxY) / 2];
-    }
-
-    function renderOverlays() {
-      layerTopo.innerHTML = '';
-      for (const z of TOPO_ZONES) {
-        const [cx, cy] = project([z.lon, z.lat]);
-        const rx = (z.rx / 360) * WIDTH;
-        const ry = Math.max(8, (z.ry / 180) * HEIGHT * 1.45);
-        const el = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
-        el.setAttribute('cx', cx.toFixed(1));
-        el.setAttribute('cy', cy.toFixed(1));
-        el.setAttribute('rx', rx.toFixed(1));
-        el.setAttribute('ry', ry.toFixed(1));
-        el.setAttribute('class', `topo-${z.kind}`);
-        layerTopo.appendChild(el);
-      }
-
-      layerRivers.innerHTML = '';
-      for (const line of RIVERS) {
-        const d = line.map((pt, i) => {
-          const [x, y] = project(pt);
-          return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
-        }).join(' ');
-        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', d);
-        path.setAttribute('class', 'river');
-        layerRivers.appendChild(path);
-      }
-
-      layerRoads.innerHTML = '';
-      for (const line of ROADS) {
-        const d = line.map((pt, i) => {
-          const [x, y] = project(pt);
-          return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
-        }).join(' ');
-        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', d);
-        path.setAttribute('class', 'road');
-        layerRoads.appendChild(path);
-      }
-
-      layerCities.innerHTML = '';
-      for (const city of CITIES) {
-        const [x, y] = project([city.lon, city.lat]);
-        const isCapital = city.type === 'capital';
-
-        if (isCapital) {
-          const star = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          star.setAttribute('d', starPath(x, y, 2.75));
-          star.setAttribute('class', 'city-marker-capital');
-          star.dataset.cx = String(x);
-          star.dataset.cy = String(y);
-          star.dataset.minZoom = String(city.minZoom);
-          layerCities.appendChild(star);
-        } else {
-          const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          dot.setAttribute('cx', x.toFixed(1));
-          dot.setAttribute('cy', y.toFixed(1));
-          dot.setAttribute('r', '1.45');
-          dot.setAttribute('class', 'city-marker-major');
-          dot.dataset.minZoom = String(city.minZoom);
-          layerCities.appendChild(dot);
-        }
-
-        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        text.setAttribute('x', (x + 2.5).toFixed(1));
-        text.setAttribute('y', (y + (isCapital ? -1.1 : 0)).toFixed(1));
-        text.setAttribute('class', isCapital ? 'city-label is-capital' : 'city-label');
-        text.dataset.baseX = String(x);
-        text.dataset.baseY = String(y);
-        text.dataset.minZoom = String(city.minZoom);
-        text.textContent = city.nom;
-        layerCities.appendChild(text);
-      }
-    }
-
-    function selectCountry(pays) {
-      state.selectedId = pays.id;
-      document.querySelectorAll('.country.selected').forEach((el) => el.classList.remove('selected'));
-      const el = layerCountries.querySelector(`[data-id="${CSS.escape(String(pays.id))}"]`);
-      if (el) el.classList.add('selected');
-
-      const iso = pays.properties?.ISO_A3 || pays.properties?.iso_a3 || pays.id;
-      infoPaysEl.textContent = `${pays.nom} (${iso})`;
     }
 
     function renderMap(paysList) {
@@ -1059,9 +758,13 @@
         path.setAttribute('class', 'country');
         path.setAttribute('data-id', String(pays.id));
         path.addEventListener('click', (e) => {
-          if (state.moved) return;
+          if (state.moved || state.mode !== 'explore') return;
           e.stopPropagation();
-          selectCountry(pays);
+          state.selectedId = pays.id;
+          layerCountries.querySelectorAll('.country.selected').forEach((el) => el.classList.remove('selected'));
+          path.classList.add('selected');
+          promptTitleEl.textContent = pays.nom;
+          promptSubEl.textContent = 'Mode exploration — passe en Mode : Jeu pour placer les capitales.';
         });
         layerCountries.appendChild(path);
 
@@ -1069,12 +772,9 @@
         if (center) {
           const box = path.getBBox();
           const span = Math.max(box.width, box.height);
-          const minZoom = span >= 45 ? 1 : span >= 18 ? 2.0 : 3.4;
-
+          const minZoom = span >= 45 ? 1 : span >= 18 ? 2.2 : 3.8;
           const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
           text.dataset.minZoom = String(minZoom);
-          text.dataset.cx = String(center[0]);
-          text.dataset.cy = String(center[1]);
           text.setAttribute('x', center[0].toFixed(1));
           text.setAttribute('y', center[1].toFixed(1));
           text.setAttribute('class', 'label');
@@ -1082,9 +782,111 @@
           layerLabels.appendChild(text);
         }
       }
-
-      renderOverlays();
       updateLabelsScale();
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updateStats() {
+      const total = Math.min(ROUNDS_PER_GAME, state.deck.length);
+      statRoundEl.textContent = `${Math.min(state.roundIndex + 1, total)}/${total}`;
+      statScoreEl.textContent = String(state.score);
+      statStreakEl.textContent = String(state.streak);
+    }
+
+    function clearGameMarkers() {
+      layerGame.innerHTML = '';
+    }
+
+    function startNewGame() {
+      const pool = state.region === 'monde'
+        ? CAPITALS
+        : CAPITALS.filter((c) => c.region === state.region);
+
+      state.deck = shuffle(pool).slice(0, ROUNDS_PER_GAME);
+      state.roundIndex = 0;
+      state.score = 0;
+      state.streak = 0;
+      loadRound();
+    }
+
+    function loadRound() {
+      clearGameMarkers();
+      state.answered = false;
+      state.guessCoords = null;
+
+      if (state.roundIndex >= state.deck.length) {
+        state.currentCapital = null;
+        promptTitleEl.textContent = `Partie terminée : ${state.score} pts`;
+        promptSubEl.textContent = 'Clique sur "Suivante" ou change de zone pour rejouer.';
+        btnNext.textContent = 'Rejouer';
+        return;
+      }
+
+      btnNext.textContent = 'Suivante';
+      state.currentCapital = state.deck[state.roundIndex];
+      promptTitleEl.textContent = `Place : ${state.currentCapital.ville}`;
+      promptSubEl.textContent = `Capitale de ${state.currentCapital.pays}`;
+      updateStats();
+    }
+
+    function drawResult(guess, target) {
+      clearGameMarkers();
+      const [gx, gy] = project([guess.lon, guess.lat]);
+      const [tx, ty] = project([target.lon, target.lat]);
+
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', gx.toFixed(1));
+      line.setAttribute('y1', gy.toFixed(1));
+      line.setAttribute('x2', tx.toFixed(1));
+      line.setAttribute('y2', ty.toFixed(1));
+      line.setAttribute('class', 'distance-line');
+      layerGame.appendChild(line);
+
+      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      dot.setAttribute('cx', gx.toFixed(1));
+      dot.setAttribute('cy', gy.toFixed(1));
+      dot.setAttribute('r', '2.6');
+      dot.setAttribute('class', 'guess-marker');
+      layerGame.appendChild(dot);
+
+      const star = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      star.setAttribute('d', starPath(tx, ty, 4.2));
+      star.setAttribute('class', 'answer-star');
+      star.dataset.cx = String(tx);
+      star.dataset.cy = String(ty);
+      layerGame.appendChild(star);
+
+      updateLabelsScale();
+    }
+
+    function handleGuess(coords) {
+      if (state.mode !== 'game' || state.answered || !state.currentCapital) return;
+      state.answered = true;
+      state.guessCoords = coords;
+
+      const target = state.currentCapital;
+      const distKm = Math.round(haversineKm(coords, target));
+      const pts = Math.max(0, Math.round(1000 * Math.exp(-distKm / 900)));
+
+      if (distKm <= 250) {
+        state.streak += 1;
+      } else {
+        state.streak = 0;
+      }
+      state.score += pts;
+
+      drawResult(coords, target);
+      promptTitleEl.textContent = `${target.ville} — ${distKm.toLocaleString('fr-FR')} km`;
+      promptSubEl.textContent = `+${pts} pts • ${target.pays}`;
+      updateStats();
     }
 
     function getTwoPointers() {
@@ -1127,12 +929,9 @@
         const pair = getTwoPointers();
         if (!pair || !state.pinchStartVb) return;
         const [a, b] = pair;
-        const dist = Math.max(10, pointerDistance(a, b));
-        const scale = state.pinchStartDist / dist;
-
-        const newW = Math.max(50, Math.min(WIDTH, state.pinchStartVb.w * scale));
+        const scale = state.pinchStartDist / Math.max(10, pointerDistance(a, b));
+        const newW = Math.max(45, Math.min(WIDTH, state.pinchStartVb.w * scale));
         const newH = (newW / WIDTH) * HEIGHT;
-
         const rect = svgEl.getBoundingClientRect();
         const midNormX = ((a.x + b.x) / 2 - rect.left) / rect.width;
         const midNormY = ((a.y + b.y) / 2 - rect.top) / rect.height;
@@ -1150,7 +949,6 @@
         const dx = e.clientX - state.dragStartClient.x;
         const dy = e.clientY - state.dragStartClient.y;
         if (Math.hypot(dx, dy) > 5) state.moved = true;
-
         const rect = svgEl.getBoundingClientRect();
         viewBox.x = state.dragStartVb.x - (dx / rect.width) * viewBox.w;
         viewBox.y = state.dragStartVb.y - (dy / rect.height) * viewBox.h;
@@ -1184,12 +982,15 @@
       zoomAt(e.deltaY > 0 ? 1.2 : 0.8, pt.x, pt.y);
     }, { passive: false });
 
+    svgEl.addEventListener('click', (e) => {
+      if (state.moved || state.mode !== 'game') return;
+      const pt = clientToSvg(e.clientX, e.clientY);
+      handleGuess(unproject(pt.x, pt.y));
+    });
+
     document.getElementById('btn-zoom-in').addEventListener('click', () => zoomAt(0.7));
     document.getElementById('btn-zoom-out').addEventListener('click', () => zoomAt(1.4));
-    document.getElementById('btn-zoom-reset').addEventListener('click', () => {
-      viewBox.x = 0; viewBox.y = 0; viewBox.w = WIDTH; viewBox.h = HEIGHT;
-      applyViewBox();
-    });
+    document.getElementById('btn-zoom-reset').addEventListener('click', () => focusRegion(state.region));
 
     btnLabels.addEventListener('click', () => {
       state.showLabels = !state.showLabels;
@@ -1199,35 +1000,47 @@
     });
 
     btnMode.addEventListener('click', () => {
-      state.mode = state.mode === 'selection' ? 'placement' : 'selection';
-      btnMode.dataset.mode = state.mode;
-      btnMode.textContent = `Mode : ${state.mode === 'selection' ? 'Sélection' : 'Placement'}`;
-      coordsCibleEl.textContent =
-        state.mode === 'placement' ? 'Clique pour placer une cible.' : '';
-    });
-
-    selectStyle.addEventListener('change', (e) => applyMapStyle(e.target.value));
-    selectTheme.addEventListener('change', (e) => applyTheme(e.target.value));
-
-    window.addEventListener('storage', (e) => {
-      if (selectTheme.value === 'hub' && e.key && e.key.includes('theme')) {
-        applyTheme('hub');
+      state.mode = state.mode === 'game' ? 'explore' : 'game';
+      btnMode.classList.toggle('active', state.mode === 'explore');
+      btnMode.textContent = `Mode : ${state.mode === 'game' ? 'Jeu' : 'Exploration'}`;
+      if (state.mode === 'game') {
+        loadRound();
+      } else {
+        clearGameMarkers();
+        promptTitleEl.textContent = 'Mode exploration';
+        promptSubEl.textContent = 'Clique sur un pays pour voir son nom.';
       }
     });
 
-    svgEl.addEventListener('click', (e) => {
-      if (state.mode !== 'placement' || state.moved) return;
-      const { x, y } = clientToSvg(e.clientX, e.clientY);
-      const lon = (x / WIDTH) * 360 - 180;
-      const lat = (Math.atan(Math.sinh(Y_TOP - (y / HEIGHT) * (Y_TOP - Y_BOTTOM))) * 180) / Math.PI;
-      state.cible = { lon, lat };
-      coordsCibleEl.textContent = `Cible : ${lat.toFixed(2)}°, ${lon.toFixed(2)}°`;
+    selectRegion.addEventListener('change', (e) => {
+      focusRegion(e.target.value);
+      if (state.mode === 'game') startNewGame();
     });
 
-    async function initMapMonde() {
-      applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'hub');
-      applyMapStyle(localStorage.getItem(STYLE_STORAGE_KEY) || 'forest');
+    selectTheme.addEventListener('change', (e) => applyTheme(e.target.value));
+    window.addEventListener('storage', (e) => {
+      if (selectTheme.value === 'hub' && e.key && e.key.includes('theme')) applyTheme('hub');
+    });
 
+    btnSkip.addEventListener('click', () => {
+      if (state.mode !== 'game' || !state.currentCapital) return;
+      state.streak = 0;
+      state.roundIndex += 1;
+      loadRound();
+    });
+
+    btnNext.addEventListener('click', () => {
+      if (state.mode !== 'game') return;
+      if (!state.currentCapital) {
+        startNewGame();
+        return;
+      }
+      state.roundIndex += 1;
+      loadRound();
+    });
+
+    async function init() {
+      applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'hub');
       try {
         const response = await fetch(MAP_URL, { cache: 'no-store' });
         if (!response.ok) throw new Error(`HTTP ${response.status} sur ${MAP_URL}`);
@@ -1237,9 +1050,8 @@
 
         state.pays = features.map((f, i) => {
           const props = f.properties || {};
-          const id = props.ISO_A3 || props.iso_a3 || props.ADM0_A3 || f.id || `PAYS_${i + 1}`;
           return {
-            id,
+            id: props.ISO_A3 || props.iso_a3 || props.ADM0_A3 || f.id || `PAYS_${i + 1}`,
             nom: translateCountryName(props),
             geometry: f.geometry,
             properties: props,
@@ -1247,15 +1059,16 @@
         });
 
         renderMap(state.pays);
-        statusEl.textContent = `${state.pays.length} pays`;
+        focusRegion('monde');
+        startNewGame();
       } catch (err) {
-        console.error('[Map Monde]', err);
-        statusEl.textContent = 'Erreur';
+        console.error('[Capitales]', err);
+        promptTitleEl.textContent = 'Erreur de chargement';
         erreurEl.textContent = `Impossible de charger la carte : ${err.message}`;
       }
     }
 
-    initMapMonde();
+    init();
   </script>
 </body>
 </html>
