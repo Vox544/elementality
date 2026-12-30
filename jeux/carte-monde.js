@@ -9,25 +9,29 @@
       --bg: #0b1120; --panel: #131c31; --panel-2: #0f172a; --border: #273654;
       --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --accent-ink: #061018;
       --accent-soft: rgba(56,189,248,0.16); --good: #22c55e; --bad: #ef4444; --warn: #f59e0b;
-      --sea: #081529; --grid: rgba(148,163,184,0.14); --river: #38bdf8; --lake: #0ea5e9; --peak: #f59e0b;
+      --sea: #081529; --land: #1f334d; --land-stroke: #3c5a7d; --grid: rgba(148,163,184,0.14);
+      --river: #38bdf8; --lake: #0ea5e9; --peak: #f59e0b;
     }
     [data-theme="parchemin"] {
       --bg: #f4efe6; --panel: #fffdf8; --panel-2: #ede5d5; --border: #c8b89b;
       --text: #292118; --muted: #6b5d4d; --accent: #b45309; --accent-ink: #fffdf8;
       --accent-soft: rgba(180,83,9,0.14); --good: #15803d; --bad: #b91c1c; --warn: #a16207;
-      --sea: #dce6e9; --grid: rgba(41,33,24,0.14); --river: #0284c7; --lake: #0369a1; --peak: #92400e;
+      --sea: #dce6e9; --land: #e6d7be; --land-stroke: #a18862; --grid: rgba(41,33,24,0.14);
+      --river: #0284c7; --lake: #0369a1; --peak: #92400e;
     }
     [data-theme="neon"] {
       --bg: #090514; --panel: #150b2b; --panel-2: #0e071f; --border: #3b1d7a;
       --text: #f5f3ff; --muted: #a78bfa; --accent: #22d3ee; --accent-ink: #07111a;
       --accent-soft: rgba(34,211,238,0.16); --good: #34d399; --bad: #fb7185; --warn: #fbbf24;
-      --sea: #090418; --grid: rgba(167,139,250,0.16); --river: #22d3ee; --lake: #818cf8; --peak: #fbbf24;
+      --sea: #090418; --land: #24124d; --land-stroke: #7c3aed; --grid: rgba(167,139,250,0.16);
+      --river: #22d3ee; --lake: #818cf8; --peak: #fbbf24;
     }
     [data-theme="ardoise"] {
       --bg: #11181c; --panel: #1a242b; --panel-2: #141c22; --border: #2e3f4b;
       --text: #e6eef2; --muted: #8fa3b0; --accent: #2dd4bf; --accent-ink: #061513;
       --accent-soft: rgba(45,212,191,0.15); --good: #4ade80; --bad: #f87171; --warn: #facc15;
-      --sea: #0d161b; --grid: rgba(143,163,176,0.14); --river: #2dd4bf; --lake: #38bdf8; --peak: #facc15;
+      --sea: #0d161b; --land: #23333d; --land-stroke: #496575; --grid: rgba(143,163,176,0.14);
+      --river: #2dd4bf; --lake: #38bdf8; --peak: #facc15;
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100dvh; }
@@ -63,12 +67,10 @@
     }
     .map-shell.dragging { cursor: grabbing; }
     svg.world-svg { width: 100%; height: 100%; display: block; user-select: none; }
-    .map-controls {
-      position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; z-index: 5;
-    }
+    .map-controls { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; z-index: 5; }
     .map-legend {
       position: absolute; left: 10px; bottom: 10px; z-index: 5;
-      background: rgba(15, 23, 42, .82); border: 1px solid var(--border); border-radius: 9px;
+      background: rgba(15, 23, 42, .85); border: 1px solid var(--border); border-radius: 9px;
       padding: 5px 9px; font-size: .74rem; color: #e2e8f0; display: flex; gap: 10px; flex-wrap: wrap;
     }
 
@@ -146,6 +148,18 @@
     <section class="map-shell" id="map-shell">
       <svg class="world-svg" id="world-svg" viewBox="0 0 1000 500" aria-label="Carte du monde interactive">
         <g id="layer-grid"></g>
+        <g id="layer-land" fill="var(--land)" stroke="var(--land-stroke)" stroke-width="1.2" opacity=".92">
+          <path d="M90,72 L168,58 L245,78 L286,108 L268,144 L232,174 L218,212 L182,226 L154,195 L128,158 L95,126 Z" />
+          <path d="M312,35 L395,28 L422,68 L368,94 L322,78 Z" />
+          <path d="M238,238 L294,244 L346,278 L362,326 L326,396 L296,456 L276,448 L264,368 L234,310 Z" />
+          <path d="M462,74 L518,64 L568,78 L588,118 L556,146 L505,152 L462,134 L452,102 Z" />
+          <path d="M458,166 L528,162 L584,198 L602,258 L572,344 L528,396 L496,386 L478,314 L444,250 L446,198 Z" />
+          <path d="M585,68 L715,56 L845,74 L916,118 L898,176 L838,216 L776,256 L724,296 L688,266 L645,222 L592,188 L576,126 Z" />
+          <path d="M852,158 L876,148 L888,178 L866,192 Z" />
+          <path d="M778,318 L858,314 L894,354 L876,404 L806,408 L768,370 Z" />
+          <path d="M918,402 L938,396 L944,428 L924,434 Z" />
+          <path d="M40,468 L960,468 L960,498 L40,498 Z" />
+        </g>
         <g id="layer-borders"></g>
         <g id="layer-rivers"></g>
         <g id="layer-lakes"></g>
@@ -293,28 +307,26 @@
     function renderMap(feedbackMarker = null) {
       const show = k => state.layer === 'all' || state.layer === k;
       const svg = document.getElementById('world-svg');
-      const cx = 500, cy = 250;
-      svg.setAttribute('transform', '');
       svg.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
-      svg.style.transformOrigin = `${cx}px ${cy}px`;
+      svg.style.transformOrigin = '500px 250px';
 
       document.getElementById('layer-rivers').innerHTML = show('rivers')
         ? (DATA.rivers || []).map(r => {
             const pts = (r.coords || []).map(([lon, lat]) => project(lat, lon));
             const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-            return `<path d="${d}" fill="none" stroke="var(--river)" stroke-width="2.4" stroke-linecap="round" opacity=".85" />`;
+            return `<path d="${d}" fill="none" stroke="var(--river)" stroke-width="2.4" stroke-linecap="round" opacity=".9" />`;
           }).join('')
         : '';
 
       const dotGroup = (kind, fill, radius = 4.2) => show(kind)
         ? ITEMS.filter(i => i.kind === kind).map(i =>
-            `<circle cx="${i.x.toFixed(1)}" cy="${i.y.toFixed(1)}" r="${radius}" fill="${fill}" stroke="var(--panel)" stroke-width="1.2" opacity=".9" />`
+            `<circle cx="${i.x.toFixed(1)}" cy="${i.y.toFixed(1)}" r="${radius}" fill="${fill}" stroke="var(--panel)" stroke-width="1.2" opacity=".92" />`
           ).join('')
         : '';
 
       document.getElementById('layer-lakes').innerHTML = dotGroup('lakes', 'var(--lake)', 4.5);
       document.getElementById('layer-continents').innerHTML = dotGroup('continents', 'var(--accent)', 6.5);
-      document.getElementById('layer-oceans').innerHTML = dotGroup('oceans', 'rgba(56,189,248,.45)', 7);
+      document.getElementById('layer-oceans').innerHTML = dotGroup('oceans', 'rgba(56,189,248,.55)', 7);
       document.getElementById('layer-countries').innerHTML = dotGroup('countries', 'var(--good)', 3.8);
       document.getElementById('layer-capitals').innerHTML = show('capitals')
         ? ITEMS.filter(i => i.kind === 'capitals').map(i =>
@@ -330,7 +342,7 @@
 
       document.getElementById('layer-labels').innerHTML = state.showLabels
         ? activePool().map(i =>
-            `<text x="${(i.x + 6).toFixed(1)}" y="${(i.y - 4).toFixed(1)}" font-size="9.5" fill="var(--text)" opacity=".88">${i.name}</text>`
+            `<text x="${(i.x + 6).toFixed(1)}" y="${(i.y - 4).toFixed(1)}" font-size="9.5" fill="var(--text)" opacity=".9">${i.name}</text>`
           ).join('')
         : '';
 
