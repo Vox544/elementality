@@ -11,17 +11,18 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --ocean-a: #132842;
-      --ocean-b: #091322;
+      --ocean-a: #152b47;
+      --ocean-b: #081220;
       --land: #2d425c;
-      --land-hover: #3d587a;
+      --land-hover: #3c5778;
       --selected: #0284c7;
       --border: #0b1220;
       --river: #38bdf8;
       --road: rgba(251, 191, 36, 0.55);
-      --city-dot: #f8fafc;
+      --city-dot: #e2e8f0;
+      --capital-fill: #facc15;
       --label-fill: #f1f5f9;
-      --label-stroke: rgba(9, 19, 34, 0.88);
+      --label-stroke: rgba(9, 19, 34, 0.9);
     }
 
     :root[data-theme="light"] {
@@ -30,17 +31,18 @@
       --text: #0f172a;
       --muted: #475569;
       --accent: #0284c7;
-      --ocean-a: #cbe7f5;
-      --ocean-b: #a7d3ec;
-      --land: #e6efe6;
-      --land-hover: #d5e5d6;
+      --ocean-a: #d8ecf8;
+      --ocean-b: #b3d8ee;
+      --land: #e8efe6;
+      --land-hover: #d8e6d7;
       --selected: #0ea5e9;
-      --border: #94a3b8;
-      --river: #3b82f6;
-      --road: rgba(217, 119, 6, 0.55);
-      --city-dot: #0f172a;
-      --label-fill: #1e293b;
-      --label-stroke: rgba(255, 255, 255, 0.92);
+      --border: #7c93a6;
+      --river: #2563eb;
+      --road: rgba(217, 119, 6, 0.65);
+      --city-dot: #334155;
+      --capital-fill: #eab308;
+      --label-fill: #0f172a;
+      --label-stroke: rgba(255, 255, 255, 0.94);
     }
 
     :root[data-theme="forest"] {
@@ -56,10 +58,11 @@
       --selected: #10b981;
       --border: #091612;
       --river: #5eead4;
-      --road: rgba(253, 224, 71, 0.45);
-      --city-dot: #ecfdf5;
+      --road: rgba(253, 224, 71, 0.5);
+      --city-dot: #bbf7d0;
+      --capital-fill: #fde047;
       --label-fill: #ecfdf5;
-      --label-stroke: rgba(6, 19, 24, 0.9);
+      --label-stroke: rgba(6, 18, 22, 0.92);
     }
 
     * { box-sizing: border-box; }
@@ -141,7 +144,7 @@
     .country {
       fill: var(--land);
       stroke: var(--border);
-      stroke-width: 0.7;
+      stroke-width: 0.65;
       vector-effect: non-scaling-stroke;
       cursor: pointer;
       transition: fill 0.12s ease;
@@ -151,59 +154,65 @@
     .country.selected {
       fill: var(--selected) !important;
       stroke: var(--accent);
-      stroke-width: 1.5;
+      stroke-width: 1.4;
     }
 
     .map-forest .country {
-      fill: #d8ece0;
-      stroke: #4b6b5c;
+      fill: #dcece0;
+      stroke: #5a7d6b;
     }
 
     :root[data-theme="dark"] .map-forest .country,
     :root[data-theme="forest"] .map-forest .country {
-      fill: #17372b;
+      fill: #183a2d;
       stroke: #3f7a62;
     }
 
-    #layer-forest-patches { display: none; pointer-events: none; }
-    .map-forest #layer-forest-patches { display: block; }
+    #layer-topo { display: none; pointer-events: none; }
+    .map-forest #layer-topo { display: block; }
 
-    .forest-patch {
-      fill: #67b98f;
-      opacity: 0.36;
-      filter: url(#forest-blur);
+    .topo-forest {
+      fill: url(#grad-forest);
+      filter: url(#topo-blur);
     }
 
-    .forest-patch.dense {
-      fill: #2f8f65;
-      opacity: 0.42;
+    .topo-arid {
+      fill: url(#grad-arid);
+      filter: url(#topo-blur);
+    }
+
+    .topo-mountain {
+      fill: url(#grad-mountain);
+      filter: url(#topo-blur);
     }
 
     .river {
       fill: none;
       stroke: var(--river);
-      stroke-width: 1.1;
       stroke-linecap: round;
       stroke-linejoin: round;
-      vector-effect: non-scaling-stroke;
-      opacity: 0.78;
+      opacity: 0.72;
       pointer-events: none;
     }
 
     .road {
       fill: none;
       stroke: var(--road);
-      stroke-width: 0.9;
-      stroke-dasharray: 4 3;
-      vector-effect: non-scaling-stroke;
+      stroke-dasharray: 3.5 2.5;
+      stroke-linecap: round;
       pointer-events: none;
     }
 
-    .city-dot {
+    .city-marker-major {
       fill: var(--city-dot);
       stroke: var(--bg);
-      stroke-width: 0.8;
-      vector-effect: non-scaling-stroke;
+      pointer-events: none;
+    }
+
+    .city-marker-capital {
+      fill: var(--capital-fill);
+      stroke: var(--bg);
+      stroke-linejoin: round;
       pointer-events: none;
     }
 
@@ -217,10 +226,7 @@
       font-weight: 500;
     }
 
-    #layer-labels {
-      font-size: 4px;
-      stroke-width: 0.9px;
-    }
+    .city-label.is-capital { font-weight: 700; }
 
     .label {
       fill: var(--label-fill);
@@ -234,7 +240,8 @@
 
     .labels-hidden .label,
     .labels-hidden .city-label,
-    .labels-hidden .city-dot { display: none; }
+    .labels-hidden .city-marker-major,
+    .labels-hidden .city-marker-capital { display: none; }
 
     .zoom-controls {
       position: absolute;
@@ -281,7 +288,7 @@
       <button id="btn-mode" type="button" data-mode="selection">Mode : Sélection</button>
       <select id="select-style" aria-label="Style de carte">
         <option value="neutral">Carte : Neutre</option>
-        <option value="forest">Carte : Forêts &amp; axes</option>
+        <option value="forest">Carte : Topographie</option>
       </select>
       <select id="select-theme" aria-label="Thème">
         <option value="hub">Thème : Hub</option>
@@ -299,9 +306,21 @@
     <div id="map-monde">
       <svg id="carte-svg" viewBox="0 0 1000 760" class="labels-hidden" aria-label="Carte du monde">
         <defs>
-          <filter id="forest-blur" x="-25%" y="-25%" width="150%" height="150%">
-            <feGaussianBlur stdDeviation="14" />
+          <filter id="topo-blur" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="16" />
           </filter>
+          <radialGradient id="grad-forest">
+            <stop offset="0%" stop-color="#2e8b57" stop-opacity="0.52" />
+            <stop offset="100%" stop-color="#2e8b57" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="grad-arid">
+            <stop offset="0%" stop-color="#d4a359" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#d4a359" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="grad-mountain">
+            <stop offset="0%" stop-color="#8c7a6b" stop-opacity="0.48" />
+            <stop offset="100%" stop-color="#8c7a6b" stop-opacity="0" />
+          </radialGradient>
           <clipPath id="world-clip">
             <rect x="0" y="0" width="1000" height="760" />
           </clipPath>
@@ -309,7 +328,7 @@
 
         <g clip-path="url(#world-clip)">
           <g id="layer-countries"></g>
-          <g id="layer-forest-patches"></g>
+          <g id="layer-topo"></g>
           <g id="layer-rivers"></g>
           <g id="layer-roads"></g>
           <g id="layer-cities"></g>
@@ -338,67 +357,129 @@
     const THEME_STORAGE_KEY = 'map_monde_theme_pref';
     const STYLE_STORAGE_KEY = 'map_monde_style_pref';
 
-    const FOREST_ZONES = [
-      { lon: -62, lat: -4, rx: 14, ry: 9, dense: true },
-      { lon: -55, lat: -11, rx: 11, ry: 8, dense: false },
-      { lon: 22, lat: 1, rx: 12, ry: 7, dense: true },
-      { lon: 26, lat: 6, rx: 10, ry: 5, dense: false },
-      { lon: 18, lat: -15, rx: 9, ry: 6, dense: false },
-      { lon: 114, lat: 1, rx: 8, ry: 5, dense: true },
-      { lon: -115, lat: 54, rx: 24, ry: 7, dense: false },
-      { lon: 95, lat: 60, rx: 36, ry: 8, dense: true },
-      { lon: 15, lat: 48, rx: 12, ry: 5, dense: false },
-      { lon: 140, lat: 37, rx: 5, ry: 5, dense: false },
+    const TOPO_ZONES = [
+      { kind: 'forest', lon: -62, lat: -4, rx: 16, ry: 10 },
+      { kind: 'forest', lon: 22, lat: 1, rx: 13, ry: 8 },
+      { kind: 'forest', lon: 114, lat: 1, rx: 10, ry: 6 },
+      { kind: 'forest', lon: -115, lat: 55, rx: 25, ry: 7 },
+      { kind: 'forest', lon: 95, lat: 60, rx: 38, ry: 8 },
+      { kind: 'forest', lon: 14, lat: 49, rx: 12, ry: 5 },
+      { kind: 'arid', lon: 14, lat: 24, rx: 28, ry: 8 },
+      { kind: 'arid', lon: 48, lat: 24, rx: 14, ry: 7 },
+      { kind: 'arid', lon: 134, lat: -25, rx: 14, ry: 7 },
+      { kind: 'arid', lon: -112, lat: 33, rx: 10, ry: 6 },
+      { kind: 'mountain', lon: 10, lat: 46.5, rx: 7, ry: 3 },
+      { kind: 'mountain', lon: -71, lat: -18, rx: 5, ry: 16 },
+      { kind: 'mountain', lon: 86, lat: 31, rx: 16, ry: 6 },
     ];
 
     const RIVERS = [
-      [[31.1, -2.5], [32.5, 4.8], [31.8, 15.6], [32.5, 29.9], [31.2, 31.3]],
-      [[16.0, -10.5], [17.5, -4.2], [23.0, -1.5], [27.5, -10.5]],
-      [[-10.5, 9.2], [-4.0, 14.5], [3.5, 16.5], [6.5, 5.5]],
-      [[-78.0, -4.5], [-70.0, -3.5], [-60.0, -3.1], [-50.0, -0.5]],
-      [[-58.5, -15.5], [-58.0, -25.0], [-58.4, -34.6]],
-      [[-95.0, 46.0], [-91.0, 38.5], [-90.1, 29.9]],
-      [[7.5, 47.5], [8.2, 50.0], [6.7, 51.9]],
-      [[9.0, 48.0], [16.4, 48.2], [22.5, 44.5], [29.6, 45.2]],
-      [[37.6, 55.7], [45.0, 53.0], [48.0, 46.3]],
-      [[91.0, 34.0], [106.0, 30.8], [116.0, 30.5], [121.5, 31.2]],
-      [[98.0, 28.0], [100.5, 17.0], [106.6, 10.8]],
-      [[79.0, 30.5], [83.0, 25.3], [88.5, 22.5]],
+      [[31.1, -2.5], [32.3, 1.8], [32.6, 5.2], [31.5, 9.6], [32.4, 15.6], [32.9, 22.0], [32.5, 29.9], [31.2, 31.3]],
+      [[15.5, -10.5], [17.8, -6.2], [16.3, -4.3], [21.5, -1.8], [25.2, -5.5], [27.6, -10.8]],
+      [[-10.5, 9.2], [-7.2, 11.4], [-4.1, 14.6], [-0.3, 16.3], [3.5, 16.6], [5.8, 11.2], [6.6, 5.5]],
+      [[-78.0, -4.5], [-74.5, -3.8], [-70.2, -3.6], [-64.5, -3.3], [-59.8, -3.1], [-54.5, -2.1], [-50.0, -0.5]],
+      [[-58.5, -15.5], [-58.8, -20.5], [-58.2, -25.4], [-59.6, -30.5], [-58.4, -34.6]],
+      [[-95.2, 46.2], [-93.4, 42.1], [-91.2, 38.6], [-90.8, 34.2], [-90.1, 29.9]],
+      [[7.5, 47.5], [7.9, 48.8], [8.3, 50.0], [7.1, 50.9], [6.7, 51.9]],
+      [[8.8, 47.9], [12.1, 48.3], [16.4, 48.2], [18.9, 47.5], [22.5, 44.5], [26.2, 44.2], [29.6, 45.2]],
+      [[37.6, 55.7], [41.5, 54.4], [45.2, 52.8], [47.4, 49.5], [48.0, 46.3]],
+      [[91.0, 34.0], [98.5, 31.4], [106.0, 30.8], [112.5, 29.8], [116.8, 30.6], [121.5, 31.2]],
+      [[98.0, 28.0], [99.8, 22.8], [100.5, 17.0], [104.8, 13.2], [106.6, 10.8]],
+      [[79.0, 30.5], [81.5, 27.2], [83.0, 25.3], [86.0, 24.4], [88.5, 22.5]],
     ];
 
     const ROADS = [
-      [[-122.4, 37.7], [-104.9, 39.7], [-87.6, 41.8], [-74.0, 40.7]],
-      [[-99.1, 19.4], [-96.8, 32.7], [-90.1, 29.9]],
-      [[-46.6, -23.5], [-58.4, -34.6], [-70.6, -33.4]],
-      [[-9.1, 38.7], [2.3, 48.8], [12.5, 41.9], [23.7, 37.9]],
-      [[2.3, 48.8], [13.4, 52.5], [21.0, 52.2], [37.6, 55.7]],
-      [[31.2, 30.0], [35.2, 31.7], [44.4, 33.3], [51.4, 35.7]],
-      [[3.4, 6.5], [15.3, -4.3], [28.0, -26.2]],
-      [[37.6, 55.7], [60.6, 56.8], [82.9, 55.0], [104.3, 52.3], [135.0, 48.5]],
-      [[116.4, 39.9], [108.9, 34.3], [91.1, 29.6], [77.2, 28.6]],
-      [[139.7, 35.7], [135.5, 34.7], [130.4, 33.6]],
+      [[-122.4, 37.7], [-111.9, 40.7], [-104.9, 39.7], [-96.8, 39.1], [-87.6, 41.8], [-74.0, 40.7]],
+      [[-99.1, 19.4], [-98.5, 25.8], [-96.8, 32.7], [-90.1, 29.9]],
+      [[-46.6, -23.5], [-51.2, -26.8], [-56.0, -30.2], [-58.4, -34.6], [-65.0, -33.0], [-70.6, -33.4]],
+      [[-9.1, 38.7], [-3.7, 40.4], [-1.5, 44.8], [2.3, 48.8], [8.5, 47.4], [12.5, 41.9], [18.5, 39.8], [23.7, 37.9]],
+      [[2.3, 48.8], [7.8, 50.6], [13.4, 52.5], [17.0, 52.3], [21.0, 52.2], [29.0, 53.9], [37.6, 55.7]],
+      [[31.2, 30.0], [33.0, 31.2], [35.2, 31.7], [40.2, 32.8], [44.4, 33.3], [51.4, 35.7]],
+      [[3.4, 6.5], [8.2, 2.0], [15.3, -4.3], [21.5, -14.0], [25.9, -20.5], [28.0, -26.2]],
+      [[37.6, 55.7], [49.0, 56.2], [60.6, 56.8], [72.0, 55.9], [82.9, 55.0], [93.5, 54.0], [104.3, 52.3], [135.0, 48.5]],
+      [[116.4, 39.9], [112.8, 37.2], [108.9, 34.3], [99.5, 32.0], [91.1, 29.6], [77.2, 28.6]],
     ];
 
     const CITIES = [
-      { nom: 'Paris', lon: 2.35, lat: 48.85, minZoom: 2.2 },
-      { nom: 'Londres', lon: -0.12, lat: 51.5, minZoom: 2.2 },
-      { nom: 'Berlin', lon: 13.4, lat: 52.52, minZoom: 2.6 },
-      { nom: 'Madrid', lon: -3.7, lat: 40.42, minZoom: 2.6 },
-      { nom: 'Rome', lon: 12.5, lat: 41.9, minZoom: 2.6 },
-      { nom: 'Moscou', lon: 37.62, lat: 55.75, minZoom: 1.8 },
-      { nom: 'Le Caire', lon: 31.24, lat: 30.04, minZoom: 2.0 },
-      { nom: 'Lagos', lon: 3.38, lat: 6.52, minZoom: 2.4 },
-      { nom: 'Kinshasa', lon: 15.31, lat: -4.32, minZoom: 2.4 },
-      { nom: 'Johannesburg', lon: 28.05, lat: -26.2, minZoom: 2.2 },
-      { nom: 'New York', lon: -74.0, lat: 40.71, minZoom: 1.8 },
-      { nom: 'Chicago', lon: -87.63, lat: 41.88, minZoom: 2.6 },
-      { nom: 'Mexico', lon: -99.13, lat: 19.43, minZoom: 2.0 },
-      { nom: 'São Paulo', lon: -46.63, lat: -23.55, minZoom: 2.0 },
-      { nom: 'Buenos Aires', lon: -58.38, lat: -34.6, minZoom: 2.0 },
-      { nom: 'Delhi', lon: 77.21, lat: 28.61, minZoom: 1.8 },
-      { nom: 'Pékin', lon: 116.4, lat: 39.9, minZoom: 1.8 },
-      { nom: 'Tokyo', lon: 139.69, lat: 35.69, minZoom: 1.8 },
-      { nom: 'Sydney', lon: 151.21, lat: -33.87, minZoom: 2.0 },
+      // Europe
+      { nom: 'Paris', lon: 2.35, lat: 48.85, type: 'capital', minZoom: 1.5 },
+      { nom: 'Londres', lon: -0.12, lat: 51.5, type: 'capital', minZoom: 1.5 },
+      { nom: 'Madrid', lon: -3.7, lat: 40.42, type: 'capital', minZoom: 1.7 },
+      { nom: 'Lisbonne', lon: -9.14, lat: 38.72, type: 'capital', minZoom: 2.2 },
+      { nom: 'Rome', lon: 12.5, lat: 41.9, type: 'capital', minZoom: 1.7 },
+      { nom: 'Berlin', lon: 13.4, lat: 52.52, type: 'capital', minZoom: 1.8 },
+      { nom: 'Bruxelles', lon: 4.35, lat: 50.85, type: 'capital', minZoom: 2.5 },
+      { nom: 'Amsterdam', lon: 4.9, lat: 52.37, type: 'capital', minZoom: 2.5 },
+      { nom: 'Berne', lon: 7.45, lat: 46.95, type: 'capital', minZoom: 2.7 },
+      { nom: 'Vienne', lon: 16.37, lat: 48.21, type: 'capital', minZoom: 2.3 },
+      { nom: 'Varsovie', lon: 21.01, lat: 52.23, type: 'capital', minZoom: 2.1 },
+      { nom: 'Prague', lon: 14.42, lat: 50.08, type: 'capital', minZoom: 2.5 },
+      { nom: 'Budapest', lon: 19.04, lat: 47.5, type: 'capital', minZoom: 2.5 },
+      { nom: 'Athènes', lon: 23.73, lat: 37.98, type: 'capital', minZoom: 2.0 },
+      { nom: 'Bucarest', lon: 26.1, lat: 44.43, type: 'capital', minZoom: 2.4 },
+      { nom: 'Stockholm', lon: 18.06, lat: 59.33, type: 'capital', minZoom: 2.1 },
+      { nom: 'Oslo', lon: 10.75, lat: 59.91, type: 'capital', minZoom: 2.2 },
+      { nom: 'Helsinki', lon: 24.94, lat: 60.17, type: 'capital', minZoom: 2.3 },
+      { nom: 'Dublin', lon: -6.26, lat: 53.35, type: 'capital', minZoom: 2.4 },
+      { nom: 'Moscou', lon: 37.62, lat: 55.75, type: 'capital', minZoom: 1.5 },
+      { nom: 'Kyiv', lon: 30.52, lat: 50.45, type: 'capital', minZoom: 2.0 },
+      { nom: 'Istanbul', lon: 28.98, lat: 41.01, type: 'major', minZoom: 2.2 },
+      { nom: 'Milan', lon: 9.19, lat: 45.46, type: 'major', minZoom: 2.8 },
+      { nom: 'Barcelone', lon: 2.17, lat: 41.39, type: 'major', minZoom: 2.8 },
+
+      // Afrique
+      { nom: 'Le Caire', lon: 31.24, lat: 30.04, type: 'capital', minZoom: 1.6 },
+      { nom: 'Rabat', lon: -6.85, lat: 34.02, type: 'capital', minZoom: 2.1 },
+      { nom: 'Alger', lon: 3.06, lat: 36.75, type: 'capital', minZoom: 2.0 },
+      { nom: 'Tunis', lon: 10.18, lat: 36.81, type: 'capital', minZoom: 2.3 },
+      { nom: 'Dakar', lon: -17.44, lat: 14.72, type: 'capital', minZoom: 2.2 },
+      { nom: 'Abuja', lon: 7.49, lat: 9.06, type: 'capital', minZoom: 2.1 },
+      { nom: 'Lagos', lon: 3.38, lat: 6.52, type: 'major', minZoom: 2.1 },
+      { nom: 'Accra', lon: -0.19, lat: 5.6, type: 'capital', minZoom: 2.4 },
+      { nom: 'Kinshasa', lon: 15.31, lat: -4.32, type: 'capital', minZoom: 2.0 },
+      { nom: 'Addis-Abeba', lon: 38.76, lat: 9.03, type: 'capital', minZoom: 2.0 },
+      { nom: 'Nairobi', lon: 36.82, lat: -1.29, type: 'capital', minZoom: 2.0 },
+      { nom: 'Khartoum', lon: 32.53, lat: 15.5, type: 'capital', minZoom: 2.2 },
+      { nom: 'Luanda', lon: 13.23, lat: -8.84, type: 'capital', minZoom: 2.2 },
+      { nom: 'Pretoria', lon: 28.19, lat: -25.75, type: 'capital', minZoom: 2.1 },
+      { nom: 'Johannesburg', lon: 28.05, lat: -26.2, type: 'major', minZoom: 2.3 },
+      { nom: 'Antananarivo', lon: 47.51, lat: -18.88, type: 'capital', minZoom: 2.3 },
+
+      // Amériques
+      { nom: 'Washington', lon: -77.04, lat: 38.91, type: 'capital', minZoom: 1.7 },
+      { nom: 'New York', lon: -74.0, lat: 40.71, type: 'major', minZoom: 1.8 },
+      { nom: 'Los Angeles', lon: -118.24, lat: 34.05, type: 'major', minZoom: 2.1 },
+      { nom: 'Chicago', lon: -87.63, lat: 41.88, type: 'major', minZoom: 2.3 },
+      { nom: 'Ottawa', lon: -75.7, lat: 45.42, type: 'capital', minZoom: 2.0 },
+      { nom: 'Mexico', lon: -99.13, lat: 19.43, type: 'capital', minZoom: 1.7 },
+      { nom: 'Bogota', lon: -74.07, lat: 4.71, type: 'capital', minZoom: 2.0 },
+      { nom: 'Lima', lon: -77.04, lat: -12.05, type: 'capital', minZoom: 2.0 },
+      { nom: 'Brasilia', lon: -47.88, lat: -15.79, type: 'capital', minZoom: 1.9 },
+      { nom: 'São Paulo', lon: -46.63, lat: -23.55, type: 'major', minZoom: 2.0 },
+      { nom: 'Buenos Aires', lon: -58.38, lat: -34.6, type: 'capital', minZoom: 1.8 },
+      { nom: 'Santiago', lon: -70.67, lat: -33.45, type: 'capital', minZoom: 2.1 },
+
+      // Asie & Moyen-Orient
+      { nom: 'Riyad', lon: 46.72, lat: 24.71, type: 'capital', minZoom: 1.9 },
+      { nom: 'Téhéran', lon: 51.39, lat: 35.69, type: 'capital', minZoom: 1.9 },
+      { nom: 'Bagdad', lon: 44.37, lat: 33.31, type: 'capital', minZoom: 2.2 },
+      { nom: 'Jérusalem', lon: 35.21, lat: 31.77, type: 'capital', minZoom: 2.6 },
+      { nom: 'New Delhi', lon: 77.21, lat: 28.61, type: 'capital', minZoom: 1.6 },
+      { nom: 'Bombay', lon: 72.88, lat: 19.08, type: 'major', minZoom: 2.1 },
+      { nom: 'Islamabad', lon: 73.05, lat: 33.68, type: 'capital', minZoom: 2.2 },
+      { nom: 'Dacca', lon: 90.41, lat: 23.81, type: 'capital', minZoom: 2.3 },
+      { nom: 'Bangkok', lon: 100.5, lat: 13.76, type: 'capital', minZoom: 2.0 },
+      { nom: 'Hanoï', lon: 105.85, lat: 21.03, type: 'capital', minZoom: 2.2 },
+      { nom: 'Jakarta', lon: 106.85, lat: -6.21, type: 'capital', minZoom: 1.9 },
+      { nom: 'Pékin', lon: 116.4, lat: 39.9, type: 'capital', minZoom: 1.5 },
+      { nom: 'Shanghai', lon: 121.47, lat: 31.23, type: 'major', minZoom: 1.9 },
+      { nom: 'Séoul', lon: 126.98, lat: 37.57, type: 'capital', minZoom: 1.9 },
+      { nom: 'Tokyo', lon: 139.69, lat: 35.69, type: 'capital', minZoom: 1.5 },
+
+      // Océanie
+      { nom: 'Canberra', lon: 149.13, lat: -35.28, type: 'capital', minZoom: 2.0 },
+      { nom: 'Sydney', lon: 151.21, lat: -33.87, type: 'major', minZoom: 2.0 },
+      { nom: 'Wellington', lon: 174.78, lat: -41.29, type: 'capital', minZoom: 2.3 },
     ];
 
     const viewBox = { x: 0, y: 0, w: WIDTH, h: HEIGHT };
@@ -420,7 +501,7 @@
 
     const svgEl = document.getElementById('carte-svg');
     const layerCountries = document.getElementById('layer-countries');
-    const layerForestPatches = document.getElementById('layer-forest-patches');
+    const layerTopo = document.getElementById('layer-topo');
     const layerRivers = document.getElementById('layer-rivers');
     const layerRoads = document.getElementById('layer-roads');
     const layerCities = document.getElementById('layer-cities');
@@ -451,9 +532,7 @@
 
     function detectHubTheme() {
       const urlTheme = new URLSearchParams(window.location.search).get('theme');
-      if (urlTheme && ['dark', 'light', 'forest'].includes(urlTheme)) {
-        return urlTheme;
-      }
+      if (urlTheme && ['dark', 'light', 'forest'].includes(urlTheme)) return urlTheme;
 
       const candidateKeys = ['hub-theme', 'hub_theme', 'hubLudiqueTheme', 'hub_ludique_theme', 'theme'];
       for (const key of candidateKeys) {
@@ -464,7 +543,6 @@
         if (clean.includes('forest') || clean.includes('foret') || clean.includes('forêt')) return 'forest';
         if (clean.includes('dark') || clean.includes('sombre')) return 'dark';
       }
-
       return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     }
 
@@ -481,10 +559,20 @@
       selectStyle.value = styleMode;
     }
 
+    function starPath(cx, cy, outerR, innerR = outerR * 0.44) {
+      const pts = [];
+      for (let i = 0; i < 10; i++) {
+        const angle = (-90 + i * 36) * (Math.PI / 180);
+        const r = i % 2 === 0 ? outerR : innerR;
+        pts.push(`${i === 0 ? 'M' : 'L'}${(cx + Math.cos(angle) * r).toFixed(2)},${(cy + Math.sin(angle) * r).toFixed(2)}`);
+      }
+      return `${pts.join(' ')} Z`;
+    }
+
     function updateLabelsScale() {
       const zoom = WIDTH / viewBox.w;
-      const fontSize = Math.max(1.5, Math.min(5.2, 4.4 / Math.pow(zoom, 0.52)));
-      const strokeWidth = Math.max(0.3, fontSize * 0.22);
+      const fontSize = Math.max(1.3, Math.min(4.8, 4.1 / Math.pow(zoom, 0.55)));
+      const strokeWidth = Math.max(0.25, fontSize * 0.22);
 
       layerLabels.style.fontSize = `${fontSize.toFixed(2)}px`;
       layerLabels.style.strokeWidth = `${strokeWidth.toFixed(2)}px`;
@@ -494,22 +582,42 @@
         el.style.display = zoom >= minZoom ? '' : 'none';
       }
 
-      for (const el of layerCities.querySelectorAll('.city-label')) {
-        const minZoom = Number(el.dataset.minZoom || 2.2);
+      const cityFont = Math.max(1.15, fontSize * 0.82);
+      const markerScale = Math.max(0.55, Math.min(1.6, 1.35 / Math.pow(zoom, 0.42)));
+
+      for (const el of layerCities.querySelectorAll('[data-min-zoom]')) {
+        const minZoom = Number(el.dataset.minZoom || 2.0);
         const visible = zoom >= minZoom;
         el.style.display = visible ? '' : 'none';
-        el.style.fontSize = `${Math.max(1.3, fontSize * 0.85).toFixed(2)}px`;
-        el.style.strokeWidth = `${strokeWidth.toFixed(2)}px`;
+
+        if (el.classList.contains('city-label')) {
+          el.style.fontSize = `${cityFont.toFixed(2)}px`;
+          el.style.strokeWidth = `${(cityFont * 0.24).toFixed(2)}px`;
+          const baseX = Number(el.dataset.baseX);
+          el.setAttribute('x', (baseX + 2.8 * markerScale).toFixed(2));
+        } else if (el.classList.contains('city-marker-major')) {
+          el.setAttribute('r', (1.7 * markerScale).toFixed(2));
+          el.style.strokeWidth = `${(0.75 * markerScale).toFixed(2)}px`;
+        } else if (el.classList.contains('city-marker-capital')) {
+          const cx = Number(el.dataset.cx);
+          const cy = Number(el.dataset.cy);
+          el.setAttribute('d', starPath(cx, cy, 3.3 * markerScale));
+          el.style.strokeWidth = `${(0.7 * markerScale).toFixed(2)}px`;
+        }
       }
 
-      for (const el of layerCities.querySelectorAll('.city-dot')) {
-        const minZoom = Number(el.dataset.minZoom || 2.2);
-        el.style.display = zoom >= minZoom ? '' : 'none';
+      const topoStroke = Math.max(0.45, 1.15 / Math.pow(zoom, 0.4));
+      for (const r of layerRivers.querySelectorAll('.river')) {
+        r.style.strokeWidth = `${topoStroke.toFixed(2)}px`;
+      }
+      for (const road of layerRoads.querySelectorAll('.road')) {
+        road.style.strokeWidth = `${(topoStroke * 0.78).toFixed(2)}px`;
+        road.style.display = zoom >= 1.6 ? '' : 'none';
       }
     }
 
     function applyViewBox() {
-      viewBox.w = Math.max(55, Math.min(WIDTH, viewBox.w));
+      viewBox.w = Math.max(50, Math.min(WIDTH, viewBox.w));
       viewBox.h = (viewBox.w / WIDTH) * HEIGHT;
       viewBox.x = Math.max(-80, Math.min(WIDTH - viewBox.w + 80, viewBox.x));
       viewBox.y = Math.max(-60, Math.min(HEIGHT - viewBox.h + 60, viewBox.y));
@@ -529,7 +637,7 @@
     }
 
     function zoomAt(factor, cx = viewBox.x + viewBox.w / 2, cy = viewBox.y + viewBox.h / 2) {
-      const newW = Math.max(55, Math.min(WIDTH, viewBox.w * factor));
+      const newW = Math.max(50, Math.min(WIDTH, viewBox.w * factor));
       const newH = (newW / WIDTH) * HEIGHT;
       viewBox.x = cx - ((cx - viewBox.x) * (newW / viewBox.w));
       viewBox.y = cy - ((cy - viewBox.y) * (newH / viewBox.h));
@@ -550,13 +658,9 @@
 
     function geometryToPath(geometry) {
       if (!geometry) return '';
-      if (geometry.type === 'Polygon') {
-        return geometry.coordinates.map(ringToPath).join(' ');
-      }
+      if (geometry.type === 'Polygon') return geometry.coordinates.map(ringToPath).join(' ');
       if (geometry.type === 'MultiPolygon') {
-        return geometry.coordinates
-          .map((poly) => poly.map(ringToPath).join(' '))
-          .join(' ');
+        return geometry.coordinates.map((poly) => poly.map(ringToPath).join(' ')).join(' ');
       }
       return '';
     }
@@ -576,7 +680,6 @@
           }
         }
       }
-
       if (!bestRing || bestRing.length === 0) return null;
 
       let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
@@ -591,18 +694,18 @@
     }
 
     function renderOverlays() {
-      layerForestPatches.innerHTML = '';
-      for (const z of FOREST_ZONES) {
+      layerTopo.innerHTML = '';
+      for (const z of TOPO_ZONES) {
         const [cx, cy] = project([z.lon, z.lat]);
         const rx = (z.rx / 360) * WIDTH;
-        const ry = Math.max(8, (z.ry / 180) * HEIGHT * 1.4);
+        const ry = Math.max(8, (z.ry / 180) * HEIGHT * 1.45);
         const el = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
         el.setAttribute('cx', cx.toFixed(1));
         el.setAttribute('cy', cy.toFixed(1));
         el.setAttribute('rx', rx.toFixed(1));
         el.setAttribute('ry', ry.toFixed(1));
-        el.setAttribute('class', z.dense ? 'forest-patch dense' : 'forest-patch');
-        layerForestPatches.appendChild(el);
+        el.setAttribute('class', `topo-${z.kind}`);
+        layerTopo.appendChild(el);
       }
 
       layerRivers.innerHTML = '';
@@ -632,18 +735,31 @@
       layerCities.innerHTML = '';
       for (const city of CITIES) {
         const [x, y] = project([city.lon, city.lat]);
-        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        dot.setAttribute('cx', x.toFixed(1));
-        dot.setAttribute('cy', y.toFixed(1));
-        dot.setAttribute('r', '2.1');
-        dot.setAttribute('class', 'city-dot');
-        dot.dataset.minZoom = String(city.minZoom);
-        layerCities.appendChild(dot);
+        const isCapital = city.type === 'capital';
+
+        if (isCapital) {
+          const star = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          star.setAttribute('d', starPath(x, y, 3.3));
+          star.setAttribute('class', 'city-marker-capital');
+          star.dataset.cx = String(x);
+          star.dataset.cy = String(y);
+          star.dataset.minZoom = String(city.minZoom);
+          layerCities.appendChild(star);
+        } else {
+          const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          dot.setAttribute('cx', x.toFixed(1));
+          dot.setAttribute('cy', y.toFixed(1));
+          dot.setAttribute('r', '1.7');
+          dot.setAttribute('class', 'city-marker-major');
+          dot.dataset.minZoom = String(city.minZoom);
+          layerCities.appendChild(dot);
+        }
 
         const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        text.setAttribute('x', (x + 3.6).toFixed(1));
+        text.setAttribute('x', (x + 3.2).toFixed(1));
         text.setAttribute('y', y.toFixed(1));
-        text.setAttribute('class', 'city-label');
+        text.setAttribute('class', isCapital ? 'city-label is-capital' : 'city-label');
+        text.dataset.baseX = String(x);
         text.dataset.minZoom = String(city.minZoom);
         text.textContent = city.nom;
         layerCities.appendChild(text);
@@ -714,9 +830,7 @@
       const [a, b] = pair;
       state.pinchStartDist = Math.max(10, pointerDistance(a, b));
       state.pinchStartVb = { ...viewBox };
-      const midClientX = (a.x + b.x) / 2;
-      const midClientY = (a.y + b.y) / 2;
-      state.pinchStartSvgCenter = clientToSvg(midClientX, midClientY);
+      state.pinchStartSvgCenter = clientToSvg((a.x + b.x) / 2, (a.y + b.y) / 2);
     }
 
     svgEl.addEventListener('pointerdown', (e) => {
@@ -744,7 +858,7 @@
         const dist = Math.max(10, pointerDistance(a, b));
         const scale = state.pinchStartDist / dist;
 
-        const newW = Math.max(55, Math.min(WIDTH, state.pinchStartVb.w * scale));
+        const newW = Math.max(50, Math.min(WIDTH, state.pinchStartVb.w * scale));
         const newH = (newW / WIDTH) * HEIGHT;
 
         const rect = svgEl.getBoundingClientRect();
