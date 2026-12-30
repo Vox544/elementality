@@ -185,6 +185,16 @@
       pointer-events: none;
     }
 
+    .hydro-hit {
+      fill: none;
+      stroke: transparent;
+      stroke-width: 14;
+      vector-effect: non-scaling-stroke;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      cursor: pointer;
+    }
+
     .hydro-lake {
       fill: var(--lake-fill);
       stroke: rgba(15, 23, 42, 0.5);
@@ -547,6 +557,31 @@
       ],
     };
 
+    const HYDRO_ALIASES = {
+      amazon: 'amazone',
+      amazonas: 'amazone',
+      congo: 'congo',
+      zaire: 'congo',
+      yangtze: 'yangtse',
+      'chang jiang': 'yangtse',
+      mississippi: 'mississippi',
+      mekong: 'mekong',
+      danube: 'danube',
+      nile: 'nil',
+      rhine: 'rhin',
+      rhein: 'rhin',
+      rhone: 'rhone',
+      murray: 'murray',
+      'caspian sea': 'caspienne',
+      'lake superior': 'superieur',
+      'lake victoria': 'victoria',
+      'lake huron': 'huron',
+      'lake tanganyika': 'tanganyika',
+      'lake baikal': 'baikal',
+      'lake titicaca': 'titicaca',
+      'lake eyre': 'eyre',
+    };
+
     const CAPITALS = [
       { id: 'paris', ville: 'Paris', pays: 'France', region: 'europe', lon: 2.35, lat: 48.85 },
       { id: 'londres', ville: 'Londres', pays: 'Royaume-Uni', region: 'europe', lon: -0.12, lat: 51.5 },
@@ -633,6 +668,7 @@
         hydro: null,
       },
       hydroGeo: { 110: null, 50: null },
+      hydroLinesByScale: { 110: new Map(), 50: new Map() },
       loadingHydroScale: { 110: false, 50: false },
       activeHydroScale: null,
       hydroRafId: null,
@@ -723,6 +759,15 @@
       const lat2 = (b.lat * Math.PI) / 180;
       const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
       return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+    }
+
+    function distToSegmentKm(p, a, b) {
+      const abx = b.lon - a.lon;
+      const aby = b.lat - a.lat;
+      const len2 = abx * abx + aby * aby;
+      if (len2 === 0) return haversineKm(p, a);
+      const t = Math.max(0, Math.min(1, ((p.lon - a.lon) * abx + (p.lat - a.lat) * aby) / len2));
+      return haversineKm(p, { lon: a.lon + t * abx, lat: a.lat + t * aby });
     }
 
     function normalizeKey(str) {
@@ -863,6 +908,13 @@
         return geometry.coordinates.map((poly) => poly.map((ring) => lineToPath(ring) + (closeRings ? ' Z' : '')).join(' ')).join(' ');
       }
       return '';
+    }
+
+    function extractGeometryLines(geometry) {
+      if (!geometry) return [];
+      if (geometry.type === 'LineString') return [geometry.coordinates];
+      if (geometry.type === 'MultiLineString') return geometry.coordinates;
+      return [];
     }
 
     function mainPolygonCentroid(geometry) {
@@ -1010,6 +1062,67 @@
       }
     }
 
+    function findHydroItemForFeature(props = {}) {
+      const items = state.datasets.hydro || [];
+      const candidates = [props.hydro_id, props.id, props.name, props.NAME, props.name_en]
+        .map(normalizeKey)
+        .filter(Boolean);
+
+      for (const raw of candidates) {
+        if (HYDRO_ALIASES[raw]) {
+          const aliased = items.find((it) => normalizeKey(it.id) === HYDRO_ALIASES[raw]);
+          if (aliased) return aliased;
+        }
+        const hit = items.find((it) => {
+          const idKey = normalizeKey(it.id);
+          const nomKey = normalizeKey(it.nom).replace(/^(lac|fleuve|riviere|mer)\s+/, '');
+          return idKey === raw || nomKey === raw || (nomKey.length >= 4 && raw.includes(nomKey));
+        });
+        if (hit) return hit;
+      }
+      return null;
+    }
+
+    function indexHydroLines(scale, gj) {
+      const map = new Map();
+      const items = state.datasets.hydro || [];
+      for (const item of items) {
+        if (item.geometry) {
+          const lines = extractGeometryLines(item.geometry);
+          if (lines.length) map.set(item.id, lines.map((line) => line.map(([lon, lat]) => ({ lon, lat }))));
+        }
+      }
+      for (const f of gj.features || []) {
+        const matched = findHydroItemForFeature(f.properties);
+        if (!matched) continue;
+        const lines = extractGeometryLines(f.geometry);
+        if (!lines.length) continue;
+        const existing = map.get(matched.id) || [];
+        for (const line of lines) {
+          existing.push(line.map(([lon, lat]) => ({ lon, lat })));
+        }
+        map.set(matched.id, existing);
+      }
+      state.hydroLinesByScale[scale] = map;
+    }
+
+    function getHydroDistanceKm(coords, target) {
+      let best = haversineKm(coords, target);
+      const scales = state.activeHydroScale === 50 ? [50, 110] : [110, 50];
+      for (const scale of scales) {
+        const lines = state.hydroLinesByScale[scale]?.get(target.id);
+        if (!lines || !lines.length) continue;
+        for (const line of lines) {
+          for (let i = 0; i < line.length - 1; i++) {
+            const d = distToSegmentKm(coords, line[i], line[i + 1]);
+            if (d < best) best = d;
+          }
+        }
+        break;
+      }
+      return best;
+    }
+
     async function ensureHydroScale(scale) {
       if (state.hydroGeo[scale]) return state.hydroGeo[scale];
       if (state.loadingHydroScale[scale]) return null;
@@ -1022,6 +1135,7 @@
         const gj = await res.json();
         if (!Array.isArray(gj?.features)) return null;
         state.hydroGeo[scale] = gj;
+        indexHydroLines(scale, gj);
         return gj;
       } catch {
         return null;
@@ -1043,12 +1157,32 @@
         const isLake = geomType.includes('Polygon');
         if (state.typeFilter === 'fleuve' && isLake) continue;
         if (state.typeFilter === 'lac' && !isLake) continue;
+
         const d = geometryToPath(f.geometry, isLake);
         if (!d) continue;
+
         const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         el.setAttribute('d', d);
         el.setAttribute('class', isLake ? 'hydro-lake' : 'hydro-line');
         frag.appendChild(el);
+
+        const matchedItem = !isLake ? findHydroItemForFeature(f.properties) : null;
+        if (matchedItem) {
+          const hit = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          hit.setAttribute('d', d);
+          hit.setAttribute('class', 'hydro-hit');
+          hit.addEventListener('click', (e) => {
+            if (state.wasDrag || state.mode === 'distance') return;
+            e.stopPropagation();
+            if (state.mode === 'targets') {
+              const star = layerTargets.querySelector(`.cap-star[data-id="${matchedItem.id}"]`);
+              handleTargetClick(matchedItem, star || hit);
+            } else if (state.mode === 'explore') {
+              showItemCard(matchedItem);
+            }
+          });
+          frag.appendChild(hit);
+        }
       }
       return frag;
     }
@@ -1088,6 +1222,7 @@
         return;
       }
 
+      indexHydroLines(desired, gj);
       layerHydroShapes.replaceChildren(buildHydroFragment(gj));
       state.activeHydroScale = desired;
     }
@@ -1209,6 +1344,7 @@
           star.setAttribute('d', starPath(x, y, 2.5));
           const extraClass = item.type === 'volcan' || item.type === 'mont-volcan' ? 'volcano' : (state.universe === 'hydro' ? 'hydro' : '');
           star.setAttribute('class', `cap-star ${extraClass} ${isSolved ? 'solved' : ''}`.trim());
+          star.dataset.id = item.id;
           star.dataset.cx = String(x);
           star.dataset.cy = String(y);
           layerTargets.appendChild(star);
@@ -1244,13 +1380,15 @@
         state.solvedIds.add(target.id);
         state.score += 100;
         state.queue.shift();
-        starEl.classList.add('solved');
+        if (starEl?.classList) starEl.classList.add('solved');
         nextTargetRound(`Bravo : ${target.nom}`);
       } else {
         state.errors += 1;
         state.mistakes.push(target.nom);
-        starEl.classList.add('wrong-flash');
-        setTimeout(() => starEl.classList.remove('wrong-flash'), 450);
+        if (starEl?.classList) {
+          starEl.classList.add('wrong-flash');
+          setTimeout(() => starEl.classList.remove('wrong-flash'), 450);
+        }
         const missed = state.queue.shift();
         state.queue.splice(Math.min(state.queue.length, 2), 0, missed);
         nextTargetRound(`Raté : c'était ${clickedItem.nom}`);
@@ -1268,7 +1406,9 @@
       }
       state.currentItem = state.queue[0];
       promptTitleEl.textContent = `Trouve : ${state.currentItem.nom}`;
-      promptSubEl.textContent = feedback || `${state.currentItem.pays || ''} — clique sur son repère.`;
+      promptSubEl.textContent = feedback || (state.universe === 'hydro' && state.currentItem.type === 'fleuve'
+        ? `${state.currentItem.pays || ''} — clique n'importe où sur le fleuve.`
+        : `${state.currentItem.pays || ''} — clique sur son repère.`);
     }
 
     function startTargetsSeries() {
@@ -1337,7 +1477,11 @@
       showReticle(clientX, clientY);
 
       const target = state.currentItem;
-      const distKm = Math.round(haversineKm(coords, target));
+      const distKm = Math.round(
+        state.universe === 'hydro' && target.type === 'fleuve'
+          ? getHydroDistanceKm(coords, target)
+          : haversineKm(coords, target)
+      );
       const diffFactor = state.difficulty === 'hard' ? 1.25 : state.difficulty === 'normal' ? 1.1 : 1.0;
       const pts = Math.round(5000 * Math.exp(-distKm / 2400) * diffFactor);
       state.distanceDistances.push(distKm);
@@ -1376,7 +1520,8 @@
       updateScaling();
       updateHudStats();
       showItemCard(target);
-      promptTitleEl.textContent = `${target.nom} — ${distKm.toLocaleString('fr-FR')} km`;
+      const metricLabel = state.universe === 'hydro' && target.type === 'fleuve' ? 'au tracé' : 'à la cible';
+      promptTitleEl.textContent = `${target.nom} — ${distKm.toLocaleString('fr-FR')} km ${metricLabel}`;
       promptSubEl.textContent = `+${pts.toLocaleString('fr-FR')} pts • ${target.desc || ''}`;
       btnNext.textContent = state.distanceRound < state.queue.length - 1 ? 'Suivante' : 'Résultat final';
     }
@@ -1388,7 +1533,7 @@
       btnNext.textContent = 'Effacer';
       countryMetaEl.classList.remove('visible');
       promptTitleEl.textContent = 'Mode exploration';
-      promptSubEl.textContent = 'Clique sur un pays ou un repère pour afficher sa fiche.';
+      promptSubEl.textContent = 'Clique sur un pays, un fleuve ou un repère pour afficher sa fiche.';
       renderTargetStars();
       updateHudStats();
     }
