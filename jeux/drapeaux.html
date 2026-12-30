@@ -240,7 +240,6 @@
       </form>
       <div class="group" id="play-actions">
         <button class="btn" id="btn-hint" type="button">Indice</button>
-        <button class="btn" id="btn-meaning" type="button">Signification</button>
         <button class="btn" id="btn-skip" type="button">Passer</button>
       </div>
     </section>
@@ -748,7 +747,6 @@
         setFb(state.hintStep === 1 ? `Indice : ${t.continent}` : `Indice : ${t.continent} · capitale ${t.capital[0]}... (${t.capital.length} lettres)`, 'warn');
       }
     });
-    document.getElementById('btn-meaning').addEventListener('click', () => openCountryModal(state.current));
     document.getElementById('btn-skip').addEventListener('click', () => {
       state.streak = 0; state.seriesErrors++; updateStats(); save(); nextRound();
     });
