@@ -386,12 +386,12 @@
       },
       {
         id: 'fauna',
-        title: "Faune d'Europe",
-        subtitle: 'Mammifères & amphibiens',
+        title: "Faune du monde",
+        subtitle: 'Animaux des cinq continents et des océans',
         status: 'draft',
-        total: 60,
+        total: 1172,
         href: './jeux/faune-europe.html',
-        desc: "Espèces européennes les plus courantes, habitats, régimes et indices morphologiques.",
+        desc: "Animaux connus du monde entier, habitats, régimes et indices morphologiques.",
       },
       {
         id: 'birds',
@@ -419,7 +419,7 @@
       { id: 'globe_master', title: 'Maître du globe', desc: 'Valider les 195 drapeaux du monde.', test: (p) => (p.mastered?.flags || 0) >= 195 },
       { id: 'bench_open', title: 'Paillasse ouverte', desc: 'Maîtriser au moins 30 éléments du tableau périodique.', test: (p) => (p.mastered?.periodic || 0) >= 30 },
       { id: 'cartographer', title: 'Cartographe', desc: 'Placer au moins 40 repères sur la Mapmonde.', test: (p) => (p.mastered?.worldmap || 0) >= 40 },
-      { id: 'europe_naturalist', title: "Naturaliste d'Europe", desc: "Cumuler 40 espèces maîtrisées en Faune et Oiseaux d'Europe.", test: (p) => ((p.mastered?.fauna || 0) + (p.mastered?.birds || 0)) >= 40 },
+      { id: 'europe_naturalist', title: "Naturaliste d'Europe", desc: "Cumuler 40 espèces maîtrisées en Faune du monde et Oiseaux d'Europe.", test: (p) => ((p.mastered?.fauna || 0) + (p.mastered?.birds || 0)) >= 40 },
       { id: 'sky_watcher', title: 'Veilleur du ciel', desc: 'Atteindre 50 % dans le module Astronomie.', test: (p) => (p.mastered?.astro || 0) >= 45 },
       { id: 'flawless', title: 'Sans rature', desc: 'Avoir 0 erreur active sur les modules démarrés.', test: (p) => Object.values(p.errors || {}).every((e) => (e || 0) === 0) },
     ];
