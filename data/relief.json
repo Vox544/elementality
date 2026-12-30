@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "univers": "relief",
   "items": [
     {
@@ -17,18 +17,32 @@
       "desc": "Plus haut sommet émergé de la Terre, à la frontière entre le Népal et le Tibet."
     },
     {
-      "id": "kilimandjaro",
-      "nom": "Kilimandjaro",
-      "categorie": "mont-volcan",
-      "type": "mont-volcan",
-      "region": "afrique",
-      "pays": "Tanzanie",
-      "massif": "Vallée du Rift",
-      "altitudeM": 5895,
-      "etat": "endormi",
-      "lon": 37.3556,
-      "lat": -3.0674,
-      "desc": "Plus haut sommet d'Afrique, stratovolcan isolé couronné de glaces résiduelles."
+      "id": "k2",
+      "nom": "K2",
+      "categorie": "mont",
+      "type": "mont",
+      "region": "asie",
+      "pays": "Pakistan / Chine",
+      "massif": "Karakoram",
+      "altitudeM": 8611,
+      "etat": "n/a",
+      "lon": 76.5133,
+      "lat": 35.8825,
+      "desc": "Deuxième plus haut sommet du monde, réputé pour ses pentes raides et son engagement."
+    },
+    {
+      "id": "kangchenjunga",
+      "nom": "Kangchenjunga",
+      "categorie": "mont",
+      "type": "mont",
+      "region": "asie",
+      "pays": "Népal / Inde",
+      "massif": "Himalaya",
+      "altitudeM": 8586,
+      "etat": "n/a",
+      "lon": 88.1475,
+      "lat": 27.7025,
+      "desc": "Troisième sommet mondial, massif frontalier du Sikkim et du Népal."
     },
     {
       "id": "aconcagua",
@@ -45,6 +59,76 @@
       "desc": "Point culminant des Amériques et de l'hémisphère Sud."
     },
     {
+      "id": "chimborazo",
+      "nom": "Chimborazo",
+      "categorie": "mont-volcan",
+      "type": "mont-volcan",
+      "region": "ameriques",
+      "pays": "Équateur",
+      "massif": "Cordillère Occidentale",
+      "altitudeM": 6263,
+      "etat": "endormi",
+      "lon": -78.8169,
+      "lat": -1.4692,
+      "desc": "Point de la surface terrestre le plus éloigné du centre de la Terre grâce au renflement équatorial."
+    },
+    {
+      "id": "denali",
+      "nom": "Denali",
+      "categorie": "mont",
+      "type": "mont",
+      "region": "ameriques",
+      "pays": "États-Unis (Alaska)",
+      "massif": "Chaîne d'Alaska",
+      "altitudeM": 6190,
+      "etat": "n/a",
+      "lon": -151.0063,
+      "lat": 63.0695,
+      "desc": "Sommet le plus élevé d'Amérique du Nord."
+    },
+    {
+      "id": "kilimandjaro",
+      "nom": "Kilimandjaro",
+      "categorie": "mont-volcan",
+      "type": "mont-volcan",
+      "region": "afrique",
+      "pays": "Tanzanie",
+      "massif": "Vallée du Rift",
+      "altitudeM": 5895,
+      "etat": "endormi",
+      "lon": 37.3556,
+      "lat": -3.0674,
+      "desc": "Plus haut sommet d'Afrique, stratovolcan isolé."
+    },
+    {
+      "id": "mont-kenya",
+      "nom": "Mont Kenya",
+      "categorie": "mont-volcan",
+      "type": "mont-volcan",
+      "region": "afrique",
+      "pays": "Kenya",
+      "massif": "Haut-plateau kenyan",
+      "altitudeM": 5199,
+      "etat": "éteint",
+      "lon": 37.3084,
+      "lat": -0.1521,
+      "desc": "Deuxième sommet d'Afrique, ancien stratovolcan très disséqué par les glaciers."
+    },
+    {
+      "id": "elbrouz",
+      "nom": "Elbrouz",
+      "categorie": "mont-volcan",
+      "type": "mont-volcan",
+      "region": "europe",
+      "pays": "Russie",
+      "massif": "Caucase",
+      "altitudeM": 5642,
+      "etat": "endormi",
+      "lon": 42.4392,
+      "lat": 43.3499,
+      "desc": "Point culminant du Caucase et de l'Europe au sens géographique large."
+    },
+    {
       "id": "mont-blanc",
       "nom": "Mont Blanc",
       "categorie": "mont",
@@ -56,7 +140,21 @@
       "etat": "n/a",
       "lon": 6.8652,
       "lat": 45.8326,
-      "desc": "Sommet le plus élevé d'Europe occidentale ; son altitude varie légèrement selon l'enneigement."
+      "desc": "Sommet le plus élevé d'Europe occidentale."
+    },
+    {
+      "id": "cervin",
+      "nom": "Cervin",
+      "categorie": "mont",
+      "type": "mont",
+      "region": "europe",
+      "pays": "Suisse / Italie",
+      "massif": "Alpes pennines",
+      "altitudeM": 4478,
+      "etat": "n/a",
+      "lon": 7.6586,
+      "lat": 45.9766,
+      "desc": "Pyramide rocheuse emblématique des Alpes, à la frontière valaisanne et valdôtaine."
     },
     {
       "id": "fuji",
@@ -70,7 +168,7 @@
       "etat": "actif",
       "lon": 138.7274,
       "lat": 35.3606,
-      "desc": "Stratovolcan au cône symétrique emblématique du Japon, surveillé en permanence."
+      "desc": "Stratovolcan au cône symétrique emblématique du Japon."
     },
     {
       "id": "etna",
@@ -84,7 +182,35 @@
       "etat": "actif",
       "lon": 14.9934,
       "lat": 37.751,
-      "desc": "Volcan actif le plus haut d'Europe continentale et méditerranéenne, aux éruptions fréquentes."
+      "desc": "Volcan actif le plus haut d'Europe continentale et méditerranéenne."
+    },
+    {
+      "id": "vesuve",
+      "nom": "Vésuve",
+      "categorie": "volcan",
+      "type": "volcan",
+      "region": "europe",
+      "pays": "Italie",
+      "massif": "Campanie",
+      "altitudeM": 1281,
+      "etat": "actif",
+      "lon": 14.426,
+      "lat": 40.821,
+      "desc": "Stratovolcan surplombant la baie de Naples, célèbre pour l'éruption de 79."
+    },
+    {
+      "id": "popocatepetl",
+      "nom": "Popocatépetl",
+      "categorie": "volcan",
+      "type": "volcan",
+      "region": "ameriques",
+      "pays": "Mexique",
+      "massif": "Cordillère néovolcanique",
+      "altitudeM": 5426,
+      "etat": "actif",
+      "lon": -98.6278,
+      "lat": 19.0222,
+      "desc": "Volcan actif majeur à proximité de Mexico."
     },
     {
       "id": "mauna-kea",
@@ -98,7 +224,35 @@
       "etat": "endormi",
       "lon": -155.4681,
       "lat": 19.8207,
-      "desc": "Volcan bouclier dont la base sous-marine en fait l'un des édifices les plus hauts depuis le plancher océanique."
+      "desc": "Volcan bouclier hawaïen dont l'édifice total dépasse 10 000 m depuis le fond océanique."
+    },
+    {
+      "id": "krakatoa",
+      "nom": "Krakatoa",
+      "categorie": "volcan",
+      "type": "volcan",
+      "region": "asie",
+      "pays": "Indonésie",
+      "massif": "Détroit de la Sonde",
+      "altitudeM": 813,
+      "etat": "actif",
+      "lon": 105.423,
+      "lat": -6.102,
+      "desc": "Caldeira volcanique indonésienne, célèbre pour l'éruption de 1883 et l'Anak Krakatoa."
+    },
+    {
+      "id": "mont-cook",
+      "nom": "Aoraki / Mont Cook",
+      "categorie": "mont",
+      "type": "mont",
+      "region": "oceanie",
+      "pays": "Nouvelle-Zélande",
+      "massif": "Alpes du Sud",
+      "altitudeM": 3724,
+      "etat": "n/a",
+      "lon": 170.141,
+      "lat": -43.595,
+      "desc": "Point culminant de la Nouvelle-Zélande, au cœur des Alpes du Sud."
     }
   ]
 }
