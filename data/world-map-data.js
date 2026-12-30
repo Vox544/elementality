@@ -42,11 +42,10 @@ window.WORLD_MAP_DATA = {
     { id: 'pk-mb', name: 'Mont Blanc', lat: 45.832, lon: 6.865, metric: '4 805–4 808 m', info: 'Alpes (France / Italie).' },
     { id: 'pk-fuji', name: 'Mont Fuji', lat: 35.36, lon: 138.727, metric: '3 776 m', info: 'Volcan emblématique de Honshu (Japon).' }
   ],
-  // Repères indicatifs pour pays / capitales / frontières (complétés si besoin par un GeoJSON local)
   anchors: {
     fr: { lat: 46.6, lon: 2.2, capLat: 48.856, capLon: 2.352, borders: ['BE', 'LU', 'DE', 'CH', 'IT', 'MC', 'AD', 'ES'] },
     de: { lat: 51.1, lon: 10.4, capLat: 52.52, capLon: 13.405, borders: ['DK', 'PL', 'CZ', 'AT', 'CH', 'FR', 'LU', 'BE', 'NL'] },
-    es: { lat: 40.4, lon: -3.7, capLat: 40.416, capLon: -3.703, borders: ['PT', 'FR', 'AD', 'GB- Gibraltar', 'MA'] },
+    es: { lat: 40.4, lon: -3.7, capLat: 40.416, capLon: -3.703, borders: ['PT', 'FR', 'AD', 'MA'] },
     it: { lat: 42.5, lon: 12.5, capLat: 41.902, capLon: 12.496, borders: ['FR', 'CH', 'AT', 'SI', 'SM', 'VA'] },
     gb: { lat: 54.0, lon: -2.5, capLat: 51.507, capLon: -0.127, borders: ['IE'] },
     pt: { lat: 39.6, lon: -8.0, capLat: 38.722, capLon: -9.139, borders: ['ES'] },
