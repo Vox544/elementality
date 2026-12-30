@@ -1,241 +1,322 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Astronomie — À venir</title>
-  <style>
-    :root {
-      --bg: #e4ddd0;
-      --panel: #efe9dd;
-      --card: #f7f3eb;
-      --text: #2a241d;
-      --muted: #6c6256;
-      --accent: #b83b2a;
-      --border: rgba(76, 63, 48, 0.22);
-    }
-
-    :root[data-theme="dark"] {
-      --bg: #101622;
-      --panel: #172133;
-      --card: #1d293e;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #e05a47;
-      --border: rgba(148, 163, 184, 0.22);
-    }
-
-    :root[data-theme="light"] {
-      --bg: #eef2f6;
-      --panel: #ffffff;
-      --card: #f8fafc;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #c2410c;
-      --border: rgba(15, 23, 42, 0.14);
-    }
-
-    :root[data-theme="forest"] {
-      --bg: #0c1814;
-      --panel: #142620;
-      --card: #1a3129;
-      --text: #ecfdf5;
-      --muted: #95b8a8;
-      --accent: #34d399;
-      --border: rgba(134, 239, 172, 0.2);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      padding: 0.65rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    a.btn, button, select {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 0.48rem;
-      padding: 0.38rem 0.68rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    main {
-      flex: 1;
-      display: grid;
-      place-items: center;
-      padding: 1.25rem;
-    }
-
-    .box {
-      width: min(640px, 100%);
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 0.9rem;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .tag {
-      align-self: flex-start;
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.22rem 0.6rem;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--accent);
-    }
-
-    h1 { margin: 0; font-size: 1.35rem; }
-    p { margin: 0; color: var(--muted); line-height: 1.5; }
-
-    .astro-preview {
-      margin-top: 0.35rem;
-      padding: 0.8rem 0.9rem;
-      border-radius: 0.7rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .astro-preview-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .astro-preview-head strong { color: var(--text); }
-
-    .astro-modes {
-      margin: 0;
-      padding-left: 1.1rem;
-      display: grid;
-      gap: 0.25rem;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .astro-sample {
-      margin: 0;
-      padding: 0.65rem 0.75rem;
-      border-radius: 0.55rem;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      overflow-x: auto;
-      font-size: 0.76rem;
-      line-height: 1.4;
-    }
-
-    .meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.84rem;
-      color: var(--muted);
-      padding-top: 0.5rem;
-      border-top: 1px solid var(--border);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>COSMOS — Explorer l'Univers</title>
+<style>
+:root{--bg:#080d1b;--panel:#111a2d;--panel2:#17233b;--line:#263653;--text:#edf3ff;--muted:#a5b4ce;--cyan:#69d7f4;--violet:#a88bff;--gold:#ffd27d;--green:#76e0b5;--danger:#ff8795}
+:root[data-theme="light"]{--bg:#eef3f8;--panel:#ffffff;--panel2:#f1f5f9;--line:#cbd5e1;--text:#0f172a;--muted:#475569;--cyan:#0284c7;--violet:#6d28d9;--gold:#b45309;--green:#15803d;--danger:#be123c}
+:root[data-theme="forest"]{--bg:#091612;--panel:#122620;--panel2:#17322a;--line:#264e42;--text:#ecfdf5;--muted:#99f6e4;--cyan:#34d399;--violet:#6ee7b7;--gold:#fbbf24;--green:#4ade80;--danger:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,color-mix(in srgb,var(--cyan) 14%,transparent) 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}.app{display:grid;grid-template-columns:255px 1fr;min-height:100vh}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 24px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#07101f;font-size:22px;font-weight:900}.brand strong{font-size:20px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+.nav-label{color:var(--muted);opacity:.75;font-size:10px;letter-spacing:1.6px;font-weight:800;padding:17px 11px 7px}.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:11px;color:var(--muted);margin:2px 0}.nav button:hover,.nav button.active{background:var(--panel2);color:var(--text)}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}.nav .ico{width:20px;text-align:center;font-size:17px}
+.aside-foot{margin:25px 8px 0;padding:14px;border:1px solid var(--line);border-radius:13px;color:var(--muted);font-size:12px}
+main{min-width:0;padding:30px clamp(18px,4vw,58px) 60px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:27px;flex-wrap:wrap}.crumb{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.search{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 13px;width:min(270px,45vw);outline:none}.search:focus{border-color:var(--cyan)}.pill{border:1px solid var(--line);background:var(--panel);padding:8px 12px;border-radius:999px;color:var(--muted);font-size:12px;white-space:nowrap}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:23px;padding:clamp(24px,4vw,48px);background:linear-gradient(115deg,color-mix(in srgb,var(--panel) 94%,var(--cyan) 6%),color-mix(in srgb,var(--panel2) 85%,var(--violet) 15%));min-height:270px;margin-bottom:25px}
+.hero:after{content:"";position:absolute;width:270px;height:270px;border-radius:50%;right:7%;top:-10px;background:radial-gradient(circle at 32% 30%,#fff5cf 0 2%,#9bb6ff 3%,#6551aa 28%,#171c45 65%,var(--bg) 70%);box-shadow:0 0 65px #8c82ff55}.hero>*{position:relative;z-index:1}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(30px,4vw,52px);line-height:1.08;max-width:620px;margin:12px 0}.hero p{color:var(--muted);max-width:570px;margin:0 0 21px}.btn{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(120deg,var(--cyan),var(--violet));color:#07101f;font-weight:800}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.small{padding:7px 10px;font-size:12px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px;flex-wrap:wrap}.section-head h2{margin:0;font-size:21px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:6px 12px;border-radius:999px;font-size:12px}.chip.active{border-color:var(--cyan);color:var(--text);background:color-mix(in srgb,var(--cyan) 18%,transparent)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0;transition:.2s;display:flex;flex-direction:column}.card:hover{transform:translateY(-2px);border-color:var(--cyan)}.card-media{position:relative;height:148px;border-radius:12px;overflow:hidden;margin-bottom:13px;background:radial-gradient(circle at 50% 45%,#2c4373,#0c1428 75%);display:grid;place-items:center}.card-media img{width:100%;height:100%;object-fit:cover;display:block}.card-media .fallback-ico{font-size:52px}.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.symbol{font-size:26px}.tag{font-size:10px;color:var(--cyan);background:color-mix(in srgb,var(--cyan) 16%,transparent);padding:5px 8px;border-radius:99px;white-space:nowrap}.card h3{margin:8px 0 4px;font-size:18px}.card p{color:var(--muted);font-size:13px;margin:0 0 12px}.meta{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 12px}.meta span{font-size:11px;color:var(--muted);background:var(--panel2);padding:5px 7px;border-radius:7px}.card-actions{display:flex;gap:8px}.card-actions button{flex:1}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.stat{padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.stat strong{display:block;font-size:22px;color:var(--cyan)}.stat span{font-size:11px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px;margin:15px 0}.panel h3{margin:0 0 10px}.muted{color:var(--muted)}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0;color:var(--muted);font-size:12px}.field input,.field select{background:var(--bg);color:var(--text);border:1px solid var(--line);padding:10px;border-radius:9px}.bar{height:9px;background:var(--panel2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:99px}
+.detail{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:18px}.detail-visual{min-height:280px;border-radius:17px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#526da8,#202c5b 35%,#0a1123 70%);display:grid;place-items:center;font-size:100px;border:1px solid var(--line);position:relative}.detail-visual img{width:100%;height:100%;object-fit:cover;display:block}.credit{font-size:11px;color:var(--muted);margin-top:8px}.detail h1{font-size:36px;margin:5px 0}.fact-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}.fact{background:var(--panel2);padding:12px;border-radius:10px}.fact small{display:block;color:var(--muted);font-size:10px}.fact b{font-size:14px}
+.quiz-media{max-height:260px;width:100%;object-fit:cover;border-radius:14px;border:1px solid var(--line);margin:10px 0 14px;display:block;background:#0b1425}
+.quiz-option{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);padding:12px;border-radius:10px;margin:8px 0}.quiz-option:hover{border-color:var(--cyan)}.correct{border-color:var(--green)!important;background:color-mix(in srgb,var(--green) 20%,transparent)}.wrong{border-color:var(--danger)!important;background:color-mix(in srgb,var(--danger) 20%,transparent)}.notice{padding:12px;border-radius:10px;background:color-mix(in srgb,var(--cyan) 14%,var(--panel2));color:var(--text);margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--cyan);font-weight:700}
+.footer{margin-top:45px;padding:20px 0;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.empty{padding:35px;text-align:center;color:var(--muted)}
+@media(max-width:950px){.app{grid-template-columns:1fr}aside{height:auto;position:relative;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:5px 8px 10px}.nav{display:flex;overflow:auto;gap:4px}.nav-label,.aside-foot{display:none}.nav button{white-space:nowrap;width:auto;padding:9px}.nav .ico{display:none}main{padding-top:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid,.two,.detail{grid-template-columns:1fr}.stat-grid{grid-template-columns:1fr 1fr}.hero:after{opacity:.3;right:-100px}.search{width:100%}.detail-visual{min-height:200px}}
+</style>
 </head>
 <body>
-  <header>
-    <a class="btn" id="link-hub" href="../index.html">← Hub</a>
-    <select id="select-theme" aria-label="Thème">
-      <option value="parchemin">Parchemin</option>
-      <option value="light">Clair</option>
-      <option value="dark">Sombre</option>
-      <option value="forest">Forêt</option>
-    </select>
-  </header>
+<div class="app">
+<aside>
+ <div class="brand"><div class="logo">✦</div><div><strong>COSMOS</strong><small>EXPLORER L'UNIVERS</small></div></div>
+ <div class="nav-label">DÉCOUVRIR</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span>Accueil</button>
+  <button data-page="catalogue"><span class="ico">◉</span>Objets célestes</button>
+  <button data-page="scale"><span class="ico">↔</span>Échelles & distances</button>
+  <button data-page="compare"><span class="ico">⇄</span>Comparateur</button>
+  <button data-page="constellations"><span class="ico">✧</span>Constellations</button>
+  <div class="nav-label">APPRENDRE</div>
+  <button data-page="learn"><span class="ico">▤</span>Guides & notions</button>
+  <button data-page="quiz"><span class="ico">?</span>Quiz intégral</button>
+  <button data-page="favorites"><span class="ico">☆</span>Mes favoris</button>
+ </nav>
+ <div class="aside-foot">✦ <b>Atlas & Quiz V0.2</b><br>Photos officielles avec repli hors ligne. Favoris et scores enregistrés localement.</div>
+</aside>
+<main>
+ <div class="topbar">
+  <div class="crumb" id="crumb">COSMOS / ACCUEIL</div>
+  <div class="top-actions">
+   <input class="search" id="search" placeholder="Rechercher un astre, lune, nébuleuse…">
+   <select id="themeSelect" class="pill" aria-label="Thème">
+    <option value="hub">Thème : Hub</option>
+    <option value="dark">Sombre</option>
+    <option value="light">Clair</option>
+    <option value="forest">Forêt</option>
+   </select>
+   <span class="pill" id="favCount">☆ 0 favori</span>
+  </div>
+ </div>
+ <div id="view"></div>
+ <div class="footer">COSMOS — Version 0.2 · Images officielles NASA / ESA / EHT / JWST (repli local hors ligne) · Ordres de grandeur pédagogiques.</div>
+</main>
+</div>
+<script>
+const W = 'https://upload.wikimedia.org/wikipedia/commons/';
+const objects = [
+  // Étoiles & résidus
+  {id:'sun',name:'Soleil',cat:'etoile',type:'Étoile',symbol:'☀️',img:W+'b/b4/The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg',credit:'NASA / SDO',diam:1392700,dist:0,mass:1.989e30,temp:'5 500 °C',year:'≈ 4,6 Md ans',facts:{'Type spectral':'G2 V','Diamètre':'1 392 700 km','Masse':'1,989 × 10³⁰ kg','Température':'≈ 5 500 °C'},long:'Étoile au centre du système solaire (99,86 % de la masse totale). Sa lumière met ~8 min 20 s pour atteindre la Terre.'},
+  {id:'proxima',name:'Proxima du Centaure',cat:'etoile',type:'Naine rouge',symbol:'🔴',img:W+'6/6b/Proxima_centauri_hubblesite.jpg',credit:'ESA / Hubble',diam:200000,dist:4.246*9.461e12,mass:2.43e29,temp:'≈ 3 000 °C',year:'—',facts:{'Distance':'4,246 a.l.','Type':'M5.5 Ve','Masse':'≈ 12 % Soleil','Exoplanète':'Proxima b'},long:'Étoile la plus proche du Soleil, naine rouge active entourée d’au moins une exoplanète rocheuse candidate.'},
+  {id:'sirius',name:'Sirius',cat:'etoile',type:'Étoile binaire',symbol:'✨',img:W+'c/c1/Sirius_A_and_B_Hubble_photo.jpg',credit:'NASA / ESA / Hubble',diam:2380000,dist:8.6*9.461e12,mass:4.0e30,temp:'≈ 9 900 °C',year:'—',facts:{'Distance':'8,6 a.l.','Type':'A1 V + naine blanche','Constellation':'Grand Chien'},long:'Étoile la plus brillante du ciel nocturne (hors Soleil), accompagnée de la naine blanche Sirius B.'},
+  {id:'vega',name:'Véga',cat:'etoile',type:'Étoile',symbol:'💎',img:W+'8/8c/Vega_by_Orion1195.jpg',credit:'Wikimedia / CC',diam:3300000,dist:25.04*9.461e12,mass:4.2e30,temp:'≈ 9 600 °C',year:'—',facts:{'Distance':'25 a.l.','Constellation':'Lyre','Repère':'Triangle d’été'},long:'Étoile brillante de la Lyre, entourée d’un disque de poussières et pivot historique de la photométrie.'},
+  {id:'polaris',name:'Polaris (Étoile polaire)',cat:'etoile',type:'Supergéante',symbol:'🧭',img:W+'0/07/Polaris_by_Hubble.jpg',credit:'NASA / ESA / Hubble',diam:52000000,dist:433*9.461e12,mass:1.08e31,temp:'≈ 6 000 °C',year:'—',facts:{'Distance':'≈ 433 a.l.','Constellation':'Petite Ourse','Rôle':'Proche du pôle nord céleste'},long:'Système triple dominé par une supergéante jaune céphéide, très proche de l’axe de rotation terrestre.'},
+  {id:'betelgeuse',name:'Bételgeuse',cat:'etoile',type:'Supergéante rouge',symbol:'🔴',img:W+'7/7a/Betelgeuse_captured_by_ALMA.jpg',credit:'ESO / ALMA',diam:1200000000,dist:548*9.461e12,mass:2.0e31,temp:'≈ 3 500 °C',year:'—',facts:{'Distance':'≈ 550 a.l.','Constellation':'Orion','Évolution':'Fin de vie avancée'},long:'Supergéante rouge variable de l’épaule d’Orion, d’un rayon gigantesque.'},
+  {id:'rigel',name:'Rigel',cat:'etoile',type:'Supergéante bleue',symbol:'🔵',img:W+'2/20/Rigel_and_Witch_Head_Nebula.jpg',credit:'NASA / ESO',diam:110000000,dist:860*9.461e12,mass:4.2e31,temp:'≈ 12 100 °C',year:'—',facts:{'Distance':'≈ 860 a.l.','Constellation':'Orion','Luminosité':'Dizaines de milliers de Soleils'},long:'Supergéante bleue très lumineuse du pied d’Orion.'},
+  {id:'antares',name:'Antarès',cat:'etoile',type:'Supergéante rouge',symbol:'🔥',img:W+'5/52/Antares_VLTI.jpg',credit:'ESO / VLTI',diam:945000000,dist:550*9.461e12,mass:2.4e31,temp:'≈ 3 660 °C',year:'—',facts:{'Distance':'≈ 550 a.l.','Constellation':'Scorpion','Signification':'Rivale de Mars'},long:'Cœur rouge du Scorpion, au rayon immense.'},
+  {id:'neutron',name:'Étoile à neutrons',cat:'etoile',type:'Résidu stellaire',symbol:'⚪',img:W+'c/c5/Crab_pulsar_wind_nebula.jpg',credit:'NASA / CXC / SAO',diam:20,dist:null,mass:2.8e30,temp:'Millions de °C',year:'—',facts:{'Diamètre':'≈ 20 km','Masse':'≈ 1,4 masse solaire','Variante':'Pulsar'},long:'Cœur effondré d’une étoile massive concentrant plus d’une masse solaire dans une sphère de ~20 km.'},
 
-  <main>
-    <section class="box">
-      <span class="tag">À venir</span>
-      <h1>Astronomie</h1>
-      <p>Module en préparation : planètes, lunes, étoiles remarquables, constellations et galaxies majeures.</p>
+  // Planètes
+  {id:'mercury',name:'Mercure',cat:'planete',type:'Planète tellurique',symbol:'🪨',img:W+'4/4a/Mercury_in_true_color.jpg',credit:'NASA / MESSENGER',diam:4879,dist:57900000,mass:3.301e23,temp:'−180 à 430 °C',year:'88 jours',facts:{'Diamètre':'4 879 km','Distance':'57,9 M km','Satellites':'0'},long:'Plus petite planète du système solaire et plus proche du Soleil, au noyau métallique dominant.'},
+  {id:'venus',name:'Vénus',cat:'planete',type:'Planète tellurique',symbol:'🟡',img:W+'e/e5/Venus-real_color.jpg',credit:'NASA / Mariner 10',diam:12104,dist:108200000,mass:4.867e24,temp:'≈ 465 °C',year:'225 jours',facts:{'Diamètre':'12 104 km','Distance':'108,2 M km','Atmosphère':'CO₂ dense'},long:'Planète la plus chaude en moyenne à cause de son effet de serre extrême et de sa rotation rétrograde.'},
+  {id:'earth',name:'Terre',cat:'planete',type:'Planète tellurique',symbol:'🌍',img:W+'c/cb/The_Blue_Marble_%28remastered%29.jpg',credit:'NASA / Apollo 17',diam:12742,dist:149600000,mass:5.972e24,temp:'≈ 15 °C',year:'365,25 j',facts:{'Diamètre':'12 742 km','Distance':'1 UA (149,6 M km)','Satellites':'1'},long:'Monde océanique abritant la biosphère, protégé par un champ magnétique et une atmosphère.'},
+  {id:'mars',name:'Mars',cat:'planete',type:'Planète tellurique',symbol:'🔴',img:W+'0/02/OSIRIS_Mars_true_color.jpg',credit:'ESA / Rosetta',diam:6779,dist:227900000,mass:6.417e23,temp:'≈ −63 °C',year:'687 jours',facts:{'Diamètre':'6 779 km','Distance':'227,9 M km','Satellites':'Phobos, Déimos'},long:'Planète désertique aux volcans gigantesques (Olympus Mons) et aux traces d’eau ancienne.'},
+  {id:'jupiter',name:'Jupiter',cat:'planete',type:'Géante gazeuse',symbol:'🟠',img:W+'2/2b/Jupiter_and_its_shrunken_Great_Red_Spot.jpg',credit:'NASA / Hubble',diam:139820,dist:778600000,mass:1.898e27,temp:'≈ −110 °C',year:'11,86 ans',facts:{'Diamètre':'139 820 km','Distance':'778,6 M km','Lunes':'90+'},long:'Plus grande planète du système solaire, marquée par ses bandes nuageuses et sa Grande Tache rouge.'},
+  {id:'saturn',name:'Saturne',cat:'planete',type:'Géante gazeuse',symbol:'🪐',img:W+'c/c7/Saturn_during_Equinox.jpg',credit:'NASA / Cassini',diam:116460,dist:1433500000,mass:5.683e26,temp:'≈ −140 °C',year:'29,4 ans',facts:{'Diamètre':'116 460 km','Distance':'1,43 Md km','Anneaux':'Glace & roche'},long:'Célèbre pour son système d’anneaux étendu et ses lunes emblématiques (Titan, Encelade).'},
+  {id:'uranus',name:'Uranus',cat:'planete',type:'Géante glacée',symbol:'🔵',img:W+'3/3d/Uranus2.jpg',credit:'NASA / Voyager 2',diam:50724,dist:2872500000,mass:8.681e25,temp:'≈ −195 °C',year:'84 ans',facts:{'Diamètre':'50 724 km','Inclinaison':'≈ 98°','Lunes':'25+'},long:'Géante glacée inclinée sur le côté, donnant l’impression de rouler sur son orbite.'},
+  {id:'neptune',name:'Neptune',cat:'planete',type:'Géante glacée',symbol:'🔷',img:W+'6/63/Neptune_-_Voyager_2_%2829347981066%29.jpg',credit:'NASA / Voyager 2',diam:49244,dist:4495000000,mass:1.024e26,temp:'≈ −200 °C',year:'165 ans',facts:{'Diamètre':'49 244 km','Distance':'4,50 Md km','Vents':'Supersoniques'},long:'Planète majeure la plus lointaine du Soleil, animée de vents extrêmes.'},
 
-      <section class="astro-preview" aria-label="Aperçu du module Astronomie">
-        <div class="astro-preview-head">
-          <strong>À venir — 90 repères</strong>
-          <button id="btn-copy-sample" type="button">Copier JSON</button>
-        </div>
-        <ul class="astro-modes">
-          <li><strong>Échelle log :</strong> distances &amp; tailles (UA, al, pc)</li>
-          <li><strong>Radar de ciel :</strong> magnitude, zone, type physique</li>
-          <li><strong>Duel :</strong> comparaisons d’ordres de grandeur</li>
-        </ul>
-        <pre class="astro-sample"><code id="sample-json">[
-  { "id": "sun", "nom": "Soleil", "type": "etoile", "repere": "1,39 M km" },
-  { "id": "saturn", "nom": "Saturne", "type": "planete", "repere": "9,58 UA" },
-  { "id": "titan", "nom": "Titan", "type": "lune", "repere": "5 150 km" },
-  { "id": "orion", "nom": "Orion", "type": "constellation", "repere": "Hémisphère nord" },
-  { "id": "m31", "nom": "Andromède", "type": "galaxie", "repere": "2,5 M al" }
-]</code></pre>
-      </section>
+  // Lunes
+  {id:'moon',name:'Lune',cat:'lune',type:'Satellite naturel',symbol:'🌕',img:W+'e/e1/FullMoon2010.jpg',credit:'NASA / Wikimedia',diam:3475,dist:384400,mass:7.342e22,temp:'≈ −20 °C',year:'27,3 j (Terre)',facts:{'Diamètre':'3 475 km','Hôte':'Terre','Gravité':'≈ 1/6 g'},long:'Satellite naturel de la Terre en rotation synchrone, sculpté de mers basaltiques et de cratères.'},
+  {id:'io',name:'Io',cat:'lune',type:'Satellite naturel',symbol:'🌋',img:W+'7/7b/Io_highest_resolution_true_color.jpg',credit:'NASA / Galileo',diam:3643,dist:421700,mass:8.93e22,temp:'≈ −143 °C',year:'1,77 j (Jupiter)',facts:{'Diamètre':'3 643 km','Hôte':'Jupiter','Activité':'Volcanisme extrême'},long:'Monde le plus volcaniquement actif du système solaire, malaxé par les marées de Jupiter.'},
+  {id:'europa',name:'Europe',cat:'lune',type:'Satellite naturel',symbol:'🧊',img:W+'5/54/Europa_-_clickable_map.jpg',credit:'NASA / Galileo',diam:3122,dist:671000,mass:4.80e22,temp:'≈ −160 °C',year:'3,55 j (Jupiter)',facts:{'Diamètre':'3 122 km','Hôte':'Jupiter','Intérêt':'Océan global'},long:'Croûte de glace fracturée recouvrant probablement un océan d’eau liquide salée.'},
+  {id:'ganymede',name:'Ganymède',cat:'lune',type:'Satellite naturel',symbol:'🌑',img:W+'2/21/Ganymede_g1_true-color.jpg',credit:'NASA / Galileo',diam:5268,dist:1070000,mass:1.482e23,temp:'≈ −160 °C',year:'7,15 j (Jupiter)',facts:{'Diamètre':'5 268 km','Hôte':'Jupiter','Record':'Plus grande lune'},long:'Plus grande lune du système solaire (plus large que Mercure) et unique satellite à champ magnétique propre.'},
+  {id:'titan',name:'Titan',cat:'lune',type:'Satellite naturel',symbol:'🟤',img:W+'4/45/Titan_in_true_color.jpg',credit:'NASA / Cassini',diam:5150,dist:1222000,mass:1.345e23,temp:'≈ −179 °C',year:'15,9 j (Saturne)',facts:{'Diamètre':'5 150 km','Hôte':'Saturne','Atmosphère':'Azote dense'},long:'Seule lune dotée d’une atmosphère dense et d’un cycle hydrologique de méthane et d’éthane.'},
+  {id:'enceladus',name:'Encelade',cat:'lune',type:'Satellite naturel',symbol:'❄️',img:W+'8/83/Enceladus_ws_crop.jpg',credit:'NASA / Cassini',diam:504,dist:238000,mass:1.08e20,temp:'≈ −198 °C',year:'1,37 j (Saturne)',facts:{'Diamètre':'504 km','Hôte':'Saturne','Particularité':'Geysers polaires'},long:'Lune glacée de Saturne projetant des panaches d’eau et de glace depuis son pôle sud.'},
+  {id:'triton',name:'Triton',cat:'lune',type:'Satellite naturel',symbol:'🫧',img:W+'a/a6/Triton_moon_mosaic_Voyager_2_%28large%29.jpg',credit:'NASA / Voyager 2',diam:2707,dist:354800,mass:2.14e22,temp:'≈ −235 °C',year:'5,88 j (Neptune)',facts:{'Diamètre':'2 707 km','Hôte':'Neptune','Orbite':'Rétrograde'},long:'Plus grande lune de Neptune, probablement un objet de Kuiper capturé.'},
+  {id:'phobos',name:'Phobos',cat:'lune',type:'Satellite naturel',symbol:'🥔',img:W+'5/5c/Phobos_colour_2008.jpg',credit:'NASA / MRO',diam:22,dist:9376,mass:1.07e16,temp:'≈ −40 °C',year:'7,6 h (Mars)',facts:{'Taille':'≈ 22 km','Hôte':'Mars','Cratère':'Stickney'},long:'Plus proche et plus grande lune de Mars, orbitant si bas qu’elle se lève à l’ouest.'},
+  {id:'charon',name:'Charon',cat:'lune',type:'Satellite naturel',symbol:'🌗',img:W+'2/2e/Charon_in_true_color_-_New_Horizons.jpg',credit:'NASA / New Horizons',diam:1212,dist:19591,mass:1.58e21,temp:'≈ −220 °C',year:'6,39 j (Pluton)',facts:{'Diamètre':'1 212 km','Système':'Binaire avec Pluton'},long:'Principal satellite de Pluton ; le couple orbite autour d’un barycentre situé hors de Pluton.'},
 
-      <div class="meta">
-        <span>Objectif prévu : 90 entrées · Socle partagé Hub Ludique</span>
-        <span id="copy-status"></span>
-      </div>
-    </section>
-  </main>
+  // Planètes naines & exoplanètes
+  {id:'ceres',name:'Cérès',cat:'naine',type:'Planète naine',symbol:'⚪',img:W+'7/76/Ceres_-_RC3_-_ha_crop.jpg',credit:'NASA / Dawn',diam:940,dist:414000000,mass:9.38e20,temp:'≈ −105 °C',year:'4,6 ans',facts:{'Diamètre':'940 km','Zone':'Ceinture d’astéroïdes'},long:'Plus grand corps de la ceinture principale d’astéroïdes, riche en glaces et sels.'},
+  {id:'pluto',name:'Pluton',cat:'naine',type:'Planète naine',symbol:'🤎',img:W+'e/ef/Pluto_in_True_Color_-_High-Res_Edit.jpg',credit:'NASA / New Horizons',diam:2377,dist:5906000000,mass:1.303e22,temp:'≈ −230 °C',year:'248 ans',facts:{'Diamètre':'2 377 km','Zone':'Ceinture de Kuiper'},long:'Planète naine aux glaciers d’azote (Spoutnik Planitia) et montagnes de glace d’eau.'},
+  {id:'eris',name:'Éris',cat:'naine',type:'Planète naine',symbol:'❄️',img:W+'7/7b/Eris_and_dysnomia2.jpg',credit:'NASA / Hubble',diam:2326,dist:10100000000,mass:1.66e22,temp:'≈ −243 °C',year:'559 ans',facts:{'Diamètre':'2 326 km','Zone':'Disque dispersé'},long:'Planète naine très lointaine dont la découverte a précipité la redéfinition de 2006.'},
+  {id:'trappist1e',name:'TRAPPIST-1e',cat:'exo',type:'Exoplanète rocheuse',symbol:'🌐',img:W+'5/52/TRAPPIST-1e_artist_impression.jpg',credit:'NASA / JPL-Caltech',diam:11700,dist:40.66*9.461e12,mass:4.13e24,temp:'≈ −22 °C (éq.)',year:'6,1 jours',facts:{'Distance':'≈ 40,7 a.l.','Zone':'Habitable théorique'},long:'Exoplanète tellurique orbitant une naine ultra-froide dans la zone tempérée du système.'},
 
-  <script>
-    const KEY = 'hub_ludique_theme';
-    const sel = document.getElementById('select-theme');
-    const copyBtn = document.getElementById('btn-copy-sample');
-    const copyStatus = document.getElementById('copy-status');
+  // Trous noirs, nébuleuses, galaxies & grandes structures
+  {id:'blackhole',name:'Trou noir stellaire',cat:'profond',type:'Trou noir',symbol:'🕳️',img:W+'4/4f/Black_hole_-_Messier_87_crop_max_res.jpg',credit:'EHT Collaboration',diam:60,dist:null,mass:1e31,temp:'—',year:'—',facts:{'Horizon':'Frontière causale','Origine':'Effondrement stellaire'},long:'Région de l’espace-temps dont l’horizon des événements empêche toute sortie de lumière.'},
+  {id:'sagA',name:'Sagittarius A*',cat:'profond',type:'Trou noir supermassif',symbol:'🌀',img:W+'0/07/EHT_Sagittarius_A_black_hole.jpg',credit:'EHT Collaboration',diam:25e9,dist:26670*9.461e12,mass:8.2e36,temp:'—',year:'—',facts:{'Masse':'≈ 4,3 M masses solaires','Position':'Centre de la Voie lactée'},long:'Trou noir supermassif au cœur de notre galaxie, imagé par l’EHT en 2022.'},
+  {id:'m87',name:'M87*',cat:'profond',type:'Trou noir supermassif',symbol:'🕳️',img:W+'4/4f/Black_hole_-_Messier_87_crop_max_res.jpg',credit:'EHT Collaboration',diam:38e9,dist:53.5e6*9.461e12,mass:1.3e40,temp:'—',year:'—',facts:{'Masse':'≈ 6,5 Md masses solaires','Galaxie':'Messier 87'},long:'Premier trou noir dont l’ombre a été photographiée (2019).'},
+  {id:'orion',name:'Nébuleuse d’Orion (M42)',cat:'profond',type:'Nébuleuse',symbol:'☁️',img:W+'f/f3/Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg',credit:'NASA / ESA / Hubble',diam:24*9.461e12,dist:1344*9.461e12,mass:null,temp:'—',year:'—',facts:{'Distance':'≈ 1 344 a.l.','Constellation':'Orion'},long:'Pouponnière d’étoiles visible à l’œil nu dans l’épée d’Orion.'},
+  {id:'pillars',name:'Piliers de la Création',cat:'profond',type:'Nébuleuse (Aigle)',symbol:'🏛️',img:W+'c/c3/Pillars_of_creation_JWST.jpg',credit:'NASA / ESA / CSA / JWST',diam:5*9.461e12,dist:6500*9.461e12,mass:null,temp:'—',year:'—',facts:{'Distance':'≈ 6 500 a.l.','Catalogue':'M16 (Aigle)'},long:'Colonnes de gaz et de poussières sculptées par le rayonnement de jeunes étoiles.'},
+  {id:'crab',name:'Nébuleuse du Crabe (M1)',cat:'profond',type:'Reste de supernova',symbol:'🦀',img:W+'0/00/Crab_Nebula.jpg',credit:'NASA / ESA / Hubble',diam:11*9.461e12,dist:6500*9.461e12,mass:null,temp:'—',year:'1054 (obs.)',facts:{'Distance':'≈ 6 500 a.l.','Centre':'Pulsar du Crabe'},long:'Rémanent d’une supernova observée en 1054, alimenté par un pulsar.'},
+  {id:'pleiades',name:'Pléiades (M45)',cat:'profond',type:'Amas ouvert',symbol:'✨',img:W+'4/4e/Pleiades_large.jpg',credit:'NASA / ESA / Hubble',diam:17*9.461e12,dist:444*9.461e12,mass:null,temp:'—',year:'≈ 100 M ans',facts:{'Distance':'≈ 444 a.l.','Constellation':'Taureau'},long:'Jeune amas ouvert d’étoiles chaudes entourées de fins voiles de poussière.'},
+  {id:'milkyway',name:'Voie lactée',cat:'profond',type:'Galaxie spirale barrée',symbol:'🌌',img:W+'4/4f/ESO_-_Milky_Way.jpg',credit:'ESO / Brunier',diam:100000*9.461e12,dist:null,mass:1.5e42,temp:'—',year:'≈ 230 M ans',facts:{'Diamètre':'≈ 100 000 a.l.','Étoiles':'Centaines de milliards'},long:'Notre galaxie, où le Soleil orbite dans le bras d’Orion.'},
+  {id:'andromeda',name:'Andromède (M31)',cat:'profond',type:'Galaxie spirale',symbol:'🌌',img:W+'9/98/Andromeda_Galaxy_%28with_h-alpha%29.jpg',credit:'NASA / JPL-Caltech',diam:220000*9.461e12,dist:2.537e6*9.461e12,mass:2.4e42,temp:'—',year:'—',facts:{'Distance':'≈ 2,54 M a.l.','Diamètre':'≈ 220 000 a.l.'},long:'Grande galaxie spirale la plus proche de la Voie lactée.'},
+  {id:'whirlpool',name:'Galaxie du Tourbillon (M51)',cat:'profond',type:'Galaxie spirale',symbol:'🌀',img:W+'d/db/Messier51_sRGB.jpg',credit:'NASA / ESA / Hubble',diam:76000*9.461e12,dist:23e6*9.461e12,mass:null,temp:'—',year:'—',facts:{'Distance':'≈ 23 M a.l.','Constellation':'Chiens de chasse'},long:'Galaxie spirale en interaction gravitationnelle avec sa compagne NGC 5195.'},
+  {id:'sombrero',name:'Galaxie du Sombrero (M104)',cat:'profond',type:'Galaxie lenticulaire',symbol:'🎩',img:W+'5/5e/M104_ngc4594_sombrero_galaxy_hi-res.jpg',credit:'NASA / ESA / Hubble',diam:50000*9.461e12,dist:29.3e6*9.461e12,mass:null,temp:'—',year:'—',facts:{'Distance':'≈ 29 M a.l.','Particularité':'Anneau de poussière'},long:'Galaxie remarquable par son bulbe lumineux et son disque de poussières contrasté.'},
+  {id:'laniakea',name:'Laniakea',cat:'profond',type:'Superamas',symbol:'🕸️',img:W+'2/29/Laniakea_Supercluster.jpg',credit:'Courbet / Tully / Pomarède',diam:520e6*9.461e12,dist:null,mass:null,temp:'—',year:'—',facts:{'Étendue':'≈ 520 M a.l.','Contenu':'≈ 100 000 galaxies'},long:'Superamas regroupant la Voie lactée et les bassins d’écoulement galactique voisins.'}
+];
 
-    function apply(t) {
-      document.documentElement.dataset.theme = t;
-      localStorage.setItem(KEY, t);
-      sel.value = t;
-      document.getElementById('link-hub').href = `../index.html?theme=${encodeURIComponent(t)}`;
+const constellations = [
+  ['Orion','Équatorial','Bételgeuse, Rigel, Bellatrix',W+'f/ff/Orion_IAU.svg','Baudrier de trois étoiles alignées et nébuleuse M42.'],
+  ['Grande Ourse','Nord','Dubhé, Mérak, Alioth',W+'9/91/Ursa_Major_IAU.svg','Contient la Grande Casserole pointant vers la Polaire.'],
+  ['Petite Ourse','Nord','Polaris',W+'2/27/Ursa_Minor_IAU.svg','Abrite l’Étoile polaire proche du pôle nord céleste.'],
+  ['Cassiopée','Nord','Schedar, Caph',W+'6/6d/Cassiopeia_IAU.svg','Dessin en W ou M circumpolaire aux latitudes tempérées.'],
+  ['Scorpion','Sud / Tempéré','Antarès',W+'f/f3/Scorpius_IAU.svg','Crochet stellaire marqué par la supergéante rouge Antarès.'],
+  ['Cygne','Nord','Deneb, Albireo',W+'7/73/Cygnus_IAU.svg','Croix du Nord traversant la Voie lactée.'],
+  ['Lyre','Nord','Véga',W+'4/48/Lyra_IAU.svg','Petite constellation brillante du Triangle d’été.'],
+  ['Taureau','Nord','Aldébaran, Pléiades',W+'0/07/Taurus_IAU.svg','Renferme les amas des Hyades et des Pléiades.'],
+  ['Centaure','Sud','Alpha Centauri, Hadar',W+'0/0c/Centaurus_IAU.svg','Vaste constellation australe voisine de Proxima.'],
+  ['Andromède','Nord','Alpheratz, Mirach',W+'0/02/Andromeda_IAU.svg','Porte d’entrée vers la galaxie M31.']
+];
+
+const guides = [
+  ['La lumière et l’année-lumière','Une année-lumière est une distance (~9 461 milliards de km). Regarder loin, c’est remonter dans le temps de propagation de la lumière.'],
+  ['Unité astronomique (UA)','Distance moyenne Terre–Soleil (~149,6 millions de km), idéale pour le système solaire.'],
+  ['Gravitation et orbites','Chute libre permanente combinant vitesse tangentielle et courbure gravitationnelle.'],
+  ['Cycle de vie stellaire','De l’effondrement d’un nuage moléculaire à la séquence principale, puis naine blanche, étoile à neutrons ou trou noir.'],
+  ['Trous noirs & horizon','Frontière causale dont le rayon de Schwarzschild croît proportionnellement à la masse.'],
+  ['Échelle cosmique','Des lunes de quelques kilomètres aux superamas de centaines de millions d’années-lumière.']
+];
+
+const baseQuestions = [
+  {kind:'fact',q:'Quelle est la plus grande planète du système solaire ?',a:['Saturne','Jupiter','Neptune','Uranus'],c:1,e:'Jupiter atteint ~139 820 km de diamètre.'},
+  {kind:'fact',q:'Une année-lumière mesure…',a:['Une durée','Une distance','Une masse','Une température'],c:1,e:'C’est la distance parcourue par la lumière dans le vide en un an.'},
+  {kind:'fact',q:'Quelle lune possède des lacs de méthane et d’éthane ?',a:['Europe','Ganymède','Titan','Phobos'],c:2,e:'Titan, satellite de Saturne, a une atmosphère dense et des mers d’hydrocarbures.'},
+  {kind:'fact',q:'Quel satellite de Jupiter est le plus volcaniquement actif ?',a:['Europe','Io','Callisto','Triton'],c:1,e:'Io subit un chauffage de marée extrême dû à Jupiter et ses voisines.'},
+  {kind:'fact',q:'Quel trou noir supermassif siège au centre de la Voie lactée ?',a:['M87*','Cygnus X-1','Sagittarius A*','Ton 618'],c:2,e:'Sagittarius A* est le trou noir supermassif central de notre galaxie.'},
+  {kind:'scale',q:'Combien de temps met environ la lumière du Soleil pour atteindre la Terre ?',a:['8 secondes','8 minutes 20 secondes','4 heures','1 jour'],c:1,e:'1 UA ≈ 149,6 M km, parcourus en ~500 s par la lumière.'},
+  {kind:'scale',q:'Combien de constellations officielles l’UAI reconnaît-elle ?',a:['12','48','88','120'],c:2,e:'L’Union astronomique internationale reconnaît 88 constellations.'},
+  {kind:'compare',q:'Quel corps a le plus grand diamètre ?',a:['Mercure','Lune','Ganymède','Cérès'],c:2,e:'Ganymède (~5 268 km) dépasse Mercure (~4 879 km) et la Lune (~3 475 km).'},
+  {kind:'compare',q:'Quelle planète est la plus chaude en moyenne ?',a:['Mercure','Vénus','Mars','Neptune'],c:1,e:'L’effet de serre de Vénus porte sa surface à ~465 °C.'}
+];
+
+function buildQuizBank(){
+  const pool = [...baseQuestions];
+  for (const o of objects.filter(x => x.img)){
+    const distractors = objects.filter(x => x.id !== o.id && x.cat === o.cat).map(x => x.name);
+    const fallback = objects.filter(x => x.id !== o.id).map(x => x.name);
+    const opts = [o.name];
+    for (const n of [...distractors, ...fallback].sort(() => Math.random() - 0.5)){
+      if (!opts.includes(n)) opts.push(n);
+      if (opts.length === 4) break;
     }
-
-    copyBtn.addEventListener('click', async () => {
-      const text = document.getElementById('sample-json').textContent || '';
-      try {
-        await navigator.clipboard.writeText(text);
-        copyStatus.textContent = 'JSON copié';
-      } catch {
-        copyStatus.textContent = 'Copie manuelle requise';
-      }
-      setTimeout(() => { copyStatus.textContent = ''; }, 1800);
+    const shuffled = opts.sort(() => Math.random() - 0.5);
+    pool.push({
+      kind:'vision',
+      img:o.img,
+      credit:o.credit,
+      symbol:o.symbol,
+      q:`Reconnaissance (${o.type}) : quel est cet objet ?`,
+      a:shuffled,
+      c:shuffled.indexOf(o.name),
+      e:`${o.name} (${o.type}) — ${o.long}`
     });
+  }
+  for (const c of constellations){
+    const opts = [c[0], ...constellations.filter(x => x[0] !== c[0]).sort(() => Math.random() - 0.5).slice(0,3).map(x => x[0])].sort(() => Math.random() - 0.5);
+    pool.push({
+      kind:'vision',
+      img:c[3],
+      credit:'UAI / Wikimedia',
+      symbol:'✧',
+      q:'Reconnaissance de constellation : laquelle est-ce ?',
+      a:opts,
+      c:opts.indexOf(c[0]),
+      e:`${c[0]} (${c[1]}) : ${c[4]}`
+    });
+  }
+  return pool;
+}
 
-    sel.addEventListener('change', (e) => apply(e.target.value));
-    apply(new URLSearchParams(location.search).get('theme') || localStorage.getItem(KEY) || 'parchemin');
-  </script>
+let current='home', selected=null, catFilter='all', quizKind='all', quizSize=10, quizDeck=[], quizIdx=0, quizScore=0, quizStreak=0, quizAnswered=false, quizHistory=[];
+const $ = s => document.querySelector(s);
+const fmt = n => n == null ? '—' : new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(n);
+function distText(m){if(m==null)return'Non applicable';if(m===0)return'Centre du système solaire';if(m<1e6)return fmt(m)+' km';if(m<1e9)return fmt(m/1e6)+' M km';if(m<1e12)return fmt(m/1e9)+' Md km';return fmt(m/9.461e12)+' a.l.'}
+function favs(){try{return JSON.parse(localStorage.getItem('cosmos-favs')||'[]')}catch{return[]}}
+function saveFav(id){let f=favs();f=f.includes(id)?f.filter(x=>x!==id):[...f,id];localStorage.setItem('cosmos-favs',JSON.stringify(f));syncHub();render()}
+function syncHub(){
+  try{
+    const raw=JSON.parse(localStorage.getItem('hub_ludique_progress_v1')||'{}');
+    const mastered={...(raw.mastered||{}),astronomie:Math.max(raw.mastered?.astronomie||0,favs().length)};
+    const scores={...(raw.scores||{}),astronomie:Math.max(raw.scores?.astronomie||0,quizScore*100)};
+    localStorage.setItem('hub_ludique_progress_v1',JSON.stringify({...raw,mastered,scores}));
+  }catch{}
+}
+function detectTheme(){
+  const pref=localStorage.getItem('cosmos-theme')||'hub';
+  const q=new URLSearchParams(location.search).get('theme');
+  if(pref!=='hub')return pref;
+  if(q&&['dark','light','forest'].includes(q))return q;
+  for(const k of['hub-theme','hub_theme','map_monde_theme_pref','theme']){
+    const v=(localStorage.getItem(k)||'').toLowerCase();
+    if(v.includes('light')||v.includes('clair'))return'light';
+    if(v.includes('forest')||v.includes('foret'))return'forest';
+    if(v.includes('dark')||v.includes('sombre'))return'dark';
+  }
+  return'dark';
+}
+function applyTheme(){
+  const pref=localStorage.getItem('cosmos-theme')||'hub';
+  $('#themeSelect').value=pref;
+  document.documentElement.dataset.theme=detectTheme();
+}
+function imgTag(src,alt,sym,cls=''){
+  if(!src)return`<span class="fallback-ico">${sym}</span>`;
+  return`<img class="${cls}" src="${src}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=\\'fallback-ico\\'>${sym}</span>'">`;
+}
+function setPage(p){current=p;selected=null;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render();window.scrollTo(0,0)}
+function card(o){
+  return`<article class="card"><div class="card-media">${imgTag(o.img,o.name,o.symbol)}</div><div class="card-top"><span class="symbol">${o.symbol}</span><span class="tag">${o.type}</span></div><h3>${o.name}</h3><p>${o.long.slice(0,115)}…</p><div class="meta"><span>${o.diam?'Ø '+fmt(o.diam)+' km':'Échelle variable'}</span><span>${o.dist!=null?distText(o.dist):'Espace profond'}</span></div><div class="card-actions"><button class="btn small" onclick="openObject('${o.id}')">Découvrir</button><button class="btn secondary small" onclick="saveFav('${o.id}')">${favs().includes(o.id)?'★':'☆'} Favori</button></div></article>`;
+}
+function home(){
+  const featured=['earth','titan','saturn','pillars','sagA','andromeda'];
+  return`<section class="hero"><div class="eyebrow">Atlas & Quiz V0.2</div><h1>L'Univers est plus vaste que tout ce que l'on imagine.</h1><p>Explore ${objects.length} objets célestes avec photos officielles, compare les échelles et teste ta reconnaissance visuelle.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="setPage('catalogue')">Explorer le catalogue ↗</button><button class="btn secondary" onclick="startQuiz()">Lancer le Quiz intégral</button></div></section>
+  <div class="stat-grid"><div class="stat"><strong>${objects.length}</strong><span>objets catalogués</span></div><div class="stat"><strong>${constellations.length}</strong><span>constellations illustrées</span></div><div class="stat"><strong>13,8 Md</strong><span>années : âge estimé</span></div><div class="stat"><strong>299 792</strong><span>km/s : vitesse lumière</span></div></div>
+  <div class="section-head"><div><h2>À explorer en premier</h2><p>Planètes, lunes, nébuleuses et trous noirs.</p></div><button class="btn secondary small" onclick="setPage('catalogue')">Tout le catalogue</button></div>
+  <div class="grid">${featured.map(id=>card(objects.find(o=>o.id===id))).join('')}</div>`;
+}
+function catalogue(){
+  const q=$('#search').value.toLowerCase();
+  const cats=[['all','Tout'],['planete','Planètes'],['lune','Lunes'],['etoile','Étoiles'],['naine','Naines & exo.'],['profond','Ciel profond & TN']];
+  const arr=objects.filter(o=>(catFilter==='all'||o.cat===catFilter)&&((o.name+' '+o.type+' '+o.long).toLowerCase().includes(q)));
+  return`<div class="section-head"><div><h2>Objets célestes</h2><p>${arr.length} objets affichés</p></div></div>
+  <div class="filters">${cats.map(([k,l])=>`<button class="chip ${catFilter===k?'active':''}" onclick="catFilter='${k}';render()">${l}</button>`).join('')}</div>
+  <div class="grid">${arr.map(card).join('')||'<div class="empty">Aucun objet trouvé.</div>'}</div>`;
+}
+function openObject(id){selected=id;current='detail';render();window.scrollTo(0,0)}
+function detail(){
+  const o=objects.find(x=>x.id===selected);if(!o)return home();
+  return`<button class="btn secondary small" onclick="setPage('catalogue')">← Retour</button>
+  <div class="detail" style="margin-top:18px"><div><div class="eyebrow">${o.type}</div><h1>${o.symbol} ${o.name}</h1><p class="muted">${o.long}</p>
+  <div class="fact-list">${Object.entries(o.facts).map(([k,v])=>`<div class="fact"><small>${k}</small><b>${v}</b></div>`).join('')}</div>
+  <div class="panel"><button class="btn secondary small" onclick="saveFav('${o.id}')">${favs().includes(o.id)?'★ Retirer des favoris':'☆ Ajouter aux favoris'}</button></div></div>
+  <div><div class="detail-visual">${imgTag(o.img,o.name,o.symbol)}</div><div class="credit">Crédit : ${o.credit||'Atlas COSMOS'}</div>
+  <div class="panel"><h3>Repères</h3><div class="fact"><small>Diamètre</small><b>${o.diam?fmt(o.diam)+' km':'Variable'}</b></div><div class="fact" style="margin-top:8px"><small>Distance</small><b>${distText(o.dist)}</b></div><div class="fact" style="margin-top:8px"><small>Masse</small><b>${o.mass?o.mass.toExponential(2)+' kg':'—'}</b></div></div></div></div>`;
+}
+function scale(){return`<div class="section-head"><div><h2>Échelles & distances</h2><p>Convertisseur km / UA / années-lumière / parsecs.</p></div></div><div class="two"><div class="panel"><label class="field">Distance en km<input id="kmInput" type="number" value="149600000" min="0" oninput="convertScale()"></label><div id="conversions" class="fact-list"></div></div><div class="panel"><h3>Repères</h3><div class="fact-list"><div class="fact"><small>Terre – Soleil</small><b>1 UA · ~8,3 min</b></div><div class="fact"><small>Proxima</small><b>4,246 a.l.</b></div><div class="fact"><small>Andromède</small><b>≈ 2,54 M a.l.</b></div><div class="fact"><small>Laniakea</small><b>≈ 520 M a.l.</b></div></div></div></div><div id="lightTime" class="notice"></div>`}
+function convertScale(){const km=Math.max(0,Number($('#kmInput').value)||0),ua=km/149597870.7,al=km/9.4607e12,pc=al/3.26156,s=km/299792.458;$('#conversions').innerHTML=[['UA',fmt(ua)],['a.l.',al.toExponential(3)],['pc',pc.toExponential(3)],['Temps lumière',s<3600?fmt(s/60)+' min':fmt(s/86400)+' j']].map(x=>`<div class="fact"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');$('#lightTime').textContent='Temps de trajet de la lumière : '+(s<3600?fmt(s/60)+' minutes':fmt(s/86400)+' jours')+'.'}
+function compare(){return`<div class="section-head"><div><h2>Comparateur</h2></div></div><div class="panel"><div class="two"><label class="field">Objet A<select id="objA" onchange="drawCompare()">${objects.filter(o=>o.diam).map(o=>`<option value="${o.id}" ${o.id==='earth'?'selected':''}>${o.name}</option>`).join('')}</select></label><label class="field">Objet B<select id="objB" onchange="drawCompare()">${objects.filter(o=>o.diam).map(o=>`<option value="${o.id}" ${o.id==='jupiter'?'selected':''}>${o.name}</option>`).join('')}</select></label></div><div id="compareResult"></div></div>`}
+function drawCompare(){const a=objects.find(o=>o.id===$('#objA').value),b=objects.find(o=>o.id===$('#objB').value),m=Math.max(a.diam,b.diam);$('#compareResult').innerHTML=`<div class="two"><div><h3>${a.symbol} ${a.name}</h3><div class="bar"><i style="width:${a.diam/m*100}%"></i></div><p class="muted">${fmt(a.diam)} km</p></div><div><h3>${b.symbol} ${b.name}</h3><div class="bar"><i style="width:${b.diam/m*100}%"></i></div><p class="muted">${fmt(b.diam)} km</p></div></div><div class="notice">Ratio : ${fmt(Math.max(a.diam,b.diam)/Math.min(a.diam,b.diam))}×</div>`}
+function constPage(){return`<div class="section-head"><div><h2>Constellations</h2><p>${constellations.length} cartes officielles UAI.</p></div></div><div class="grid">${constellations.map(c=>`<article class="card"><div class="card-media">${imgTag(c[3],c[0],'✧')}</div><span class="tag">${c[1]}</span><h3>${c[0]}</h3><p><b>Étoiles :</b> ${c[2]}</p><p>${c[4]}</p></article>`).join('')}</div>`}
+function learn(){return`<div class="section-head"><div><h2>Guides & notions</h2></div></div>${guides.map((g,i)=>`<details class="panel" ${i===0?'open':''}><summary style="cursor:pointer;font-weight:700;color:var(--cyan)">${String(i+1).padStart(2,'0')} · ${g[0]}</summary><p class="muted">${g[1]}</p></details>`).join('')}`}
+function startQuiz(){
+  const bank=buildQuizBank().filter(q=>quizKind==='all'||q.kind===quizKind);
+  quizDeck=bank.sort(()=>Math.random()-0.5).slice(0,Math.min(quizSize,bank.length));
+  quizIdx=0;quizScore=0;quizStreak=0;quizAnswered=false;quizHistory=[];
+  current='quiz';render();
+}
+function quiz(){
+  if(!quizDeck.length)startQuiz();
+  const q=quizDeck[quizIdx];
+  const done=quizIdx>=quizDeck.length;
+  const labels={all:'Tous types',vision:'Reconnaissance photo',fact:'Culture générale',scale:'Échelles',compare:'Comparaisons'};
+  return`<div class="section-head"><div><h2>Quiz intégral</h2><p>Savoir, échelles, comparaisons et reconnaissance visuelle.</p></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <select id="qKind" class="pill" onchange="quizKind=this.value;startQuiz()">${Object.entries(labels).map(([k,v])=>`<option value="${k}" ${quizKind===k?'selected':''}>${v}</option>`).join('')}</select>
+   <select id="qSize" class="pill" onchange="quizSize=Number(this.value);startQuiz()">${[5,10,15,25].map(n=>`<option value="${n}" ${quizSize===n?'selected':''}>${n} questions</option>`).join('')}</select>
+  </div></div>
+  ${done?`<div class="panel"><h3>Bilan : ${quizScore} / ${quizDeck.length}</h3><p class="muted">Meilleure série enregistrée sur cette session.</p><button class="btn" onclick="startQuiz()">Nouvelle session</button></div>`:
+  `<div class="panel"><div style="display:flex;justify-content:space-between;gap:8px"><span class="eyebrow">QUESTION ${quizIdx+1} / ${quizDeck.length} · ${labels[q.kind]||q.kind}</span><span class="pill">Score ${quizScore} · Série ${quizStreak}</span></div>
+  <h2 style="margin:8px 0">${q.q}</h2>
+  ${q.img?`${imgTag(q.img,q.q,q.symbol||'✦','quiz-media')}<div class="credit">Crédit : ${q.credit||''}</div>`:''}
+  ${q.a.map((opt,i)=>`<button class="quiz-option" ${quizAnswered?'disabled':''} onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${opt}</button>`).join('')}
+  <div id="feedback"></div>
+  <div style="margin-top:14px"><button class="btn" id="nextQ" onclick="nextQuiz()" ${quizAnswered?'':'disabled'}>${quizIdx===quizDeck.length-1?'Voir le bilan':'Question suivante →'}</button></div></div>`}`;
+}
+function answerQuiz(i){
+  if(quizAnswered)return;quizAnswered=true;
+  const q=quizDeck[quizIdx];
+  document.querySelectorAll('.quiz-option').forEach((b,j)=>{if(j===q.c)b.classList.add('correct');else if(j===i)b.classList.add('wrong');b.disabled=true});
+  if(i===q.c){quizScore++;quizStreak++;}else{quizStreak=0;}
+  syncHub();
+  $('#feedback').innerHTML=`<div class="notice"><b>${i===q.c?'Bonne réponse !':'Réponse attendue : '+q.a[q.c]}</b> ${q.e}</div>`;
+  $('#nextQ').disabled=false;
+}
+function nextQuiz(){quizIdx++;quizAnswered=false;render()}
+function favorites(){const f=favs();const arr=objects.filter(o=>f.includes(o.id));return`<div class="section-head"><div><h2>Mes favoris</h2></div></div><div class="grid">${arr.map(card).join('')||'<div class="empty">Aucun favori pour le moment.</div>'}</div>`}
+function render(){
+  const pages={home,catalogue,scale,compare,constellations:constPage,learn,quiz,favorites,detail};
+  $('#crumb').textContent='COSMOS / '+current.toUpperCase();
+  $('#view').innerHTML=pages[current]();
+  const f=favs();$('#favCount').textContent='☆ '+f.length+' favori'+(f.length>1?'s':'');
+  if(current==='scale')convertScale();
+  if(current==='compare')drawCompare();
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
+$('#search').addEventListener('input',()=>{if(current!=='catalogue')setPage('catalogue');else render()});
+$('#favCount').addEventListener('click',()=>setPage('favorites'));
+$('#themeSelect').addEventListener('change',e=>{localStorage.setItem('cosmos-theme',e.target.value);applyTheme()});
+window.addEventListener('storage',e=>{if(e.key&&e.key.includes('theme'))applyTheme()});
+applyTheme();
+render();
+</script>
 </body>
 </html>
