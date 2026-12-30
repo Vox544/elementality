@@ -1,84 +1,338 @@
-const MAP_MONDE_CONFIG = {
-  url: '../data/countries-110m.geojson',
-  erreurSelector: '#map-erreur',
-  conteneurSelector: '#map-monde',
-};
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Map Monde — Hub Ludique</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --land: #334155;
+      --land-hover: #475569;
+      --selected: #0284c7;
+      --border: #0f172a;
+    }
 
-function resoudreUrlCarte(url) {
-  if (window.location.pathname.endsWith('/') || !window.location.pathname.includes('/')) {
-    return url.replace('../data/', './data/');
-  }
-  return url;
-}
+    * { box-sizing: border-box; }
 
-async function chargerDonneesMapMonde() {
-  const url = resoudreUrlCarte(MAP_MONDE_CONFIG.url);
-  const response = await fetch(url, { cache: 'no-store' });
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
 
-  if (!response.ok) {
-    throw new Error(`Échec du chargement de la carte (HTTP ${response.status}) depuis ${url}`);
-  }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      background: var(--panel);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
 
-  const geojson = await response.json();
-  const features = Array.isArray(geojson.features) ? geojson.features : [];
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
 
-  if (features.length === 0) {
-    throw new Error('Le fichier GeoJSON ne contient aucun pays (features vide).');
-  }
+    button, a.btn {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
 
-  const pays = features.map((feature, index) => {
-    const props = feature.properties ?? {};
-    const nom =
-      props.name ??
-      props.NAME ??
-      props.admin ??
-      props.ADMIN ??
-      props.sovereignt ??
-      `Pays ${index + 1}`;
-    const code =
-      props.iso_a3 ??
-      props.ISO_A3 ??
-      props.adm0_a3 ??
-      feature.id ??
-      `PAYS_${index + 1}`;
+    button.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.18);
+    }
 
-    return {
-      id: code,
-      nom,
-      geometry: feature.geometry,
-      properties: props,
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 0.5rem;
+      padding: 0.75rem;
+    }
+
+    #map-monde {
+      width: 100%;
+      height: 62vh;
+      min-height: 320px;
+      background: #091122;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: manipulation;
+    }
+
+    .country {
+      fill: var(--land);
+      stroke: var(--border);
+      stroke-width: 0.6;
+      cursor: pointer;
+      transition: fill 0.12s ease;
+    }
+
+    .country:hover { fill: var(--land-hover); }
+    .country.selected { fill: var(--selected); stroke: #e0f2fe; stroke-width: 1; }
+
+    .label {
+      font-size: 8px;
+      fill: #e2e8f0;
+      text-anchor: middle;
+      pointer-events: none;
+      paint-order: stroke;
+      stroke: #091122;
+      stroke-width: 2px;
+    }
+
+    .labels-hidden .label { display: none; }
+
+    #hud {
+      background: var(--panel);
+      border-radius: 0.75rem;
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    #info-pays { font-weight: 600; }
+    #status { color: var(--muted); font-size: 0.9rem; }
+    #map-erreur { color: #fca5a5; padding: 0.5rem 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="controls">
+      <a class="btn" href="../index.html">Accueil</a>
+      <button id="btn-labels" type="button" class="active">Labels : ON</button>
+      <button id="btn-mode" type="button" data-mode="selection">Mode : Sélection</button>
+    </div>
+    <div id="status">Chargement...</div>
+  </header>
+
+  <div id="map-erreur" role="alert"></div>
+
+  <main>
+    <div id="map-monde">
+      <svg id="carte-svg" viewBox="0 0 1000 500" aria-label="Carte du monde">
+        <g id="layer-countries"></g>
+        <g id="layer-labels"></g>
+      </svg>
+    </div>
+
+    <section id="hud">
+      <div id="info-pays">Aucun pays sélectionné</div>
+      <div id="coords-cible"></div>
+    </section>
+  </main>
+
+  <script>
+    const MAP_URL = '../data/countries-110m.geojson';
+    const WIDTH = 1000;
+    const HEIGHT = 500;
+
+    const state = {
+      pays: [],
+      selectedId: null,
+      showLabels: true,
+      mode: 'selection',
+      cible: null,
     };
-  });
 
-  return { geojson, pays };
-}
+    const layerCountries = document.getElementById('layer-countries');
+    const layerLabels = document.getElementById('layer-labels');
+    const svgEl = document.getElementById('carte-svg');
+    const statusEl = document.getElementById('status');
+    const erreurEl = document.getElementById('map-erreur');
+    const infoPaysEl = document.getElementById('info-pays');
+    const coordsCibleEl = document.getElementById('coords-cible');
+    const btnLabels = document.getElementById('btn-labels');
+    const btnMode = document.getElementById('btn-mode');
 
-function afficherErreurMapMonde(message) {
-  const cible =
-    document.querySelector(MAP_MONDE_CONFIG.erreurSelector) ||
-    document.querySelector(MAP_MONDE_CONFIG.conteneurSelector) ||
-    document.body;
+    function project([lon, lat]) {
+      const x = ((lon + 180) / 360) * WIDTH;
+      const y = ((90 - lat) / 180) * HEIGHT;
+      return [x, y];
+    }
 
-  cible.innerHTML = `<p class="erreur-carte">${message}</p>`;
-}
+    function ringToPath(ring) {
+      if (!Array.isArray(ring) || ring.length === 0) return '';
+      return ring
+        .map((pt, i) => {
+          const [x, y] = project(pt);
+          return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+        })
+        .join(' ') + ' Z';
+    }
 
-function rendreMapMonde({ geojson, pays }) {
-  window.mapMondeData = { geojson, pays };
-  console.log(`Map Monde prête : ${pays.length} pays chargés.`);
-}
+    function geometryToPath(geometry) {
+      if (!geometry) return '';
+      if (geometry.type === 'Polygon') {
+        return geometry.coordinates.map(ringToPath).join(' ');
+      }
+      if (geometry.type === 'MultiPolygon') {
+        return geometry.coordinates
+          .map((poly) => poly.map(ringToPath).join(' '))
+          .join(' ');
+      }
+      return '';
+    }
 
-async function demarrerMapMonde() {
-  try {
-    const donnees = await chargerDonneesMapMonde();
-    rendreMapMonde(donnees);
-  } catch (error) {
-    console.error('[Map Monde]', error);
-    afficherErreurMapMonde(error.message);
-  }
-}
+    function centroidOfGeometry(geometry) {
+      let sumX = 0;
+      let sumY = 0;
+      let count = 0;
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', demarrerMapMonde);
-} else {
-  demarrerMapMonde();
-}
+      const rings = [];
+      if (geometry?.type === 'Polygon') {
+        rings.push(geometry.coordinates[0]);
+      } else if (geometry?.type === 'MultiPolygon') {
+        for (const poly of geometry.coordinates) {
+          if (poly[0]) rings.push(poly[0]);
+        }
+      }
+
+      for (const ring of rings) {
+        if (!Array.isArray(ring)) continue;
+        for (const pt of ring) {
+          const [x, y] = project(pt);
+          sumX += x;
+          sumY += y;
+          count += 1;
+        }
+      }
+      return count ? [sumX / count, sumY / count] : null;
+    }
+
+    function selectCountry(pays) {
+      state.selectedId = pays.id;
+      document.querySelectorAll('.country.selected').forEach((el) => {
+        el.classList.remove('selected');
+      });
+      const el = layerCountries.querySelector(`[data-id="${CSS.escape(String(pays.id))}"]`);
+      if (el) el.classList.add('selected');
+
+      const iso = pays.properties?.ISO_A3 || pays.properties?.iso_a3 || pays.id;
+      infoPaysEl.textContent = `${pays.nom} (${iso})`;
+    }
+
+    function renderMap(paysList) {
+      layerCountries.innerHTML = '';
+      layerLabels.innerHTML = '';
+
+      for (const pays of paysList) {
+        const d = geometryToPath(pays.geometry);
+        if (!d) continue;
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('class', 'country');
+        path.setAttribute('data-id', String(pays.id));
+        path.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectCountry(pays);
+        });
+        layerCountries.appendChild(path);
+
+        const center = centroidOfGeometry(pays.geometry);
+        if (center) {
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.setAttribute('x', center[0].toFixed(1));
+          text.setAttribute('y', center[1].toFixed(1));
+          text.setAttribute('class', 'label');
+          text.textContent = pays.nom;
+          layerLabels.appendChild(text);
+        }
+      }
+    }
+
+    btnLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      svgEl.classList.toggle('labels-hidden', !state.showLabels);
+      btnLabels.classList.toggle('active', state.showLabels);
+      btnLabels.textContent = `Labels : ${state.showLabels ? 'ON' : 'OFF'}`;
+    });
+
+    btnMode.addEventListener('click', () => {
+      state.mode = state.mode === 'selection' ? 'placement' : 'selection';
+      btnMode.dataset.mode = state.mode;
+      btnMode.textContent = `Mode : ${state.mode === 'selection' ? 'Sélection' : 'Placement'}`;
+      coordsCibleEl.textContent =
+        state.mode === 'placement'
+          ? 'Clique sur la carte pour placer une cible.'
+          : '';
+    });
+
+    svgEl.addEventListener('click', (e) => {
+      if (state.mode !== 'placement') return;
+      const rect = svgEl.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * WIDTH;
+      const y = ((e.clientY - rect.top) / rect.height) * HEIGHT;
+      const lon = (x / WIDTH) * 360 - 180;
+      const lat = 90 - (y / HEIGHT) * 180;
+      state.cible = { lon, lat };
+      coordsCibleEl.textContent = `Cible : ${lat.toFixed(2)}°, ${lon.toFixed(2)}°`;
+    });
+
+    async function initMapMonde() {
+      try {
+        const response = await fetch(MAP_URL, { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} sur ${MAP_URL}`);
+        }
+        const geojson = await response.json();
+        const features = Array.isArray(geojson.features) ? geojson.features : [];
+        if (features.length === 0) {
+          throw new Error('GeoJSON vide (aucune feature).');
+        }
+
+        state.pays = features.map((f, i) => {
+          const props = f.properties || {};
+          return {
+            id: props.ISO_A3 || props.iso_a3 || props.ADM0_A3 || f.id || `PAYS_${i + 1}`,
+            nom: props.NAME || props.name || props.ADMIN || props.admin || `Pays ${i + 1}`,
+            geometry: f.geometry,
+            properties: props,
+          };
+        });
+
+        renderMap(state.pays);
+        statusEl.textContent = `${state.pays.length} pays chargés`;
+      } catch (err) {
+        console.error('[Map Monde]', err);
+        statusEl.textContent = 'Erreur de chargement';
+        erreurEl.textContent = `Impossible de charger la carte : ${err.message}`;
+      }
+    }
+
+    initMapMonde();
+  </script>
+</body>
+</html>
