@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oiseaux d'Europe — À venir</title>
+  <style>
+    :root { --bg:#e4ddd0; --panel:#efe9dd; --card:#f7f3eb; --text:#2a241d; --muted:#6c6256; --accent:#b83b2a; --border:rgba(76,63,48,.22); }
+    :root[data-theme="dark"] { --bg:#101622; --panel:#172133; --card:#1d293e; --text:#f1f5f9; --muted:#94a3b8; --accent:#e05a47; --border:rgba(148,163,184,.22); }
+    :root[data-theme="light"] { --bg:#eef2f6; --panel:#ffffff; --card:#f8fafc; --text:#0f172a; --muted:#475569; --accent:#c2410c; --border:rgba(15,23,42,.14); }
+    :root[data-theme="forest"] { --bg:#0c1814; --panel:#142620; --card:#1a3129; --text:#ecfdf5; --muted:#95b8a8; --accent:#34d399; --border:rgba(134,239,172,.2); }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); min-height:100dvh; display:flex; flex-direction:column; }
+    header { background:var(--panel); border-bottom:1px solid var(--border); padding:.65rem 1rem; display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
+    a.btn, select { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:.48rem; padding:.38rem .68rem; font-size:.82rem; font-weight:600; text-decoration:none; }
+    main { flex:1; display:grid; place-items:center; padding:1.25rem; }
+    .box { width:min(560px,100%); background:var(--panel); border:1px solid var(--border); border-radius:.9rem; padding:1.5rem; display:flex; flex-direction:column; gap:.75rem; }
+    .tag { align-self:flex-start; font-size:.74rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; padding:.22rem .6rem; border-radius:999px; background:var(--card); border:1px solid var(--border); color:var(--accent); }
+    h1 { margin:0; font-size:1.35rem; }
+    p { margin:0; color:var(--muted); line-height:1.5; }
+    .meta { font-size:.84rem; color:var(--muted); padding-top:.5rem; border-top:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="btn" id="link-hub" href="../index.html">← Hub</a>
+    <select id="select-theme" aria-label="Thème">
+      <option value="parchemin">Parchemin</option>
+      <option value="light">Clair</option>
+      <option value="dark">Sombre</option>
+      <option value="forest">Forêt</option>
+    </select>
+  </header>
+  <main>
+    <section class="box">
+      <span class="tag">À venir</span>
+      <h1>Oiseaux d'Europe</h1>
+      <p>Module en préparation : silhouettes, plumages, migrations et chants des oiseaux les plus fréquents en Europe.</p>
+      <div class="meta">Objectif prévu : 75 entrées · Socle partagé Hub Ludique</div>
+    </section>
+  </main>
+  <script>
+    const KEY = 'hub_ludique_theme';
+    const sel = document.getElementById('select-theme');
+    function apply(t) {
+      document.documentElement.dataset.theme = t;
+      localStorage.setItem(KEY, t);
+      sel.value = t;
+      document.getElementById('link-hub').href = `../index.html?theme=${encodeURIComponent(t)}`;
+    }
+    sel.addEventListener('change', (e) => apply(e.target.value));
+    apply(new URLSearchParams(location.search).get('theme') || localStorage.getItem(KEY) || 'parchemin');
+  </script>
+</body>
+</html>
