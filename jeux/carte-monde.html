@@ -322,7 +322,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.2rem;
-      max-width: 820px;
+      max-width: 840px;
     }
 
     #prompt-title { font-size: 0.98rem; font-weight: 700; }
@@ -404,7 +404,7 @@
 <body>
   <header>
     <div class="controls">
-      <a class="btn" href="../index.html">Accueil</a>
+      <a class="btn" id="link-hub" href="../index.html">Accueil</a>
       <select id="select-universe" aria-label="Univers géographique">
         <option value="capitals">Pays / Capitales</option>
         <option value="relief">Monts / Volcans</option>
@@ -416,7 +416,7 @@
         <option value="explore">Mode : Exploration</option>
       </select>
       <select id="select-difficulty" aria-label="Difficulté Distance">
-        <option value="easy">Diff. : Facile (indice)</option>
+        <option value="easy">Diff. : Facile (pays)</option>
         <option value="normal" selected>Diff. : Normal (zone)</option>
         <option value="hard">Diff. : Expert (sans indice)</option>
       </select>
@@ -524,6 +524,7 @@
     const DISTANCE_ROUNDS = 10;
     const THEME_STORAGE_KEY = 'map_monde_theme_pref';
     const STATS_STORAGE_KEY = 'map_monde_atlas_stats_v1';
+    const HUB_PROGRESS_KEY = 'hub_ludique_progress_v1';
 
     const REGION_BOXES = {
       monde: { x: 0, y: 0, w: WIDTH, h: HEIGHT },
@@ -583,6 +584,7 @@
     };
 
     const CAPITALS = [
+      // Europe
       { id: 'paris', ville: 'Paris', pays: 'France', region: 'europe', lon: 2.35, lat: 48.85 },
       { id: 'londres', ville: 'Londres', pays: 'Royaume-Uni', region: 'europe', lon: -0.12, lat: 51.5 },
       { id: 'madrid', ville: 'Madrid', pays: 'Espagne', region: 'europe', lon: -3.7, lat: 40.42 },
@@ -591,43 +593,332 @@
       { id: 'berlin', ville: 'Berlin', pays: 'Allemagne', region: 'europe', lon: 13.4, lat: 52.52 },
       { id: 'bruxelles', ville: 'Bruxelles', pays: 'Belgique', region: 'europe', lon: 4.35, lat: 50.85 },
       { id: 'amsterdam', ville: 'Amsterdam', pays: 'Pays-Bas', region: 'europe', lon: 4.9, lat: 52.37 },
+      { id: 'luxembourg', ville: 'Luxembourg', pays: 'Luxembourg', region: 'europe', lon: 6.13, lat: 49.61 },
       { id: 'berne', ville: 'Berne', pays: 'Suisse', region: 'europe', lon: 7.45, lat: 46.95 },
       { id: 'vienne', ville: 'Vienne', pays: 'Autriche', region: 'europe', lon: 16.37, lat: 48.21 },
+      { id: 'bratislava', ville: 'Bratislava', pays: 'Slovaquie', region: 'europe', lon: 17.11, lat: 48.15 },
+      { id: 'prague', ville: 'Prague', pays: 'Tchéquie', region: 'europe', lon: 14.42, lat: 50.08 },
       { id: 'varsovie', ville: 'Varsovie', pays: 'Pologne', region: 'europe', lon: 21.01, lat: 52.23 },
+      { id: 'budapest', ville: 'Budapest', pays: 'Hongrie', region: 'europe', lon: 19.04, lat: 47.5 },
+      { id: 'zagreb', ville: 'Zagreb', pays: 'Croatie', region: 'europe', lon: 15.98, lat: 45.81 },
+      { id: 'ljubljana', ville: 'Ljubljana', pays: 'Slovénie', region: 'europe', lon: 14.51, lat: 46.05 },
+      { id: 'sarajevo', ville: 'Sarajevo', pays: 'Bosnie-Herzégovine', region: 'europe', lon: 18.41, lat: 43.86 },
+      { id: 'belgrade', ville: 'Belgrade', pays: 'Serbie', region: 'europe', lon: 20.46, lat: 44.82 },
+      { id: 'podgorica', ville: 'Podgorica', pays: 'Monténégro', region: 'europe', lon: 19.26, lat: 42.44 },
+      { id: 'tirana', ville: 'Tirana', pays: 'Albanie', region: 'europe', lon: 19.82, lat: 41.33 },
+      { id: 'skopje', ville: 'Skopje', pays: 'Macédoine du Nord', region: 'europe', lon: 21.43, lat: 42.0 },
       { id: 'athenes', ville: 'Athènes', pays: 'Grèce', region: 'europe', lon: 23.73, lat: 37.98 },
+      { id: 'sofia', ville: 'Sofia', pays: 'Bulgarie', region: 'europe', lon: 23.32, lat: 42.7 },
+      { id: 'bucarest', ville: 'Bucarest', pays: 'Roumanie', region: 'europe', lon: 26.1, lat: 44.43 },
+      { id: 'chisinau', ville: 'Chișinău', pays: 'Moldavie', region: 'europe', lon: 28.86, lat: 47.01 },
+      { id: 'kyiv', ville: 'Kyiv', pays: 'Ukraine', region: 'europe', lon: 30.52, lat: 50.45 },
+      { id: 'minsk', ville: 'Minsk', pays: 'Biélorussie', region: 'europe', lon: 27.56, lat: 53.9 },
+      { id: 'vilnius', ville: 'Vilnius', pays: 'Lituanie', region: 'europe', lon: 25.28, lat: 54.69 },
+      { id: 'riga', ville: 'Riga', pays: 'Lettonie', region: 'europe', lon: 24.11, lat: 56.95 },
+      { id: 'tallinn', ville: 'Tallinn', pays: 'Estonie', region: 'europe', lon: 24.75, lat: 59.44 },
+      { id: 'helsinki', ville: 'Helsinki', pays: 'Finlande', region: 'europe', lon: 24.94, lat: 60.17 },
       { id: 'stockholm', ville: 'Stockholm', pays: 'Suède', region: 'europe', lon: 18.06, lat: 59.33 },
       { id: 'oslo', ville: 'Oslo', pays: 'Norvège', region: 'europe', lon: 10.75, lat: 59.91 },
+      { id: 'copenhague', ville: 'Copenhague', pays: 'Danemark', region: 'europe', lon: 12.57, lat: 55.68 },
+      { id: 'dublin', ville: 'Dublin', pays: 'Irlande', region: 'europe', lon: -6.26, lat: 53.35 },
+      { id: 'reykjavik', ville: 'Reykjavik', pays: 'Islande', region: 'europe', lon: -21.94, lat: 64.15 },
       { id: 'moscou', ville: 'Moscou', pays: 'Russie', region: 'europe', lon: 37.62, lat: 55.75 },
+
+      // Amériques
       { id: 'ottawa', ville: 'Ottawa', pays: 'Canada', region: 'ameriques', lon: -75.7, lat: 45.42 },
       { id: 'washington', ville: 'Washington', pays: 'États-Unis', region: 'ameriques', lon: -77.04, lat: 38.91 },
       { id: 'mexico', ville: 'Mexico', pays: 'Mexique', region: 'ameriques', lon: -99.13, lat: 19.43 },
+      { id: 'havane', ville: 'La Havane', pays: 'Cuba', region: 'ameriques', lon: -82.37, lat: 23.11 },
+      { id: 'kingston', ville: 'Kingston', pays: 'Jamaïque', region: 'ameriques', lon: -76.79, lat: 18.0 },
+      { id: 'portauprince', ville: 'Port-au-Prince', pays: 'Haïti', region: 'ameriques', lon: -72.34, lat: 18.54 },
+      { id: 'santodomingo', ville: 'Saint-Domingue', pays: 'République dominicaine', region: 'ameriques', lon: -69.93, lat: 18.49 },
+      { id: 'guatemala', ville: 'Guatemala', pays: 'Guatemala', region: 'ameriques', lon: -90.51, lat: 14.63 },
+      { id: 'belmopan', ville: 'Belmopan', pays: 'Belize', region: 'ameriques', lon: -88.77, lat: 17.25 },
+      { id: 'tegucigalpa', ville: 'Tegucigalpa', pays: 'Honduras', region: 'ameriques', lon: -87.21, lat: 14.07 },
+      { id: 'sansalvador', ville: 'San Salvador', pays: 'Salvador', region: 'ameriques', lon: -89.2, lat: 13.69 },
+      { id: 'managua', ville: 'Managua', pays: 'Nicaragua', region: 'ameriques', lon: -86.25, lat: 12.14 },
+      { id: 'sanjose', ville: 'San José', pays: 'Costa Rica', region: 'ameriques', lon: -84.09, lat: 9.93 },
+      { id: 'panama', ville: 'Panama', pays: 'Panama', region: 'ameriques', lon: -79.52, lat: 8.98 },
       { id: 'bogota', ville: 'Bogota', pays: 'Colombie', region: 'ameriques', lon: -74.07, lat: 4.71 },
+      { id: 'caracas', ville: 'Caracas', pays: 'Venezuela', region: 'ameriques', lon: -66.9, lat: 10.48 },
+      { id: 'georgetown', ville: 'Georgetown', pays: 'Guyana', region: 'ameriques', lon: -58.16, lat: 6.8 },
+      { id: 'paramaribo', ville: 'Paramaribo', pays: 'Suriname', region: 'ameriques', lon: -55.2, lat: 5.85 },
+      { id: 'quito', ville: 'Quito', pays: 'Équateur', region: 'ameriques', lon: -78.47, lat: -0.18 },
       { id: 'lima', ville: 'Lima', pays: 'Pérou', region: 'ameriques', lon: -77.04, lat: -12.05 },
+      { id: 'lapaz', ville: 'La Paz', pays: 'Bolivie', region: 'ameriques', lon: -68.15, lat: -16.5 },
       { id: 'brasilia', ville: 'Brasilia', pays: 'Brésil', region: 'ameriques', lon: -47.88, lat: -15.79 },
+      { id: 'asuncion', ville: 'Asunción', pays: 'Paraguay', region: 'ameriques', lon: -57.58, lat: -25.26 },
+      { id: 'montevideo', ville: 'Montevideo', pays: 'Uruguay', region: 'ameriques', lon: -56.16, lat: -34.9 },
       { id: 'buenosaires', ville: 'Buenos Aires', pays: 'Argentine', region: 'ameriques', lon: -58.38, lat: -34.6 },
       { id: 'santiago', ville: 'Santiago', pays: 'Chili', region: 'ameriques', lon: -70.67, lat: -33.45 },
+
+      // Asie
       { id: 'ankara', ville: 'Ankara', pays: 'Turquie', region: 'asie', lon: 32.85, lat: 39.93 },
       { id: 'riyad', ville: 'Riyad', pays: 'Arabie saoudite', region: 'asie', lon: 46.72, lat: 24.71 },
+      { id: 'aboudabi', ville: 'Abou Dabi', pays: 'Émirats arabes unis', region: 'asie', lon: 54.37, lat: 24.45 },
+      { id: 'doha', ville: 'Doha', pays: 'Qatar', region: 'asie', lon: 51.53, lat: 25.29 },
+      { id: 'koweit', ville: 'Koweït', pays: 'Koweït', region: 'asie', lon: 47.98, lat: 29.38 },
+      { id: 'mascate', ville: 'Mascate', pays: 'Oman', region: 'asie', lon: 58.54, lat: 23.59 },
+      { id: 'sanaa', ville: 'Sanaa', pays: 'Yémen', region: 'asie', lon: 44.21, lat: 15.35 },
       { id: 'teheran', ville: 'Téhéran', pays: 'Iran', region: 'asie', lon: 51.39, lat: 35.69 },
+      { id: 'bagdad', ville: 'Bagdad', pays: 'Irak', region: 'asie', lon: 44.37, lat: 33.31 },
+      { id: 'damas', ville: 'Damas', pays: 'Syrie', region: 'asie', lon: 36.29, lat: 33.51 },
+      { id: 'jerusalem', ville: 'Jérusalem', pays: 'Israël', region: 'asie', lon: 35.21, lat: 31.77 },
+      { id: 'amman', ville: 'Amman', pays: 'Jordanie', region: 'asie', lon: 35.95, lat: 31.95 },
+      { id: 'bakou', ville: 'Bakou', pays: 'Azerbaïdjan', region: 'asie', lon: 49.87, lat: 40.41 },
+      { id: 'tbilissi', ville: 'Tbilissi', pays: 'Géorgie', region: 'asie', lon: 44.79, lat: 41.72 },
+      { id: 'erevan', ville: 'Erevan', pays: 'Arménie', region: 'asie', lon: 44.51, lat: 40.18 },
+      { id: 'astana', ville: 'Astana', pays: 'Kazakhstan', region: 'asie', lon: 71.45, lat: 51.17 },
+      { id: 'tachkent', ville: 'Tachkent', pays: 'Ouzbékistan', region: 'asie', lon: 69.24, lat: 41.3 },
+      { id: 'achgabat', ville: 'Achgabat', pays: 'Turkménistan', region: 'asie', lon: 58.38, lat: 37.96 },
+      { id: 'bichkek', ville: 'Bichkek', pays: 'Kirghizistan', region: 'asie', lon: 74.59, lat: 42.87 },
+      { id: 'douchanbe', ville: 'Douchanbé', pays: 'Tadjikistan', region: 'asie', lon: 68.77, lat: 38.56 },
+      { id: 'kaboul', ville: 'Kaboul', pays: 'Afghanistan', region: 'asie', lon: 69.18, lat: 34.53 },
+      { id: 'islamabad', ville: 'Islamabad', pays: 'Pakistan', region: 'asie', lon: 73.05, lat: 33.68 },
       { id: 'newdelhi', ville: 'New Delhi', pays: 'Inde', region: 'asie', lon: 77.21, lat: 28.61 },
+      { id: 'katmandou', ville: 'Katmandou', pays: 'Népal', region: 'asie', lon: 85.32, lat: 27.72 },
+      { id: 'thimphu', ville: 'Thimphou', pays: 'Bhoutan', region: 'asie', lon: 89.64, lat: 27.47 },
+      { id: 'dacca', ville: 'Dacca', pays: 'Bangladesh', region: 'asie', lon: 90.41, lat: 23.81 },
+      { id: 'colombo', ville: 'Sri Jayawardenapura', pays: 'Sri Lanka', region: 'asie', lon: 79.9, lat: 6.91 },
+      { id: 'naypyidaw', ville: 'Naypyidaw', pays: 'Birmanie', region: 'asie', lon: 96.08, lat: 19.76 },
       { id: 'bangkok', ville: 'Bangkok', pays: 'Thaïlande', region: 'asie', lon: 100.5, lat: 13.76 },
+      { id: 'phnompenh', ville: 'Phnom Penh', pays: 'Cambodge', region: 'asie', lon: 104.92, lat: 11.56 },
+      { id: 'vientiane', ville: 'Vientiane', pays: 'Laos', region: 'asie', lon: 102.63, lat: 17.98 },
+      { id: 'hanoi', ville: 'Hanoï', pays: 'Vietnam', region: 'asie', lon: 105.85, lat: 21.03 },
+      { id: 'kualalumpur', ville: 'Kuala Lumpur', pays: 'Malaisie', region: 'asie', lon: 101.69, lat: 3.14 },
       { id: 'jakarta', ville: 'Jakarta', pays: 'Indonésie', region: 'asie', lon: 106.85, lat: -6.21 },
+      { id: 'dili', ville: 'Dili', pays: 'Timor oriental', region: 'asie', lon: 125.57, lat: -8.56 },
+      { id: 'manille', ville: 'Manille', pays: 'Philippines', region: 'asie', lon: 120.98, lat: 14.6 },
       { id: 'pekin', ville: 'Pékin', pays: 'Chine', region: 'asie', lon: 116.4, lat: 39.9 },
+      { id: 'taipei', ville: 'Taipei', pays: 'Taïwan', region: 'asie', lon: 121.57, lat: 25.03 },
+      { id: 'oulanbator', ville: 'Oulan-Bator', pays: 'Mongolie', region: 'asie', lon: 106.91, lat: 47.92 },
       { id: 'seoul', ville: 'Séoul', pays: 'Corée du Sud', region: 'asie', lon: 126.98, lat: 37.57 },
+      { id: 'pyongyang', ville: 'Pyongyang', pays: 'Corée du Nord', region: 'asie', lon: 125.75, lat: 39.04 },
       { id: 'tokyo', ville: 'Tokyo', pays: 'Japon', region: 'asie', lon: 139.69, lat: 35.69 },
+
+      // Afrique
       { id: 'rabat', ville: 'Rabat', pays: 'Maroc', region: 'afrique', lon: -6.85, lat: 34.02 },
       { id: 'alger', ville: 'Alger', pays: 'Algérie', region: 'afrique', lon: 3.06, lat: 36.75 },
+      { id: 'tunis', ville: 'Tunis', pays: 'Tunisie', region: 'afrique', lon: 10.18, lat: 36.81 },
+      { id: 'tripoli', ville: 'Tripoli', pays: 'Libye', region: 'afrique', lon: 13.18, lat: 32.89 },
       { id: 'caire', ville: 'Le Caire', pays: 'Égypte', region: 'afrique', lon: 31.24, lat: 30.04 },
+      { id: 'nouakchott', ville: 'Nouakchott', pays: 'Mauritanie', region: 'afrique', lon: -15.98, lat: 18.09 },
       { id: 'dakar', ville: 'Dakar', pays: 'Sénégal', region: 'afrique', lon: -17.44, lat: 14.72 },
+      { id: 'banjul', ville: 'Banjul', pays: 'Gambie', region: 'afrique', lon: -16.58, lat: 13.45 },
+      { id: 'bissau', ville: 'Bissau', pays: 'Guinée-Bissau', region: 'afrique', lon: -15.6, lat: 11.86 },
+      { id: 'conakry', ville: 'Conakry', pays: 'Guinée', region: 'afrique', lon: -13.68, lat: 9.64 },
+      { id: 'freetown', ville: 'Freetown', pays: 'Sierra Leone', region: 'afrique', lon: -13.23, lat: 8.48 },
+      { id: 'monrovia', ville: 'Monrovia', pays: 'Liberia', region: 'afrique', lon: -10.8, lat: 6.3 },
+      { id: 'yamoussoukro', ville: 'Yamoussoukro', pays: "Côte d'Ivoire", region: 'afrique', lon: -5.28, lat: 6.82 },
+      { id: 'bamako', ville: 'Bamako', pays: 'Mali', region: 'afrique', lon: -8.0, lat: 12.64 },
+      { id: 'ouagadougou', ville: 'Ouagadougou', pays: 'Burkina Faso', region: 'afrique', lon: -1.52, lat: 12.37 },
+      { id: 'accra', ville: 'Accra', pays: 'Ghana', region: 'afrique', lon: -0.19, lat: 5.6 },
+      { id: 'lome', ville: 'Lomé', pays: 'Togo', region: 'afrique', lon: 1.22, lat: 6.13 },
+      { id: 'portonovo', ville: 'Porto-Novo', pays: 'Bénin', region: 'afrique', lon: 2.6, lat: 6.5 },
+      { id: 'niamey', ville: 'Niamey', pays: 'Niger', region: 'afrique', lon: 2.11, lat: 13.51 },
+      { id: 'ndjamena', ville: "N'Djamena", pays: 'Tchad', region: 'afrique', lon: 15.05, lat: 12.13 },
       { id: 'abuja', ville: 'Abuja', pays: 'Nigeria', region: 'afrique', lon: 7.49, lat: 9.06 },
+      { id: 'yaounde', ville: 'Yaoundé', pays: 'Cameroun', region: 'afrique', lon: 11.52, lat: 3.87 },
+      { id: 'malabo', ville: 'Malabo', pays: 'Guinée équatoriale', region: 'afrique', lon: 8.77, lat: 3.75 },
+      { id: 'libreville', ville: 'Libreville', pays: 'Gabon', region: 'afrique', lon: 9.45, lat: 0.42 },
+      { id: 'brazzaville', ville: 'Brazzaville', pays: 'Congo', region: 'afrique', lon: 15.28, lat: -4.27 },
       { id: 'kinshasa', ville: 'Kinshasa', pays: 'RD Congo', region: 'afrique', lon: 15.31, lat: -4.32 },
+      { id: 'bangui', ville: 'Bangui', pays: 'Centrafrique', region: 'afrique', lon: 18.56, lat: 4.39 },
+      { id: 'khartoum', ville: 'Khartoum', pays: 'Soudan', region: 'afrique', lon: 32.53, lat: 15.5 },
+      { id: 'djouba', ville: 'Djouba', pays: 'Soudan du Sud', region: 'afrique', lon: 31.58, lat: 4.85 },
+      { id: 'asmara', ville: 'Asmara', pays: 'Érythrée', region: 'afrique', lon: 38.93, lat: 15.33 },
+      { id: 'djibouti', ville: 'Djibouti', pays: 'Djibouti', region: 'afrique', lon: 43.15, lat: 11.59 },
       { id: 'addisabeba', ville: 'Addis-Abeba', pays: 'Éthiopie', region: 'afrique', lon: 38.76, lat: 9.03 },
+      { id: 'mogadiscio', ville: 'Mogadiscio', pays: 'Somalie', region: 'afrique', lon: 45.32, lat: 2.05 },
       { id: 'nairobi', ville: 'Nairobi', pays: 'Kenya', region: 'afrique', lon: 36.82, lat: -1.29 },
+      { id: 'kampala', ville: 'Kampala', pays: 'Ouganda', region: 'afrique', lon: 32.58, lat: 0.35 },
+      { id: 'kigali', ville: 'Kigali', pays: 'Rwanda', region: 'afrique', lon: 30.06, lat: -1.94 },
+      { id: 'gitega', ville: 'Gitega', pays: 'Burundi', region: 'afrique', lon: 29.93, lat: -3.43 },
+      { id: 'dodoma', ville: 'Dodoma', pays: 'Tanzanie', region: 'afrique', lon: 35.74, lat: -6.17 },
+      { id: 'luanda', ville: 'Luanda', pays: 'Angola', region: 'afrique', lon: 13.23, lat: -8.84 },
+      { id: 'lusaka', ville: 'Lusaka', pays: 'Zambie', region: 'afrique', lon: 28.28, lat: -15.39 },
+      { id: 'lilongwe', ville: 'Lilongwe', pays: 'Malawi', region: 'afrique', lon: 33.79, lat: -13.96 },
+      { id: 'maputo', ville: 'Maputo', pays: 'Mozambique', region: 'afrique', lon: 32.57, lat: -25.97 },
+      { id: 'harare', ville: 'Harare', pays: 'Zimbabwe', region: 'afrique', lon: 31.03, lat: -17.83 },
+      { id: 'windhoek', ville: 'Windhoek', pays: 'Namibie', region: 'afrique', lon: 17.07, lat: -22.56 },
+      { id: 'gaborone', ville: 'Gaborone', pays: 'Botswana', region: 'afrique', lon: 25.92, lat: -24.65 },
       { id: 'pretoria', ville: 'Pretoria', pays: 'Afrique du Sud', region: 'afrique', lon: 28.19, lat: -25.75 },
+      { id: 'mbabane', ville: 'Mbabane', pays: 'Eswatini', region: 'afrique', lon: 31.13, lat: -26.32 },
+      { id: 'maseru', ville: 'Maseru', pays: 'Lesotho', region: 'afrique', lon: 27.48, lat: -29.31 },
       { id: 'antananarivo', ville: 'Antananarivo', pays: 'Madagascar', region: 'afrique', lon: 47.51, lat: -18.88 },
+
+      // Océanie
       { id: 'canberra', ville: 'Canberra', pays: 'Australie', region: 'oceanie', lon: 149.13, lat: -35.28 },
       { id: 'wellington', ville: 'Wellington', pays: 'Nouvelle-Zélande', region: 'oceanie', lon: 174.78, lat: -41.29 },
+      { id: 'portmoresby', ville: 'Port Moresby', pays: 'Papouasie-Nouvelle-Guinée', region: 'oceanie', lon: 147.18, lat: -9.44 },
+      { id: 'suva', ville: 'Suva', pays: 'Fidji', region: 'oceanie', lon: 178.44, lat: -18.14 },
+      { id: 'honiara', ville: 'Honiara', pays: 'Îles Salomon', region: 'oceanie', lon: 159.95, lat: -9.43 },
+      { id: 'portvila', ville: 'Port-Vila', pays: 'Vanuatu', region: 'oceanie', lon: 168.32, lat: -17.73 },
     ];
+
+    const COUNTRY_INFO = {
+      'France': { area: '551 695 km²', pop: '68,4 M', desc: 'Carrefour d’Europe occidentale entre Atlantique, Manche et Méditerranée.' },
+      'Allemagne': { area: '357 592 km²', pop: '84,4 M', desc: 'Première économie européenne, marquée par le Rhin, la forêt et ses Länder.' },
+      'Espagne': { area: '505 990 km²', pop: '48,6 M', desc: 'Péninsule ibérique aux hauts plateaux, côtes méditerranéennes et archipels.' },
+      'Italie': { area: '301 340 km²', pop: '58,9 M', desc: 'Péninsule méditerranéenne bordée par les Alpes, l’Apennin et de grandes îles.' },
+      'Royaume-Uni': { area: '242 495 km²', pop: '68,3 M', desc: 'État insulaire combinant Grande-Bretagne et Irlande du Nord.' },
+      'Portugal': { area: '92 212 km²', pop: '10,6 M', desc: 'Façade atlantique de la péninsule ibérique, incluant Madère et les Açores.' },
+      'Belgique': { area: '30 528 km²', pop: '11,8 M', desc: 'Petit État densément peuplé au cœur des réseaux européens.' },
+      'Pays-Bas': { area: '41 543 km²', pop: '17,9 M', desc: 'Deltas, polders et digues façonnés face à la mer du Nord.' },
+      'Luxembourg': { area: '2 586 km²', pop: '0,7 M', desc: 'Grand-duché enclavé entre Belgique, France et Allemagne.' },
+      'Suisse': { area: '41 285 km²', pop: '8,9 M', desc: 'Pays alpin fédéral partagé entre Alpes, Plateau et Jura.' },
+      'Autriche': { area: '83 879 km²', pop: '9,1 M', desc: 'Relief largement alpin traversé par le Danube.' },
+      'Pologne': { area: '312 696 km²', pop: '37,6 M', desc: 'Vaste plaine d’Europe centrale entre Baltique et Carpates.' },
+      'Tchéquie': { area: '78 866 km²', pop: '10,9 M', desc: 'Bassin historique de Bohême et Moravie entouré de montagnes.' },
+      'Slovaquie': { area: '49 035 km²', pop: '5,4 M', desc: 'Territoire dominé par les Carpates et le Danube au sud.' },
+      'Hongrie': { area: '93 028 km²', pop: '9,6 M', desc: 'Grande plaine pannonienne articulée autour du Danube et de la Tisza.' },
+      'Croatie': { area: '56 594 km²', pop: '3,9 M', desc: 'Littoral adriatique, archipel dalmate et intérieur pannonien.' },
+      'Slovénie': { area: '20 273 km²', pop: '2,1 M', desc: 'Transition entre Alpes, karst dinarique et haute Adriatique.' },
+      'Bosnie-Herzégovine': { area: '51 197 km²', pop: '3,2 M', desc: 'Relief montagneux des Balkans occidentaux et vallée de la Neretva.' },
+      'Serbie': { area: '88 361 km²', pop: '6,6 M', desc: 'Bassin du Danube et reliefs des Balkans centraux.' },
+      'Monténégro': { area: '13 812 km²', pop: '0,6 M', desc: 'Côte adriatique escarpée et massifs dinariques.' },
+      'Albanie': { area: '28 748 km²', pop: '2,8 M', desc: 'Montagnes d’Épire et façade sur le canal d’Otrante.' },
+      'Macédoine du Nord': { area: '25 713 km²', pop: '1,8 M', desc: 'Vallées intérieures et grands lacs balkaniques.' },
+      'Grèce': { area: '131 957 km²', pop: '10,4 M', desc: 'Péninsule balkanique et milliers d’îles en mer Égée et Ionienne.' },
+      'Bulgarie': { area: '110 879 km²', pop: '6,4 M', desc: 'Chaîne du Balkan, vallée du Danube et littoral de la mer Noire.' },
+      'Roumanie': { area: '238 397 km²', pop: '19,0 M', desc: 'Arc carpatique, Transylvanie et delta du Danube.' },
+      'Moldavie': { area: '33 846 km²', pop: '2,5 M', desc: 'Collines fertiles entre Dniestr et Prout.' },
+      'Ukraine': { area: '603 550 km²', pop: '37,0 M', desc: 'Immenses terres noires, bassin du Dniepr et littoral de la mer Noire.' },
+      'Biélorussie': { area: '207 600 km²', pop: '9,2 M', desc: 'Plaines forestières, marais de Polésie et bassins fluviaux.' },
+      'Lituanie': { area: '65 300 km²', pop: '2,9 M', desc: 'Plus méridional des États baltes.' },
+      'Lettonie': { area: '64 589 km²', pop: '1,9 M', desc: 'Golfe de Riga, forêts et littoral baltique.' },
+      'Estonie': { area: '45 228 km²', pop: '1,4 M', desc: 'État balte septentrional aux nombreux archipels.' },
+      'Finlande': { area: '338 455 km²', pop: '5,6 M', desc: 'Pays des lacs, des forêts et de l’archipel baltique.' },
+      'Suède': { area: '450 295 km²', pop: '10,5 M', desc: 'Forêts boréales, lacs et long littoral baltique.' },
+      'Norvège': { area: '385 207 km²', pop: '5,5 M', desc: 'Côte découpée de fjords et hauts plateaux scandinaves.' },
+      'Danemark': { area: '43 094 km²', pop: '6,0 M', desc: 'Péninsule du Jutland et archipel reliant mer du Nord et Baltique.' },
+      'Irlande': { area: '70 273 km²', pop: '5,3 M', desc: 'Île verdoyante de l’Atlantique Nord aux côtes battues par les vents.' },
+      'Islande': { area: '103 000 km²', pop: '0,4 M', desc: 'Île volcanique et glaciaire sur la dorsale médio-atlantique.' },
+      'Russie': { area: '17,1 M km²', pop: '144 M', desc: 'Plus vaste État du monde, s’étendant de l’Europe orientale au Pacifique.' },
+      'États-Unis': { area: '9,8 M km²', pop: '335 M', desc: 'République fédérale continentale de l’Atlantique au Pacifique, plus Alaska et Hawaï.' },
+      'Canada': { area: '9,98 M km²', pop: '41 M', desc: 'Deuxième plus grand pays par superficie, entre bouclier canadien, Prairies et Rocheuses.' },
+      'Mexique': { area: '1,96 M km²', pop: '129 M', desc: 'Lien entre Amérique du Nord et isthme centraméricain, hauts plateaux et déserts.' },
+      'Cuba': { area: '109 884 km²', pop: '11,1 M', desc: 'Plus grande île des Antilles, à l’entrée du golfe du Mexique.' },
+      'Jamaïque': { area: '10 991 km²', pop: '2,8 M', desc: 'Île montagneuse des Grandes Antilles.' },
+      'Haïti': { area: '27 750 km²', pop: '11,7 M', desc: 'Tiers occidental de l’île d’Hispaniola.' },
+      'République dominicaine': { area: '48 671 km²', pop: '11,3 M', desc: 'Deux tiers orientaux d’Hispaniola dans les Caraïbes.' },
+      'Guatemala': { area: '108 889 km²', pop: '18,1 M', desc: 'Chaîne volcanique, hauts plateaux et basses terres du Petén.' },
+      'Belize': { area: '22 966 km²', pop: '0,4 M', desc: 'Côte caraïbe d’Amérique centrale et barrière de corail.' },
+      'Honduras': { area: '112 492 km²', pop: '10,6 M', desc: 'Entre Caraïbes et Pacifique en Amérique centrale.' },
+      'Salvador': { area: '21 041 km²', pop: '6,4 M', desc: 'Plus petit pays d’Amérique centrale, tourné vers le Pacifique.' },
+      'Nicaragua': { area: '130 373 km²', pop: '7,0 M', desc: 'Grands lacs intérieurs et deux façades maritimes.' },
+      'Costa Rica': { area: '51 100 km²', pop: '5,2 M', desc: 'Cordillère volcanique entre Pacifique et mer des Caraïbes.' },
+      'Panama': { area: '75 417 km²', pop: '4,5 M', desc: 'Isthme reliant Amérique centrale et Amérique du Sud.' },
+      'Colombie': { area: '1,14 M km²', pop: '52,3 M', desc: 'Seul pays sud-américain ouvert sur les Caraïbes et le Pacifique.' },
+      'Venezuela': { area: '916 445 km²', pop: '28,8 M', desc: 'Cordillère, bassin de l’Orénoque et côte caraïbe.' },
+      'Guyana': { area: '214 969 km²', pop: '0,8 M', desc: 'Plateau des Guyanes et côte atlantique.' },
+      'Suriname': { area: '163 820 km²', pop: '0,6 M', desc: 'Forêt amazonienne et littoral des Guyanes.' },
+      'Équateur': { area: '283 561 km²', pop: '18,2 M', desc: 'Côte, Andes, Amazonie et archipel des Galápagos.' },
+      'Pérou': { area: '1,28 M km²', pop: '34,3 M', desc: 'Côte désertique, hautes Andes et haute Amazonie.' },
+      'Bolivie': { area: '1,10 M km²', pop: '12,4 M', desc: 'Altiplano andin et basses terres amazoniennes.' },
+      'Brésil': { area: '8,51 M km²', pop: '216 M', desc: 'Bassin amazonien, cerrado et longue façade atlantique.' },
+      'Paraguay': { area: '406 752 km²', pop: '6,9 M', desc: 'État enclavé du Cône Sud, partagé entre Chaco et fleuve Paraguay.' },
+      'Uruguay': { area: '176 215 km²', pop: '3,4 M', desc: 'Prairies côtières entre Río de la Plata et Atlantique.' },
+      'Argentine': { area: '2,78 M km²', pop: '46,6 M', desc: 'Pampa, Andes australes et steppes de Patagonie.' },
+      'Chili': { area: '756 102 km²', pop: '19,6 M', desc: 'Bande étroite entre cordillère des Andes et Pacifique, de l’Atacama au cap Horn.' },
+      'Maroc': { area: '446 550 km²', pop: '37,8 M', desc: 'Entre Atlantique, Méditerranée, Atlas et marges sahariennes.' },
+      'Algérie': { area: '2,38 M km²', pop: '46,1 M', desc: 'Plus vaste pays d’Afrique, partagé entre Tell méditerranéen et Sahara.' },
+      'Tunisie': { area: '163 610 km²', pop: '12,4 M', desc: 'Pointe nord-africaine face à la Sicile, entre Atlas et Sahara.' },
+      'Libye': { area: '1,76 M km²', pop: '6,9 M', desc: 'Littoral méditerranéen et vastes étendues désertiques.' },
+      'Égypte': { area: '1,00 M km²', pop: '112 M', desc: 'Vallée et delta du Nil au cœur du désert nord-africain.' },
+      'Mauritanie': { area: '1,03 M km²', pop: '4,9 M', desc: 'Transition entre Sahel et Sahara sur la côte atlantique.' },
+      'Sénégal': { area: '196 722 km²', pop: '18,1 M', desc: 'Pointe ouest de l’Afrique, fleuves Sénégal et Casamance.' },
+      'Gambie': { area: '11 295 km²', pop: '2,8 M', desc: 'État étroit épousant le cours inférieur du fleuve Gambie.' },
+      'Guinée-Bissau': { area: '36 125 km²', pop: '2,2 M', desc: 'Littoral atlantique et archipel des Bijagos.' },
+      'Guinée': { area: '245 857 km²', pop: '14,2 M', desc: 'Château d’eau du Fouta-Djalon et façade atlantique.' },
+      'Sierra Leone': { area: '71 740 km²', pop: '8,8 M', desc: 'Côte ouest-africaine entre Guinée et Liberia.' },
+      'Liberia': { area: '111 369 km²', pop: '5,4 M', desc: 'Forêts tropicales et façade atlantique en Afrique de l’Ouest.' },
+      "Côte d'Ivoire": { area: '322 463 km²', pop: '28,9 M', desc: 'Forêts, plantations et littoral du golfe de Guinée.' },
+      'Mali': { area: '1,24 M km²', pop: '23,3 M', desc: 'Fleuve Niger, savanes soudaniennes et nord saharien.' },
+      'Burkina Faso': { area: '274 200 km²', pop: '23,3 M', desc: 'Plateau sahélien et soudanien en Afrique de l’Ouest.' },
+      'Ghana': { area: '238 533 km²', pop: '34,1 M', desc: 'Lac Volta et littoral du golfe de Guinée.' },
+      'Togo': { area: '56 785 km²', pop: '9,1 M', desc: 'Pays étiré du golfe du Bénin aux savanes du nord.' },
+      'Bénin': { area: '114 763 km²', pop: '13,7 M', desc: 'Du littoral du golfe du Bénin jusqu’au bassin du Niger.' },
+      'Niger': { area: '1,27 M km²', pop: '27,2 M', desc: 'Vaste pays sahélien et saharien structuré autour du Niger.' },
+      'Tchad': { area: '1,28 M km²', pop: '18,3 M', desc: 'Du bassin du lac Tchad au massif du Tibesti.' },
+      'Nigeria': { area: '923 768 km²', pop: '223 M', desc: 'Pays le plus peuplé d’Afrique, du golfe de Guinée au Sahel.' },
+      'Cameroun': { area: '475 442 km²', pop: '28,6 M', desc: 'Condensé d’Afrique entre forêt équatoriale, hauts plateaux et Sahel.' },
+      'Guinée équatoriale': { area: '28 051 km²', pop: '1,7 M', desc: 'Partie continentale du Rio Muni, île de Bioko et Annobón dans le golfe de Guinée.' },
+      'Gabon': { area: '267 668 km²', pop: '2,4 M', desc: 'Forêt équatoriale, fleuve Ogooué et côte atlantique.' },
+      'Congo': { area: '342 000 km²', pop: '6,1 M', desc: 'Bassin du Congo et façade atlantique.' },
+      'RD Congo': { area: '2,34 M km²', pop: '105 M', desc: 'Cœur de la forêt équatoriale du bassin du Congo.' },
+      'Centrafrique': { area: '622 984 km²', pop: '5,7 M', desc: 'Plateau forestier et de savane au centre du continent.' },
+      'Soudan': { area: '1,86 M km²', pop: '48,1 M', desc: 'Vallée du Nil et vastes zones arides au sud de l’Égypte.' },
+      'Soudan du Sud': { area: '619 745 km²', pop: '11,1 M', desc: 'Plaines du Nil Blanc et marais du Sudd.' },
+      'Érythrée': { area: '117 600 km²', pop: '3,7 M', desc: 'Hauts plateaux et littoral de la mer Rouge.' },
+      'Djibouti': { area: '23 200 km²', pop: '1,1 M', desc: 'Détroit de Bab-el-Mandeb, à la jonction de la mer Rouge et du golfe d’Aden.' },
+      'Éthiopie': { area: '1,10 M km²', pop: '126 M', desc: 'Hauts plateaux de la Corne de l’Afrique et vallée du Rift.' },
+      'Somalie': { area: '637 657 km²', pop: '18,4 M', desc: 'Plus long littoral continental d’Afrique, sur la Corne.' },
+      'Kenya': { area: '580 367 km²', pop: '55,1 M', desc: 'Savanes, Rift est-africain et façade sur l’océan Indien.' },
+      'Ouganda': { area: '241 038 km²', pop: '48,6 M', desc: 'Autour du lac Victoria et des sources du Nil.' },
+      'Rwanda': { area: '26 338 km²', pop: '14,1 M', desc: 'Pays des mille collines dans la région des Grands Lacs.' },
+      'Burundi': { area: '27 834 km²', pop: '13,2 M', desc: 'Relief vallonné au bord du lac Tanganyika.' },
+      'Tanzanie': { area: '947 300 km²', pop: '67,4 M', desc: 'Kilimandjaro, Serengeti, Grands Lacs et Zanzibar.' },
+      'Angola': { area: '1,25 M km²', pop: '36,7 M', desc: 'Plateaux d’Afrique australe, littoral atlantique et bassin du Zaïre.' },
+      'Zambie': { area: '752 618 km²', pop: '20,6 M', desc: 'Plateaux d’Afrique centrale et australe, bassin du Zambèze.' },
+      'Malawi': { area: '118 484 km²', pop: '20,9 M', desc: 'Articulé autour du lac Malawi dans le Rift est-africain.' },
+      'Mozambique': { area: '801 590 km²', pop: '33,9 M', desc: 'Long littoral face au canal du Mozambique.' },
+      'Zimbabwe': { area: '390 757 km²', pop: '16,7 M', desc: 'Haut plateau entre Zambèze et Limpopo.' },
+      'Namibie': { area: '824 292 km²', pop: '2,6 M', desc: 'Désert du Namib, côte atlantique et savanes intérieures.' },
+      'Botswana': { area: '581 730 km²', pop: '2,7 M', desc: 'Delta de l’Okavango et désert du Kalahari.' },
+      'Afrique du Sud': { area: '1,22 M km²', pop: '60,4 M', desc: 'Extrémité australe du continent entre océans Atlantique et Indien.' },
+      'Eswatini': { area: '17 364 km²', pop: '1,2 M', desc: 'Petit royaume enclavé entre l’Afrique du Sud et le Mozambique.' },
+      'Lesotho': { area: '30 355 km²', pop: '2,3 M', desc: 'Royaume montagneux entièrement enclavé en Afrique du Sud (Drakensberg).' },
+      'Madagascar': { area: '587 041 km²', pop: '30,3 M', desc: 'Grande île de l’océan Indien à la biodiversité très marquée.' },
+      'Turquie': { area: '783 562 km²', pop: '85,3 M', desc: 'Pont anatolien et thrace entre Europe, mer Noire et Méditerranée.' },
+      'Arabie saoudite': { area: '2,15 M km²', pop: '36,9 M', desc: 'Majorité de la péninsule arabique entre mer Rouge et Golfe.' },
+      'Émirats arabes unis': { area: '83 600 km²', pop: '9,5 M', desc: 'Fédération du golfe Persique, très urbanisée.' },
+      'Qatar': { area: '11 586 km²', pop: '2,7 M', desc: 'Péninsule avancée dans le golfe Persique.' },
+      'Koweït': { area: '17 818 km²', pop: '4,3 M', desc: 'État côtier au nord-ouest du golfe Persique.' },
+      'Oman': { area: '309 500 km²', pop: '4,6 M', desc: 'Sud-est de la péninsule arabique, entre désert et océan Indien.' },
+      'Yémen': { area: '527 968 km²', pop: '34,4 M', desc: 'Extrémité sud-ouest de l’Arabie, entre mer Rouge et golfe d’Aden.' },
+      'Iran': { area: '1,65 M km²', pop: '89,2 M', desc: 'Plateau montagneux entre Caspienne, Zagros et golfe Persique.' },
+      'Irak': { area: '438 317 km²', pop: '45,5 M', desc: 'Plaine mésopotamienne du Tigre et de l’Euphrate.' },
+      'Syrie': { area: '185 180 km²', pop: '23,2 M', desc: 'Littoral levantin, vallée de l’Euphrate et steppes intérieures.' },
+      'Israël': { area: '22 072 km²', pop: '9,8 M', desc: 'Entre Méditerranée, Galilée, Jourdain et désert du Néguev.' },
+      'Jordanie': { area: '89 342 km²', pop: '11,3 M', desc: 'Plateau désertique à l’est du Jourdain et de la mer Morte.' },
+      'Azerbaïdjan': { area: '86 600 km²', pop: '10,1 M', desc: 'Riverain de la mer Caspienne au sud du Caucase.' },
+      'Géorgie': { area: '69 700 km²', pop: '3,7 M', desc: 'Entre Grand Caucase, Petit Caucase et mer Noire.' },
+      'Arménie': { area: '29 743 km²', pop: '2,8 M', desc: 'Haut plateau du Caucase du Sud.' },
+      'Kazakhstan': { area: '2,72 M km²', pop: '19,6 M', desc: 'Immense steppe d’Asie centrale, de la Caspienne à l’Altaï.' },
+      'Ouzbékistan': { area: '447 400 km²', pop: '36,0 M', desc: 'Cœur historique de la Route de la Soie en Asie centrale.' },
+      'Turkménistan': { area: '488 100 km²', pop: '6,5 M', desc: 'Dominé par le désert du Karakoum.' },
+      'Kirghizistan': { area: '199 951 km²', pop: '7,0 M', desc: 'Montagnes du Tian Shan et lac Issyk-Koul.' },
+      'Tadjikistan': { area: '143 100 km²', pop: '10,1 M', desc: 'Dominé par le Pamir en Asie centrale.' },
+      'Afghanistan': { area: '652 230 km²', pop: '42,2 M', desc: 'Massifs de l’Hindou Kouch et vallées d’Asie centrale.' },
+      'Pakistan': { area: '881 913 km²', pop: '240 M', desc: 'Bassin de l’Indus, montagnes du Nord et mer d’Arabie.' },
+      'Inde': { area: '3,29 M km²', pop: '1,43 Md', desc: 'Sous-continent de l’Himalaya à l’océan Indien, plaines indo-gangétiques et Deccan.' },
+      'Népal': { area: '147 181 km²', pop: '30,9 M', desc: 'Entre plaine du Téraï et hauts sommets de l’Himalaya.' },
+      'Bhoutan': { area: '38 394 km²', pop: '0,8 M', desc: 'Royaume himalayen très montagneux.' },
+      'Bangladesh': { area: '147 570 km²', pop: '173 M', desc: 'Vaste delta du Gange et du Brahmapoutre.' },
+      'Sri Lanka': { area: '65 610 km²', pop: '22,0 M', desc: 'Île au sud-est de l’Inde, entre plaines côtières et hauts plateaux.' },
+      'Birmanie': { area: '676 578 km²', pop: '54,6 M', desc: 'Vallée de l’Irrawaddy encadrée de reliefs.' },
+      'Thaïlande': { area: '513 120 km²', pop: '71,8 M', desc: 'Plaine de la Chao Phraya, péninsule malaise et golfe de Thaïlande.' },
+      'Cambodge': { area: '181 035 km²', pop: '16,9 M', desc: 'Bassin du Mékong et lac Tonlé Sap.' },
+      'Laos': { area: '236 800 km²', pop: '7,6 M', desc: 'État montagneux d’Asie du Sud-Est traversé par le Mékong.' },
+      'Vietnam': { area: '331 212 km²', pop: '99,5 M', desc: 'Littoral étiré entre deltas du Fleuve Rouge et du Mékong.' },
+      'Malaisie': { area: '330 803 km²', pop: '34,3 M', desc: 'Répartie entre péninsule malaise et Bornéo.' },
+      'Indonésie': { area: '1,90 M km²', pop: '277 M', desc: 'Plus grand archipel du monde à cheval sur l’équateur.' },
+      'Timor oriental': { area: '14 874 km²', pop: '1,4 M', desc: 'Moitié orientale de l’île de Timor.' },
+      'Philippines': { area: '300 000 km²', pop: '117 M', desc: 'Archipel volcanique de l’ouest du Pacifique.' },
+      'Chine': { area: '9,60 M km²', pop: '1,41 Md', desc: 'Immense mosaïque de bassins, plateaux tibétains, déserts et façades maritimes.' },
+      'Taïwan': { area: '36 197 km²', pop: '23,9 M', desc: 'Île montagneuse au large des côtes est-asiatiques.' },
+      'Mongolie': { area: '1,56 M km²', pop: '3,4 M', desc: 'Hauts plateaux, steppes et désert de Gobi.' },
+      'Corée du Sud': { area: '100 210 km²', pop: '51,7 M', desc: 'Moitié sud de la péninsule coréenne, très urbanisée.' },
+      'Corée du Nord': { area: '120 538 km²', pop: '26,2 M', desc: 'Moitié nord montagneuse de la péninsule coréenne.' },
+      'Japon': { area: '377 975 km²', pop: '124 M', desc: 'Archipel volcanique et montagneux du Pacifique Nord.' },
+      'Australie': { area: '7,69 M km²', pop: '26,6 M', desc: 'Continent insulaire dominé par l’outback, bordé à l’est et au sud.' },
+      'Nouvelle-Zélande': { area: '268 021 km²', pop: '5,2 M', desc: 'Deux îles principales montagneuses au sud-ouest du Pacifique.' },
+      'Papouasie-Nouvelle-Guinée': { area: '462 840 km²', pop: '10,3 M', desc: 'Moitié orientale de la Nouvelle-Guinée, reliefs et forêts tropicales.' },
+      'Fidji': { area: '18 274 km²', pop: '0,9 M', desc: 'Archipel mélanésien du Pacifique Sud.' },
+      'Îles Salomon': { area: '28 896 km²', pop: '0,7 M', desc: 'Archipel mélanésien du Pacifique Sud-Ouest.' },
+      'Vanuatu': { area: '12 189 km²', pop: '0,3 M', desc: 'Archipel volcanique de Mélanésie.' },
+    };
 
     const FALLBACK_RELIEF = [
       { id: 'everest', nom: 'Everest', type: 'mont', region: 'asie', pays: 'Népal / Chine', massif: 'Himalaya', altitudeM: 8849, etat: 'n/a', lon: 86.925, lat: 27.9881, desc: 'Plus haut sommet émergé de la Terre.' },
@@ -645,17 +936,55 @@
 
     const PAYS_EN_FR = {
       'afghanistan': 'Afghanistan', 'albania': 'Albanie', 'algeria': 'Algérie', 'angola': 'Angola',
-      'argentina': 'Argentine', 'australia': 'Australie', 'austria': 'Autriche', 'belgium': 'Belgique',
-      'bolivia': 'Bolivie', 'brazil': 'Brésil', 'canada': 'Canada', 'chile': 'Chili', 'china': 'Chine',
-      'colombia': 'Colombie', 'dem. rep. congo': 'RD Congo', 'egypt': 'Égypte', 'ethiopia': 'Éthiopie',
-      'france': 'France', 'germany': 'Allemagne', 'greece': 'Grèce', 'india': 'Inde', 'indonesia': 'Indonésie',
-      'iran': 'Iran', 'italy': 'Italie', 'japan': 'Japon', 'kenya': 'Kenya', 'madagascar': 'Madagascar',
-      'mexico': 'Mexique', 'morocco': 'Maroc', 'netherlands': 'Pays-Bas', 'new zealand': 'Nouvelle-Zélande',
-      'nigeria': 'Nigeria', 'norway': 'Norvège', 'peru': 'Pérou', 'poland': 'Pologne', 'portugal': 'Portugal',
-      'russia': 'Russie', 'saudi arabia': 'Arabie saoudite', 'senegal': 'Sénégal', 'south africa': 'Afrique du Sud',
-      'south korea': 'Corée du Sud', 'spain': 'Espagne', 'sweden': 'Suède', 'switzerland': 'Suisse',
-      'tanzania': 'Tanzanie', 'thailand': 'Thaïlande', 'turkey': 'Turquie', 'united kingdom': 'Royaume-Uni',
-      'united states of america': 'États-Unis',
+      'antarctica': 'Antarctique', 'argentina': 'Argentine', 'armenia': 'Arménie', 'australia': 'Australie',
+      'austria': 'Autriche', 'azerbaijan': 'Azerbaïdjan', 'bangladesh': 'Bangladesh', 'belarus': 'Biélorussie',
+      'belgium': 'Belgique', 'belize': 'Belize', 'benin': 'Bénin', 'bhutan': 'Bhoutan', 'bolivia': 'Bolivie',
+      'bosnia and herz.': 'Bosnie-Herzégovine', 'bosnia and herzegovina': 'Bosnie-Herzégovine',
+      'botswana': 'Botswana', 'brazil': 'Brésil', 'bulgaria': 'Bulgarie', 'burkina faso': 'Burkina Faso',
+      'burundi': 'Burundi', 'burma': 'Birmanie', 'cambodia': 'Cambodge', 'cameroon': 'Cameroun',
+      'canada': 'Canada', 'central african rep.': 'Centrafrique', 'central african republic': 'Centrafrique',
+      'chad': 'Tchad', 'chile': 'Chili', 'china': 'Chine', 'colombia': 'Colombie', 'congo': 'Congo',
+      'costa rica': 'Costa Rica', 'croatia': 'Croatie', 'cuba': 'Cuba', 'cyprus': 'Chypre',
+      'czechia': 'Tchéquie', 'czech republic': 'Tchéquie', 'dem. rep. congo': 'RD Congo',
+      'democratic republic of the congo': 'RD Congo', 'denmark': 'Danemark', 'djibouti': 'Djibouti',
+      'dominican rep.': 'République dominicaine', 'dominican republic': 'République dominicaine',
+      'ecuador': 'Équateur', 'egypt': 'Égypte', 'el salvador': 'Salvador', 'eq. guinea': 'Guinée équatoriale',
+      'equatorial guinea': 'Guinée équatoriale', 'eritrea': 'Érythrée', 'estonia': 'Estonie',
+      'eswatini': 'Eswatini', 'ethiopia': 'Éthiopie', 'falkland is.': 'Îles Malouines', 'fiji': 'Fidji',
+      'finland': 'Finlande', 'france': 'France', 'gabon': 'Gabon', 'gambia': 'Gambie', 'georgia': 'Géorgie',
+      'germany': 'Allemagne', 'ghana': 'Ghana', 'greece': 'Grèce', 'greenland': 'Groenland',
+      'guatemala': 'Guatemala', 'guinea': 'Guinée', 'guinea-bissau': 'Guinée-Bissau', 'guyana': 'Guyana',
+      'haiti': 'Haïti', 'honduras': 'Honduras', 'hungary': 'Hongrie', 'iceland': 'Islande', 'india': 'Inde',
+      'indonesia': 'Indonésie', 'iran': 'Iran', 'iraq': 'Irak', 'ireland': 'Irlande', 'israel': 'Israël',
+      'italy': 'Italie', 'ivory coast': "Côte d'Ivoire", "cote d'ivoire": "Côte d'Ivoire",
+      'jamaica': 'Jamaïque', 'japan': 'Japon', 'jordan': 'Jordanie', 'kazakhstan': 'Kazakhstan',
+      'kenya': 'Kenya', 'kosovo': 'Kosovo', 'kuwait': 'Koweït', 'kyrgyzstan': 'Kirghizistan', 'laos': 'Laos',
+      'latvia': 'Lettonie', 'lebanon': 'Liban', 'lesotho': 'Lesotho', 'liberia': 'Liberia', 'libya': 'Libye',
+      'lithuania': 'Lituanie', 'luxembourg': 'Luxembourg', 'madagascar': 'Madagascar', 'malawi': 'Malawi',
+      'malaysia': 'Malaisie', 'mali': 'Mali', 'mauritania': 'Mauritanie', 'mexico': 'Mexique',
+      'moldova': 'Moldavie', 'mongolia': 'Mongolie', 'montenegro': 'Monténégro', 'morocco': 'Maroc',
+      'mozambique': 'Mozambique', 'myanmar': 'Birmanie', 'n. cyprus': 'Chypre du Nord', 'namibia': 'Namibie',
+      'nepal': 'Népal', 'netherlands': 'Pays-Bas', 'new caledonia': 'Nouvelle-Calédonie',
+      'new zealand': 'Nouvelle-Zélande', 'nicaragua': 'Nicaragua', 'niger': 'Niger', 'nigeria': 'Nigeria',
+      'north korea': 'Corée du Nord', 'north macedonia': 'Macédoine du Nord', 'norway': 'Norvège',
+      'oman': 'Oman', 'pakistan': 'Pakistan', 'palestine': 'Palestine', 'panama': 'Panama',
+      'papua new guinea': 'Papouasie-Nouvelle-Guinée', 'paraguay': 'Paraguay', 'peru': 'Pérou',
+      'philippines': 'Philippines', 'poland': 'Pologne', 'portugal': 'Portugal', 'puerto rico': 'Porto Rico',
+      'qatar': 'Qatar', 'republic of serbia': 'Serbie', 'republic of the congo': 'Congo',
+      'romania': 'Roumanie', 'russia': 'Russie', 'rwanda': 'Rwanda', 's. sudan': 'Soudan du Sud',
+      'saudi arabia': 'Arabie saoudite', 'senegal': 'Sénégal', 'serbia': 'Serbie',
+      'sierra leone': 'Sierra Leone', 'slovakia': 'Slovaquie', 'slovenia': 'Slovénie',
+      'solomon is.': 'Îles Salomon', 'solomon islands': 'Îles Salomon', 'somalia': 'Somalie',
+      'south africa': 'Afrique du Sud', 'south korea': 'Corée du Sud', 'south sudan': 'Soudan du Sud',
+      'spain': 'Espagne', 'sri lanka': 'Sri Lanka', 'sudan': 'Soudan', 'suriname': 'Suriname',
+      'swaziland': 'Eswatini', 'sweden': 'Suède', 'switzerland': 'Suisse', 'syria': 'Syrie',
+      'taiwan': 'Taïwan', 'tajikistan': 'Tadjikistan', 'tanzania': 'Tanzanie', 'thailand': 'Thaïlande',
+      'timor-leste': 'Timor oriental', 'togo': 'Togo', 'tunisia': 'Tunisie', 'turkey': 'Turquie',
+      'turkmenistan': 'Turkménistan', 'uganda': 'Ouganda', 'ukraine': 'Ukraine',
+      'united arab emirates': 'Émirats arabes unis', 'united kingdom': 'Royaume-Uni',
+      'united states of america': 'États-Unis', 'uruguay': 'Uruguay', 'uzbekistan': 'Ouzbékistan',
+      'vanuatu': 'Vanuatu', 'venezuela': 'Venezuela', 'vietnam': 'Vietnam', 'w. sahara': 'Sahara occidental',
+      'western sahara': 'Sahara occidental', 'yemen': 'Yémen', 'zambia': 'Zambie', 'zimbabwe': 'Zimbabwe',
     };
 
     const viewBox = { x: 0, y: 0, w: WIDTH, h: HEIGHT };
@@ -771,11 +1100,16 @@
     }
 
     function normalizeKey(str) {
-      return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
     }
 
+    const CAPITAL_BY_COUNTRY_KEY = new Map(CAPITALS.map((c) => [normalizeKey(c.pays), c]));
+
     function translateCountryName(props) {
-      for (const raw of [props.NAME_FR, props.name, props.NAME, props.admin]) {
+      for (const k of ['NAME_FR', 'name_fr', 'NAME_FRENCH', 'name_french']) {
+        if (props[k] && String(props[k]).trim()) return String(props[k]).trim();
+      }
+      for (const raw of [props.name, props.NAME, props.admin, props.ADMIN, props.sovereignt]) {
         if (!raw) continue;
         const hit = PAYS_EN_FR[normalizeKey(raw)];
         if (hit) return hit;
@@ -783,16 +1117,40 @@
       return props.name || props.NAME || props.admin || 'Pays';
     }
 
+    function findCapitalForCountry(pays) {
+      const candidates = [
+        pays.nom,
+        PAYS_EN_FR[normalizeKey(pays.properties?.name)],
+        PAYS_EN_FR[normalizeKey(pays.properties?.admin)],
+        PAYS_EN_FR[normalizeKey(pays.properties?.sovereignt)],
+      ].filter(Boolean);
+      for (const name of candidates) {
+        const hit = CAPITAL_BY_COUNTRY_KEY.get(normalizeKey(name));
+        if (hit) return hit;
+      }
+      return null;
+    }
+
     function detectHubTheme() {
       const urlTheme = new URLSearchParams(window.location.search).get('theme');
       if (urlTheme && ['dark', 'light', 'forest'].includes(urlTheme)) return urlTheme;
+      for (const key of ['hub-theme', 'hub_theme', 'hubLudiqueTheme', 'hub_ludique_theme', 'theme']) {
+        const val = localStorage.getItem(key);
+        if (!val) continue;
+        const clean = val.replace(/^"|"$/g, '').toLowerCase();
+        if (clean.includes('light') || clean.includes('clair')) return 'light';
+        if (clean.includes('forest') || clean.includes('foret') || clean.includes('forêt')) return 'forest';
+        if (clean.includes('dark') || clean.includes('sombre')) return 'dark';
+      }
       return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     }
 
     function applyTheme(pref) {
-      document.documentElement.dataset.theme = pref === 'hub' ? detectHubTheme() : pref;
+      const resolved = pref === 'hub' ? detectHubTheme() : pref;
+      document.documentElement.dataset.theme = resolved;
       localStorage.setItem(THEME_STORAGE_KEY, pref);
       selectTheme.value = pref;
+      document.getElementById('link-hub').href = `../index.html?theme=${encodeURIComponent(resolved)}`;
     }
 
     function starPath(cx, cy, outerR, innerR = outerR * 0.44) {
@@ -964,11 +1322,17 @@
       layerExplore.appendChild(star);
       updateScaling();
 
+      const info = COUNTRY_INFO[item.pays] || COUNTRY_INFO[item.nom] || null;
       promptTitleEl.textContent = item.nom;
-      promptSubEl.textContent = item.desc || `${item.pays || ''} (${REGION_LABELS[item.region] || ''})`;
+      promptSubEl.textContent = item.desc || info?.desc || `${item.pays || ''} (${REGION_LABELS[item.region] || ''})`;
 
       if (state.universe === 'capitals') {
-        setMetaBadges([['Capitale', item.ville], ['Pays', item.pays]]);
+        setMetaBadges([
+          ['Capitale', item.ville],
+          ['Pays', item.pays],
+          ['Superficie', info?.area || null],
+          ['Population', info?.pop || null],
+        ]);
       } else if (state.universe === 'relief') {
         setMetaBadges([
           ['Type', item.type],
@@ -997,13 +1361,23 @@
       layerCountries.querySelectorAll('.country.selected').forEach((el) => el.classList.remove('selected'));
       if (pathEl) pathEl.classList.add('selected');
 
-      const cap = CAPITALS.find((c) => normalizeKey(c.pays) === normalizeKey(pays.nom));
-      if (cap) showItemCard({ ...cap, nom: pays.nom });
-      else {
+      const cap = findCapitalForCountry(pays);
+      const info = COUNTRY_INFO[pays.nom] || (cap ? COUNTRY_INFO[cap.pays] : null);
+      const geoPop = Number(pays.properties?.POP_EST || pays.properties?.pop_est || 0);
+      const popText = info?.pop || (geoPop > 0 ? `${(geoPop / 1e6).toFixed(1).replace('.', ',')} M` : null);
+
+      if (cap) {
+        showItemCard({ ...cap, nom: pays.nom, desc: info?.desc || `Capitale : ${cap.ville} (${REGION_LABELS[cap.region] || ''}).` });
+        setMetaBadges([
+          ['Capitale', cap.ville],
+          ['Superficie', info?.area || null],
+          ['Population', popText],
+        ]);
+      } else {
         layerExplore.innerHTML = '';
         promptTitleEl.textContent = pays.nom;
-        promptSubEl.textContent = 'Territoire sans fiche détaillée.';
-        setMetaBadges([]);
+        promptSubEl.textContent = info?.desc || 'Territoire sans fiche détaillée.';
+        setMetaBadges([['Superficie', info?.area || null], ['Population', popText]]);
       }
     }
 
@@ -1064,10 +1438,7 @@
 
     function findHydroItemForFeature(props = {}) {
       const items = state.datasets.hydro || [];
-      const candidates = [props.hydro_id, props.id, props.name, props.NAME, props.name_en]
-        .map(normalizeKey)
-        .filter(Boolean);
-
+      const candidates = [props.hydro_id, props.id, props.name, props.NAME, props.name_en].map(normalizeKey).filter(Boolean);
       for (const raw of candidates) {
         if (HYDRO_ALIASES[raw]) {
           const aliased = items.find((it) => normalizeKey(it.id) === HYDRO_ALIASES[raw]);
@@ -1085,8 +1456,7 @@
 
     function indexHydroLines(scale, gj) {
       const map = new Map();
-      const items = state.datasets.hydro || [];
-      for (const item of items) {
+      for (const item of state.datasets.hydro || []) {
         if (item.geometry) {
           const lines = extractGeometryLines(item.geometry);
           if (lines.length) map.set(item.id, lines.map((line) => line.map(([lon, lat]) => ({ lon, lat }))));
@@ -1098,9 +1468,7 @@
         const lines = extractGeometryLines(f.geometry);
         if (!lines.length) continue;
         const existing = map.get(matched.id) || [];
-        for (const line of lines) {
-          existing.push(line.map(([lon, lat]) => ({ lon, lat })));
-        }
+        for (const line of lines) existing.push(line.map(([lon, lat]) => ({ lon, lat })));
         map.set(matched.id, existing);
       }
       state.hydroLinesByScale[scale] = map;
@@ -1126,7 +1494,6 @@
     async function ensureHydroScale(scale) {
       if (state.hydroGeo[scale]) return state.hydroGeo[scale];
       if (state.loadingHydroScale[scale]) return null;
-
       const url = scale === 50 ? HYDRO_50_URL : HYDRO_110_URL;
       state.loadingHydroScale[scale] = true;
       try {
@@ -1157,7 +1524,6 @@
         const isLake = geomType.includes('Polygon');
         if (state.typeFilter === 'fleuve' && isLake) continue;
         if (state.typeFilter === 'lac' && !isLake) continue;
-
         const d = geometryToPath(f.geometry, isLake);
         if (!d) continue;
 
@@ -1210,18 +1576,15 @@
         state.activeHydroScale = null;
         return;
       }
-
       const zoom = WIDTH / viewBox.w;
       const desired = pickTargetHydroScale(zoom);
       if (!force && desired === state.activeHydroScale && layerHydroShapes.childElementCount > 0) return;
-
       let gj = state.hydroGeo[desired] || await ensureHydroScale(desired);
       if (!gj && desired === 50) gj = state.hydroGeo[110] || await ensureHydroScale(110);
       if (!gj) {
         renderFallbackHydroShapes();
         return;
       }
-
       indexHydroLines(desired, gj);
       layerHydroShapes.replaceChildren(buildHydroFragment(gj));
       state.activeHydroScale = desired;
@@ -1279,6 +1642,19 @@
       localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(stats));
     }
 
+    function syncHubProgress() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(HUB_PROGRESS_KEY)) || {};
+        const mastered = { ...(raw.mastered || {}) };
+        const scores = { ...(raw.scores || {}) };
+        const errors = { ...(raw.errors || {}) };
+        mastered.worldmap = Math.max(mastered.worldmap || 0, state.solvedIds.size);
+        scores.worldmap = Math.max(scores.worldmap || 0, state.score);
+        errors.worldmap = state.errors;
+        localStorage.setItem(HUB_PROGRESS_KEY, JSON.stringify({ ...raw, mastered, scores, errors }));
+      } catch {}
+    }
+
     function recordSessionStats() {
       if (state.sessionRecorded) return;
       state.sessionRecorded = true;
@@ -1293,10 +1669,11 @@
         const count = state.distanceDistances.length;
         stats.distanceSumKm += state.totalKm;
         stats.distanceCount += count;
-        stats.correct += state.distanceDistances.filter((d) => d <= 350).length;
+        stats.correct += state.distanceDistances.filter((d) => d <= 250).length;
         stats.attempts += count;
       }
       saveStats(stats);
+      syncHubProgress();
     }
 
     function renderStatsModal() {
@@ -1308,15 +1685,22 @@
       document.getElementById('hist-avg-km').textContent = avgKm !== null ? `${avgKm.toLocaleString('fr-FR')} km` : '—';
       document.getElementById('hist-best-score').textContent = String(stats.bestScore);
       const mistakesEl = document.getElementById('session-mistakes');
-      mistakesEl.textContent = state.mistakes.length ? `Erreurs : ${state.mistakes.join(', ')}` : 'Aucune erreur enregistrée sur cette série.';
+      if (!state.mistakes.length) {
+        mistakesEl.textContent = 'Aucune erreur enregistrée sur cette série.';
+      } else {
+        const counts = new Map();
+        for (const m of state.mistakes) counts.set(m, (counts.get(m) || 0) + 1);
+        mistakesEl.innerHTML = '<strong>Erreurs de la série :</strong> ' +
+          Array.from(counts.entries()).map(([v, n]) => `${v} (×${n})`).join(', ');
+      }
     }
 
     function updateHudStats() {
       const poolCount = getRegionPool().length;
       if (state.mode === 'targets') {
-        statLbl1.innerHTML = `Restant <strong>${state.queue.length}</strong>`;
-        statLbl2.innerHTML = `Score <strong>${state.score}</strong>`;
-        statLbl3.innerHTML = `Erreurs <strong>${state.errors}</strong>`;
+        statLbl1.innerHTML = `Restant <strong id="stat-remaining">${state.queue.length}</strong>`;
+        statLbl2.innerHTML = `Score <strong id="stat-score">${state.score}</strong>`;
+        statLbl3.innerHTML = `Erreurs <strong id="stat-errors">${state.errors}</strong>`;
       } else if (state.mode === 'distance') {
         const roundNum = Math.min(state.distanceRound + 1, state.queue.length || DISTANCE_ROUNDS);
         statLbl1.innerHTML = `Manche <strong>${roundNum}/${state.queue.length || DISTANCE_ROUNDS}</strong>`;
@@ -1325,7 +1709,7 @@
       } else {
         statLbl1.innerHTML = `Entités <strong>${poolCount}</strong>`;
         statLbl2.innerHTML = `Pays <strong>${state.pays.length}</strong>`;
-        statLbl3.innerHTML = `Univers <strong>${selectUniverse.selectedOptions[0].textContent}</strong>`;
+        statLbl3.innerHTML = `Fiches <strong>${Object.keys(COUNTRY_INFO).length}</strong>`;
       }
     }
 
@@ -1381,6 +1765,7 @@
         state.score += 100;
         state.queue.shift();
         if (starEl?.classList) starEl.classList.add('solved');
+        syncHubProgress();
         nextTargetRound(`Bravo : ${target.nom}`);
       } else {
         state.errors += 1;
@@ -1390,7 +1775,9 @@
           setTimeout(() => starEl.classList.remove('wrong-flash'), 450);
         }
         const missed = state.queue.shift();
-        state.queue.splice(Math.min(state.queue.length, 2), 0, missed);
+        const insertAt = Math.min(state.queue.length, 2 + Math.floor(Math.random() * 3));
+        state.queue.splice(insertAt, 0, missed);
+        syncHubProgress();
         nextTargetRound(`Raté : c'était ${clickedItem.nom}`);
       }
     }
@@ -1446,7 +1833,6 @@
       state.score = 0;
       state.mistakes = [];
       state.sessionRecorded = false;
-      renderTargetStars();
       loadDistanceRound();
     }
 
@@ -1458,8 +1844,9 @@
       if (state.distanceRound >= state.queue.length) {
         state.currentItem = null;
         recordSessionStats();
+        const avg = state.distanceDistances.length ? Math.round(state.totalKm / state.distanceDistances.length) : 0;
         promptTitleEl.textContent = `Score final : ${state.score.toLocaleString('fr-FR')} pts`;
-        promptSubEl.textContent = `Distance cumulée : ${Math.round(state.totalKm).toLocaleString('fr-FR')} km.`;
+        promptSubEl.textContent = `Distance cumulée : ${Math.round(state.totalKm).toLocaleString('fr-FR')} km (moy. ${avg.toLocaleString('fr-FR')} km).`;
         return;
       }
       state.currentItem = state.queue[state.distanceRound];
@@ -1483,11 +1870,11 @@
           : haversineKm(coords, target)
       );
       const diffFactor = state.difficulty === 'hard' ? 1.25 : state.difficulty === 'normal' ? 1.1 : 1.0;
-      const pts = Math.round(5000 * Math.exp(-distKm / 2400) * diffFactor);
+      const pts = Math.round(5000 * Math.exp(-distKm / 2200) * diffFactor);
       state.distanceDistances.push(distKm);
       state.totalKm += distKm;
       state.score += pts;
-      if (distKm > 450) {
+      if (distKm > 400) {
         state.errors += 1;
         state.mistakes.push(`${target.nom} (${distKm} km)`);
       }
@@ -1568,6 +1955,7 @@
 
     svgEl.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
+      try { svgEl.setPointerCapture(e.pointerId); } catch {}
       state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       state.wasDrag = false;
       if (state.pointers.size === 1) {
@@ -1624,6 +2012,7 @@
         state.dragStartClient = null;
         state.dragStartVb = null;
         state.pinchStartVb = null;
+        setTimeout(() => { state.wasDrag = false; }, 0);
       }
     }
 
@@ -1637,10 +2026,7 @@
     }, { passive: false });
 
     svgEl.addEventListener('click', (e) => {
-      if (state.wasDrag) {
-        state.wasDrag = false;
-        return;
-      }
+      if (state.wasDrag) { state.wasDrag = false; return; }
       if (state.mode === 'distance') {
         const pt = clientToSvg(e.clientX, e.clientY);
         handleDistanceGuess(unproject(pt.x, pt.y), e.clientX, e.clientY);
@@ -1665,32 +2051,15 @@
       btnCountryLabels.textContent = `Pays/Villes : ${state.showCountryLabels ? 'ON' : 'OFF'}`;
     });
 
-    selectUniverse.addEventListener('change', (e) => {
-      state.universe = e.target.value;
-      startCurrentModeSeries();
-    });
-
-    selectType.addEventListener('change', (e) => {
-      state.typeFilter = e.target.value;
-      startCurrentModeSeries();
-    });
-
-    selectMode.addEventListener('change', (e) => {
-      state.mode = e.target.value;
-      startCurrentModeSeries();
-    });
-
-    selectDifficulty.addEventListener('change', (e) => {
-      state.difficulty = e.target.value;
-      if (state.mode === 'distance') startDistanceSeries();
-    });
-
-    selectRegion.addEventListener('change', (e) => {
-      focusRegion(e.target.value);
-      startCurrentModeSeries();
-    });
-
+    selectUniverse.addEventListener('change', (e) => { state.universe = e.target.value; startCurrentModeSeries(); });
+    selectType.addEventListener('change', (e) => { state.typeFilter = e.target.value; startCurrentModeSeries(); });
+    selectMode.addEventListener('change', (e) => { state.mode = e.target.value; startCurrentModeSeries(); });
+    selectDifficulty.addEventListener('change', (e) => { state.difficulty = e.target.value; if (state.mode === 'distance') startDistanceSeries(); });
+    selectRegion.addEventListener('change', (e) => { focusRegion(e.target.value); startCurrentModeSeries(); });
     selectTheme.addEventListener('change', (e) => applyTheme(e.target.value));
+    window.addEventListener('storage', (e) => {
+      if (selectTheme.value === 'hub' && e.key && e.key.includes('theme')) applyTheme('hub');
+    });
 
     btnSkip.addEventListener('click', () => {
       if (!state.currentItem) return;
@@ -1722,11 +2091,7 @@
       startCurrentModeSeries();
     });
 
-    btnStats.addEventListener('click', () => {
-      renderStatsModal();
-      statsModal.classList.add('open');
-    });
-
+    btnStats.addEventListener('click', () => { renderStatsModal(); statsModal.classList.add('open'); });
     document.getElementById('btn-close-stats').addEventListener('click', () => statsModal.classList.remove('open'));
     document.getElementById('btn-reset-stats').addEventListener('click', () => {
       localStorage.removeItem(STATS_STORAGE_KEY);
@@ -1745,9 +2110,10 @@
         state.pays = features.map((f, i) => {
           const props = f.properties || {};
           return {
-            id: props.ISO_A3 || f.id || `PAYS_${i + 1}`,
+            id: props.ISO_A3 || props.iso_a3 || props.ADM0_A3 || f.id || `PAYS_${i + 1}`,
             nom: translateCountryName(props),
             geometry: f.geometry,
+            properties: props,
           };
         });
 
