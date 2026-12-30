@@ -2,54 +2,67 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Éco-Enquêteur — Sciences &amp; Nature</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sciences &amp; Nature — Radar &amp; Intrus</title>
   <style>
     :root {
-      --bg: #08111e;
-      --panel: #122036;
-      --card: #0c1728;
-      --text: #f8fafc;
+      --bg: #e4ddd0;
+      --panel: #efe9dd;
+      --card: #f7f3eb;
+      --text: #2a241d;
+      --muted: #6c6256;
+      --accent: #b83b2a;
+      --ok: #2e6f40;
+      --err: #b91c1c;
+      --border: rgba(76, 63, 48, 0.22);
+      --pill: #e5ddd0;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #101622;
+      --panel: #172133;
+      --card: #1d293e;
+      --text: #f1f5f9;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --err: #ef4444;
+      --accent: #e05a47;
+      --ok: #4ade80;
+      --err: #f87171;
       --border: rgba(148, 163, 184, 0.22);
+      --pill: #111927;
     }
 
     :root[data-theme="light"] {
-      --bg: #eaf1f6;
+      --bg: #eef2f6;
       --panel: #ffffff;
-      --card: #f4f8fb;
+      --card: #f8fafc;
       --text: #0f172a;
       --muted: #475569;
-      --accent: #0284c7;
-      --ok: #16a34a;
-      --warn: #d97706;
+      --accent: #c2410c;
+      --ok: #15803d;
       --err: #dc2626;
-      --border: rgba(15, 23, 42, 0.16);
+      --border: rgba(15, 23, 42, 0.14);
+      --pill: #f1f5f9;
     }
 
     :root[data-theme="forest"] {
-      --bg: #071410;
-      --panel: #10241d;
-      --card: #0a1914;
+      --bg: #0c1814;
+      --panel: #142620;
+      --card: #1a3129;
       --text: #ecfdf5;
-      --muted: #86efac;
+      --muted: #95b8a8;
       --accent: #34d399;
       --ok: #4ade80;
-      --warn: #fbbf24;
       --err: #f87171;
-      --border: rgba(134, 239, 172, 0.22);
+      --border: rgba(134, 239, 172, 0.2);
+      --pill: #0f1f19;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--accent) 14%, transparent), var(--bg) 55%);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
       min-height: 100dvh;
       display: flex;
@@ -57,600 +70,555 @@
     }
 
     header {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.55rem 0.8rem;
       background: var(--panel);
       border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .controls, .hud-stats {
+    .nav-group, .hud-group {
       display: flex;
       flex-wrap: wrap;
       gap: 0.4rem;
       align-items: center;
     }
 
-    button, select, a.btn {
+    a.btn, button, select {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 0.55rem;
-      padding: 0.38rem 0.62rem;
+      border-radius: 0.48rem;
+      padding: 0.38rem 0.68rem;
       font-size: 0.82rem;
+      font-weight: 600;
       text-decoration: none;
       cursor: pointer;
     }
 
     button.active {
+      background: var(--accent);
       border-color: var(--accent);
-      background: color-mix(in srgb, var(--accent) 20%, var(--card));
+      color: #fff;
     }
 
     .pill {
-      background: var(--card);
+      background: var(--pill);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 0.25rem 0.65rem;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
     .pill strong { color: var(--text); }
 
     main {
-      width: min(1180px, 100%);
+      width: min(980px, 100%);
       margin: 0 auto;
-      padding: 0.9rem;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 0.9rem;
+      padding: 1.1rem 1rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
       flex: 1;
     }
 
-    @media (max-width: 880px) {
-      main { grid-template-columns: 1fr; }
-    }
-
-    .panel {
+    .arena {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 0.9rem;
-      padding: 0.95rem;
+      padding: 1rem 1.1rem;
       display: flex;
       flex-direction: column;
-      gap: 0.8rem;
+      gap: 0.9rem;
     }
 
-    .case-tag {
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      font-weight: 700;
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
-    h1, h2 { margin: 0; }
-    h1 { font-size: 1.22rem; }
-    h2 { font-size: 1rem; }
-
-    .case-desc {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.48;
-      font-size: 0.92rem;
+    .timer-track {
+      flex: 1;
+      min-width: 180px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
     }
 
-    .meter-wrap {
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--accent);
+      transition: width 0.2s linear;
+    }
+
+    h1 { margin: 0; font-size: 1.25rem; }
+    .sub { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.88rem; }
+
+    .clues {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .clue-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.35rem 0.6rem;
+      font-size: 0.82rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .game-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.9rem;
+      text-align: left;
       display: flex;
       flex-direction: column;
       gap: 0.3rem;
+      transition: transform 0.1s ease, border-color 0.1s ease;
     }
 
-    .meter-head {
+    .game-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .game-card.ok {
+      border-color: var(--ok);
+      background: color-mix(in srgb, var(--ok) 14%, var(--card));
+    }
+
+    .game-card.ko {
+      border-color: var(--err);
+      background: color-mix(in srgb, var(--err) 14%, var(--card));
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .card-title { font-size: 1rem; font-weight: 700; }
+    .card-detail { font-size: 0.82rem; color: var(--muted); }
+
+    .toast {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.88rem;
+      min-height: 2.6rem;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--muted);
+      gap: 0.75rem;
     }
 
-    .meter {
-      height: 10px;
-      border-radius: 999px;
-      background: var(--card);
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .meter > div {
-      height: 100%;
-      width: 50%;
-      background: linear-gradient(90deg, var(--warn), var(--accent), var(--ok));
-      transition: width 0.35s ease;
-    }
-
-    .choices {
-      display: grid;
-      gap: 0.5rem;
-    }
-
-    .choice-btn {
-      text-align: left;
-      padding: 0.72rem 0.82rem;
-      border-radius: 0.7rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-    }
-
-    .choice-btn:hover { transform: translateX(2px); border-color: var(--accent); }
-    .choice-btn.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 18%, var(--card)); }
-    .choice-btn.ko { border-color: var(--err); background: color-mix(in srgb, var(--err) 18%, var(--card)); }
-
-    .intervention-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 0.75rem;
-      padding: 0.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    input[type="range"] { width: 100%; accent-color: var(--accent); }
-
-    .svg-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 0.75rem;
-      padding: 0.6rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    svg.cut { width: 100%; height: 220px; display: block; border-radius: 0.5rem; }
-
-    .strata {
-      cursor: pointer;
-      stroke: rgba(15, 23, 42, 0.55);
-      stroke-width: 1.2;
-      opacity: 0.86;
-      transition: opacity 0.15s ease, stroke-width 0.15s ease;
-    }
-
-    .strata:hover, .strata.picked {
-      opacity: 1;
-      stroke: var(--accent);
-      stroke-width: 2.6;
-    }
-
-    .strata-txt {
-      fill: #f8fafc;
-      font-size: 12px;
-      font-weight: 700;
-      pointer-events: none;
-      paint-order: stroke;
-      stroke: rgba(15, 23, 42, 0.88);
-      stroke-width: 3px;
-    }
-
-    .log {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 0.75rem;
-      padding: 0.75rem;
-      font-size: 0.86rem;
-      line-height: 1.45;
-      color: var(--muted);
-    }
-
-    .log strong { color: var(--text); }
-
-    .footer-actions {
+    .actions {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
-      margin-top: auto;
-    }
-
-    #btn-next {
-      border-color: var(--accent);
-      background: color-mix(in srgb, var(--accent) 22%, var(--card));
-      font-weight: 700;
+      flex-wrap: wrap;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="controls">
-      <a class="btn" href="./carte-monde.html">Atlas</a>
-      <button id="mode-cases" type="button" class="active">Enquêtes</button>
-      <button id="mode-duel" type="button">Duel d’échelles</button>
+    <div class="nav-group">
+      <a class="btn" id="link-hub" href="../index.html">← Hub</a>
+      <button id="btn-mode-intruder" type="button" class="active">Chasse à l'intrus</button>
+      <button id="btn-mode-radar" type="button">Radar de biome</button>
       <select id="select-theme" aria-label="Thème">
-        <option value="hub">Thème : Hub</option>
-        <option value="dark">Thème : Sombre</option>
-        <option value="light">Thème : Clair</option>
-        <option value="forest">Thème : Forêt</option>
+        <option value="parchemin">Parchemin</option>
+        <option value="light">Clair</option>
+        <option value="dark">Sombre</option>
+        <option value="forest">Forêt</option>
       </select>
     </div>
-    <div class="hud-stats">
-      <span class="pill">Score <strong id="stat-score">0</strong></span>
-      <span class="pill">Série <strong id="stat-streak">0</strong></span>
-      <span class="pill">Cas <strong id="stat-idx">1/6</strong></span>
+
+    <div class="hud-group">
+      <span class="pill">Score <strong id="hud-score">0</strong></span>
+      <span class="pill">Combo <strong id="hud-combo">x1</strong></span>
+      <span class="pill">Maîtrise <strong id="hud-mastered">0/80</strong></span>
     </div>
   </header>
 
   <main>
-    <section class="panel" id="panel-play">
-      <div class="case-tag" id="case-tag">Terrain • Enquête</div>
-      <h1 id="case-title">Chargement...</h1>
-      <p class="case-desc" id="case-desc"></p>
-
-      <div class="meter-wrap">
-        <div class="meter-head">
-          <span>Résilience du milieu</span>
-          <strong id="resilience-pct">50%</strong>
+    <section class="arena">
+      <div class="top-bar">
+        <div class="timer-track" aria-hidden="true">
+          <div class="timer-fill" id="timer-fill"></div>
         </div>
-        <div class="meter"><div id="resilience-bar"></div></div>
+        <span class="pill">Temps <strong id="hud-time">18s</strong></span>
       </div>
 
-      <div class="choices" id="choices"></div>
-
-      <div class="intervention-box" id="intervention-box">
-        <div class="meter-head">
-          <span id="intervention-label">Dosage d’intervention</span>
-          <strong id="intervention-val">50%</strong>
-        </div>
-        <input id="intervention-slider" type="range" min="0" max="100" value="50" />
-        <small id="intervention-hint" style="color:var(--muted)"></small>
+      <div>
+        <h1 id="round-title">Chargement…</h1>
+        <p class="sub" id="round-sub"></p>
       </div>
 
-      <div class="footer-actions">
-        <span id="case-status" style="font-size:0.82rem;color:var(--muted)">1. Clique la strate • 2. Choisis le mécanisme</span>
-        <button id="btn-next" type="button">Cas suivant →</button>
+      <div class="clues" id="clues"></div>
+      <div class="cards-grid" id="cards-grid"></div>
+
+      <div class="toast">
+        <span id="toast-text">Réponds vite pour garder ton multiplicateur.</span>
+        <span id="round-counter" class="sub"></span>
+      </div>
+
+      <div class="actions">
+        <div class="nav-group">
+          <button id="btn-hint" type="button">Indice (-25 pts)</button>
+          <button id="btn-reset-run" type="button">Nouvelle partie</button>
+        </div>
+        <button id="btn-next" type="button" class="active" disabled>Manche suivante →</button>
       </div>
     </section>
-
-    <aside class="panel">
-      <h2>Coupe interactive (clique une strate)</h2>
-      <div class="svg-box">
-        <svg class="cut" id="cut-svg" viewBox="0 0 440 220" aria-label="Coupe de terrain"></svg>
-        <div id="strata-note" style="font-size:0.82rem;color:var(--muted)"></div>
-      </div>
-      <div class="log" id="log">
-        <strong>Carnet de terrain :</strong> chaque bonne lecture de strate + mécanisme alimente ton multiplicateur de série.
-      </div>
-    </aside>
   </main>
 
   <script>
-    const THEME_KEY = 'map_monde_theme_pref';
+    const THEME_KEY = 'hub_ludique_theme';
+    const PROGRESS_KEY = 'hub_ludique_progress_v1';
+    const ROUND_SECONDS = 18;
 
-    const STRATA_PROFILES = {
-      soil: [
-        { id: 'O', label: 'Horizon O — Litière & humus vivant', y: 8, h: 36, color: '#3b2b1e', note: 'Protège l’impact des gouttes et nourrit la faune épigée.' },
-        { id: 'A', label: 'Horizon A — Sol structuré & racines', y: 44, h: 46, color: '#5c4033', note: 'Porosité, agrégats et échanges racinaires/mycorhiziens.' },
-        { id: 'E', label: 'Horizon E — Lessivage / percolation', y: 90, h: 38, color: '#64748b', note: 'Zone d’entraînement vertical quand le couvert manque.' },
-        { id: 'B', label: 'Horizon B — Accumulation & réserve', y: 128, h: 48, color: '#9a3412', note: 'Retient argiles, oxydes et eau ; peut compacter si piétiné.' },
-        { id: 'C', label: 'Horizon C — Roche altérée / nappe', y: 176, h: 36, color: '#334155', note: 'Transition vers le substrat et alimentation des sources.' },
-      ],
-      altitude: [
-        { id: 'nival', label: 'Étage nival — Glaces & névés', y: 8, h: 44, color: '#475569', note: 'Réservoir solide saisonnier ; fonte retardée.' },
-        { id: 'alpin', label: 'Étage alpin — Pelouses & tourbières', y: 52, h: 46, color: '#0284c7', note: 'Éponge d’altitude sensible au piétinement et au gel.' },
-        { id: 'subalpin', label: 'Étage subalpin — Résineux & pentes', y: 98, h: 58, color: '#15803d', note: 'Freine le ruissellement et stabilise les versants.' },
-        { id: 'collineen', label: 'Vallée & piémont — Sols profonds', y: 156, h: 56, color: '#4d7c0f', note: 'Zone d’accumulation sédimentaire et de cultures.' },
-      ],
-    };
-
-    const CASES = [
+    const INTRUDER_PACKS = [
       {
-        tag: 'Hydrologie & Sols',
-        title: 'Coulée boueuse après un orage d’été',
-        desc: 'Sur un versant labouré à nu, 40 mm tombent en une heure. L’eau ruisselle en surface au lieu de s’infiltrer.',
-        profile: 'soil',
-        targetStrata: 'O',
-        options: [
-          { label: 'Battance de surface par absence de litière/couvert', ok: true, why: 'Sans horizon O ni couvert, l’impact des gouttes colmate les pores.' },
-          { label: 'Évaporation trop rapide dans la roche mère', ok: false, why: 'L’évaporation ne déclenche pas un ruissellement de surface.' },
-          { label: 'Refroidissement de la nappe phréatique', ok: false, why: 'La nappe n’explique pas la déstructuration en surface.' },
+        id: 'int-1',
+        context: 'Tourbière boréale active',
+        cards: [
+          { label: 'Sphaignes', tag: 'Flore', detail: 'Mousses gorgées d’eau' },
+          { label: 'Sol engorgé & acide', tag: 'Sol', detail: 'Décomposition lente' },
+          { label: 'Débris ligneux', tag: 'Matière', detail: 'Accumulation de tourbe' },
+          { label: 'Récif corallien', tag: 'Intrus', detail: 'Eau chaude salée & lumière vive', intruder: true },
         ],
-        intervention: 'Couverture hivernale / paillage',
-        hint: 'Vise 70–90% pour protéger l’horizon O sans asphyxier le semis.',
-        idealRange: [65, 95],
+        why: 'Un récif corallien exige une eau marine chaude et claire, à l’opposé d’une tourbière acide.',
       },
       {
-        tag: 'Écologie du sol',
-        title: 'Verger qui jaunit malgré un arrosage régulier',
-        desc: 'Les feuilles jaunissent en plaques et la croissance ralentit après un tassement répété des inter-rangs.',
-        profile: 'soil',
-        targetStrata: 'A',
-        options: [
-          { label: 'Asphyxie racinaire & rupture des échanges (compactage)', ok: true, why: 'Un sol tassé chasse l’oxygène et limite l’exploration racinaire.' },
-          { label: 'Excès de rayonnement infrarouge nocturne', ok: false, why: 'Le symptôme dominant ici est édaphique, pas radiatif.' },
-          { label: 'Minéralisation instantanée de l’horizon C', ok: false, why: 'La roche mère ne se minéralise pas ainsi.' },
+        id: 'int-2',
+        context: 'Étage nival (> 3 200 m)',
+        cards: [
+          { label: 'Gel quasi continu', tag: 'Climat', detail: 'Fonte estivale brève' },
+          { label: 'Lichens crustacés', tag: 'Vie', detail: 'Accrochés sur la roche' },
+          { label: 'Névés & névé-glace', tag: 'Hydro', detail: 'Réservoir solide tardif' },
+          { label: 'Forêt de hêtres', tag: 'Intrus', detail: 'Canopée tempérée dense', intruder: true },
         ],
-        intervention: 'Enherbement maîtrisé + décompactage doux',
-        hint: 'Un dosage moyen-haut (55–85%) restaure la structure sans casser les racines.',
-        idealRange: [55, 85],
+        why: 'Les hêtraies ne montent pas au-dessus de la limite thermique des arbres.',
       },
       {
-        tag: 'Montagne & Cryosphère',
-        title: 'Crues éclairs plus sèches l’été en vallée',
-        desc: 'Les hivers sont plus courts : la neige fond tôt au printemps et les débits chutent dès juillet.',
-        profile: 'altitude',
-        targetStrata: 'nival',
-        options: [
-          { label: 'Perte du tampon nival (stockage tardif réduit)', ok: true, why: 'Moins de neige persistante = moins de soutien d’étiage estival.' },
-          { label: 'Capture totale des rivières par l’horizon B', ok: false, why: 'L’horizon B est un horizon de sol, pas un détournement fluvial.' },
-          { label: 'Augmentation de la salinité des glaciers', ok: false, why: 'Les glaciers d’altitude sont d’eau douce.' },
+        id: 'int-3',
+        context: 'Sol brun de vallée alluviale',
+        cards: [
+          { label: 'Vers de terre anéciques', tag: 'Faune', detail: 'Galeries verticales' },
+          { label: 'Humus doux', tag: 'Horizon A', detail: 'Mélange argilo-humique' },
+          { label: 'Limons fertiles', tag: 'Sédiment', detail: 'Dépôts de crue' },
+          { label: 'Dunes vives arides', tag: 'Intrus', detail: 'Zéro réserve hydrique', intruder: true },
         ],
-        intervention: 'Restauration zones humides & ripisylves',
-        hint: 'Vise 60–90% pour ralentir l’onde de crue en aval.',
-        idealRange: [60, 90],
+        why: 'Un sol alluvial de vallée repose sur des apports hydriques et une vie biologique active.',
       },
       {
-        tag: 'Zones humides',
-        title: 'Tourbière qui se met à libérer du CO₂',
-        desc: 'Un fossé de drainage ancien a abaissé le niveau d’eau de 60 cm sur le plateau.',
-        profile: 'soil',
-        targetStrata: 'O',
-        options: [
-          { label: 'Oxygénation de la tourbe → minéralisation accélérée', ok: true, why: 'L’air relance la décomposition microbienne d’un stock millénaire.' },
-          { label: 'Cristallisation du carbone en horizon C', ok: false, why: 'Le drainage oxyde la matière organique au lieu de la minéraliser.' },
-          { label: 'Déplacement tectonique de la nappe', ok: false, why: 'C’est un déséquilibre hydrique local.' },
+        id: 'int-4',
+        context: 'Abysses océaniques (> 3 000 m)',
+        cards: [
+          { label: 'Obscurité totale', tag: 'Lumière', detail: 'Aucune photosynthèse' },
+          { label: 'Forte pression', tag: 'Physique', detail: '> 300 bars' },
+          { label: 'Sources hydrothermales', tag: 'Énergie', detail: 'Chimiosynthèse locale' },
+          { label: 'Prairie de fauchage', tag: 'Intrus', detail: 'Pollinisation diurne', intruder: true },
         ],
-        intervention: 'Remontée de nappe / seuils doux',
-        hint: 'Vise 75–100% pour ré-saturer durablement la tourbe.',
-        idealRange: [75, 100],
+        why: 'Sans lumière solaire directe, aucune prairie terrestre ne peut s’installer en zone bathyale.',
       },
       {
-        tag: 'Biogéochimie',
-        title: 'Source de piémont trouble après pluie',
-        desc: 'L’eau sort chargée en argiles fines à chaque épisode cévenol ou orageux.',
-        profile: 'altitude',
-        targetStrata: 'subalpin',
-        options: [
-          { label: 'Connexion rapide versant → drain sans filtre', ok: true, why: 'Sans couvert forestier/haies continues, les particules gagnent vite le réseau.' },
-          { label: 'Condensation directe dans les galeries', ok: false, why: 'La turbidité provient de l’érosion mécanique.' },
-          { label: 'Photosynthèse souterraine excessive', ok: false, why: 'Il n’y a pas de photosynthèse à l’obscurité.' },
+        id: 'int-5',
+        context: 'Toundra arctique',
+        cards: [
+          { label: 'Pergélisol', tag: 'Sous-sol', detail: 'Gel profond pluriannuel' },
+          { label: 'Arbustes nains', tag: 'Flore', detail: 'Port plaqué au vent' },
+          { label: 'Migrations estivales', tag: 'Faune', detail: 'Pic d’insectes bref' },
+          { label: 'Mangrove équatoriale', tag: 'Intrus', detail: 'Palétuviers & marées chaudes', intruder: true },
         ],
-        intervention: 'Continuité bocagère & bandes tampons',
-        hint: 'Vise 60–85% pour filtrer les sédiments.',
-        idealRange: [60, 85],
+        why: 'Les mangroves sont des écosystèmes littoraux tropicaux incompatibles avec le pergélisol.',
       },
       {
-        tag: 'Échelles de temps',
-        title: 'Parcelle abandonnée : pourquoi la forêt met des décennies ?',
-        desc: 'Dix ans après l’arrêt de la culture, des ligneux pionniers percent mais la futaie mature tarde.',
-        profile: 'soil',
-        targetStrata: 'B',
-        options: [
-          { label: 'Reconstruction lente des sols, symbioses & successions', ok: true, why: 'La pédogenèse et les cortèges forestiers suivent des rythmes longs.' },
-          { label: 'Absence totale de graines dans l’atmosphère', ok: false, why: 'La dispersion anémochore et ornithochore existe.' },
-          { label: 'Blocage magnétique des semis', ok: false, why: 'Aucun lien géomagnétique.' },
+        id: 'int-6',
+        context: 'Canyon calcaire karstique',
+        cards: [
+          { label: 'Dissolution du CaCO₃', tag: 'Chimie', detail: 'Eau légèrement acide' },
+          { label: 'Pertes & résurgences', tag: 'Hydro', detail: 'Réseau souterrain' },
+          { label: 'Lapiaz creusés', tag: 'Relief', detail: 'Cannelures de ruissellement' },
+          { label: 'Coulée basaltique fraîche', tag: 'Intrus', detail: 'Volcanisme effusif', intruder: true },
         ],
-        intervention: 'Accompagnement doux (îlots de sénescence)',
-        hint: 'Vise 40–75% : laisser faire la dynamique sans sur-intervenir.',
-        idealRange: [40, 75],
+        why: 'Le karst caractérise les roches carbonatées solubles, pas un empilement de coulées volcaniques.',
       },
     ];
 
-    const DUELS = [
-      { a: 'Former 1 cm d’humus forestier', b: 'Séjour moyen d’une molécule d’eau dans l’air', pick: 'a', why: 'Quelques siècles (voire plus) pour 1 cm de sol, contre ~9 jours dans l’atmosphère.' },
-      { a: 'Profondeur max. du lac Baïkal (~1 642 m)', b: 'Hauteur du Mont Blanc (~4 806 m)', pick: 'b', why: 'Le Mont Blanc dépasse d’environ 3,1 km la profondeur maximale du Baïkal.' },
-      { a: 'Âge des plus anciens stromatolites (~3,5 Ga)', b: 'Durée de vie d’un chêne centenaire', pick: 'a', why: 'Les traces microbiennes précoces se comptent en milliards d’années.' },
-      { a: 'Débit moyen de l’Amazone', b: 'Débit moyen du Rhône', pick: 'a', why: 'L’Amazone (~209 000 m³/s) est plus de cent fois supérieur au Rhône (~1 700 m³/s).' },
+    const BIOMES = [
+      { id: 'taiga', nom: 'Taïga boréale', clues: ['Conifères dominants', 'Hivers longs et rigoureux', 'Sols podzoliques acides'], why: 'Forêt boréale de résineux sur sols pauvres et froids.' },
+      { id: 'savane', nom: 'Savane tropicale', clues: ['Saison sèche marquée', 'Graminées hautes + acacias', 'Feux saisonniers fréquents'], why: 'Alternance d’une saison des pluies et d’une longue saison sèche.' },
+      { id: 'toundra', nom: 'Toundra', clues: ['Absence d’arbres', 'Pergélisol proche', 'Floraison éclair en été'], why: 'Milieu froid des hautes latitudes limité par le gel.' },
+      { id: 'recif', nom: 'Récif corallien', clues: ['Eau claire et peu profonde', 'Symbiose algues-polypes', 'Biodiversité marine extrême'], why: 'Écosystème côtier tropical dépendant de la lumière.' },
+      { id: 'desert', nom: 'Désert chaud', clues: ['Précipitations très faibles', 'Fort écart thermique jour/nuit', 'Végétation clairsemée'], why: 'Déficit hydrique chronique et sols peu développés.' },
+      { id: 'foret-temp', nom: 'Forêt tempérée', clues: ['4 saisons contrastées', 'Feuillus caducs (chênes, hêtres)', 'Sols bruns actifs'], why: 'Climat modéré permettant un renouvellement foliaire annuel.' },
     ];
 
     const state = {
-      mode: 'cases',
-      index: 0,
+      mode: 'intruder',
+      roundIndex: 0,
       score: 0,
-      streak: 0,
-      resilience: 50,
-      pickedStrata: null,
-      pickedOption: null,
-      solvedCurrent: false,
+      combo: 1,
+      hintsUsed: 0,
+      locked: false,
+      timeLeft: ROUND_SECONDS,
+      timerId: null,
+      radarTarget: null,
+      radarRevealed: 1,
+      solvedIds: new Set(),
+      errors: 0,
     };
 
-    const elTag = document.getElementById('case-tag');
-    const elTitle = document.getElementById('case-title');
-    const elDesc = document.getElementById('case-desc');
-    const elChoices = document.getElementById('choices');
-    const elCutSvg = document.getElementById('cut-svg');
-    const elStrataNote = document.getElementById('strata-note');
-    const elLog = document.getElementById('log');
-    const elStatus = document.getElementById('case-status');
-    const elSlider = document.getElementById('intervention-slider');
-    const elIntLabel = document.getElementById('intervention-label');
-    const elIntVal = document.getElementById('intervention-val');
-    const elIntHint = document.getElementById('intervention-hint');
-    const elIntBox = document.getElementById('intervention-box');
-    const elBar = document.getElementById('resilience-bar');
-    const elPct = document.getElementById('resilience-pct');
+    const elScore = document.getElementById('hud-score');
+    const elCombo = document.getElementById('hud-combo');
+    const elMastered = document.getElementById('hud-mastered');
+    const elTime = document.getElementById('hud-time');
+    const elTimerFill = document.getElementById('timer-fill');
+    const elTitle = document.getElementById('round-title');
+    const elSub = document.getElementById('round-sub');
+    const elClues = document.getElementById('clues');
+    const elCards = document.getElementById('cards-grid');
+    const elToast = document.getElementById('toast-text');
+    const elCounter = document.getElementById('round-counter');
+    const elNext = document.getElementById('btn-next');
 
-    function applyTheme(pref) {
-      const t = pref === 'hub'
-        ? (new URLSearchParams(location.search).get('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'))
-        : pref;
-      document.documentElement.dataset.theme = t;
-      localStorage.setItem(THEME_KEY, pref);
-      document.getElementById('select-theme').value = pref;
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem(THEME_KEY, theme);
+      document.getElementById('select-theme').value = theme;
+      document.getElementById('link-hub').href = `../index.html?theme=${encodeURIComponent(theme)}`;
     }
 
-    function updateHud(total) {
-      document.getElementById('stat-score').textContent = String(state.score);
-      document.getElementById('stat-streak').textContent = String(state.streak);
-      document.getElementById('stat-idx').textContent = `${(state.index % total) + 1}/${total}`;
-      elPct.textContent = `${Math.round(state.resilience)}%`;
-      elBar.style.width = `${Math.max(5, Math.min(100, state.resilience))}%`;
+    function syncHubProgress() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {};
+        const mastered = { ...(raw.mastered || {}) };
+        const scores = { ...(raw.scores || {}) };
+        const errors = { ...(raw.errors || {}) };
+        mastered.nature = Math.max(mastered.nature || 0, Math.min(80, state.solvedIds.size * 8));
+        scores.nature = Math.max(scores.nature || 0, state.score);
+        errors.nature = state.errors;
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify({ ...raw, mastered, scores, errors }));
+      } catch {}
+      const masteredCount = Math.min(80, state.solvedIds.size * 8);
+      elMastered.textContent = `${masteredCount}/80`;
     }
 
-    function renderStrata(profileKey) {
-      const list = STRATA_PROFILES[profileKey] || STRATA_PROFILES.soil;
-      elCutSvg.innerHTML = list.map((s) => `
-        <g>
-          <rect class="strata ${state.pickedStrata === s.id ? 'picked' : ''}" data-id="${s.id}" x="10" y="${s.y}" width="420" height="${s.h - 3}" rx="6" fill="${s.color}" />
-          <text class="strata-txt" x="22" y="${s.y + 22}">${s.label}</text>
-        </g>
-      `).join('');
-
-      elCutSvg.querySelectorAll('.strata').forEach((rect) => {
-        rect.addEventListener('click', () => {
-          state.pickedStrata = rect.dataset.id;
-          const found = list.find((x) => x.id === state.pickedStrata);
-          elStrataNote.textContent = found ? found.note : '';
-          renderStrata(profileKey);
-          evaluateCaseIfReady();
-        });
-      });
-    }
-
-    function evaluateCaseIfReady() {
-      if (state.mode !== 'cases' || state.solvedCurrent) return;
-      const c = CASES[state.index % CASES.length];
-      if (!state.pickedStrata || state.pickedOption === null) return;
-
-      state.solvedCurrent = true;
-      const opt = c.options[state.pickedOption];
-      const strataOk = state.pickedStrata === c.targetStrata;
-      const dose = Number(elSlider.value);
-      const doseOk = dose >= c.idealRange[0] && dose <= c.idealRange[1];
-
-      const btns = elChoices.querySelectorAll('.choice-btn');
-      c.options.forEach((o, i) => {
-        if (o.ok) btns[i].classList.add('ok');
-        else if (i === state.pickedOption) btns[i].classList.add('ko');
-      });
-
-      const points = (opt.ok ? 120 : 0) + (strataOk ? 80 : 0) + (doseOk ? 60 : 0);
-      if (opt.ok && strataOk) {
-        state.streak += 1;
-        state.resilience = Math.min(100, state.resilience + (doseOk ? 16 : 8));
-        state.score += points * Math.max(1, Math.min(3, state.streak));
-        elLog.innerHTML = `<strong>Diagnostic validé (+${points} pts) :</strong> ${opt.why} ${doseOk ? 'Dosage optimal.' : 'Ajuste le dosage sur le prochain cas.'}`;
-      } else {
-        state.streak = 0;
-        state.resilience = Math.max(8, state.resilience - 14);
-        elLog.innerHTML = `<strong>À revoir :</strong> ${opt.why} Strate attendue : <code>${c.targetStrata}</code>.`;
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
       }
-      elStatus.textContent = 'Enquête clôturée — passe au cas suivant.';
-      updateHud(CASES.length);
     }
 
-    function renderCase() {
-      state.pickedStrata = null;
-      state.pickedOption = null;
-      state.solvedCurrent = false;
-      elIntBox.style.display = '';
-
-      const c = CASES[state.index % CASES.length];
-      elTag.textContent = `${c.tag} • Enquête`;
-      elTitle.textContent = c.title;
-      elDesc.textContent = c.desc;
-      elIntLabel.textContent = c.intervention;
-      elIntHint.textContent = c.hint;
-      elSlider.value = '50';
-      elIntVal.textContent = '50%';
-      elStrataNote.textContent = 'Clique la strate la plus impliquée dans le mécanisme.';
-      elStatus.textContent = '1. Clique la strate • 2. Choisis le mécanisme';
-
-      renderStrata(c.profile);
-
-      elChoices.innerHTML = '';
-      c.options.forEach((o, i) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'choice-btn';
-        b.innerHTML = `<strong>${o.label}</strong>`;
-        b.addEventListener('click', () => {
-          if (state.solvedCurrent) return;
-          state.pickedOption = i;
-          evaluateCaseIfReady();
-        });
-        elChoices.appendChild(b);
-      });
-      updateHud(CASES.length);
+    function startTimer() {
+      stopTimer();
+      state.timeLeft = ROUND_SECONDS;
+      updateTimerUi();
+      state.timerId = setInterval(() => {
+        if (state.locked) return;
+        state.timeLeft = Math.max(0, +(state.timeLeft - 0.2).toFixed(1));
+        updateTimerUi();
+        if (state.timeLeft <= 0) {
+          stopTimer();
+          state.locked = true;
+          state.combo = 1;
+          state.errors += 1;
+          elToast.textContent = 'Temps écoulé — passe à la manche suivante.';
+          elNext.disabled = false;
+          syncHubProgress();
+        }
+      }, 200);
     }
 
-    function renderDuel() {
-      state.solvedCurrent = false;
-      elIntBox.style.display = 'none';
-      const d = DUELS[state.index % DUELS.length];
-      elTag.textContent = 'Ordres de grandeur • Duel';
-      elTitle.textContent = 'Lequel pèse le plus lourd / dure le plus longtemps ?';
-      elDesc.textContent = 'Compare deux repères issus de l’atlas et de l’écologie.';
-      renderStrata('altitude');
+    function updateTimerUi() {
+      elTime.textContent = `${Math.ceil(state.timeLeft)}s`;
+      elTimerFill.style.width = `${(state.timeLeft / ROUND_SECONDS) * 100}%`;
+    }
 
-      elChoices.innerHTML = '';
-      [['a', d.a], ['b', d.b]].forEach(([key, label]) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'choice-btn';
-        b.innerHTML = `<strong>${label}</strong>`;
-        b.addEventListener('click', () => {
-          if (state.solvedCurrent) return;
-          state.solvedCurrent = true;
-          if (key === d.pick) {
-            b.classList.add('ok');
-            state.streak += 1;
-            state.score += 100 * Math.max(1, Math.min(3, state.streak));
-            state.resilience = Math.min(100, state.resilience + 10);
-            elLog.innerHTML = `<strong>Bien vu :</strong> ${d.why}`;
+    function updateHud() {
+      elScore.textContent = String(state.score);
+      elCombo.textContent = `x${state.combo}`;
+      syncHubProgress();
+    }
+
+    function awardWin(id, explanation) {
+      state.locked = true;
+      stopTimer();
+      state.solvedIds.add(id);
+      const speedBonus = Math.round(state.timeLeft * 4);
+      const pts = (100 + speedBonus) * state.combo;
+      state.score += pts;
+      state.combo = Math.min(4, state.combo + 1);
+      elToast.textContent = `+${pts} pts — ${explanation}`;
+      elNext.disabled = false;
+      updateHud();
+    }
+
+    function awardFail(explanation) {
+      state.locked = true;
+      stopTimer();
+      state.combo = 1;
+      state.errors += 1;
+      elToast.textContent = `Raté — ${explanation}`;
+      elNext.disabled = false;
+      updateHud();
+    }
+
+    function renderIntruderRound() {
+      const pack = INTRUDER_PACKS[state.roundIndex % INTRUDER_PACKS.length];
+      state.locked = false;
+      elNext.disabled = true;
+      elTitle.textContent = `Milieu : ${pack.context}`;
+      elSub.textContent = 'Clique la carte qui ne peut pas exister dans ce système.';
+      elClues.innerHTML = `<span class="clue-chip">Objectif : repérer l'intrus écologique</span>`;
+      elCounter.textContent = `Manche ${(state.roundIndex % INTRUDER_PACKS.length) + 1}/${INTRUDER_PACKS.length}`;
+
+      elCards.innerHTML = '';
+      pack.cards.forEach((c) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'game-card';
+        btn.innerHTML = `<span class="card-tag">${c.tag}</span><span class="card-title">${c.label}</span><span class="card-detail">${c.detail}</span>`;
+        btn.addEventListener('click', () => {
+          if (state.locked) return;
+          if (c.intruder) {
+            btn.classList.add('ok');
+            awardWin(pack.id, pack.why);
           } else {
-            b.classList.add('ko');
-            state.streak = 0;
-            state.resilience = Math.max(8, state.resilience - 10);
-            elLog.innerHTML = `<strong>Raté :</strong> ${d.why}`;
+            btn.classList.add('ko');
+            const real = Array.from(elCards.children).find((_, idx) => pack.cards[idx].intruder);
+            if (real) real.classList.add('ok');
+            awardFail(pack.why);
           }
-          updateHud(DUELS.length);
         });
-        elChoices.appendChild(b);
+        elCards.appendChild(btn);
       });
-      elStatus.textContent = 'Choisis l’un des deux repères.';
-      updateHud(DUELS.length);
+      startTimer();
     }
 
-    function renderCurrent() {
-      if (state.mode === 'cases') renderCase();
-      else renderDuel();
+    function renderRadarRound() {
+      const target = BIOMES[state.roundIndex % BIOMES.length];
+      state.radarTarget = target;
+      state.radarRevealed = 1;
+      state.locked = false;
+      elNext.disabled = true;
+      elTitle.textContent = 'Radar de biome';
+      elSub.textContent = 'Verrouille le bon biome avec le moins d’indices possible.';
+      elCounter.textContent = `Manche ${(state.roundIndex % BIOMES.length) + 1}/${BIOMES.length}`;
+      renderRadarClues();
+
+      elCards.innerHTML = '';
+      BIOMES.forEach((b) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'game-card';
+        btn.innerHTML = `<span class="card-tag">Biome</span><span class="card-title">${b.nom}</span><span class="card-detail">Cliquer pour verrouiller</span>`;
+        btn.addEventListener('click', () => {
+          if (state.locked) return;
+          if (b.id === target.id) {
+            btn.classList.add('ok');
+            awardWin(target.id, target.why);
+          } else {
+            btn.classList.add('ko');
+            const idx = BIOMES.findIndex((x) => x.id === target.id);
+            if (idx >= 0) elCards.children[idx].classList.add('ok');
+            awardFail(`${target.nom} — ${target.why}`);
+          }
+        });
+        elCards.appendChild(btn);
+      });
+      startTimer();
     }
 
-    elSlider.addEventListener('input', () => {
-      elIntVal.textContent = `${elSlider.value}%`;
+    function renderRadarClues() {
+      if (!state.radarTarget) return;
+      const shown = state.radarTarget.clues.slice(0, state.radarRevealed);
+      elClues.innerHTML = shown.map((txt, i) => `<span class="clue-chip">Indice ${i + 1} : ${txt}</span>`).join('');
+    }
+
+    function renderRound() {
+      elToast.textContent = 'Réponds vite pour garder ton multiplicateur.';
+      if (state.mode === 'intruder') renderIntruderRound();
+      else renderRadarRound();
+    }
+
+    document.getElementById('btn-mode-intruder').addEventListener('click', () => {
+      state.mode = 'intruder';
+      state.roundIndex = 0;
+      document.getElementById('btn-mode-intruder').classList.add('active');
+      document.getElementById('btn-mode-radar').classList.remove('active');
+      renderRound();
     });
 
-    document.getElementById('mode-cases').addEventListener('click', () => {
-      state.mode = 'cases';
-      state.index = 0;
-      document.getElementById('mode-cases').classList.add('active');
-      document.getElementById('mode-duel').classList.remove('active');
-      renderCurrent();
+    document.getElementById('btn-mode-radar').addEventListener('click', () => {
+      state.mode = 'radar';
+      state.roundIndex = 0;
+      document.getElementById('btn-mode-radar').classList.add('active');
+      document.getElementById('btn-mode-intruder').classList.remove('active');
+      renderRound();
     });
 
-    document.getElementById('mode-duel').addEventListener('click', () => {
-      state.mode = 'duel';
-      state.index = 0;
-      document.getElementById('mode-duel').classList.add('active');
-      document.getElementById('mode-cases').classList.remove('active');
-      renderCurrent();
+    document.getElementById('btn-hint').addEventListener('click', () => {
+      if (state.locked) return;
+      state.score = Math.max(0, state.score - 25);
+      state.hintsUsed += 1;
+      if (state.mode === 'radar' && state.radarTarget && state.radarRevealed < state.radarTarget.clues.length) {
+        state.radarRevealed += 1;
+        renderRadarClues();
+      } else if (state.mode === 'intruder') {
+        const pack = INTRUDER_PACKS[state.roundIndex % INTRUDER_PACKS.length];
+        const idx = pack.cards.findIndex((c) => c.intruder);
+        if (idx >= 0) elCards.children[idx].style.borderStyle = 'dashed';
+      }
+      updateHud();
     });
 
     document.getElementById('btn-next').addEventListener('click', () => {
-      state.index += 1;
-      renderCurrent();
+      state.roundIndex += 1;
+      renderRound();
+    });
+
+    document.getElementById('btn-reset-run').addEventListener('click', () => {
+      state.roundIndex = 0;
+      state.score = 0;
+      state.combo = 1;
+      state.errors = 0;
+      renderRound();
+      updateHud();
     });
 
     document.getElementById('select-theme').addEventListener('change', (e) => applyTheme(e.target.value));
 
-    applyTheme(localStorage.getItem(THEME_KEY) || 'hub');
-    renderCurrent();
+    const urlTheme = new URLSearchParams(location.search).get('theme');
+    applyTheme(urlTheme || localStorage.getItem(THEME_KEY) || 'parchemin');
+    updateHud();
+    renderRound();
   </script>
 </body>
 </html>
