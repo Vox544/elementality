@@ -195,14 +195,14 @@
     .city-marker-major {
       fill: var(--city-dot);
       stroke: none;
-      opacity: 0.85;
+      opacity: 0.88;
       pointer-events: none;
     }
 
     .city-marker-capital {
       fill: var(--capital-fill);
       stroke: none;
-      opacity: 0.95;
+      opacity: 0.96;
       pointer-events: none;
     }
 
@@ -226,7 +226,7 @@
       paint-order: stroke;
       stroke: var(--label-stroke);
       font-weight: 600;
-      opacity: 0.9;
+      opacity: 0.85;
     }
 
     .labels-hidden .label,
@@ -348,42 +348,197 @@
     const THEME_STORAGE_KEY = 'map_monde_theme_pref';
     const STYLE_STORAGE_KEY = 'map_monde_style_pref';
 
-    const PAYS_FR = {
-      FRA: 'France', DEU: 'Allemagne', GBR: 'Royaume-Uni', ITA: 'Italie', ESP: 'Espagne',
-      PRT: 'Portugal', BEL: 'Belgique', NLD: 'Pays-Bas', LUX: 'Luxembourg', CHE: 'Suisse',
-      AUT: 'Autriche', POL: 'Pologne', CZE: 'Tchéquie', SVK: 'Slovaquie', HUN: 'Hongrie',
-      ROU: 'Roumanie', BGR: 'Bulgarie', GRC: 'Grèce', SWE: 'Suède', NOR: 'Norvège',
-      FIN: 'Finlande', DNK: 'Danemark', IRL: 'Irlande', ISL: 'Islande', UKR: 'Ukraine',
-      BLR: 'Biélorussie', LTU: 'Lituanie', LVA: 'Lettonie', EST: 'Estonie', HRV: 'Croatie',
-      SVN: 'Slovénie', SRB: 'Serbie', BIH: 'Bosnie-Herzégovine', MNE: 'Monténégro',
-      ALB: 'Albanie', MKD: 'Macédoine du Nord', MDA: 'Moldavie', RUS: 'Russie', TUR: 'Turquie',
-      MAR: 'Maroc', DZA: 'Algérie', TUN: 'Tunisie', LBY: 'Libye', EGY: 'Égypte',
-      ESH: 'Sahara occidental', MRT: 'Mauritanie', MLI: 'Mali', NER: 'Niger', TCD: 'Tchad',
-      SDN: 'Soudan', SSD: 'Soudan du Sud', ETH: 'Éthiopie', ERI: 'Érythrée', DJI: 'Djibouti',
-      SOM: 'Somalie', KEN: 'Kenya', UGA: 'Ouganda', TZA: 'Tanzanie', RWA: 'Rwanda',
-      BDI: 'Burundi', COD: 'RD Congo', COG: 'Congo', GAB: 'Gabon', GNQ: 'Guinée équatoriale',
-      CAF: 'Centrafrique', CMR: 'Cameroun', NGA: 'Nigeria', BEN: 'Bénin', TGO: 'Togo',
-      GHA: 'Ghana', CIV: "Côte d'Ivoire", LBR: 'Liberia', SLE: 'Sierra Leone', GIN: 'Guinée',
-      GNB: 'Guinée-Bissau', GMB: 'Gambie', SEN: 'Sénégal', AGO: 'Angola', ZMB: 'Zambie',
-      MWI: 'Malawi', MOZ: 'Mozambique', ZWE: 'Zimbabwe', BWA: 'Botswana', NAM: 'Namibie',
-      ZAF: 'Afrique du Sud', LSO: 'Lesotho', SWZ: 'Eswatini', MDG: 'Madagascar',
-      USA: 'États-Unis', CAN: 'Canada', MEX: 'Mexique', GTM: 'Guatemala', BLZ: 'Belize',
-      HND: 'Honduras', SLV: 'Salvador', NIC: 'Nicaragua', CRI: 'Costa Rica', PAN: 'Panama',
-      CUB: 'Cuba', HTI: 'Haïti', DOM: 'République dominicaine', JAM: 'Jamaïque',
-      COL: 'Colombie', VEN: 'Venezuela', GUY: 'Guyana', SUR: 'Suriname', GUF: 'Guyane française',
-      ECU: 'Équateur', PER: 'Pérou', BRA: 'Brésil', BOL: 'Bolivie', PRY: 'Paraguay',
-      CHL: 'Chili', ARG: 'Argentine', URY: 'Uruguay',
-      SAU: 'Arabie saoudite', ARE: 'Émirats arabes unis', QAT: 'Qatar', KWT: 'Koweït',
-      OMN: 'Oman', YEM: 'Yémen', JOR: 'Jordanie', LBN: 'Liban', SYR: 'Syrie',
-      IRQ: 'Irak', IRN: 'Iran', ISR: 'Israël', PSE: 'Palestine', CYP: 'Chypre',
-      GEO: 'Géorgie', ARM: 'Arménie', AZE: 'Azerbaïdjan', KAZ: 'Kazakhstan', UZB: 'Ouzbékistan',
-      TKM: 'Turkménistan', KGZ: 'Kirghizistan', TJK: 'Tadjikistan', AFG: 'Afghanistan',
-      PAK: 'Pakistan', IND: 'Inde', NPL: 'Népal', BTN: 'Bhoutan', BGD: 'Bangladesh',
-      LKA: 'Sri Lanka', MMR: 'Birmanie', THA: 'Thaïlande', LAO: 'Laos', KHM: 'Cambodge',
-      VNM: 'Vietnam', MYS: 'Malaisie', IDN: 'Indonésie', PHL: 'Philippines', TWN: 'Taïwan',
-      CHN: 'Chine', MNG: 'Mongolie', KOR: 'Corée du Sud', PRK: 'Corée du Nord', JPN: 'Japon',
-      AUS: 'Australie', NZL: 'Nouvelle-Zélande', PNG: 'Papouasie-Nouvelle-Guinée', FJI: 'Fidji',
-      ATA: 'Antarctique', GRL: 'Groenland',
+    const PAYS_EN_FR = {
+      'afghanistan': 'Afghanistan',
+      'albania': 'Albanie',
+      'algeria': 'Algérie',
+      'andorra': 'Andorre',
+      'angola': 'Angola',
+      'antarctica': 'Antarctique',
+      'argentina': 'Argentine',
+      'armenia': 'Arménie',
+      'australia': 'Australie',
+      'austria': 'Autriche',
+      'azerbaijan': 'Azerbaïdjan',
+      'bahamas': 'Bahamas',
+      'bangladesh': 'Bangladesh',
+      'belarus': 'Biélorussie',
+      'belgium': 'Belgique',
+      'belize': 'Belize',
+      'benin': 'Bénin',
+      'bhutan': 'Bhoutan',
+      'bolivia': 'Bolivie',
+      'bosnia and herz.': 'Bosnie-Herzégovine',
+      'bosnia and herzegovina': 'Bosnie-Herzégovine',
+      'botswana': 'Botswana',
+      'brazil': 'Brésil',
+      'brunei': 'Brunei',
+      'bulgaria': 'Bulgarie',
+      'burkina faso': 'Burkina Faso',
+      'burundi': 'Burundi',
+      'cambodia': 'Cambodge',
+      'cameroon': 'Cameroun',
+      'canada': 'Canada',
+      'central african rep.': 'Centrafrique',
+      'central african republic': 'Centrafrique',
+      'chad': 'Tchad',
+      'chile': 'Chili',
+      'china': 'Chine',
+      'colombia': 'Colombie',
+      'congo': 'Congo',
+      'costa rica': 'Costa Rica',
+      'croatia': 'Croatie',
+      'cuba': 'Cuba',
+      'cyprus': 'Chypre',
+      'czechia': 'Tchéquie',
+      'czech republic': 'Tchéquie',
+      'dem. rep. congo': 'RD Congo',
+      'democratic republic of the congo': 'RD Congo',
+      'denmark': 'Danemark',
+      'djibouti': 'Djibouti',
+      'dominican rep.': 'République dominicaine',
+      'dominican republic': 'République dominicaine',
+      'ecuador': 'Équateur',
+      'egypt': 'Égypte',
+      'el salvador': 'Salvador',
+      'eq. guinea': 'Guinée équatoriale',
+      'equatorial guinea': 'Guinée équatoriale',
+      'eritrea': 'Érythrée',
+      'estonia': 'Estonie',
+      'eswatini': 'Eswatini',
+      'ethiopia': 'Éthiopie',
+      'falkland is.': 'Îles Malouines',
+      'fiji': 'Fidji',
+      'finland': 'Finlande',
+      'france': 'France',
+      'french guiana': 'Guyane française',
+      'gabon': 'Gabon',
+      'gambia': 'Gambie',
+      'georgia': 'Géorgie',
+      'germany': 'Allemagne',
+      'ghana': 'Ghana',
+      'greece': 'Grèce',
+      'greenland': 'Groenland',
+      'guatemala': 'Guatemala',
+      'guinea': 'Guinée',
+      'guinea-bissau': 'Guinée-Bissau',
+      'guyana': 'Guyana',
+      'haiti': 'Haïti',
+      'honduras': 'Honduras',
+      'hungary': 'Hongrie',
+      'iceland': 'Islande',
+      'india': 'Inde',
+      'indonesia': 'Indonésie',
+      'iran': 'Iran',
+      'iraq': 'Irak',
+      'ireland': 'Irlande',
+      'israel': 'Israël',
+      'italy': 'Italie',
+      'ivory coast': "Côte d'Ivoire",
+      "cote d'ivoire": "Côte d'Ivoire",
+      'jamaica': 'Jamaïque',
+      'japan': 'Japon',
+      'jordan': 'Jordanie',
+      'kazakhstan': 'Kazakhstan',
+      'kenya': 'Kenya',
+      'kosovo': 'Kosovo',
+      'kuwait': 'Koweït',
+      'kyrgyzstan': 'Kirghizistan',
+      'laos': 'Laos',
+      'latvia': 'Lettonie',
+      'lebanon': 'Liban',
+      'lesotho': 'Lesotho',
+      'liberia': 'Liberia',
+      'libya': 'Libye',
+      'lithuania': 'Lituanie',
+      'luxembourg': 'Luxembourg',
+      'madagascar': 'Madagascar',
+      'malawi': 'Malawi',
+      'malaysia': 'Malaisie',
+      'mali': 'Mali',
+      'mauritania': 'Mauritanie',
+      'mexico': 'Mexique',
+      'moldova': 'Moldavie',
+      'mongolia': 'Mongolie',
+      'montenegro': 'Monténégro',
+      'morocco': 'Maroc',
+      'mozambique': 'Mozambique',
+      'myanmar': 'Birmanie',
+      'n. cyprus': 'Chypre du Nord',
+      'namibia': 'Namibie',
+      'nepal': 'Népal',
+      'netherlands': 'Pays-Bas',
+      'new caledonia': 'Nouvelle-Calédonie',
+      'new zealand': 'Nouvelle-Zélande',
+      'nicaragua': 'Nicaragua',
+      'niger': 'Niger',
+      'nigeria': 'Nigeria',
+      'north korea': 'Corée du Nord',
+      'north macedonia': 'Macédoine du Nord',
+      'northern cyprus': 'Chypre du Nord',
+      'norway': 'Norvège',
+      'oman': 'Oman',
+      'pakistan': 'Pakistan',
+      'palestine': 'Palestine',
+      'panama': 'Panama',
+      'papua new guinea': 'Papouasie-Nouvelle-Guinée',
+      'paraguay': 'Paraguay',
+      'peru': 'Pérou',
+      'philippines': 'Philippines',
+      'poland': 'Pologne',
+      'portugal': 'Portugal',
+      'puerto rico': 'Porto Rico',
+      'qatar': 'Qatar',
+      'republic of serbia': 'Serbie',
+      'romania': 'Roumanie',
+      'russia': 'Russie',
+      'rwanda': 'Rwanda',
+      's. sudan': 'Soudan du Sud',
+      'saudi arabia': 'Arabie saoudite',
+      'senegal': 'Sénégal',
+      'serbia': 'Serbie',
+      'sierra leone': 'Sierra Leone',
+      'slovakia': 'Slovaquie',
+      'slovenia': 'Slovénie',
+      'solomon is.': 'Îles Salomon',
+      'somalia': 'Somalie',
+      'somaliland': 'Somaliland',
+      'south africa': 'Afrique du Sud',
+      'south korea': 'Corée du Sud',
+      'south sudan': 'Soudan du Sud',
+      'spain': 'Espagne',
+      'sri lanka': 'Sri Lanka',
+      'sudan': 'Soudan',
+      'suriname': 'Suriname',
+      'sweden': 'Suède',
+      'switzerland': 'Suisse',
+      'syria': 'Syrie',
+      'taiwan': 'Taïwan',
+      'tajikistan': 'Tadjikistan',
+      'tanzania': 'Tanzanie',
+      'thailand': 'Thaïlande',
+      'timor-leste': 'Timor oriental',
+      'togo': 'Togo',
+      'trinidad and tobago': 'Trinité-et-Tobago',
+      'tunisia': 'Tunisie',
+      'turkey': 'Turquie',
+      'turkmenistan': 'Turkménistan',
+      'uganda': 'Ouganda',
+      'ukraine': 'Ukraine',
+      'united arab emirates': 'Émirats arabes unis',
+      'united kingdom': 'Royaume-Uni',
+      'united republic of tanzania': 'Tanzanie',
+      'united states of america': 'États-Unis',
+      'uruguay': 'Uruguay',
+      'uzbekistan': 'Ouzbékistan',
+      'vanuatu': 'Vanuatu',
+      'venezuela': 'Venezuela',
+      'vietnam': 'Vietnam',
+      'w. sahara': 'Sahara occidental',
+      'western sahara': 'Sahara occidental',
+      'yemen': 'Yémen',
+      'zambia': 'Zambie',
+      'zimbabwe': 'Zimbabwe',
     };
 
     const TOPO_ZONES = [
@@ -430,76 +585,134 @@
     ];
 
     const CITIES = [
-      { nom: 'Paris', lon: 2.35, lat: 48.85, type: 'capital', minZoom: 1.5 },
-      { nom: 'Londres', lon: -0.12, lat: 51.5, type: 'capital', minZoom: 1.5 },
-      { nom: 'Madrid', lon: -3.7, lat: 40.42, type: 'capital', minZoom: 1.7 },
-      { nom: 'Lisbonne', lon: -9.14, lat: 38.72, type: 'capital', minZoom: 2.2 },
-      { nom: 'Rome', lon: 12.5, lat: 41.9, type: 'capital', minZoom: 1.7 },
-      { nom: 'Berlin', lon: 13.4, lat: 52.52, type: 'capital', minZoom: 1.8 },
-      { nom: 'Bruxelles', lon: 4.35, lat: 50.85, type: 'capital', minZoom: 2.6 },
-      { nom: 'Amsterdam', lon: 4.9, lat: 52.37, type: 'capital', minZoom: 2.8 },
-      { nom: 'Berne', lon: 7.45, lat: 46.95, type: 'capital', minZoom: 2.9 },
-      { nom: 'Vienne', lon: 16.37, lat: 48.21, type: 'capital', minZoom: 2.4 },
-      { nom: 'Varsovie', lon: 21.01, lat: 52.23, type: 'capital', minZoom: 2.1 },
-      { nom: 'Prague', lon: 14.42, lat: 50.08, type: 'capital', minZoom: 2.6 },
-      { nom: 'Budapest', lon: 19.04, lat: 47.5, type: 'capital', minZoom: 2.6 },
-      { nom: 'Athènes', lon: 23.73, lat: 37.98, type: 'capital', minZoom: 2.0 },
-      { nom: 'Bucarest', lon: 26.1, lat: 44.43, type: 'capital', minZoom: 2.4 },
-      { nom: 'Stockholm', lon: 18.06, lat: 59.33, type: 'capital', minZoom: 2.1 },
-      { nom: 'Oslo', lon: 10.75, lat: 59.91, type: 'capital', minZoom: 2.2 },
-      { nom: 'Helsinki', lon: 24.94, lat: 60.17, type: 'capital', minZoom: 2.3 },
-      { nom: 'Dublin', lon: -6.26, lat: 53.35, type: 'capital', minZoom: 2.4 },
-      { nom: 'Moscou', lon: 37.62, lat: 55.75, type: 'capital', minZoom: 1.5 },
-      { nom: 'Kyiv', lon: 30.52, lat: 50.45, type: 'capital', minZoom: 2.0 },
-      { nom: 'Istanbul', lon: 28.98, lat: 41.01, type: 'major', minZoom: 2.2 },
-      { nom: 'Milan', lon: 9.19, lat: 45.46, type: 'major', minZoom: 2.9 },
-      { nom: 'Barcelone', lon: 2.17, lat: 41.39, type: 'major', minZoom: 2.9 },
-      { nom: 'Le Caire', lon: 31.24, lat: 30.04, type: 'capital', minZoom: 1.6 },
-      { nom: 'Rabat', lon: -6.85, lat: 34.02, type: 'capital', minZoom: 2.1 },
-      { nom: 'Alger', lon: 3.06, lat: 36.75, type: 'capital', minZoom: 2.0 },
-      { nom: 'Tunis', lon: 10.18, lat: 36.81, type: 'capital', minZoom: 2.3 },
-      { nom: 'Dakar', lon: -17.44, lat: 14.72, type: 'capital', minZoom: 2.2 },
-      { nom: 'Abuja', lon: 7.49, lat: 9.06, type: 'capital', minZoom: 2.1 },
+      // Europe
+      { nom: 'Paris', lon: 2.35, lat: 48.85, type: 'capital', minZoom: 1.4 },
+      { nom: 'Londres', lon: -0.12, lat: 51.5, type: 'capital', minZoom: 1.4 },
+      { nom: 'Madrid', lon: -3.7, lat: 40.42, type: 'capital', minZoom: 1.5 },
+      { nom: 'Lisbonne', lon: -9.14, lat: 38.72, type: 'capital', minZoom: 1.8 },
+      { nom: 'Rome', lon: 12.5, lat: 41.9, type: 'capital', minZoom: 1.5 },
+      { nom: 'Berlin', lon: 13.4, lat: 52.52, type: 'capital', minZoom: 1.5 },
+      { nom: 'Bruxelles', lon: 4.35, lat: 50.85, type: 'capital', minZoom: 1.8 },
+      { nom: 'Amsterdam', lon: 4.9, lat: 52.37, type: 'capital', minZoom: 1.8 },
+      { nom: 'Luxembourg', lon: 6.13, lat: 49.61, type: 'capital', minZoom: 2.2 },
+      { nom: 'Berne', lon: 7.45, lat: 46.95, type: 'capital', minZoom: 1.9 },
+      { nom: 'Vienne', lon: 16.37, lat: 48.21, type: 'capital', minZoom: 1.7 },
+      { nom: 'Bratislava', lon: 17.11, lat: 48.15, type: 'capital', minZoom: 2.1 },
+      { nom: 'Prague', lon: 14.42, lat: 50.08, type: 'capital', minZoom: 1.8 },
+      { nom: 'Varsovie', lon: 21.01, lat: 52.23, type: 'capital', minZoom: 1.6 },
+      { nom: 'Budapest', lon: 19.04, lat: 47.5, type: 'capital', minZoom: 1.8 },
+      { nom: 'Zagreb', lon: 15.98, lat: 45.81, type: 'capital', minZoom: 2.0 },
+      { nom: 'Ljubljana', lon: 14.51, lat: 46.05, type: 'capital', minZoom: 2.2 },
+      { nom: 'Sarajevo', lon: 18.41, lat: 43.86, type: 'capital', minZoom: 2.2 },
+      { nom: 'Belgrade', lon: 20.46, lat: 44.82, type: 'capital', minZoom: 1.9 },
+      { nom: 'Podgorica', lon: 19.26, lat: 42.44, type: 'capital', minZoom: 2.4 },
+      { nom: 'Tirana', lon: 19.82, lat: 41.33, type: 'capital', minZoom: 2.2 },
+      { nom: 'Skopje', lon: 21.43, lat: 42.0, type: 'capital', minZoom: 2.3 },
+      { nom: 'Pristina', lon: 21.17, lat: 42.66, type: 'capital', minZoom: 2.5 },
+      { nom: 'Athènes', lon: 23.73, lat: 37.98, type: 'capital', minZoom: 1.7 },
+      { nom: 'Sofia', lon: 23.32, lat: 42.7, type: 'capital', minZoom: 1.9 },
+      { nom: 'Bucarest', lon: 26.1, lat: 44.43, type: 'capital', minZoom: 1.8 },
+      { nom: 'Chișinău', lon: 28.86, lat: 47.01, type: 'capital', minZoom: 2.2 },
+      { nom: 'Kyiv', lon: 30.52, lat: 50.45, type: 'capital', minZoom: 1.6 },
+      { nom: 'Minsk', lon: 27.56, lat: 53.9, type: 'capital', minZoom: 1.9 },
+      { nom: 'Vilnius', lon: 25.28, lat: 54.69, type: 'capital', minZoom: 2.1 },
+      { nom: 'Riga', lon: 24.11, lat: 56.95, type: 'capital', minZoom: 2.1 },
+      { nom: 'Tallinn', lon: 24.75, lat: 59.44, type: 'capital', minZoom: 2.1 },
+      { nom: 'Helsinki', lon: 24.94, lat: 60.17, type: 'capital', minZoom: 1.8 },
+      { nom: 'Stockholm', lon: 18.06, lat: 59.33, type: 'capital', minZoom: 1.7 },
+      { nom: 'Oslo', lon: 10.75, lat: 59.91, type: 'capital', minZoom: 1.8 },
+      { nom: 'Copenhague', lon: 12.57, lat: 55.68, type: 'capital', minZoom: 1.9 },
+      { nom: 'Dublin', lon: -6.26, lat: 53.35, type: 'capital', minZoom: 1.9 },
+      { nom: 'Reykjavik', lon: -21.94, lat: 64.15, type: 'capital', minZoom: 1.8 },
+      { nom: 'Moscou', lon: 37.62, lat: 55.75, type: 'capital', minZoom: 1.4 },
+      { nom: 'Ankara', lon: 32.85, lat: 39.93, type: 'capital', minZoom: 1.7 },
+      { nom: 'Istanbul', lon: 28.98, lat: 41.01, type: 'major', minZoom: 2.0 },
+      { nom: 'Milan', lon: 9.19, lat: 45.46, type: 'major', minZoom: 2.4 },
+      { nom: 'Barcelone', lon: 2.17, lat: 41.39, type: 'major', minZoom: 2.4 },
+
+      // Afrique
+      { nom: 'Le Caire', lon: 31.24, lat: 30.04, type: 'capital', minZoom: 1.5 },
+      { nom: 'Rabat', lon: -6.85, lat: 34.02, type: 'capital', minZoom: 1.9 },
+      { nom: 'Alger', lon: 3.06, lat: 36.75, type: 'capital', minZoom: 1.8 },
+      { nom: 'Tunis', lon: 10.18, lat: 36.81, type: 'capital', minZoom: 1.9 },
+      { nom: 'Tripoli', lon: 13.18, lat: 32.89, type: 'capital', minZoom: 2.0 },
+      { nom: 'Dakar', lon: -17.44, lat: 14.72, type: 'capital', minZoom: 2.0 },
+      { nom: 'Bamako', lon: -8.0, lat: 12.64, type: 'capital', minZoom: 2.1 },
+      { nom: 'Ouagadougou', lon: -1.52, lat: 12.37, type: 'capital', minZoom: 2.2 },
+      { nom: 'Niamey', lon: 2.11, lat: 13.51, type: 'capital', minZoom: 2.2 },
+      { nom: "N'Djamena", lon: 15.05, lat: 12.13, type: 'capital', minZoom: 2.2 },
+      { nom: 'Abuja', lon: 7.49, lat: 9.06, type: 'capital', minZoom: 1.9 },
       { nom: 'Lagos', lon: 3.38, lat: 6.52, type: 'major', minZoom: 2.1 },
-      { nom: 'Accra', lon: -0.19, lat: 5.6, type: 'capital', minZoom: 2.4 },
-      { nom: 'Kinshasa', lon: 15.31, lat: -4.32, type: 'capital', minZoom: 2.0 },
-      { nom: 'Addis-Abeba', lon: 38.76, lat: 9.03, type: 'capital', minZoom: 2.0 },
-      { nom: 'Nairobi', lon: 36.82, lat: -1.29, type: 'capital', minZoom: 2.0 },
-      { nom: 'Khartoum', lon: 32.53, lat: 15.5, type: 'capital', minZoom: 2.2 },
-      { nom: 'Luanda', lon: 13.23, lat: -8.84, type: 'capital', minZoom: 2.2 },
-      { nom: 'Pretoria', lon: 28.19, lat: -25.75, type: 'capital', minZoom: 2.1 },
-      { nom: 'Johannesburg', lon: 28.05, lat: -26.2, type: 'major', minZoom: 2.4 },
-      { nom: 'Antananarivo', lon: 47.51, lat: -18.88, type: 'capital', minZoom: 2.3 },
-      { nom: 'Washington', lon: -77.04, lat: 38.91, type: 'capital', minZoom: 1.7 },
+      { nom: 'Accra', lon: -0.19, lat: 5.6, type: 'capital', minZoom: 2.1 },
+      { nom: 'Abidjan', lon: -4.03, lat: 5.36, type: 'major', minZoom: 2.2 },
+      { nom: 'Kinshasa', lon: 15.31, lat: -4.32, type: 'capital', minZoom: 1.8 },
+      { nom: 'Brazzaville', lon: 15.28, lat: -4.27, type: 'capital', minZoom: 2.4 },
+      { nom: 'Addis-Abeba', lon: 38.76, lat: 9.03, type: 'capital', minZoom: 1.8 },
+      { nom: 'Nairobi', lon: 36.82, lat: -1.29, type: 'capital', minZoom: 1.8 },
+      { nom: 'Kampala', lon: 32.58, lat: 0.35, type: 'capital', minZoom: 2.2 },
+      { nom: 'Khartoum', lon: 32.53, lat: 15.5, type: 'capital', minZoom: 2.0 },
+      { nom: 'Djouba', lon: 31.58, lat: 4.85, type: 'capital', minZoom: 2.2 },
+      { nom: 'Luanda', lon: 13.23, lat: -8.84, type: 'capital', minZoom: 2.0 },
+      { nom: 'Lusaka', lon: 28.28, lat: -15.39, type: 'capital', minZoom: 2.1 },
+      { nom: 'Harare', lon: 31.03, lat: -17.83, type: 'capital', minZoom: 2.1 },
+      { nom: 'Windhoek', lon: 17.07, lat: -22.56, type: 'capital', minZoom: 2.1 },
+      { nom: 'Pretoria', lon: 28.19, lat: -25.75, type: 'capital', minZoom: 1.9 },
+      { nom: 'Johannesburg', lon: 28.05, lat: -26.2, type: 'major', minZoom: 2.3 },
+      { nom: 'Antananarivo', lon: 47.51, lat: -18.88, type: 'capital', minZoom: 2.1 },
+
+      // Amériques
+      { nom: 'Washington', lon: -77.04, lat: 38.91, type: 'capital', minZoom: 1.6 },
       { nom: 'New York', lon: -74.0, lat: 40.71, type: 'major', minZoom: 1.8 },
-      { nom: 'Los Angeles', lon: -118.24, lat: 34.05, type: 'major', minZoom: 2.1 },
-      { nom: 'Chicago', lon: -87.63, lat: 41.88, type: 'major', minZoom: 2.3 },
-      { nom: 'Ottawa', lon: -75.7, lat: 45.42, type: 'capital', minZoom: 2.0 },
-      { nom: 'Mexico', lon: -99.13, lat: 19.43, type: 'capital', minZoom: 1.7 },
-      { nom: 'Bogota', lon: -74.07, lat: 4.71, type: 'capital', minZoom: 2.0 },
-      { nom: 'Lima', lon: -77.04, lat: -12.05, type: 'capital', minZoom: 2.0 },
-      { nom: 'Brasilia', lon: -47.88, lat: -15.79, type: 'capital', minZoom: 1.9 },
+      { nom: 'Los Angeles', lon: -118.24, lat: 34.05, type: 'major', minZoom: 2.0 },
+      { nom: 'Chicago', lon: -87.63, lat: 41.88, type: 'major', minZoom: 2.2 },
+      { nom: 'Ottawa', lon: -75.7, lat: 45.42, type: 'capital', minZoom: 1.8 },
+      { nom: 'Mexico', lon: -99.13, lat: 19.43, type: 'capital', minZoom: 1.6 },
+      { nom: 'La Havane', lon: -82.37, lat: 23.11, type: 'capital', minZoom: 2.1 },
+      { nom: 'Bogota', lon: -74.07, lat: 4.71, type: 'capital', minZoom: 1.8 },
+      { nom: 'Caracas', lon: -66.9, lat: 10.48, type: 'capital', minZoom: 2.0 },
+      { nom: 'Lima', lon: -77.04, lat: -12.05, type: 'capital', minZoom: 1.8 },
+      { nom: 'La Paz', lon: -68.15, lat: -16.5, type: 'capital', minZoom: 2.1 },
+      { nom: 'Brasilia', lon: -47.88, lat: -15.79, type: 'capital', minZoom: 1.7 },
       { nom: 'São Paulo', lon: -46.63, lat: -23.55, type: 'major', minZoom: 2.0 },
-      { nom: 'Buenos Aires', lon: -58.38, lat: -34.6, type: 'capital', minZoom: 1.8 },
-      { nom: 'Santiago', lon: -70.67, lat: -33.45, type: 'capital', minZoom: 2.1 },
-      { nom: 'Riyad', lon: 46.72, lat: 24.71, type: 'capital', minZoom: 1.9 },
-      { nom: 'Téhéran', lon: 51.39, lat: 35.69, type: 'capital', minZoom: 1.9 },
-      { nom: 'Bagdad', lon: 44.37, lat: 33.31, type: 'capital', minZoom: 2.2 },
-      { nom: 'Jérusalem', lon: 35.21, lat: 31.77, type: 'capital', minZoom: 2.6 },
-      { nom: 'New Delhi', lon: 77.21, lat: 28.61, type: 'capital', minZoom: 1.6 },
-      { nom: 'Bombay', lon: 72.88, lat: 19.08, type: 'major', minZoom: 2.1 },
-      { nom: 'Islamabad', lon: 73.05, lat: 33.68, type: 'capital', minZoom: 2.2 },
-      { nom: 'Dacca', lon: 90.41, lat: 23.81, type: 'capital', minZoom: 2.3 },
-      { nom: 'Bangkok', lon: 100.5, lat: 13.76, type: 'capital', minZoom: 2.0 },
-      { nom: 'Hanoï', lon: 105.85, lat: 21.03, type: 'capital', minZoom: 2.2 },
-      { nom: 'Jakarta', lon: 106.85, lat: -6.21, type: 'capital', minZoom: 1.9 },
-      { nom: 'Pékin', lon: 116.4, lat: 39.9, type: 'capital', minZoom: 1.5 },
-      { nom: 'Shanghai', lon: 121.47, lat: 31.23, type: 'major', minZoom: 1.9 },
-      { nom: 'Séoul', lon: 126.98, lat: 37.57, type: 'capital', minZoom: 1.9 },
-      { nom: 'Tokyo', lon: 139.69, lat: 35.69, type: 'capital', minZoom: 1.5 },
-      { nom: 'Canberra', lon: 149.13, lat: -35.28, type: 'capital', minZoom: 2.0 },
+      { nom: 'Buenos Aires', lon: -58.38, lat: -34.6, type: 'capital', minZoom: 1.7 },
+      { nom: 'Montevideo', lon: -56.16, lat: -34.9, type: 'capital', minZoom: 2.2 },
+      { nom: 'Asunción', lon: -57.58, lat: -25.26, type: 'capital', minZoom: 2.2 },
+      { nom: 'Santiago', lon: -70.67, lat: -33.45, type: 'capital', minZoom: 1.9 },
+
+      // Asie & Moyen-Orient
+      { nom: 'Riyad', lon: 46.72, lat: 24.71, type: 'capital', minZoom: 1.7 },
+      { nom: 'Téhéran', lon: 51.39, lat: 35.69, type: 'capital', minZoom: 1.7 },
+      { nom: 'Bagdad', lon: 44.37, lat: 33.31, type: 'capital', minZoom: 1.9 },
+      { nom: 'Damas', lon: 36.29, lat: 33.51, type: 'capital', minZoom: 2.2 },
+      { nom: 'Beyrouth', lon: 35.5, lat: 33.89, type: 'capital', minZoom: 2.4 },
+      { nom: 'Jérusalem', lon: 35.21, lat: 31.77, type: 'capital', minZoom: 2.3 },
+      { nom: 'Amman', lon: 35.95, lat: 31.95, type: 'capital', minZoom: 2.4 },
+      { nom: 'Bakou', lon: 49.87, lat: 40.41, type: 'capital', minZoom: 2.1 },
+      { nom: 'Tbilissi', lon: 44.79, lat: 41.72, type: 'capital', minZoom: 2.2 },
+      { nom: 'Erevan', lon: 44.51, lat: 40.18, type: 'capital', minZoom: 2.4 },
+      { nom: 'Astana', lon: 71.45, lat: 51.17, type: 'capital', minZoom: 1.9 },
+      { nom: 'Kaboul', lon: 69.18, lat: 34.53, type: 'capital', minZoom: 2.0 },
+      { nom: 'Islamabad', lon: 73.05, lat: 33.68, type: 'capital', minZoom: 2.0 },
+      { nom: 'New Delhi', lon: 77.21, lat: 28.61, type: 'capital', minZoom: 1.5 },
+      { nom: 'Bombay', lon: 72.88, lat: 19.08, type: 'major', minZoom: 2.0 },
+      { nom: 'Katmandou', lon: 85.32, lat: 27.72, type: 'capital', minZoom: 2.3 },
+      { nom: 'Dacca', lon: 90.41, lat: 23.81, type: 'capital', minZoom: 2.0 },
+      { nom: 'Bangkok', lon: 100.5, lat: 13.76, type: 'capital', minZoom: 1.8 },
+      { nom: 'Hanoï', lon: 105.85, lat: 21.03, type: 'capital', minZoom: 2.0 },
+      { nom: 'Kuala Lumpur', lon: 101.69, lat: 3.14, type: 'capital', minZoom: 2.1 },
+      { nom: 'Jakarta', lon: 106.85, lat: -6.21, type: 'capital', minZoom: 1.8 },
+      { nom: 'Manille', lon: 120.98, lat: 14.6, type: 'capital', minZoom: 2.0 },
+      { nom: 'Pékin', lon: 116.4, lat: 39.9, type: 'capital', minZoom: 1.4 },
+      { nom: 'Shanghai', lon: 121.47, lat: 31.23, type: 'major', minZoom: 1.8 },
+      { nom: 'Oulan-Bator', lon: 106.91, lat: 47.92, type: 'capital', minZoom: 2.0 },
+      { nom: 'Séoul', lon: 126.98, lat: 37.57, type: 'capital', minZoom: 1.8 },
+      { nom: 'Pyongyang', lon: 125.75, lat: 39.04, type: 'capital', minZoom: 2.1 },
+      { nom: 'Tokyo', lon: 139.69, lat: 35.69, type: 'capital', minZoom: 1.4 },
+
+      // Océanie
+      { nom: 'Canberra', lon: 149.13, lat: -35.28, type: 'capital', minZoom: 1.9 },
       { nom: 'Sydney', lon: 151.21, lat: -33.87, type: 'major', minZoom: 2.0 },
-      { nom: 'Wellington', lon: 174.78, lat: -41.29, type: 'capital', minZoom: 2.3 },
+      { nom: 'Wellington', lon: 174.78, lat: -41.29, type: 'capital', minZoom: 2.1 },
     ];
 
     const viewBox = { x: 0, y: 0, w: WIDTH, h: HEIGHT };
@@ -550,34 +763,26 @@
       return [x, y];
     }
 
-    function translateCountryName(props, fallbackId) {
-      const iso = String(props.ISO_A3 || props.iso_a3 || props.ADM0_A3 || fallbackId || '').toUpperCase();
-      if (PAYS_FR[iso]) return PAYS_FR[iso];
-      if (props.NAME_FR) return props.NAME_FR;
-      if (props.name_fr) return props.name_fr;
-      const raw = props.NAME || props.name || props.ADMIN || props.admin || '';
-      const byEn = Object.entries(PAYS_FR).find(([, fr]) => fr.toLowerCase() === raw.toLowerCase());
-      if (byEn) return byEn[1];
-      const aliases = {
-        'United States of America': 'États-Unis',
-        'United Kingdom': 'Royaume-Uni',
-        'Dem. Rep. Congo': 'RD Congo',
-        'Central African Rep.': 'Centrafrique',
-        'Dominican Rep.': 'République dominicaine',
-        'Eq. Guinea': 'Guinée équatoriale',
-        'S. Sudan': 'Soudan du Sud',
-        'W. Sahara': 'Sahara occidental',
-        'Bosnia and Herz.': 'Bosnie-Herzégovine',
-        'Czechia': 'Tchéquie',
-        'North Macedonia': 'Macédoine du Nord',
-        'N. Cyprus': 'Chypre du Nord',
-        'Solomon Is.': 'Îles Salomon',
-        'New Caledonia': 'Nouvelle-Calédonie',
-        'Greenland': 'Groenland',
-        'Falkland Is.': 'Îles Malouines',
-        'Puerto Rico': 'Porto Rico',
-      };
-      return aliases[raw] || raw || 'Pays';
+    function normalizeKey(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function translateCountryName(props) {
+      for (const k of ['NAME_FR', 'name_fr', 'NAME_FRENCH', 'name_french']) {
+        if (props[k] && String(props[k]).trim()) return String(props[k]).trim();
+      }
+      const candidates = [props.name, props.NAME, props.admin, props.ADMIN, props.sovereignt, props.NAME_LONG];
+      for (const raw of candidates) {
+        if (!raw) continue;
+        const norm = normalizeKey(raw);
+        if (PAYS_EN_FR[norm]) return PAYS_EN_FR[norm];
+      }
+      return props.name || props.NAME || props.admin || props.ADMIN || 'Pays';
     }
 
     function detectHubTheme() {
@@ -628,11 +833,11 @@
       layerLabels.style.strokeWidth = `${strokeWidth.toFixed(2)}px`;
 
       const visibleCityCoords = [];
-      const cityFont = Math.max(0.85, fontSize * 0.78);
+      const cityFont = Math.max(0.85, fontSize * 0.8);
       const markerScale = Math.max(0.32, Math.min(1.05, 1.15 / Math.pow(zoom, 0.72)));
 
       for (const el of layerCities.querySelectorAll('[data-min-zoom]')) {
-        const minZoom = Number(el.dataset.minZoom || 2.0);
+        const minZoom = Number(el.dataset.minZoom || 1.8);
         const visible = zoom >= minZoom;
         el.style.display = visible ? '' : 'none';
 
@@ -643,7 +848,9 @@
           el.style.strokeWidth = `${(cityFont * 0.22).toFixed(2)}px`;
           const baseX = Number(el.dataset.baseX);
           const baseY = Number(el.dataset.baseY);
-          el.setAttribute('x', (baseX + 2.2 * markerScale).toFixed(2));
+          const isCap = el.classList.contains('is-capital');
+          el.setAttribute('x', (baseX + 2.3 * markerScale).toFixed(2));
+          el.setAttribute('y', (baseY + (isCap ? -1.1 : 0) * markerScale).toFixed(2));
           visibleCityCoords.push({ x: baseX, y: baseY });
         } else if (el.classList.contains('city-marker-major')) {
           el.setAttribute('r', (1.45 * markerScale).toFixed(2));
@@ -654,7 +861,7 @@
         }
       }
 
-      const collisionRadius = (fontSize * 3.1) / Math.sqrt(zoom);
+      const collisionRadius = (fontSize * 2.8) / Math.sqrt(zoom);
 
       for (const el of layerLabels.querySelectorAll('.label')) {
         const minZoom = Number(el.dataset.minZoom || 1);
@@ -819,7 +1026,7 @@
 
         const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
         text.setAttribute('x', (x + 2.5).toFixed(1));
-        text.setAttribute('y', y.toFixed(1));
+        text.setAttribute('y', (y + (isCapital ? -1.1 : 0)).toFixed(1));
         text.setAttribute('class', isCapital ? 'city-label is-capital' : 'city-label');
         text.dataset.baseX = String(x);
         text.dataset.baseY = String(y);
@@ -1033,7 +1240,7 @@
           const id = props.ISO_A3 || props.iso_a3 || props.ADM0_A3 || f.id || `PAYS_${i + 1}`;
           return {
             id,
-            nom: translateCountryName(props, id),
+            nom: translateCountryName(props),
             geometry: f.geometry,
             properties: props,
           };
